@@ -1560,6 +1560,33 @@ void RoutingManager::BuildRoute(uint32_t timeoutSec)
   m_routingSession.BuildRoute(Checkpoints(std::move(points)), timeoutSec);
 }
 
+bool RoutingManager::RebuildFollowedRoute()
+{
+  CHECK_THREAD_CHECKER(m_threadChecker, ());
+  // A followed track has its own checkpoints.
+  if (!m_routingSession.IsFollowing() || m_followedTrack || m_currentRouterType == RouterType::Ruler)
+    return false;
+  auto const & myPosition = m_bmManager->MyPositionMark();
+  if (!myPosition.HasPosition())
+    return false;
+
+  RemovePassedRoutePoints();
+  auto const routePoints = GetRoutePoints();
+  if (routePoints.size() < 2)
+    return false;
+
+  // The start point is behind; the route goes on from here.
+  std::vector<m2::PointD> points;
+  points.reserve(routePoints.size());
+  points.push_back(myPosition.GetPivot());
+  for (size_t i = 1; i < routePoints.size(); ++i)
+    points.push_back(routePoints[i].m_position);
+
+  m_bmManager->GetEditSession().ClearGroup(UserMark::Type::ROAD_WARNING);
+  m_routingSession.RebuildRouteWithCheckpoints(Checkpoints(std::move(points)), myPosition.GetPivot());
+  return true;
+}
+
 void RoutingManager::SetUserCurrentPosition(m2::PointD const & position)
 {
   m_routingSession.PushPositionAccumulator(position);

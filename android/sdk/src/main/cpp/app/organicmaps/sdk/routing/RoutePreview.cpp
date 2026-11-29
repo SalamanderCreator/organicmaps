@@ -71,6 +71,11 @@ JNIEXPORT jboolean Java_app_organicmaps_sdk_routing_RoutePreview_nativeAddDetour
                                                    static_cast<RoutingManager::RouteInsertKind>(kind));
 }
 
+JNIEXPORT jboolean Java_app_organicmaps_sdk_routing_RoutePreview_nativeRebuildFollowedRoute(JNIEnv *, jclass)
+{
+  return frm()->GetRoutingManager().RebuildFollowedRoute();
+}
+
 JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutePreview_nativeCancel(JNIEnv *, jclass)
 {
   frm()->GetRoutingManager().CancelRoutePreview();

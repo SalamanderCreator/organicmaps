@@ -151,6 +151,9 @@ public:
   bool IsRoutingFollowing() const { return m_routingSession.IsFollowing(); }
   bool IsRouteValid() const { return m_routingSession.IsRouteValid(); }
   void BuildRoute(uint32_t timeoutSec = routing::RouterDelegate::kNoTimeout);
+  /// Maps&Fly: rebuilds the followed route from the current position to the changed route points, navigation goes
+  /// on with it. @return false if nothing is followed, then nothing is done.
+  bool RebuildFollowedRoute();
   bool HaveRoutePlanningOptionsChanged() const;
   void SetUserCurrentPosition(m2::PointD const & position);
   void ResetRoutingSession() { m_routingSession.Reset(); }

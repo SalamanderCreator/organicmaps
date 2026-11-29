@@ -58,6 +58,9 @@ public:
                     NeedMoreMapsCallback const & needMoreMapsCallback, RemoveRouteCallback const & removeRouteCallback,
                     uint32_t timeoutSec, SessionState routeRebuildingState, bool adjustToPrevRoute);
 
+  /// Maps&Fly: replaces the checkpoints of the followed route and rebuilds it from |startPoint|, navigation goes on.
+  void RebuildRouteWithCheckpoints(Checkpoints const & checkpoints, m2::PointD const & startPoint);
+
   m2::PointD GetEndPoint() const;
 
   bool IsActive() const;

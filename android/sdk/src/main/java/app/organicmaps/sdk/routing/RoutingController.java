@@ -715,10 +715,13 @@ public class RoutingController
 
   private void finalizeStopChange()
   {
-    build();
+    // Maps&Fly: a changed stop during navigation keeps navigating along the rebuilt route.
+    final boolean keepNavigating = isNavigating() && RoutePreview.nativeRebuildFollowedRoute();
+    if (!keepNavigating)
+      build();
     if (mContainer != null)
       mContainer.onAddedStop();
-    if (isNavigating())
+    if (isNavigating() && !keepNavigating)
       transitionToPlanning();
     resetPoiPickState();
   }
