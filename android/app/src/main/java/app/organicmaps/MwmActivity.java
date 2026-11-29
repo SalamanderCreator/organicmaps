@@ -70,13 +70,13 @@ import app.organicmaps.intent.IntentProcessor;
 import app.organicmaps.location.OffTrackService;
 import app.organicmaps.location.TrackRecordingDebugLog;
 import app.organicmaps.location.TrackRecordingService;
+import app.organicmaps.maplayer.FlightImport;
+import app.organicmaps.maplayer.FlightRater;
+import app.organicmaps.maplayer.FlightSiteSheet;
+import app.organicmaps.maplayer.FlightWeatherSheet;
 import app.organicmaps.maplayer.LayerSettingsPanel;
 import app.organicmaps.maplayer.MapButtonsController;
 import app.organicmaps.maplayer.MapButtonsViewModel;
-import app.organicmaps.maplayer.FlightImport;
-import app.organicmaps.maplayer.FlightSiteSheet;
-import app.organicmaps.maplayer.FlightRater;
-import app.organicmaps.maplayer.FlightWeatherSheet;
 import app.organicmaps.maplayer.RainRadarPanel;
 import app.organicmaps.maplayer.ToggleMapLayerFragment;
 import app.organicmaps.routing.NavigationController;
@@ -110,8 +110,8 @@ import app.organicmaps.sdk.location.LocationState;
 import app.organicmaps.sdk.location.LocationUtils;
 import app.organicmaps.sdk.location.SensorListener;
 import app.organicmaps.sdk.location.TrackRecorder;
-import app.organicmaps.sdk.maplayer.isolines.IsolinesState;
 import app.organicmaps.sdk.maplayer.flight.FlightLayer;
+import app.organicmaps.sdk.maplayer.isolines.IsolinesState;
 import app.organicmaps.sdk.maplayer.radar.RainRadar;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingOptions;
@@ -1134,8 +1134,10 @@ public class MwmActivity extends BaseMwmFragmentActivity
       if (site.mLanding)
         FlightSiteSheet.show(this, site);
       else
-        FlightWeatherSheet.show(this, site, () -> startLocationToPoint(MapObject.createMapObject(
-                                                  MapObject.API_POINT, site.mName, "", site.mLat, site.mLon)));
+        FlightWeatherSheet.show(this, site,
+                                ()
+                                    -> startLocationToPoint(MapObject.createMapObject(MapObject.API_POINT, site.mName,
+                                                                                      "", site.mLat, site.mLon)));
     });
     // The flight layer colors the takeoffs around by today's weather.
     mFlightRater = new FlightRater(this);
@@ -2363,6 +2365,30 @@ public class MwmActivity extends BaseMwmFragmentActivity
     final boolean onTrack =
         closest.distanceM() <= Math.max(TRACK_FOLLOW_ON_TRACK_METERS, OffTrackService.getThresholdMeters(this));
     showTrackFollowDialog(track, myPosition, closest, onTrack);
+  }
+
+  @Override
+  public void onTrackAddToRoute(@NonNull Track track)
+  {
+    final String[] items = {getString(R.string.track_add_forward), getString(R.string.track_add_backward)};
+    new MaterialAlertDialogBuilder(this, R.style.MwmTheme_AlertDialog)
+        .setTitle(R.string.track_add_to_route)
+        .setItems(items, (d, which) -> addTrackToRoute(track, which == 1))
+        .setNegativeButton(R.string.cancel, null)
+        .show();
+  }
+
+  /** Maps&Fly: inserts the track as a section of the planned route, or plans a route with it. */
+  private void addTrackToRoute(@NonNull Track track, boolean reverse)
+  {
+    final String title = track.getTitle();
+    if (!RoutingController.get().insertTrack(track.getTrackId(), reverse, getString(R.string.route_track_entry, title),
+                                             getString(R.string.route_track_exit, title)))
+    {
+      Toast.makeText(this, R.string.track_add_to_route_failed, Toast.LENGTH_SHORT).show();
+      return;
+    }
+    closePlacePage();
   }
 
   /** Maps&Fly: asks how to get to the track, and in which direction to follow it. */

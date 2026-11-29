@@ -523,6 +523,11 @@ public class PlacePageController
       if (mMapObject instanceof Track track)
         mPlacePageListener.onTrackWatchToggled(track);
     }
+    case TRACK_ADD_TO_ROUTE ->
+    {
+      if (mMapObject instanceof Track track)
+        mPlacePageListener.onTrackAddToRoute(track);
+    }
     case TRACK_RECORDING_SAVE -> mPlacePageListener.onTrackRecordingSaved();
     case TRACK_RECORDING_DELETE -> mPlacePageListener.onTrackRecordingCancelled();
     case TRACK_SHARE_GPX -> onTrackShareGpxClicked();
@@ -772,6 +777,14 @@ public class PlacePageController
             buttons.add(mapObject.isBookmark() ? PlacePageButtons.ButtonType.BOOKMARK_DELETE
                                                : PlacePageButtons.ButtonType.BOOKMARK_SAVE);
         }
+        // Maps&Fly: a track as a section of the route, after its follow button or first.
+        if (mapObject.isTrack() && !mapObject.isTrackRecording())
+        {
+          int index = buttons.indexOf(PlacePageButtons.ButtonType.TRACK_WATCH_START);
+          if (index < 0)
+            index = buttons.indexOf(PlacePageButtons.ButtonType.TRACK_WATCH_STOP);
+          buttons.add(index < 0 ? (showBackButton ? 1 : 0) : index + 1, PlacePageButtons.ButtonType.TRACK_ADD_TO_ROUTE);
+        }
         // Maps&Fly: last, so it lands in the "More" menu.
         if (mapObject.isTrack() && !mapObject.isTrackRecording())
           buttons.add(PlacePageButtons.ButtonType.TRACK_SHARE_GPX);
@@ -861,6 +874,8 @@ public class PlacePageController
     void onTrackRecordingSaved();
     void onTrackRecordingCancelled();
     void onTrackWatchToggled(@NonNull Track track);
+    /** Maps&amp;Fly: inserts the track as a section of the planned route. */
+    void onTrackAddToRoute(@NonNull Track track);
     void onPlacePageActiveChanged(boolean active);
   }
 }

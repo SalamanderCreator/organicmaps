@@ -84,5 +84,9 @@ public final class RoutePreview
    */
   static native boolean nativeRebuildFollowedRoute();
 
+  /** Maps&amp;Fly: see RoutingManager::InsertTrackSection(). */
+  static native boolean nativeInsertTrackSection(long trackId, boolean reverse, @NonNull String entryTitle,
+                                                 @NonNull String exitTitle);
+
   private static native void nativeCancel();
 }
