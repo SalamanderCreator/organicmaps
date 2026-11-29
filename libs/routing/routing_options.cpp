@@ -74,9 +74,7 @@ std::optional<RoutingOptions::Road> RoutingOptions::RoadFromId(uint32_t id)
   case Steps:
   case PathDifficult:
   case PathExpert:
-  case Paved:
-  case Vignette:
-  case LowClearance: return static_cast<Road>(id);
+  case Paved: return static_cast<Road>(id);
   default: return {};
   }
 }

@@ -45914,6 +45914,72 @@ tags = android-app
 en = Prefer natural ways (less asphalt)
 de = Naturnahe Wege bevorzugen (weniger Asphalt)
 
+[car_vignettes_title]
+comment = Maps&Fly car routing options: header of the countries with a bought motorway vignette
+tags = android-app
+en = Vignette bought
+de = Vignette vorhanden
+
+[car_vignettes_description]
+comment = Maps&Fly car routing options: what a vignette changes when tolls are avoided
+tags = android-app
+en = Motorways of these countries count as toll-free. Sections with a separate toll, like the Brenner, stay toll roads.
+de = Autobahnen dieser Länder gelten als mautfrei. Strecken mit Sondermaut wie der Brenner bleiben Mautstraßen.
+
+[car_vignette_at]
+comment = Maps&Fly car routing options: vignette of Austria
+tags = android-app
+en = Austria
+de = Österreich
+
+[car_vignette_cz]
+comment = Maps&Fly car routing options: vignette of Czechia
+tags = android-app
+en = Czechia
+de = Tschechien
+
+[car_avoid_low_clearance]
+comment = Maps&Fly car routing option: avoid tunnels, bridges and underpasses lower than the vehicle
+tags = android-app
+en = Avoid low clearances
+de = Zu niedrige Durchfahrten meiden
+
+[car_vehicle_height]
+comment = Maps&Fly car routing options: the vehicle height, e.g. "Vehicle height 3.00 m, tap to change"
+tags = android-app
+en = Vehicle height %@, tap to change
+de = Fahrzeughöhe %@, zum Ändern antippen
+
+[car_vehicle_height_dialog]
+comment = Maps&Fly car routing options: title of the dialog that asks for the vehicle height
+tags = android-app
+en = Vehicle height in meters
+de = Fahrzeughöhe in Metern
+
+[car_clearance_source]
+comment = Maps&Fly car routing options: where the clearances come from
+tags = android-app
+en = Clearances of OpenStreetMap (maxheight) in Czechia, Austria and Germany. Where none is mapped, the app cannot warn.
+de = Durchfahrtshöhen aus OpenStreetMap (maxheight) in Tschechien, Österreich und Deutschland. Wo keine eingetragen ist, kann die App nicht warnen.
+
+[route_car_vignette]
+comment = Maps&Fly car route panel: length on motorways that need a vignette, e.g. "Vignette Austria: 120 km"
+tags = android-app
+en = Vignette %1$@: %2$@
+de = Vignette %1$@: %2$@
+
+[route_car_toll]
+comment = Maps&Fly car route panel: length on toll roads that no vignette covers
+tags = android-app
+en = Toll roads: %@
+de = Mautstrecken: %@
+
+[route_car_low_clearance]
+comment = Maps&Fly car route panel: warning that the route passes a clearance lower than the vehicle, e.g. because the destination lies behind it
+tags = android-app
+en = Warning: the route passes a clearance lower than %@!
+de = Achtung: Die Route führt durch eine Durchfahrt niedriger als %@!
+
 [route_way_types]
 comment = Maps&Fly route panel: heading of the route length per way type
 tags = android-app

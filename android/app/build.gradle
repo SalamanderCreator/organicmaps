@@ -177,6 +177,8 @@ dependencies {
 
   // Wear OS seam stays as a no-op: the watch app and its Google publisher are removed from Maps&Fly.
   implementation project(':sdk:wear:core')
+  implementation project(':sdk:widgets:lanes')
+  implementation project(':sdk:widgets:speedlimit')
 
   coreLibraryDesugaring libs.android.tools.desugaring
 

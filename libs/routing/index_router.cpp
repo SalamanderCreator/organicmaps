@@ -1377,10 +1377,10 @@ std::unique_ptr<WorldGraph> IndexRouter::MakeWorldGraph()
       m_numMwmIds, m_numMwmTree, m_vehicleType == VehicleType::Transit ? VehicleType::Pedestrian : m_vehicleType,
       m_countryRectFn, m_dataSource);
 
-  auto indexGraphLoader = IndexGraphLoader::Create(
-      m_vehicleType == VehicleType::Transit ? VehicleType::Pedestrian : m_vehicleType, m_loadAltitudes,
-      m_vehicleModelFactory, m_estimator, m_dataSource, routingOptions, m_currentTimeGetter,
-      std::move(carRestrictions));
+  auto indexGraphLoader =
+      IndexGraphLoader::Create(m_vehicleType == VehicleType::Transit ? VehicleType::Pedestrian : m_vehicleType,
+                               m_loadAltitudes, m_vehicleModelFactory, m_estimator, m_dataSource, routingOptions,
+                               m_currentTimeGetter, std::move(carRestrictions));
 
   if (m_vehicleType != VehicleType::Transit)
   {

@@ -164,7 +164,8 @@ IndexGraphLoaderImpl::GeometryPtrT IndexGraphLoaderImpl::CreateGeometry(MwmSet::
   if (m_vehicleType == VehicleType::Car)
   {
     restrictions.m_country = FindVignetteCountry(value->GetCountryFileName());
-    restrictions.m_hasVignette = restrictions.m_country && m_carRestrictions.HasVignette(restrictions.m_country->m_code);
+    restrictions.m_hasVignette =
+        restrictions.m_country && m_carRestrictions.HasVignette(restrictions.m_country->m_code);
     restrictions.m_heightCm = m_carRestrictions.m_heightCm;
     if (restrictions.m_heightCm > 0)
       restrictions.m_maxHeights = &MaxHeights::Instance();

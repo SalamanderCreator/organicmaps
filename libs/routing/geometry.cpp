@@ -92,7 +92,8 @@ class MwmHandleGeometryLoader final : public RoadGeometryLoader
 {
 public:
   MwmHandleGeometryLoader(MwmSet::MwmHandle const & handle, VehicleType vehicleType,
-                          VehicleModelPtrT const & vehicleModel, bool loadAltitudes, RoadRestrictions const & restrictions)
+                          VehicleModelPtrT const & vehicleModel, bool loadAltitudes,
+                          RoadRestrictions const & restrictions)
     : RoadGeometryLoader(vehicleType, vehicleModel, restrictions)
     , m_source(handle)
     , m_altitudeLoader(*handle.GetValue())

@@ -4,6 +4,7 @@
 #include "map/track_following.hpp"
 
 #include "routing/absent_regions_finder.hpp"
+#include "routing/car_restrictions.hpp"
 #include "routing/checkpoint_predictor.hpp"
 #include "routing/index_router.hpp"
 #include "routing/route.hpp"
@@ -481,9 +482,11 @@ RouterType RoutingManager::GetLastUsedRouter() const
 {
   std::string routerTypeStr;
   settings::TryGet(kRouterTypeKey, routerTypeStr);
-  // Maps&Fly offers no car or public transport routing, so those profiles and the default fall back to walking.
+  // Maps&Fly offers no public transport routing; it and an unknown or missing profile fall back to walking,
+  // which FromString() would turn into the car.
   RouterType const type = FromString(routerTypeStr);
-  return type == RouterType::Vehicle || type == RouterType::Transit ? RouterType::Pedestrian : type;
+  bool const isCar = type == RouterType::Vehicle && routerTypeStr == ToString(RouterType::Vehicle);
+  return type == RouterType::Transit || (type == RouterType::Vehicle && !isCar) ? RouterType::Pedestrian : type;
 }
 
 void RoutingManager::Init(std::shared_ptr<routing::NumMwmIds> ptr)
@@ -1837,6 +1840,38 @@ std::optional<RoutingManager::PathGradeDistances> RoutingManager::GetRoutePathGr
       result.m_difficultM += length;
     else
       result.m_normalM += length;
+  }
+  return result;
+}
+
+std::optional<RoutingManager::CarStats> RoutingManager::GetRouteCarStats() const
+{
+  auto const * route = m_routingSession.GetRoute();
+  if (!route || !route->IsValid() || !m_numMwmIDs)
+    return {};
+
+  using Road = routing::RoutingOptions::Road;
+  auto const countries = routing::GetVignetteCountries();
+  CarStats result;
+  result.m_vignetteM.assign(countries.size(), 0);
+  double prevDistance = 0;
+  for (auto const & routeSegment : route->GetRouteSegments())
+  {
+    double const length = routeSegment.GetDistFromBeginningMeters() - prevDistance;
+    prevDistance = routeSegment.GetDistFromBeginningMeters();
+    auto const roads = routeSegment.GetRoadTypes();
+    if (roads.Has(Road::LowClearance))
+      result.m_lowClearanceM += length;
+    if (roads.Has(Road::Vignette) && routeSegment.GetSegment().IsRealSegment())
+    {
+      auto const & name = m_numMwmIDs->GetFile(routeSegment.GetSegment().GetMwmId()).GetName();
+      if (auto const * country = routing::FindVignetteCountry(name))
+        result.m_vignetteM[country - countries.data()] += length;
+    }
+    else if (roads.Has(Road::Toll))
+    {
+      result.m_tollM += length;
+    }
   }
   return result;
 }

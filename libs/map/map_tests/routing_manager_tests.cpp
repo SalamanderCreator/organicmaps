@@ -526,9 +526,10 @@ UNIT_TEST(RoutingManager_SavedRouterFallback)
   settings::Set("router", routing::ToString(routing::RouterType::Bicycle));
   TEST_EQUAL(manager.GetLastUsedRouter(), routing::RouterType::Bicycle, ());
 
-  // Maps&Fly hides car and public transport routing.
   settings::Set("router", routing::ToString(routing::RouterType::Vehicle));
-  TEST_EQUAL(manager.GetLastUsedRouter(), routing::RouterType::Pedestrian, ());
+  TEST_EQUAL(manager.GetLastUsedRouter(), routing::RouterType::Vehicle, ());
+
+  // Maps&Fly hides public transport routing.
   settings::Set("router", routing::ToString(routing::RouterType::Transit));
   TEST_EQUAL(manager.GetLastUsedRouter(), routing::RouterType::Pedestrian, ());
 

@@ -305,6 +305,18 @@ public:
   /// Returns nullopt without a valid route.
   std::optional<PathGradeDistances> GetRoutePathGradeDistances() const;
 
+  /// Maps&Fly: route length in meters of a car route on vignette motorways, on other toll roads and below a
+  /// clearance lower than the vehicle.
+  struct CarStats
+  {
+    /// In the order of routing::GetVignetteCountries().
+    std::vector<double> m_vignetteM;
+    double m_tollM = 0;
+    double m_lowClearanceM = 0;
+  };
+  /// Returns nullopt without a valid route.
+  std::optional<CarStats> GetRouteCarStats() const;
+
   /// Maps&Fly: way types and surfaces of the route, like Komoot shows them.
   enum class RouteWayType : uint8_t
   {

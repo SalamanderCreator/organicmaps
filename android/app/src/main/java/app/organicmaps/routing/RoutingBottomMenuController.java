@@ -48,8 +48,10 @@ import app.organicmaps.widget.recycler.DotDividerItemDecoration;
 import app.organicmaps.widget.recycler.MultilineLayoutManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 
 final class RoutingBottomMenuController
 {
@@ -102,6 +104,10 @@ final class RoutingBottomMenuController
   private final View mSaveButton;
   @NonNull
   private final TextView mPathGrades;
+  @NonNull
+  private final TextView mCarTolls;
+  @NonNull
+  private final TextView mCarClearance;
   @NonNull
   private final View mGradeSummary;
   @NonNull
@@ -192,6 +198,8 @@ final class RoutingBottomMenuController
     mArrival = arrival;
     mSaveButton = saveButton;
     mPathGrades = altitudeChartFrame.findViewById(R.id.route_path_grades);
+    mCarTolls = altitudeChartFrame.findViewById(R.id.route_car_tolls);
+    mCarClearance = altitudeChartFrame.findViewById(R.id.route_car_clearance);
     mGradeSummary = altitudeChartFrame.findViewById(R.id.route_grade_summary);
     mGradeDetails = altitudeChartFrame.findViewById(R.id.route_grade_details);
     mGradeSummary.setOnClickListener(v -> toggleStatsDetails());
@@ -274,6 +282,7 @@ final class RoutingBottomMenuController
       showRouteAltitudeChart();
     showRoutingDetails();
     showPathGrades();
+    showCarStats();
     UiUtils.show(mAltitudeChartFrame);
     notifyVisibilityChanged();
     refreshManageRoute();
@@ -300,7 +309,7 @@ final class RoutingBottomMenuController
   void hideAltitudeChartAndRoutingDetails()
   {
     UiUtils.hide(mAltitudeChart, mTimeVehicle, mTimeElevationLine, mTransitTime, mTimeRuler, mTransitRecyclerView,
-                 mPathGrades, mGradeSummary, mGradeDetails, mSurfaceSummary, mSurfaceDetails);
+                 mPathGrades, mGradeSummary, mGradeDetails, mSurfaceSummary, mSurfaceDetails, mCarTolls, mCarClearance);
     notifyVisibilityChanged();
   }
 
@@ -508,6 +517,45 @@ final class RoutingBottomMenuController
       UiUtils.hide(mPathGrades);
     }
     showWayStats();
+  }
+
+  // Order of routing::GetVignetteCountries().
+  private static final int[] VIGNETTE_NAMES = {R.string.car_vignette_at, R.string.car_vignette_cz};
+
+  // Maps&Fly: km on vignette motorways and other toll roads of a car route, and a warning for a low clearance.
+  private void showCarStats()
+  {
+    final double[] stats = RoutingController.get().isVehicleRouterType() ? Framework.nativeGetRouteCarStats() : null;
+    if (stats == null || stats.length != 2 + VIGNETTE_NAMES.length)
+    {
+      UiUtils.hide(mCarTolls, mCarClearance);
+      return;
+    }
+
+    // Shorter parts are just junction snapping noise.
+    final double minLengthM = 10;
+    final List<String> parts = new ArrayList<>();
+    for (int i = 0; i < VIGNETTE_NAMES.length; ++i)
+      if (stats[2 + i] >= minLengthM)
+        parts.add(mContext.getString(R.string.route_car_vignette, mContext.getString(VIGNETTE_NAMES[i]),
+                                     StringUtils.nativeFormatDistance(stats[2 + i]).toString(mContext)));
+    if (stats[0] >= minLengthM)
+      parts.add(
+          mContext.getString(R.string.route_car_toll, StringUtils.nativeFormatDistance(stats[0]).toString(mContext)));
+    mCarTolls.setText(TextUtils.join(" · ", parts));
+    UiUtils.showIf(!parts.isEmpty(), mCarTolls);
+
+    final int heightCm = RoutingOptions.getVehicleHeightCm();
+    if (stats[1] > 0 && heightCm > 0)
+    {
+      mCarClearance.setText(mContext.getString(R.string.route_car_low_clearance,
+                                               String.format(Locale.getDefault(), "%.2f m", heightCm / 100.0)));
+      UiUtils.show(mCarClearance);
+    }
+    else
+    {
+      UiUtils.hide(mCarClearance);
+    }
   }
 
   private void toggleStatsDetails()
