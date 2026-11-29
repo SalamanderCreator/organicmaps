@@ -1,0 +1,2 @@
+/* Maps&Fly: the trekking style takes the outdoors rules; changes are in Trekking.mapcss. */
+@import("../../outdoors/include/Basemap.mapcss");

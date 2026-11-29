@@ -1,0 +1,81 @@
+/* Maps&Fly: what matters on a multi-day hike, on top of the outdoors style. The icons are bigger and
+   colored (tools/python/maps_fly/trekking_icons.py) and show up as early as the downloaded maps
+   allow: a point is stored in the map file only from the zoom on which some Organic Maps style
+   shows it. Their priorities are raised in priorities_4_overlays.prio.txt. */
+
+/* Drinking water, taps, water points and wells */
+node|z12-[amenity=drinking_water],
+area|z12-[amenity=drinking_water],
+node|z12-[man_made=water_tap],
+area|z12-[man_made=water_tap],
+node|z12-[amenity=water_point],
+area|z12-[amenity=water_point],
+node|z12-[man_made=water_well],
+area|z12-[man_made=water_well],
+{icon-image: trek-water.svg; icon-min-distance: 0;}
+
+node|z12-[natural=spring],
+area|z12-[natural=spring],
+{icon-image: trek-spring.svg; icon-min-distance: 0;}
+
+node|z12-[natural=spring][drinking_water=not],
+node|z12-[man_made=water_tap][drinking_water=not],
+node|z12-[amenity=water_point][drinking_water=not],
+node|z12-[man_made=water_well][drinking_water=not],
+{icon-image: trek-water-no.svg; icon-min-distance: 0;}
+
+/* Train stations and halts; subway stations are set again by Subways.mapcss */
+node|z12-[railway=station],
+node|z13-[railway=halt],
+{icon-image: trek-train.svg; icon-min-distance: 0;}
+
+/* Food */
+node|z14-[shop=supermarket],
+area|z14-[shop=supermarket],
+{icon-image: trek-supermarket.svg; icon-min-distance: 0;}
+
+node|z16-[shop=convenience],
+area|z16-[shop=convenience],
+node|z16-[shop=greengrocer],
+area|z16-[shop=greengrocer],
+node|z16-[shop=butcher],
+area|z16-[shop=butcher],
+node|z16-[shop=deli],
+area|z16-[shop=deli],
+node|z16-[shop=farm],
+area|z16-[shop=farm],
+{icon-image: trek-food.svg; icon-min-distance: 0;}
+
+node|z16-[shop=bakery],
+area|z16-[shop=bakery],
+{icon-image: trek-bakery.svg; icon-min-distance: 0;}
+
+node|z16-[amenity=marketplace],
+area|z16-[amenity=marketplace],
+{icon-image: trek-marketplace.svg; icon-min-distance: 0;}
+
+/* Churches and chapels */
+node|z14-[amenity=place_of_worship][religion=christian],
+area|z14-[amenity=place_of_worship][religion=christian],
+{icon-image: trek-church.svg; icon-min-distance: 0;}
+
+/* Cemeteries */
+area|z14-[landuse=cemetery],
+area|z14-[amenity=grave_yard],
+{icon-image: trek-cemetery.svg; icon-min-distance: 0;}
+
+/* Ruins, castles, palaces and forts */
+node|z15-[historic=ruins],
+area|z15-[historic=ruins],
+{icon-image: trek-ruins.svg; icon-min-distance: 0;}
+
+node|z12-[historic=castle],
+area|z12-[historic=castle],
+node|z12-[historic=fort],
+area|z12-[historic=fort],
+{icon-image: trek-castle.svg; icon-min-distance: 0;}
+
+/* Caves */
+node|z12-[natural=cave_entrance],
+area|z12-[natural=cave_entrance],
+{icon-image: trek-cave.svg; icon-min-distance: 0;}
