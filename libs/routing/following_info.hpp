@@ -83,10 +83,11 @@ public:
   // If no info about speed limit then m_speedLimitMps < 0.
   double m_speedLimitMps = -1.0;
 
-  // Maps&Fly: a lower speed limit or a roundabout to roll out for, m_slowdownDistM < 0 if none.
+  // Maps&Fly: a lower speed limit, roundabout or sign to roll out for, m_slowdownDistM < 0 if none.
   double m_slowdownDistM = -1.0;
-  // The new limit in the sign's units, 0 for a roundabout.
+  // routing::SlowdownKind.
+  uint8_t m_slowdownKind = 0;
+  // The new limit in the sign's units, for a speed limit only.
   int m_slowdownSpeedLimit = 0;
-  bool m_slowdownRoundabout = false;
 };
 }  // namespace routing

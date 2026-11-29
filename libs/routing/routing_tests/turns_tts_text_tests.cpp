@@ -105,12 +105,14 @@ UNIT_TEST(GetSlowdownNotificationsTest)
     std::string json;
     TEST(platform::GetJsonBuffer(platform::TextSource::TtsSound, locale, json), (locale));
     text.ForTestingSetLocaleWithJson(json, locale);
-    TEST(!text.GetSlowdownNotification(true, 0).empty(), (locale));
-    TEST(text.GetSlowdownNotification(false, 70).find("70") != std::string::npos, (locale));
+    for (auto const kind : {SlowdownKind::Roundabout, SlowdownKind::Stop, SlowdownKind::GiveWay})
+      TEST(!text.GetSlowdownNotification(kind, 0).empty(), (locale));
+    TEST(text.GetSlowdownNotification(SlowdownKind::SpeedLimit, 70).find("70") != std::string::npos, (locale));
   }
   text.SetLocale("de");
-  TEST_EQUAL(text.GetSlowdownNotification(false, 50), "Bald Tempo 50. Gas wegnehmen.", ());
-  TEST_EQUAL(text.GetSlowdownNotification(true, 0), "Kreisverkehr voraus. Gas wegnehmen.", ());
+  TEST_EQUAL(text.GetSlowdownNotification(SlowdownKind::SpeedLimit, 50), "Bald Tempo 50. Gas wegnehmen.", ());
+  TEST_EQUAL(text.GetSlowdownNotification(SlowdownKind::Roundabout, 0), "Kreisverkehr voraus. Gas wegnehmen.", ());
+  TEST_EQUAL(text.GetSlowdownNotification(SlowdownKind::Stop, 0), "Stoppschild voraus. Gas wegnehmen.", ());
 }
 
 UNIT_TEST(GetTrackNotificationsTest)

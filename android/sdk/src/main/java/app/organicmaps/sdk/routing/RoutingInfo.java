@@ -45,11 +45,15 @@ public final class RoutingInfo
   public final double speedLimitMps;
   private final boolean speedCamLimitExceeded;
   private final boolean shouldPlayWarningSignal;
-  // Maps&Fly: a lower speed limit (in the sign's units, 0 for a roundabout) to roll out for, slowdownDistM < 0 if
-  // none.
+  // Maps&Fly: a lower speed limit (in the sign's units), roundabout or sign to roll out for, slowdownDistM < 0 if
+  // none. slowdownKind is one of the SLOWDOWN_ constants (routing::SlowdownKind).
+  public static final int SLOWDOWN_SPEED_LIMIT = 0;
+  public static final int SLOWDOWN_ROUNDABOUT = 1;
+  public static final int SLOWDOWN_STOP = 2;
+  public static final int SLOWDOWN_GIVE_WAY = 3;
   public final double slowdownDistM;
   public final int slowdownSpeedLimit;
-  public final boolean slowdownRoundabout;
+  public final int slowdownKind;
 
   private RoutingInfo(Distance distToTarget, Distance distToTurn, String currentStreet, String nextStreet,
                       @Nullable RoadShieldInfo nextStreetRoadShields, String nextNextStreet,
@@ -57,8 +61,7 @@ public final class RoutingInfo
                       @NonNull CarDirection carTurnDirection, @NonNull CarDirection carNextTurnDirection,
                       @NonNull PedestrianDirection pedestrianDirection, int exitNum, int totalTime,
                       @Nullable LaneInfo[] lanes, double speedLimitMps, boolean speedLimitExceeded,
-                      boolean shouldPlayWarningSignal, double slowdownDistM, int slowdownSpeedLimit,
-                      boolean slowdownRoundabout)
+                      boolean shouldPlayWarningSignal, double slowdownDistM, int slowdownSpeedLimit, int slowdownKind)
   {
     this.distToTarget = distToTarget;
     this.distToTurn = distToTurn;
@@ -79,7 +82,7 @@ public final class RoutingInfo
     this.shouldPlayWarningSignal = shouldPlayWarningSignal;
     this.slowdownDistM = slowdownDistM;
     this.slowdownSpeedLimit = slowdownSpeedLimit;
-    this.slowdownRoundabout = slowdownRoundabout;
+    this.slowdownKind = slowdownKind;
   }
 
   public boolean isSpeedCamLimitExceeded()

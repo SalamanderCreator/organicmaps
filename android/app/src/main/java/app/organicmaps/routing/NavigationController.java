@@ -191,16 +191,21 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     mNavMenu.update(info);
   }
 
-  // Maps&Fly: while the car should roll out for a lower limit or a roundabout, say so instead of the street.
+  // Maps&Fly: while the car should roll out for a lower limit, roundabout or sign, say so instead of the street.
   @Nullable
   private String getSlowdownText(@NonNull RoutingInfo info)
   {
     if (info.slowdownDistM < 0)
       return null;
     final String dist = Math.round(info.slowdownDistM / 50.0) * 50 + " m";
-    return info.slowdownRoundabout
-      ? mFrame.getContext().getString(R.string.nav_slowdown_roundabout, dist)
-      : mFrame.getContext().getString(R.string.nav_slowdown_speed_limit, String.valueOf(info.slowdownSpeedLimit), dist);
+    return switch (info.slowdownKind)
+    {
+      case RoutingInfo.SLOWDOWN_ROUNDABOUT -> mFrame.getContext().getString(R.string.nav_slowdown_roundabout, dist);
+      case RoutingInfo.SLOWDOWN_STOP -> mFrame.getContext().getString(R.string.nav_slowdown_stop, dist);
+      case RoutingInfo.SLOWDOWN_GIVE_WAY -> mFrame.getContext().getString(R.string.nav_slowdown_give_way, dist);
+      default ->
+        mFrame.getContext().getString(R.string.nav_slowdown_speed_limit, String.valueOf(info.slowdownSpeedLimit), dist);
+    };
   }
 
   private void updateStreetView(@NonNull RoutingInfo info)

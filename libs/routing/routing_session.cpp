@@ -378,17 +378,9 @@ void RoutingSession::UpdateSlowdown(location::GpsInfo const & info)
   if (!m_routingSettings.m_slowdownWarnings || !m_isFollowing || !info.HasSpeed() || IsTrackRoute())
     return;
 
-  auto const & segments = m_route->GetRouteSegments();
-  m_slowdown =
-      FindSlowdownToAnnounce(segments, m_route->GetCurrentIter().m_ind, m_route->GetCurrentDistanceFromBeginMeters(),
-                             info.m_speed, GetCurrentTimestamp());
-  if (!m_slowdown)
-    return;
-
-  // A lower limit starts where the previous segment ends; a roundabout is at the end of its segment.
-  size_t const idx = m_slowdown->m_roundabout || m_slowdown->m_segmentIdx == 0 ? m_slowdown->m_segmentIdx
-                                                                               : m_slowdown->m_segmentIdx - 1;
-  m_slowdownPoint = segments[idx].GetJunction().GetPoint();
+  m_slowdown = FindSlowdownToAnnounce(m_route->GetPoly(), m_route->GetRouteSegments(), m_signsOnRoute,
+                                      m_route->GetCurrentIter().m_ind, m_route->GetCurrentDistanceFromBeginMeters(),
+                                      info.m_speed, GetCurrentTimestamp());
 }
 
 void GetRoadShieldsInfo(RouteSegment::RoadNameInfo const & road, FollowingInfo::RoadShieldInfo & info)
@@ -505,8 +497,8 @@ void RoutingSession::GetRouteFollowingInfo(FollowingInfo & info) const
   if (m_slowdown)
   {
     info.m_slowdownDistM = m_slowdown->m_distM;
-    info.m_slowdownRoundabout = m_slowdown->m_roundabout;
-    if (!m_slowdown->m_roundabout)
+    info.m_slowdownKind = static_cast<uint8_t>(m_slowdown->m_kind);
+    if (m_slowdown->m_kind == SlowdownKind::SpeedLimit)
       info.m_slowdownSpeedLimit = m_slowdown->m_speedLimit.GetSpeed();
   }
 
@@ -621,11 +613,11 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   m_speedCameraManager.GenerateNotifications(notifications);
 
   if (m_slowdown &&
-      !(m_announcedSlowdownPoint && m_announcedSlowdownPoint->EqualDxDy(m_slowdownPoint, kSlowdownPointEps)))
+      !(m_announcedSlowdownPoint && m_announcedSlowdownPoint->EqualDxDy(m_slowdown->m_point, kSlowdownPointEps)))
   {
-    m_announcedSlowdownPoint = m_slowdownPoint;
+    m_announcedSlowdownPoint = m_slowdown->m_point;
     notifications.emplace_back(m_turnNotificationsMgr.GenerateSlowdownText(
-        m_slowdown->m_roundabout, m_slowdown->m_roundabout ? 0 : m_slowdown->m_speedLimit.GetSpeed()));
+        m_slowdown->m_kind, m_slowdown->m_kind == SlowdownKind::SpeedLimit ? m_slowdown->m_speedLimit.GetSpeed() : 0));
   }
 
   // Log turn notifications TTS
@@ -661,6 +653,9 @@ void RoutingSession::AssignRoute(std::shared_ptr<RoutesResult> const & result, R
   m_checkpoints.SetPointFrom(route->GetPoly().Front());
   route->SetRoutingSettings(m_routingSettings);
   m_route = route;
+  m_signsOnRoute.clear();
+  if (m_routingSettings.m_slowdownWarnings && !IsTrackRoute())
+    m_signsOnRoute = StopSigns::Instance().FindOnRoute(m_route->GetPoly(), m_route->GetRouteSegments());
   // Navigation may have matched a rejoin on the retained route during calculation.
   m_reachedFollowedTrack = m_reachedFollowedTrack && IsTrackRoute();
 

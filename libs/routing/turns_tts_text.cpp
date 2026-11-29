@@ -308,14 +308,22 @@ std::string GetTtsText::GetTrackApproachNotification() const
   return GetTextById("proceed_to_the_track");
 }
 
-std::string GetTtsText::GetSlowdownNotification(bool roundabout, int speedLimit) const
+std::string GetTtsText::GetSlowdownNotification(SlowdownKind kind, int speedLimit) const
 {
-  if (roundabout)
-    return GetTextById("slowdown_roundabout");
-  auto text = GetTextById("slowdown_speed_limit");
-  if (auto const pos = text.find("%d"); pos != std::string::npos)
-    text.replace(pos, 2, std::to_string(speedLimit));
-  return text;
+  switch (kind)
+  {
+  case SlowdownKind::Roundabout: return GetTextById("slowdown_roundabout");
+  case SlowdownKind::Stop: return GetTextById("slowdown_stop");
+  case SlowdownKind::GiveWay: return GetTextById("slowdown_give_way");
+  case SlowdownKind::SpeedLimit:
+  {
+    auto text = GetTextById("slowdown_speed_limit");
+    if (auto const pos = text.find("%d"); pos != std::string::npos)
+      text.replace(pos, 2, std::to_string(speedLimit));
+    return text;
+  }
+  }
+  UNREACHABLE();
 }
 
 std::string GetTtsText::GetLocale() const

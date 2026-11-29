@@ -132,6 +132,37 @@ jobs:
           path: android/app/src/main/assets/maxheights.bin
           key: maxheights-v1-${{ hashFiles('tools/python/maxheights.py') }}-${{ steps.month.outputs.month }}
 
+      # Maps&Fly: the OpenStreetMap stop and give way signs of the car navigation, rebuilt once a month.
+      - name: Restore the stop signs file
+        id: stop_signs_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: android/app/src/main/assets/stop_signs.bin
+          key: stop-signs-v1-${{ hashFiles('tools/python/stop_signs.py') }}-${{ steps.month.outputs.month }}
+          restore-keys: stop-signs-v1-
+
+      - name: Build the stop signs file
+        id: stop_signs
+        if: steps.stop_signs_cache.outputs.cache-hit != 'true'
+        shell: bash
+        # Without an answer from Overpass the file of an earlier build stays, or the navigation warns of no signs.
+        run: |
+          if timeout 2400 python3 tools/python/stop_signs.py /tmp/stop_signs.bin; then
+            cp /tmp/stop_signs.bin android/app/src/main/assets/stop_signs.bin
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          elif [ -f android/app/src/main/assets/stop_signs.bin ]; then
+            echo "::warning::Overpass did not answer, the APK keeps the stop signs of an earlier build."
+          else
+            echo "::warning::No stop signs file, the navigation warns of no stop or give way signs."
+          fi
+
+      - name: Save the stop signs file
+        if: steps.stop_signs.outputs.fresh == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: android/app/src/main/assets/stop_signs.bin
+          key: stop-signs-v1-${{ hashFiles('tools/python/stop_signs.py') }}-${{ steps.month.outputs.month }}
+
       - name: Compile
         shell: bash
         working-directory: android

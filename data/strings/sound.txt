@@ -890,6 +890,16 @@ comment = Maps&Fly: spoken early before a lower speed limit, so the driver can r
 en = Speed limit %d ahead. Ease off the gas.
 de = Bald Tempo %d. Gas wegnehmen.
 
+[slowdown_stop]
+comment = Maps&Fly: spoken early before a stop sign, so the driver can roll out to save fuel.
+en = Stop sign ahead. Ease off the gas.
+de = Stoppschild voraus. Gas wegnehmen.
+
+[slowdown_give_way]
+comment = Maps&Fly: spoken early before a give way sign, so the driver can roll out to save fuel.
+en = Give way ahead. Ease off the gas.
+de = Vorfahrt gewähren voraus. Gas wegnehmen.
+
 [slowdown_roundabout]
 comment = Maps&Fly: spoken early before a roundabout, so the driver can roll out to save fuel.
 en = Roundabout ahead. Ease off the gas.

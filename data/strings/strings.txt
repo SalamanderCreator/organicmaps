@@ -46034,6 +46034,18 @@ tags = android-app
 en = Ease off the gas: %1$@ in %2$@
 de = Gas wegnehmen: Tempo %1$@ in %2$@
 
+[nav_slowdown_stop]
+comment = Maps&Fly car navigation: shown early before a stop sign so the driver can roll out to save fuel. %@ is the distance like "400 m".
+tags = android-app
+en = Ease off the gas: stop sign in %@
+de = Gas wegnehmen: Stoppschild in %@
+
+[nav_slowdown_give_way]
+comment = Maps&Fly car navigation: shown early before a give way sign so the driver can roll out to save fuel. %@ is the distance like "400 m".
+tags = android-app
+en = Ease off the gas: give way in %@
+de = Gas wegnehmen: Vorfahrt gewähren in %@
+
 [nav_slowdown_roundabout]
 comment = Maps&Fly car navigation: shown early before a roundabout so the driver can roll out to save fuel. %@ is the distance like "400 m".
 tags = android-app

@@ -228,8 +228,8 @@ private:
 
   // Maps&Fly: the slowdown to roll out for now, and where the last announced one is (said once each).
   std::optional<Slowdown> m_slowdown;
-  m2::PointD m_slowdownPoint;
   std::optional<m2::PointD> m_announcedSlowdownPoint;
+  std::vector<SignOnRoute> m_signsOnRoute;
 
   PositionAccumulator m_positionAccumulator;
 
