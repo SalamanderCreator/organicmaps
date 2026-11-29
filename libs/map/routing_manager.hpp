@@ -305,6 +305,23 @@ public:
   /// Returns nullopt without a valid route.
   std::optional<PathGradeDistances> GetRoutePathGradeDistances() const;
 
+  /// Maps&Fly: route length in meters of a car route on vignette motorways, on other toll roads and below a
+  /// clearance lower than the vehicle.
+  struct CarStats
+  {
+    /// In the order of routing::GetVignetteCountries().
+    std::vector<double> m_vignetteM;
+    double m_tollM = 0;
+    double m_lowClearanceM = 0;
+    /// The lowest clearance on the route in cm, 0 when unknown.
+    uint16_t m_lowClearanceCm = 0;
+    /// Whether all low clearances lie close to the start or to the destination, which then lies behind them.
+    bool m_lowClearanceAtStart = false;
+    bool m_lowClearanceAtFinish = false;
+  };
+  /// Returns nullopt without a valid route.
+  std::optional<CarStats> GetRouteCarStats() const;
+
   /// Maps&Fly: way types and surfaces of the route, like Komoot shows them.
   enum class RouteWayType : uint8_t
   {
@@ -417,6 +434,8 @@ private:
     m2::PointD m_startPoint;
     FeatureID m_featureId;
     double m_distance = 0.0;
+    // Maps&Fly: name of a toll section with a separate toll.
+    std::string m_name;
   };
   using RoadWarningsCollection = std::map<RoadWarningMarkType, std::vector<RoadInfo>>;
 

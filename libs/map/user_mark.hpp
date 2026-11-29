@@ -34,6 +34,7 @@ public:
     RoadWarningFirstSteps,
     RoadWarningFirstGate,
     RoadWarningFirstLiftGate,
+    RoadWarningFirstLowClearance,
   };
 
   enum Type : uint32_t

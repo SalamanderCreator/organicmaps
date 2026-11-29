@@ -4,6 +4,7 @@
 #include "map/track_following.hpp"
 
 #include "routing/absent_regions_finder.hpp"
+#include "routing/car_restrictions.hpp"
 #include "routing/checkpoint_predictor.hpp"
 #include "routing/index_router.hpp"
 #include "routing/route.hpp"
@@ -28,6 +29,8 @@
 #include "platform/country_file.hpp"
 #include "platform/distance.hpp"
 #include "platform/duration.hpp"
+#include "platform/localization.hpp"
+#include "platform/measurement_utils.hpp"
 #include "platform/platform.hpp"
 
 #include "geometry/algorithm.hpp"
@@ -113,12 +116,32 @@ void FillTurnsDistancesForRendering(std::vector<RouteSegment> const & segments, 
   }
 }
 
+/// Maps&Fly: e.g. "Clearance 2.80 m", empty for an unknown height.
+std::string FormatClearance(uint16_t heightCm)
+{
+  if (heightCm == 0)
+    return {};
+  return platform::GetLocalizedString("road_warning_clearance_height") + " " +
+         measurement_utils::ToStringPrecision(heightCm / 100.0, 2) + " m";
+}
+
 void FillTrafficForRendering(std::vector<RouteSegment> const & segments, std::vector<traffic::SpeedGroup> & traffic)
 {
+  using Road = routing::RoutingOptions::Road;
   traffic.clear();
   traffic.reserve(segments.size());
   for (auto const & s : segments)
-    traffic.push_back(s.GetTraffic());
+  {
+    // Maps&Fly: there is no traffic data, so its colors mark a low clearance (red) and toll sections
+    // (orange) over their whole length.
+    auto const roads = s.GetRoadTypes();
+    if (roads.Has(Road::LowClearance))
+      traffic.push_back(traffic::SpeedGroup::G0);
+    else if (roads.Has(Road::Toll) && !roads.Has(Road::Vignette))
+      traffic.push_back(traffic::SpeedGroup::G3);
+    else
+      traffic.push_back(s.GetTraffic());
+  }
 }
 
 RouteMarkData GetLastPassedPoint(BookmarkManager * bmManager, std::vector<RouteMarkData> const & points)
@@ -481,9 +504,11 @@ RouterType RoutingManager::GetLastUsedRouter() const
 {
   std::string routerTypeStr;
   settings::TryGet(kRouterTypeKey, routerTypeStr);
-  // Maps&Fly offers no car or public transport routing, so those profiles and the default fall back to walking.
+  // Maps&Fly offers no public transport routing; it and an unknown or missing profile fall back to walking,
+  // which FromString() would turn into the car.
   RouterType const type = FromString(routerTypeStr);
-  return type == RouterType::Vehicle || type == RouterType::Transit ? RouterType::Pedestrian : type;
+  bool const isCar = type == RouterType::Vehicle && routerTypeStr == ToString(RouterType::Vehicle);
+  return type == RouterType::Transit || (type == RouterType::Vehicle && !isCar) ? RouterType::Pedestrian : type;
 }
 
 void RoutingManager::Init(std::shared_ptr<routing::NumMwmIds> ptr)
@@ -605,16 +630,24 @@ void RoutingManager::CollectRoadWarnings(std::vector<routing::RouteSegment> cons
   double currentDistance = baseDistance;
   double startDistance = baseDistance;
   RoadWarningMarkType lastWarn = RoadWarningMarkType::Count;
+  // Maps&Fly: the points of a low clearance span, to name the mark with the clearance.
+  std::vector<ms::LatLon> clearancePoints;
+  auto const finishWarning = [&](double endDistance)
+  {
+    ASSERT(!roadWarnings[lastWarn].empty(), ());
+    auto & info = roadWarnings[lastWarn].back();
+    info.m_distance = endDistance - startDistance;
+    if (lastWarn == RoadWarningMarkType::LowClearance)
+      info.m_name = FormatClearance(routing::MaxHeights::Instance().GetMaxHeightCm(clearancePoints));
+  };
+
   for (size_t i = 0; i < segments.size(); ++i)
   {
     auto const currentWarn = ChooseRoadWarning(segments[i].GetRoadTypes(), m_currentRouterType);
     if (currentWarn != lastWarn)
     {
       if (lastWarn != RoadWarningMarkType::Count)
-      {
-        ASSERT(!roadWarnings[lastWarn].empty(), ());
-        roadWarnings[lastWarn].back().m_distance = segments[i].GetDistFromBeginningMeters() - startDistance;
-      }
+        finishWarning(segments[i].GetDistFromBeginningMeters());
 
       if (currentWarn != RoadWarningMarkType::Count)
       {
@@ -622,14 +655,25 @@ void RoutingManager::CollectRoadWarnings(std::vector<routing::RouteSegment> cons
         auto const featureId =
             FeatureID(GetMwmId(segments[i].GetSegment().GetMwmId()), segments[i].GetSegment().GetFeatureId());
         auto const markPoint = i == 0 ? startPt : segments[i - 1].GetJunction().GetPoint();
-        roadWarnings[currentWarn].push_back(RoadInfo(markPoint, featureId));
+        RoadInfo info(markPoint, featureId);
+        if (currentWarn == RoadWarningMarkType::Toll && m_numMwmIDs)
+        {
+          auto const & mwmName = m_numMwmIDs->GetFile(segments[i].GetSegment().GetMwmId()).GetName();
+          if (auto const * toll =
+                  routing::FindSpecialToll(mwmName, mercator::ToLatLon(segments[i].GetJunction().GetPoint())))
+            info.m_name = toll->m_name;
+        }
+        clearancePoints = {mercator::ToLatLon(markPoint)};
+        roadWarnings[currentWarn].push_back(std::move(info));
       }
       lastWarn = currentWarn;
     }
+    if (lastWarn == RoadWarningMarkType::LowClearance)
+      clearancePoints.push_back(mercator::ToLatLon(segments[i].GetJunction().GetPoint()));
     currentDistance = segments[i].GetDistFromBeginningMeters();
   }
   if (lastWarn != RoadWarningMarkType::Count)
-    roadWarnings[lastWarn].back().m_distance = segments.back().GetDistFromBeginningMeters() - startDistance;
+    finishWarning(segments.back().GetDistFromBeginningMeters());
 }
 
 void RoutingManager::CollectRoadPointWarnings(RouteBase const & route, RoadWarningsCollection & roadWarnings)
@@ -673,6 +717,7 @@ void RoutingManager::CreateRoadWarningMarks(RoadWarningsCollection && roadWarnin
         mark->SetIndex(static_cast<uint32_t>(i));
         mark->SetRoadWarningType(type);
         mark->SetFeatureId(routeInfo.m_featureId);
+        mark->SetName(routeInfo.m_name);
         // Point warnings (gate/lift_gate) sit on a single vertex and carry no span length.
         if (routeInfo.m_distance > 0.0)
           mark->SetDistance(platform::Distance::CreateFormatted(routeInfo.m_distance).ToString());
@@ -1837,6 +1882,73 @@ std::optional<RoutingManager::PathGradeDistances> RoutingManager::GetRoutePathGr
       result.m_difficultM += length;
     else
       result.m_normalM += length;
+  }
+  return result;
+}
+
+std::optional<RoutingManager::CarStats> RoutingManager::GetRouteCarStats() const
+{
+  auto const * route = m_routingSession.GetRoute();
+  if (!route || !route->IsValid() || !m_numMwmIDs)
+    return {};
+
+  using Road = routing::RoutingOptions::Road;
+  auto const countries = routing::GetVignetteCountries();
+  CarStats result;
+  result.m_vignetteM.assign(countries.size(), 0);
+  auto const & segments = route->GetRouteSegments();
+  double const totalM = segments.empty() ? 0 : segments.back().GetDistFromBeginningMeters();
+  // A clearance this close to the start or the destination is usually the only way there.
+  double constexpr kEndsM = 1000;
+  double firstClearanceM = -1;
+  double lastClearanceM = -1;
+  std::vector<ms::LatLon> clearance;
+  auto const addClearanceHeight = [&]()
+  {
+    auto const cm = routing::MaxHeights::Instance().GetMaxHeightCm(clearance);
+    if (cm > 0 && (result.m_lowClearanceCm == 0 || cm < result.m_lowClearanceCm))
+      result.m_lowClearanceCm = cm;
+    clearance.clear();
+  };
+
+  double prevDistance = 0;
+  for (size_t i = 0; i < segments.size(); ++i)
+  {
+    auto const & routeSegment = segments[i];
+    double const length = routeSegment.GetDistFromBeginningMeters() - prevDistance;
+    prevDistance = routeSegment.GetDistFromBeginningMeters();
+    auto const roads = routeSegment.GetRoadTypes();
+    if (roads.Has(Road::LowClearance))
+    {
+      result.m_lowClearanceM += length;
+      if (firstClearanceM < 0)
+        firstClearanceM = prevDistance - length;
+      lastClearanceM = prevDistance;
+      if (clearance.empty() && i > 0)
+        clearance.push_back(mercator::ToLatLon(segments[i - 1].GetJunction().GetPoint()));
+      clearance.push_back(mercator::ToLatLon(routeSegment.GetJunction().GetPoint()));
+    }
+    else if (!clearance.empty())
+    {
+      addClearanceHeight();
+    }
+    if (roads.Has(Road::Vignette) && routeSegment.GetSegment().IsRealSegment())
+    {
+      auto const & name = m_numMwmIDs->GetFile(routeSegment.GetSegment().GetMwmId()).GetName();
+      if (auto const * country = routing::FindVignetteCountry(name))
+        result.m_vignetteM[country - countries.data()] += length;
+    }
+    else if (roads.Has(Road::Toll))
+    {
+      result.m_tollM += length;
+    }
+  }
+  if (!clearance.empty())
+    addClearanceHeight();
+  if (firstClearanceM >= 0)
+  {
+    result.m_lowClearanceAtStart = lastClearanceM <= kEndsM;
+    result.m_lowClearanceAtFinish = firstClearanceM >= totalM - kEndsM;
   }
   return result;
 }

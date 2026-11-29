@@ -825,6 +825,7 @@ uint16_t RoadWarningMark::GetPriority() const
     case Steps: return static_cast<uint16_t>(Priority::RoadWarningFirstSteps);
     case Gate: return static_cast<uint16_t>(Priority::RoadWarningFirstGate);
     case LiftGate: return static_cast<uint16_t>(Priority::RoadWarningFirstLiftGate);
+    case LowClearance: return static_cast<uint16_t>(Priority::RoadWarningFirstLowClearance);
     case Count: CHECK(false, ()); break;
     }
   }
@@ -849,6 +850,12 @@ void RoadWarningMark::SetFeatureId(FeatureID const & featureId)
   m_featureId = featureId;
 }
 
+void RoadWarningMark::SetName(std::string const & name)
+{
+  SetDirty();
+  m_name = name;
+}
+
 void RoadWarningMark::SetDistance(std::string const & distance)
 {
   SetDirty();
@@ -867,6 +874,7 @@ drape_ptr<df::UserPointMark::SymbolNameZoomInfo> RoadWarningMark::GetSymbolNames
   case Steps: symbolName = "warning-steps"; break;
   case Gate: symbolName = "warning-gate"; break;
   case LiftGate: symbolName = "warning-lift_gate"; break;
+  case LowClearance: symbolName = "warning-low_clearance"; break;
   case Count: CHECK(false, ()); break;
   }
   auto symbol = make_unique_dp<SymbolNameZoomInfo>();
@@ -886,6 +894,7 @@ std::string RoadWarningMark::GetLocalizedRoadWarningType(RoadWarningMarkType typ
   case Steps: return platform::GetLocalizedString("road_warning_steps");
   case Gate: return platform::GetLocalizedString("road_warning_gate");
   case LiftGate: return platform::GetLocalizedString("road_warning_lift_gate");
+  case LowClearance: return platform::GetLocalizedString("road_warning_low_clearance");
   case Count: CHECK(false, ("Invalid road warning mark type", type)); break;
   }
   return {};
@@ -902,6 +911,7 @@ std::string DebugPrint(RoadWarningMarkType type)
   case Steps: return "Steps";
   case Gate: return "Gate";
   case LiftGate: return "LiftGate";
+  case LowClearance: return "LowClearance";
   case Count: return "Count";
   }
   UNREACHABLE();
@@ -917,7 +927,8 @@ bool IsWarningShownFor(RoadWarningMarkType type, routing::RouterType router)
     using enum RoadWarningMarkType;
   case Toll:
   case Dirty:
-  case LiftGate: return isCar;
+  case LiftGate:
+  case LowClearance: return isCar;
   case Steps: return isPedestrianOrBicycle;
   case Ferry:
   case Gate: return isCar || isPedestrianOrBicycle;
@@ -932,14 +943,20 @@ RoadWarningMarkType ChooseRoadWarning(routing::RoutingOptions options, routing::
   // Priority order, highest first. Router-type filtering is applied here, so Steps (pedestrian/
   // bicycle) and Dirty (car) never compete: an unpaved staircase still yields Steps for a pedestrian.
   std::pair<Road, RoadWarningMarkType> const order[] = {
+      {Road::LowClearance, RoadWarningMarkType::LowClearance},
       {Road::Toll, RoadWarningMarkType::Toll},
       {Road::Ferry, RoadWarningMarkType::Ferry},
       {Road::Steps, RoadWarningMarkType::Steps},
       {Road::Dirty, RoadWarningMarkType::Dirty},
   };
   for (auto const & [road, mark] : order)
+  {
+    // Maps&Fly: a vignette motorway is no toll section; the route panel lists its length.
+    if (road == Road::Toll && options.Has(Road::Vignette))
+      continue;
     if (options.Has(road) && IsWarningShownFor(mark, router))
       return mark;
+  }
   return RoadWarningMarkType::Count;
 }
 

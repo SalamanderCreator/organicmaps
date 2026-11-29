@@ -44,14 +44,14 @@ struct Palette
   dp::Color m_ring, m_sector, m_sectorOutline, m_wingOuter, m_wingMiddle, m_wingCenter, m_gliderLines, m_pilot,
       m_sockRed, m_sockOutline;
 };
-Palette const kColors{kRing,      kSector,      kSectorOutline, kWingGreen,   kWingBlue,
-                      kWingBlack, kGliderLines, kPilot,         kSockRed,     kSockOutline};
+Palette const kColors{kRing,      kSector,      kSectorOutline, kWingGreen, kWingBlue,
+                      kWingBlack, kGliderLines, kPilot,         kSockRed,   kSockOutline};
 Palette const kGrays{{150, 154, 160, 255}, {165, 168, 172, 220}, {242, 242, 242, 255}, {185, 188, 192, 255},
                      {145, 148, 152, 255}, {100, 103, 108, 255}, {160, 163, 168, 255}, {110, 113, 118, 255},
                      {160, 163, 168, 255}, {120, 123, 128, 255}};
 // Takeoffs only known from OpenStreetMap.
-Palette const kDarkGrays{{95, 98, 104, 255},  {120, 123, 128, 220}, {228, 228, 228, 255}, {135, 138, 143, 255},
-                         {98, 101, 106, 255}, {60, 62, 66, 255},    {115, 118, 123, 255}, {60, 62, 66, 255},
+Palette const kDarkGrays{{95, 98, 104, 255},   {120, 123, 128, 220}, {228, 228, 228, 255}, {135, 138, 143, 255},
+                         {98, 101, 106, 255},  {60, 62, 66, 255},    {115, 118, 123, 255}, {60, 62, 66, 255},
                          {115, 118, 123, 255}, {80, 82, 86, 255}};
 dp::Color const kUnconfirmedCircle(108, 111, 116, 255);
 // Ring colors of the ratings: red, yellow, light green, green.
@@ -208,7 +208,7 @@ void FlightLayer::SetViewport(ScreenBase const & screen)
 }
 
 std::optional<FlightLayer::Hit> FlightLayer::HitTest(m2::PointD const & point, ScreenBase const & screen,
-                                                    double tolerancePx) const
+                                                     double tolerancePx) const
 {
   int const zoom = GetZoom(screen);
   m2::PointD const tapPx = screen.GtoP(point);
@@ -277,8 +277,7 @@ std::optional<FlightLayer::Hit> FlightLayer::HitTest(m2::PointD const & point, S
   return {};
 }
 
-std::vector<FlightLayer::Cluster> FlightLayer::MakeTakeoffClusters(m2::RectD const & rect, int zoom,
-                                                                   double scale) const
+std::vector<FlightLayer::Cluster> FlightLayer::MakeTakeoffClusters(m2::RectD const & rect, int zoom, double scale) const
 {
   // Symbols overlap when their discs do.
   double const distance = m_enabled && zoom < kClustersMaxZoom ? 2 * kDiscRadius * m_visualScale * scale : 0;
@@ -453,7 +452,8 @@ class Entries
 {
 public:
   Entries(std::function<void(std::string const &, df::DrapeApiLineData const &)> add, double vs)
-    : m_add(std::move(add)), m_vs(vs)
+    : m_add(std::move(add))
+    , m_vs(vs)
   {}
 
   void Fills(std::string_view name, Rings && rings, dp::Color const & color)

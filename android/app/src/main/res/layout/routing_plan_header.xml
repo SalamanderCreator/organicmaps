@@ -17,7 +17,7 @@
     android:background="@drawable/routing_toolbar_pill_bg"
     android:padding="@dimen/routing_toolbar_pill_padding">
 
-    <!-- Maps&Fly hides car and public transport routing; the buttons stay for upstream code. -->
+    <!-- Maps&Fly hides public transport routing; the button stays for upstream code. -->
     <RadioGroup
       android:id="@+id/route_type"
       android:layout_width="match_parent"
@@ -27,8 +27,7 @@
       <app.organicmaps.widget.RoutingToolbarButton
         android:id="@+id/vehicle"
         style="@style/MwmWidget.RoutingToolbarCell"
-        android:button="@drawable/ic_car"
-        android:visibility="gone" />
+        android:button="@drawable/ic_car" />
 
       <app.organicmaps.widget.RoutingToolbarButton
         android:id="@+id/pedestrian"

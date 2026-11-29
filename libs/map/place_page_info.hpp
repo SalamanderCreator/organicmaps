@@ -239,8 +239,9 @@ public:
   void SetIsRoutePoint() { m_isRoutePoint = true; }
 
   /// Road type
+  /// @param[in] name Maps&Fly: a toll section name that replaces the road name, may be empty.
   void SetRoadType(FeatureType & ft, RoadWarningMarkType type, std::string const & localizedType,
-                   std::string const & distance);
+                   std::string const & distance, std::string const & name = {});
   void SetRoadType(RoadWarningMarkType type, std::string const & localizedType, std::string const & distance);
   RoadWarningMarkType GetRoadType() const { return m_roadType; }
 

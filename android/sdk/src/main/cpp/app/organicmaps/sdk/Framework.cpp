@@ -1349,6 +1349,21 @@ JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRoutePathGrad
   return result;
 }
 
+// Maps&Fly: {toll roads, low clearances, vignette motorways per routing::GetVignetteCountries()} route length in
+// meters, or null without a route.
+JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRouteCarStats(JNIEnv * env, jclass)
+{
+  auto const stats = frm()->GetRoutingManager().GetRouteCarStats();
+  if (!stats)
+    return nullptr;
+  std::vector<jdouble> values = {stats->m_tollM, stats->m_lowClearanceM, static_cast<jdouble>(stats->m_lowClearanceCm),
+                                 stats->m_lowClearanceAtStart ? 1.0 : 0.0, stats->m_lowClearanceAtFinish ? 1.0 : 0.0};
+  values.insert(values.end(), stats->m_vignetteM.begin(), stats->m_vignetteM.end());
+  jdoubleArray result = env->NewDoubleArray(static_cast<jsize>(values.size()));
+  env->SetDoubleArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
+  return result;
+}
+
 // Maps&Fly: route length in meters per RouteWayType followed by RouteSurface, or null without a route.
 JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRouteWayStats(JNIEnv * env, jclass)
 {

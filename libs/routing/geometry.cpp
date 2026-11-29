@@ -4,6 +4,7 @@
 #include "routing/maxspeeds.hpp"
 
 #include "indexer/altitude_loader.hpp"
+#include "indexer/classificator.hpp"
 #include "indexer/feature.hpp"
 #include "indexer/feature_source.hpp"
 
@@ -13,6 +14,7 @@
 #include "base/assert.hpp"
 #include "base/string_utils.hpp"
 
+#include <array>
 #include <string>
 
 namespace routing
@@ -68,14 +70,16 @@ namespace
 class RoadGeometryLoader : public GeometryLoader
 {
 protected:
-  RoadGeometryLoader(VehicleType vehicleType, VehicleModelPtrT const & vehicleModel)
+  RoadGeometryLoader(VehicleType vehicleType, VehicleModelPtrT const & vehicleModel,
+                     RoadRestrictions const & restrictions = {})
     : m_vehicleModel(vehicleModel)
     , m_optionsClassifier(RoutingOptionsClassifier::Instance(vehicleType))
+    , m_restrictions(restrictions)
   {}
 
   void LoadRoad(FeatureType & feature, geometry::Altitudes const & altitudes, bool hasAltitude, RoadGeometry & road)
   {
-    road.Load(*m_vehicleModel, feature, altitudes, hasAltitude, m_attrsGetter, m_optionsClassifier);
+    road.Load(*m_vehicleModel, feature, altitudes, hasAltitude, m_attrsGetter, m_optionsClassifier, m_restrictions);
   }
 
   RoadAttrsGetter m_attrsGetter;
@@ -83,14 +87,16 @@ protected:
 private:
   VehicleModelPtrT m_vehicleModel;
   RoutingOptionsClassifier const & m_optionsClassifier;
+  RoadRestrictions const m_restrictions;
 };
 
 class MwmHandleGeometryLoader final : public RoadGeometryLoader
 {
 public:
   MwmHandleGeometryLoader(MwmSet::MwmHandle const & handle, VehicleType vehicleType,
-                          VehicleModelPtrT const & vehicleModel, bool loadAltitudes)
-    : RoadGeometryLoader(vehicleType, vehicleModel)
+                          VehicleModelPtrT const & vehicleModel, bool loadAltitudes,
+                          RoadRestrictions const & restrictions)
+    : RoadGeometryLoader(vehicleType, vehicleModel, restrictions)
     , m_source(handle)
     , m_altitudeLoader(*handle.GetValue())
     , m_loadAltitudes(loadAltitudes)
@@ -190,11 +196,25 @@ bool IsUsuallyPaved(HighwayType type)
   default: return true;
   }
 }
+bool IsTunnel(feature::TypesHolder const & types)
+{
+  static std::array<uint32_t, 4> const kTunnels = []
+  {
+    auto const & c = classif();
+    return std::array<uint32_t, 4>{
+        c.GetTypeByPath({"highway", "motorway", "tunnel"}), c.GetTypeByPath({"highway", "motorway_link", "tunnel"}),
+        c.GetTypeByPath({"highway", "trunk", "tunnel"}), c.GetTypeByPath({"highway", "trunk_link", "tunnel"})};
+  }();
+  for (uint32_t const type : kTunnels)
+    if (types.Has(type))
+      return true;
+  return false;
+}
 }  // namespace
 
 void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType & feature,
                         geometry::Altitudes const & altitudes, bool hasAltitude, RoadAttrsGetter & attrs,
-                        RoutingOptionsClassifier const & optionsClassifier)
+                        RoutingOptionsClassifier const & optionsClassifier, RoadRestrictions const & restrictions)
 {
   size_t const count = feature.GetPointsCount();
   CHECK_GREATER(count, 1, ());
@@ -270,6 +290,9 @@ void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType 
   }
   m_distances.assign(count - 1, -1);
 
+  if (m_highwayType && !restrictions.IsEmpty())
+    ApplyRestrictions(restrictions, IsTunnel(types));
+
   bool const isFerry = m_routingOptions.Has(RoutingOptions::Road::Ferry);
   /// @todo Add RouteShuttleTrain into RoutingOptions?
   if (isFerry || (m_highwayType && *m_highwayType == HighwayType::RouteShuttleTrain))
@@ -300,6 +323,58 @@ void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType 
 
   if (m_valid)
     ASSERT(m_forwardS.IsValid() && m_backwardS.IsValid(), (feature.DebugString()));
+}
+
+void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, bool isTunnel)
+{
+  using Road = RoutingOptions::Road;
+  std::vector<ms::LatLon> polyline;
+  polyline.reserve(m_junctions.size());
+  for (auto const & junction : m_junctions)
+    polyline.push_back(junction.GetLatLon());
+
+  if (restrictions.m_country)
+  {
+    auto const & country = *restrictions.m_country;
+    if (IsVignetteRoad(country, *m_highwayType, m_routingOptions.Has(Road::Toll), isTunnel, polyline))
+    {
+      m_routingOptions.Add(Road::Vignette);
+      if (restrictions.m_hasVignette)
+        m_routingOptions.Remove(Road::Toll);
+      else
+        m_routingOptions.Add(Road::Toll);
+    }
+    else if (FindSpecialToll(country, *m_highwayType, isTunnel, polyline))
+    {
+      // Tunnels with a separate toll are not always mapped with it.
+      m_routingOptions.Add(Road::Toll);
+    }
+  }
+
+  if (restrictions.m_maxHeights && restrictions.m_heightCm > 0)
+  {
+    uint16_t const maxHeightCm = restrictions.m_maxHeights->GetMaxHeightCm(polyline);
+    if (maxHeightCm > 0 && maxHeightCm < restrictions.m_heightCm)
+      m_routingOptions.Add(Road::LowClearance);
+  }
+
+  // The car is driven slower than the road allows, which also prefers shorter roads to faster detours.
+  double maxSpeed = restrictions.m_maxSpeedKmh > 0 ? restrictions.m_maxSpeedKmh : 0;
+  if (restrictions.m_curvyMaxSpeedKmh > 0 && IsCurvyRoad(*m_highwayType, polyline))
+    maxSpeed =
+        maxSpeed > 0 ? std::min<double>(maxSpeed, restrictions.m_curvyMaxSpeedKmh) : restrictions.m_curvyMaxSpeedKmh;
+  if (maxSpeed > 0)
+  {
+    auto const cap = [maxSpeed](SpeedKMpH & speed)
+    {
+      speed.m_weight = std::min(speed.m_weight, maxSpeed);
+      speed.m_eta = std::min(speed.m_eta, maxSpeed);
+    };
+    cap(m_forwardS);
+    cap(m_backwardS);
+    if (m_condS.IsValid())
+      cap(m_condS);
+  }
 }
 
 double RoadGeometry::GetDistance(uint32_t idx) const
@@ -353,11 +428,12 @@ Maxspeed GeometryLoader::GetSavedMaxspeed(uint32_t featureId)
 
 // static
 std::unique_ptr<GeometryLoader> GeometryLoader::Create(MwmSet::MwmHandle const & handle, VehicleType vehicleType,
-                                                       VehicleModelPtrT const & vehicleModel, bool loadAltitudes)
+                                                       VehicleModelPtrT const & vehicleModel, bool loadAltitudes,
+                                                       RoadRestrictions const & restrictions)
 {
   CHECK(handle.IsAlive(), ());
   CHECK(vehicleModel, ());
-  return std::make_unique<MwmHandleGeometryLoader>(handle, vehicleType, vehicleModel, loadAltitudes);
+  return std::make_unique<MwmHandleGeometryLoader>(handle, vehicleType, vehicleModel, loadAltitudes, restrictions);
 }
 
 // static

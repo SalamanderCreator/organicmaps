@@ -5,6 +5,7 @@
 
 #include "map/place_page_info.hpp"
 
+#include "routing/car_restrictions.hpp"
 #include "routing/lanes/lane_info.hpp"
 #include "routing/routing_options.hpp"
 #include "routing/turns.hpp"
@@ -428,5 +429,50 @@ JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetRouteOpt
                                                                                                  jboolean enabled)
 {
   routing::RoutingOptions::SaveRouteOptimizationToSettings(enabled);
+}
+
+// Maps&Fly: vehicle height in cm, 0 when clearances are ignored.
+JNIEXPORT jint Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetVehicleHeightCm(JNIEnv *, jclass)
+{
+  return routing::CarRestrictions::LoadHeightCm();
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetVehicleHeightCm(JNIEnv *, jclass, jint heightCm)
+{
+  routing::CarRestrictions::SaveHeightCm(static_cast<uint16_t>(heightCm));
+}
+
+// Maps&Fly: highest speed of the car in km/h, 0 without a limit.
+JNIEXPORT jint Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetMaxSpeedKmh(JNIEnv *, jclass)
+{
+  return routing::CarRestrictions::LoadMaxSpeedKmh();
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetMaxSpeedKmh(JNIEnv *, jclass, jint speedKmh)
+{
+  routing::CarRestrictions::SaveMaxSpeedKmh(static_cast<uint16_t>(speedKmh));
+}
+
+// Maps&Fly: highest speed on curvy roads other than motorways in km/h, 0 without a limit.
+JNIEXPORT jint Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetCurvyMaxSpeedKmh(JNIEnv *, jclass)
+{
+  return routing::CarRestrictions::LoadCurvyMaxSpeedKmh();
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetCurvyMaxSpeedKmh(JNIEnv *, jclass,
+                                                                                         jint speedKmh)
+{
+  routing::CarRestrictions::SaveCurvyMaxSpeedKmh(static_cast<uint16_t>(speedKmh));
+}
+
+// Maps&Fly: comma separated ISO codes of the bought vignettes.
+JNIEXPORT jstring Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetVignettes(JNIEnv * env, jclass)
+{
+  return jni::ToJavaString(env, routing::CarRestrictions::LoadVignettes());
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetVignettes(JNIEnv * env, jclass, jstring codes)
+{
+  routing::CarRestrictions::SaveVignettes(jni::ToNativeString(env, codes));
 }
 }

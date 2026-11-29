@@ -44,11 +44,32 @@ public class DrivingOptionsFragmentTest
   }
 
   @Test
-  public void modesWithoutAvoidOptionsOpenTheWalkingTab() throws ReflectiveOperationException
+  public void vehicleHeightAcceptsMetersWithDotOrComma()
   {
-    assertEquals(Router.Pedestrian, initialRouter(Router.Ruler));
-    assertEquals(Router.Pedestrian, initialRouter(Router.Transit));
-    assertEquals(Router.Pedestrian, initialRouter(Router.Vehicle));
+    assertEquals(300, DrivingOptionsFragment.parseHeightCm("3"));
+    assertEquals(290, DrivingOptionsFragment.parseHeightCm(" 2,9 "));
+    assertEquals(285, DrivingOptionsFragment.parseHeightCm("2.85"));
+    assertEquals(0, DrivingOptionsFragment.parseHeightCm("0.5"));
+    assertEquals(0, DrivingOptionsFragment.parseHeightCm("5"));
+    assertEquals(0, DrivingOptionsFragment.parseHeightCm("hoch"));
+  }
+
+  @Test
+  public void speedLimitIsKmhOrNone()
+  {
+    assertEquals(100, DrivingOptionsFragment.parseSpeedKmh("100"));
+    assertEquals(70, DrivingOptionsFragment.parseSpeedKmh(" 70 "));
+    assertEquals(0, DrivingOptionsFragment.parseSpeedKmh(""));
+    assertEquals(0, DrivingOptionsFragment.parseSpeedKmh("10"));
+    assertEquals(0, DrivingOptionsFragment.parseSpeedKmh("schnell"));
+  }
+
+  @Test
+  public void modesWithoutAvoidOptionsOpenTheDrivingTab() throws ReflectiveOperationException
+  {
+    assertEquals(Router.Vehicle, initialRouter(Router.Ruler));
+    assertEquals(Router.Vehicle, initialRouter(Router.Transit));
+    assertEquals(Router.Vehicle, initialRouter(Router.Vehicle));
     assertEquals(Router.Pedestrian, initialRouter(Router.Pedestrian));
     assertEquals(Router.Bicycle, initialRouter(Router.Bicycle));
   }

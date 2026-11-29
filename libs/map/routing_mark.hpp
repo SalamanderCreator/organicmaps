@@ -214,7 +214,9 @@ enum class RoadWarningMarkType : uint8_t
   // Point-like warnings (placed on a single route vertex, not a road span).
   Gate = 4,
   LiftGate = 5,
-  Count = 6
+  // Maps&Fly: a clearance lower than the vehicle.
+  LowClearance = 6,
+  Count = 7
 };
 
 class RoadWarningMark : public UserMark
@@ -240,6 +242,11 @@ public:
   void SetDistance(std::string const & distance);
   std::string GetDistance() const { return m_distance; }
 
+  /// Maps&Fly: the name of a toll section, e.g. "A9 Bosrucktunnel (Streckenmaut)", or the height of a low clearance,
+  /// shown instead of the road.
+  void SetName(std::string const & name);
+  std::string const & GetName() const { return m_name; }
+
   drape_ptr<SymbolNameZoomInfo> GetSymbolNames() const override;
 
   static std::string GetLocalizedRoadWarningType(RoadWarningMarkType type);
@@ -249,6 +256,7 @@ private:
   FeatureID m_featureId;
   uint32_t m_index = 0;
   std::string m_distance;
+  std::string m_name;
 };
 
 std::string DebugPrint(RoadWarningMarkType type);

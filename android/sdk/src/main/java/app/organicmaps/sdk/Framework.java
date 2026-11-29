@@ -310,6 +310,10 @@ public class Framework
   @Nullable
   public static native double[] nativeGetRouteWayStats();
 
+  // Maps&Fly: {toll roads, low clearances, vignette motorways of AT, CZ} in meters, or null without a route.
+  @Nullable
+  public static native double[] nativeGetRouteCarStats();
+
   public static native void nativeRouteSetElevationActivePoint(double distanceMeters);
 
   public static native void nativeRouteRemoveElevationActivePoint();

@@ -89,8 +89,7 @@
           android:id="@+id/vehicle"
           style="@style/MwmWidget.RoutingToolbarCell"
           android:button="@drawable/ic_car"
-          android:contentDescription="@string/routing_options_driving"
-          android:visibility="gone"/>
+          android:contentDescription="@string/routing_options_driving"/>
         <app.organicmaps.widget.RoutingToolbarButton
           android:id="@+id/pedestrian"
           style="@style/MwmWidget.RoutingToolbarCell"
@@ -281,6 +280,143 @@
             android:textColor="?android:attr/textColorPrimary"/>
           <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/avoid_paved_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:padding="@dimen/margin_half_double_plus"/>
+        </LinearLayout>
+      </LinearLayout>
+      <!-- Maps&Fly: vehicle height and bought vignettes, only for the car. -->
+      <LinearLayout
+        android:id="@+id/car_options"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="?android:attr/listDivider"
+        android:showDividers="beginning|middle">
+        <TextView
+          android:id="@+id/car_max_speed"
+          android:background="?selectableItemBackground"
+          android:minHeight="@dimen/height_block_base"
+          android:gravity="center_vertical"
+          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:textColor="?android:attr/textColorPrimary"/>
+        <TextView
+          android:id="@+id/car_curvy_max_speed"
+          android:background="?selectableItemBackground"
+          android:minHeight="@dimen/height_block_base"
+          android:gravity="center_vertical"
+          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:textColor="?android:attr/textColorPrimary"/>
+        <LinearLayout
+          android:orientation="horizontal"
+          android:minHeight="@dimen/height_block_base"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingStart="@dimen/margin_base">
+          <TextView
+            android:labelFor="@id/avoid_low_clearance_btn"
+            android:text="@string/car_avoid_low_clearance"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textColor="?android:attr/textColorPrimary"/>
+          <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/avoid_low_clearance_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:padding="@dimen/margin_half_double_plus"/>
+        </LinearLayout>
+        <TextView
+          android:id="@+id/car_vehicle_height"
+          android:background="?selectableItemBackground"
+          android:minHeight="@dimen/height_block_base"
+          android:gravity="center_vertical"
+          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:textColor="?android:attr/textColorPrimary"/>
+        <TextView
+          android:text="@string/car_clearance_source"
+          android:textAppearance="?android:attr/textAppearanceSmall"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingTop="@dimen/margin_half"
+          android:paddingBottom="@dimen/margin_half"
+          android:textColor="?android:attr/textColorSecondary"/>
+        <TextView
+          android:text="@string/car_vignettes_title"
+          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingTop="@dimen/margin_half_double_plus"
+          android:textColor="?android:attr/textColorPrimary"/>
+        <TextView
+          android:text="@string/car_vignettes_description"
+          android:textAppearance="?android:attr/textAppearanceSmall"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingTop="@dimen/margin_half"
+          android:paddingBottom="@dimen/margin_half"
+          android:textColor="?android:attr/textColorSecondary"/>
+        <LinearLayout
+          android:orientation="horizontal"
+          android:minHeight="@dimen/height_block_base"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingStart="@dimen/margin_base">
+          <TextView
+            android:labelFor="@id/vignette_at_btn"
+            android:text="@string/car_vignette_at"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textColor="?android:attr/textColorPrimary"/>
+          <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/vignette_at_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:padding="@dimen/margin_half_double_plus"/>
+        </LinearLayout>
+        <LinearLayout
+          android:orientation="horizontal"
+          android:minHeight="@dimen/height_block_base"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingStart="@dimen/margin_base">
+          <TextView
+            android:labelFor="@id/vignette_cz_btn"
+            android:text="@string/car_vignette_cz"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textColor="?android:attr/textColorPrimary"/>
+          <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/vignette_cz_btn"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:padding="@dimen/margin_half_double_plus"/>

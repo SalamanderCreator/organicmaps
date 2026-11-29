@@ -45914,6 +45914,132 @@ tags = android-app
 en = Prefer natural ways (less asphalt)
 de = Naturnahe Wege bevorzugen (weniger Asphalt)
 
+[car_vignettes_title]
+comment = Maps&Fly car routing options: header of the countries with a bought motorway vignette
+tags = android-app
+en = Vignette bought
+de = Vignette vorhanden
+
+[car_vignettes_description]
+comment = Maps&Fly car routing options: what a vignette changes when tolls are avoided
+tags = android-app
+en = Motorways of these countries count as toll-free. Sections with a separate toll, like the Brenner, stay toll roads.
+de = Autobahnen dieser Länder gelten als mautfrei. Strecken mit Sondermaut wie der Brenner bleiben Mautstraßen.
+
+[car_vignette_at]
+comment = Maps&Fly car routing options: vignette of Austria
+tags = android-app
+en = Austria
+de = Österreich
+
+[car_vignette_cz]
+comment = Maps&Fly car routing options: vignette of Czechia
+tags = android-app
+en = Czechia
+de = Tschechien
+
+[car_max_speed]
+comment = Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none"
+tags = android-app
+en = Top speed: %@
+de = Höchstgeschwindigkeit: %@
+
+[car_curvy_max_speed]
+comment = Maps&Fly car routing options: the highest speed on winding roads other than motorways
+tags = android-app
+en = Winding roads: at most %@
+de = Kurvige Straßen: höchstens %@
+
+[car_speed_unlimited]
+comment = Maps&Fly car routing options: no speed limit of one's own
+tags = android-app
+en = no limit
+de = keine Grenze
+
+[car_max_speed_dialog]
+comment = Maps&Fly car routing options: dialog title, empty field for no limit
+tags = android-app
+en = Top speed in km/h (empty for no limit)
+de = Höchstgeschwindigkeit in km/h (leer für keine Grenze)
+
+[car_curvy_max_speed_dialog]
+comment = Maps&Fly car routing options: dialog title for winding roads other than motorways, empty field for no limit
+tags = android-app
+en = Speed on winding roads in km/h (empty for no limit)
+de = Tempo auf kurvigen Straßen in km/h (leer für keine Grenze)
+
+[car_avoid_low_clearance]
+comment = Maps&Fly car routing option: avoid tunnels, bridges and underpasses lower than the vehicle
+tags = android-app
+en = Avoid low clearances
+de = Zu niedrige Durchfahrten meiden
+
+[car_vehicle_height]
+comment = Maps&Fly car routing options: the vehicle height, e.g. "Vehicle height 3.00 m, tap to change"
+tags = android-app
+en = Vehicle height %@, tap to change
+de = Fahrzeughöhe %@, zum Ändern antippen
+
+[car_vehicle_height_dialog]
+comment = Maps&Fly car routing options: title of the dialog that asks for the vehicle height
+tags = android-app
+en = Vehicle height in meters
+de = Fahrzeughöhe in Metern
+
+[car_clearance_source]
+comment = Maps&Fly car routing options: where the clearances come from
+tags = android-app
+en = Clearances of OpenStreetMap (maxheight) in Czechia, Austria and Germany. Where none is mapped, the app cannot warn.
+de = Durchfahrtshöhen aus OpenStreetMap (maxheight) in Tschechien, Österreich und Deutschland. Wo keine eingetragen ist, kann die App nicht warnen.
+
+[route_car_vignette]
+comment = Maps&Fly car route panel: length on motorways that need a vignette, e.g. "Vignette Austria: 120 km"
+tags = android-app
+en = Vignette %1$@: %2$@
+de = Vignette %1$@: %2$@
+
+[route_car_toll]
+comment = Maps&Fly car route panel: length on toll roads that no vignette covers
+tags = android-app
+en = Toll roads: %@
+de = Mautstrecken: %@
+
+[route_car_low_clearance]
+comment = Maps&Fly car route panel: warning that the route passes a clearance lower than the vehicle, e.g. because the destination lies behind it
+tags = android-app
+en = Warning: the route passes a clearance lower than %@!
+de = Achtung: Die Route führt durch eine Durchfahrt niedriger als %@!
+
+[route_car_low_clearance_height]
+comment = Maps&Fly car route panel: the route passes a clearance lower than the vehicle, with its height, e.g. "2.00 m"
+tags = android-app
+en = Warning: the route passes a clearance of %@!
+de = Achtung: Die Route führt durch eine Durchfahrt von %@!
+
+[route_car_low_clearance_finish]
+comment = Maps&Fly car route panel: the destination can only be reached through a clearance lower than the vehicle, e.g. "2.00 m"
+tags = android-app
+en = The destination lies behind a clearance of %@. Set the destination before it, e.g. at a car park.
+de = Das Ziel liegt hinter einer Durchfahrt von %@. Setze das Ziel davor, z. B. auf einen Parkplatz.
+
+[route_car_low_clearance_start]
+comment = Maps&Fly car route panel: the start can only be left through a clearance lower than the vehicle, e.g. "2.00 m"
+tags = android-app
+en = The start lies behind a clearance of %@. Check the start point.
+de = Der Start liegt hinter einer Durchfahrt von %@. Prüfe den Startpunkt.
+
+[road_warning_low_clearance]
+comment = Maps&Fly: route warning mark at a tunnel, bridge or underpass lower than the vehicle
+tags = android-app
+en = Clearance lower than the vehicle
+de = Durchfahrt niedriger als das Fahrzeug
+
+[road_warning_clearance_height]
+comment = Maps&Fly: title of a low clearance on the route, followed by its height, e.g. "Clearance 2.80 m"
+tags = android-app
+en = Clearance
+de = Durchfahrtshöhe
+
 [route_way_types]
 comment = Maps&Fly route panel: heading of the route length per way type
 tags = android-app

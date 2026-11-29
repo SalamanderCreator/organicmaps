@@ -515,7 +515,8 @@ RouterResultCode IndexRouter::CalculateRoute(Checkpoints const & checkpoints, m2
       // EdgeEstimator::CalcHeuristic). Non-transit profiles get the route of the other strategy;
       // transit gets a less-walking / fewer-transfers alternative (e.g. a direct bus instead of
       // subway + walk).
-      double const altMaxDistanceM = m_vehicleType == VehicleType::Car ? 300'000.0 : 100'000.0;
+      // Maps&Fly: a long car route took twice as long for an alternative that was rarely shown.
+      double const altMaxDistanceM = m_vehicleType == VehicleType::Car ? 50'000.0 : 100'000.0;
       if (needAlternatives && (code == RouterResultCode::NoError || code == RouterResultCode::HasWarnings) &&
           !delegate.IsCancelled() && mercator::DistanceOnEarth(startPoint, finalPoint) <= altMaxDistanceM)
       {
@@ -943,7 +944,22 @@ RouterResultCode IndexRouter::CalculateSubroute(Checkpoints const & checkpoints,
   case WorldGraphMode::Joints: return CalculateSubrouteJointsMode(starter, delegate, progress, subroute);
   case WorldGraphMode::NoLeaps: return CalculateSubrouteNoLeapsMode(starter, delegate, progress, subroute);
   case WorldGraphMode::LeapsOnly:
-    return CalculateSubrouteLeapsOnlyMode(checkpoints, subrouteIdx, starter, delegate, progress, subroute);
+  {
+    auto const result = CalculateSubrouteLeapsOnlyMode(checkpoints, subrouteIdx, starter, delegate, progress, subroute);
+    // Maps&Fly: the precomputed weights between the maps know no clearances, so the leaps may pick a border
+    // crossing behind a low one. Such a route is built again without leaps, which avoids it in every map.
+    bool const lowClearance = base::AnyOf(subroute, [&starter](Segment const & s)
+    { return starter.GetRoutingOptions(s).Has(RoutingOptions::Road::LowClearance); });
+    if (result != RouterResultCode::NoError || !lowClearance)
+      return result;
+
+    LOG(LINFO, ("Route passes a low clearance, building it without leaps"));
+    starter.GetGraph().SetMode(WorldGraphMode::Joints);
+    std::vector<Segment> jointsSubroute;
+    if (CalculateSubrouteJointsMode(starter, delegate, progress, jointsSubroute) == RouterResultCode::NoError)
+      subroute = std::move(jointsSubroute);
+    return RouterResultCode::NoError;
+  }
   default: CHECK(false, ("Wrong WorldGraphMode here:", mode));
   }
   UNREACHABLE();
@@ -1357,20 +1373,30 @@ RouterResultCode IndexRouter::AdjustRoute(Checkpoints const & checkpoints, m2::P
 
 std::unique_ptr<WorldGraph> IndexRouter::MakeWorldGraph()
 {
-  RoutingOptions const routingOptions =
+  RoutingOptions routingOptions =
       m_requestRoutingOptions ? *m_requestRoutingOptions : RoutingOptions::LoadFromSettings(m_vehicleType);
   /// @DebugNote
   // Add avoid roads here for debug purpose.
   // routingOptions.Add(RoutingOptions::Road::Motorway);
+
+  // Maps&Fly: the vehicle height and the bought vignettes of the car settings.
+  CarRestrictions carRestrictions;
+  if (m_vehicleType == VehicleType::Car)
+  {
+    carRestrictions = CarRestrictions::LoadFromSettings();
+    if (carRestrictions.m_heightCm > 0)
+      routingOptions.Add(RoutingOptions::Road::LowClearance);
+  }
   LOG(LINFO, ("Avoid next roads:", routingOptions));
 
   auto crossMwmGraph = std::make_unique<CrossMwmGraph>(
       m_numMwmIds, m_numMwmTree, m_vehicleType == VehicleType::Transit ? VehicleType::Pedestrian : m_vehicleType,
       m_countryRectFn, m_dataSource);
 
-  auto indexGraphLoader = IndexGraphLoader::Create(
-      m_vehicleType == VehicleType::Transit ? VehicleType::Pedestrian : m_vehicleType, m_loadAltitudes,
-      m_vehicleModelFactory, m_estimator, m_dataSource, routingOptions, m_currentTimeGetter);
+  auto indexGraphLoader =
+      IndexGraphLoader::Create(m_vehicleType == VehicleType::Transit ? VehicleType::Pedestrian : m_vehicleType,
+                               m_loadAltitudes, m_vehicleModelFactory, m_estimator, m_dataSource, routingOptions,
+                               m_currentTimeGetter, std::move(carRestrictions));
 
   if (m_vehicleType != VehicleType::Transit)
   {

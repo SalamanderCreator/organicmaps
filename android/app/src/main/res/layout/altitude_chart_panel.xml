@@ -36,6 +36,29 @@
         android:layout_marginTop="@dimen/margin_half"
         android:visibility="gone" />
 
+      <!-- Maps&Fly: vignette and toll lengths of a car route. -->
+      <TextView
+        android:id="@+id/route_car_tolls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_quarter"
+        android:textAppearance="@style/MwmTextAppearance.Body3"
+        android:visibility="gone"
+        tools:text="Vignette Österreich: 120 km · Mautstrecken: 8 km"
+        tools:visibility="visible" />
+
+      <!-- Maps&Fly: warning when a car route passes a clearance lower than the vehicle. -->
+      <TextView
+        android:id="@+id/route_car_clearance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_quarter"
+        android:textAppearance="@style/MwmTextAppearance.Body3"
+        android:textColor="@color/base_red"
+        android:visibility="gone"
+        tools:text="Achtung: Die Route führt durch eine Durchfahrt niedriger als 3,00 m!"
+        tools:visibility="visible" />
+
       <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/time_elevation_line"
         android:layout_width="match_parent"

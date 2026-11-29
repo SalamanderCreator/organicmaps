@@ -1,15 +1,20 @@
 package app.organicmaps.settings;
 
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.TextView;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.view.ViewCompat;
+import app.organicmaps.MwmApplication;
 import app.organicmaps.R;
 import app.organicmaps.base.BaseMwmToolbarFragment;
 import app.organicmaps.sdk.Router;
@@ -18,10 +23,12 @@ import app.organicmaps.sdk.routing.RoutingOptions;
 import app.organicmaps.sdk.settings.RoadType;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -31,10 +38,18 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
   private static final String BUNDLE_ROUTER = "router_type";
   private static final String BUNDLE_ROAD_TYPES = "road_type_ids";
   private static final String BUNDLE_ROUTE_OPTIMIZATION = "route_optimization";
+  private static final String BUNDLE_CAR_SETTINGS = "car_settings";
+  // Maps&Fly: the height to restore when clearances are switched on again.
+  private static final String PREF_LAST_VEHICLE_HEIGHT = "LastVehicleHeightCm";
+  private static final int MIN_VEHICLE_HEIGHT_CM = 100;
+  private static final int MAX_VEHICLE_HEIGHT_CM = 499;
+  private static final int DEFAULT_VEHICLE_HEIGHT_CM = 300;
   // Road types of every mode, as the route mode can change while this screen is open (e.g. by Android Auto).
   @NonNull
   private final Map<Router, Set<RoadType>> mRoadTypes = new EnumMap<>(Router.class);
   private boolean mOptimizationEnabledOnLoad;
+  @NonNull
+  private String mCarSettingsOnLoad = "";
   @NonNull
   private Router mRouter = Router.Vehicle;
   private View mContent;
@@ -57,6 +72,9 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
     }
     mOptimizationEnabledOnLoad = savedInstanceState != null ? savedInstanceState.getBoolean(BUNDLE_ROUTE_OPTIMIZATION)
                                                             : RoutingOptions.isRouteOptimizationEnabled();
+    final String savedCarSettings =
+        savedInstanceState != null ? savedInstanceState.getString(BUNDLE_CAR_SETTINGS) : null;
+    mCarSettingsOnLoad = savedCarSettings != null ? savedCarSettings : carSettings();
     return root;
   }
 
@@ -64,8 +82,8 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
   private static Router initialRouter()
   {
     final Router router = RoutingController.get().getLastRouterType();
-    // Only modes with avoid options have a tab; Maps&Fly hides the car tab.
-    return router == Router.Bicycle ? router : Router.Pedestrian;
+    // Only modes with avoid options have a tab.
+    return router == Router.Pedestrian || router == Router.Bicycle ? router : Router.Vehicle;
   }
 
   @NonNull
@@ -97,6 +115,14 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
       outState.putIntegerArrayList(roadTypesKey(entry.getKey()), savedRoadTypes);
     }
     outState.putBoolean(BUNDLE_ROUTE_OPTIMIZATION, mOptimizationEnabledOnLoad);
+    outState.putString(BUNDLE_CAR_SETTINGS, mCarSettingsOnLoad);
+  }
+
+  @NonNull
+  private static String carSettings()
+  {
+    return RoutingOptions.getVehicleHeightCm() + "|" + RoutingOptions.getVignettes() + "|"
+  + RoutingOptions.getMaxSpeedKmh() + "|" + RoutingOptions.getCurvyMaxSpeedKmh();
   }
 
   @Override
@@ -108,7 +134,8 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
       return;
 
     final Router router = RoutingController.get().getLastRouterType();
-    final boolean changed = !RoutingOptions.getActiveRoadTypes(router).equals(mRoadTypes.get(router));
+    final boolean changed = !RoutingOptions.getActiveRoadTypes(router).equals(mRoadTypes.get(router))
+                         || (router == Router.Vehicle && !carSettings().equals(mCarSettingsOnLoad));
     // A temporary switch to On must not reorder stops if the user switches back before leaving this screen.
     final boolean enabled = RoutingOptions.isRouteOptimizationEnabled();
     final boolean reordered = enabled && !mOptimizationEnabledOnLoad && RoutingController.get().optimizeRoutePoints();
@@ -118,6 +145,7 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
     for (Router each : Router.values())
       mRoadTypes.put(each, RoutingOptions.getActiveRoadTypes(each));
     mOptimizationEnabledOnLoad = enabled;
+    mCarSettingsOnLoad = carSettings();
   }
 
   private void initViews(@NonNull View root)
@@ -155,6 +183,167 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
     bindOption(root, R.id.avoid_path_difficult_btn, RoadType.PathDifficult);
     bindOption(root, R.id.avoid_path_expert_btn, RoadType.PathExpert);
     bindOption(root, R.id.avoid_paved_btn, RoadType.Paved);
+    bindCarOptions(root);
+  }
+
+  // Maps&Fly: vehicle height and bought vignettes of the car routing.
+  private void bindCarOptions(@NonNull View root)
+  {
+    UiUtils.showIf(mRouter == Router.Vehicle, root.findViewById(R.id.car_options));
+    if (mRouter != Router.Vehicle)
+      return;
+
+    SwitchCompat clearance = root.findViewById(R.id.avoid_low_clearance_btn);
+    TextView height = root.findViewById(R.id.car_vehicle_height);
+    clearance.setOnCheckedChangeListener(null);
+    clearance.setChecked(RoutingOptions.getVehicleHeightCm() > 0);
+    updateVehicleHeight(height);
+    clearance.setOnCheckedChangeListener((unused, isChecked) -> {
+      if (isChecked)
+        RoutingOptions.setVehicleHeightCm(lastVehicleHeightCm());
+      else
+      {
+        rememberVehicleHeight(RoutingOptions.getVehicleHeightCm());
+        RoutingOptions.setVehicleHeightCm(0);
+      }
+      updateVehicleHeight(height);
+    });
+    height.setOnClickListener(v -> editVehicleHeight(clearance, height));
+
+    TextView maxSpeed = root.findViewById(R.id.car_max_speed);
+    TextView curvyMaxSpeed = root.findViewById(R.id.car_curvy_max_speed);
+    updateSpeeds(maxSpeed, curvyMaxSpeed);
+    maxSpeed.setOnClickListener(
+        v -> editSpeed(R.string.car_max_speed_dialog, RoutingOptions.getMaxSpeedKmh(), speed -> {
+          RoutingOptions.setMaxSpeedKmh(speed);
+          updateSpeeds(maxSpeed, curvyMaxSpeed);
+        }));
+    curvyMaxSpeed.setOnClickListener(
+        v -> editSpeed(R.string.car_curvy_max_speed_dialog, RoutingOptions.getCurvyMaxSpeedKmh(), speed -> {
+          RoutingOptions.setCurvyMaxSpeedKmh(speed);
+          updateSpeeds(maxSpeed, curvyMaxSpeed);
+        }));
+
+    bindVignette(root, R.id.vignette_at_btn, "AT");
+    bindVignette(root, R.id.vignette_cz_btn, "CZ");
+  }
+
+  private void bindVignette(@NonNull View root, @IdRes int buttonId, @NonNull String code)
+  {
+    SwitchCompat button = root.findViewById(buttonId);
+    button.setOnCheckedChangeListener(null);
+    button.setChecked(RoutingOptions.getVignettes().contains(code));
+    button.setOnCheckedChangeListener((unused, isChecked) -> {
+      final Set<String> vignettes = RoutingOptions.getVignettes();
+      if (isChecked)
+        vignettes.add(code);
+      else
+        vignettes.remove(code);
+      RoutingOptions.setVignettes(vignettes);
+    });
+  }
+
+  private void updateSpeeds(@NonNull TextView maxSpeed, @NonNull TextView curvyMaxSpeed)
+  {
+    maxSpeed.setText(getString(R.string.car_max_speed, formatSpeed(RoutingOptions.getMaxSpeedKmh())));
+    curvyMaxSpeed.setText(getString(R.string.car_curvy_max_speed, formatSpeed(RoutingOptions.getCurvyMaxSpeedKmh())));
+  }
+
+  @NonNull
+  private String formatSpeed(int speedKmh)
+  {
+    return speedKmh > 0 ? speedKmh + " km/h" : getString(R.string.car_speed_unlimited);
+  }
+
+  private void editSpeed(@StringRes int titleId, int speedKmh, @NonNull java.util.function.IntConsumer onSet)
+  {
+    final EditText input = new EditText(requireContext());
+    input.setInputType(InputType.TYPE_CLASS_NUMBER);
+    input.setHint(R.string.car_speed_unlimited);
+    if (speedKmh > 0)
+      input.setText(String.valueOf(speedKmh));
+    input.setSelectAllOnFocus(true);
+    new MaterialAlertDialogBuilder(requireActivity(), R.style.MwmTheme_AlertDialog)
+        .setTitle(titleId)
+        .setView(input)
+        .setPositiveButton(R.string.ok, (dialog, which) -> onSet.accept(parseSpeedKmh(input.getText().toString())))
+        .setNegativeButton(R.string.cancel, null)
+        .show();
+  }
+
+  // km/h; 0 (no limit) for an empty field or anything outside 30-200 km/h.
+  static int parseSpeedKmh(@NonNull String text)
+  {
+    try
+    {
+      final int speed = Integer.parseInt(text.trim());
+      return speed >= 30 && speed <= 200 ? speed : 0;
+    }
+    catch (NumberFormatException e)
+    {
+      return 0;
+    }
+  }
+
+  private int lastVehicleHeightCm()
+  {
+    return MwmApplication.prefs(requireContext()).getInt(PREF_LAST_VEHICLE_HEIGHT, DEFAULT_VEHICLE_HEIGHT_CM);
+  }
+
+  private void rememberVehicleHeight(int heightCm)
+  {
+    if (heightCm > 0)
+      MwmApplication.prefs(requireContext()).edit().putInt(PREF_LAST_VEHICLE_HEIGHT, heightCm).apply();
+  }
+
+  @NonNull
+  private static String formatHeight(int heightCm)
+  {
+    return String.format(Locale.getDefault(), "%.2f", heightCm / 100.0);
+  }
+
+  private void updateVehicleHeight(@NonNull TextView height)
+  {
+    final int heightCm = RoutingOptions.getVehicleHeightCm();
+    UiUtils.showIf(heightCm > 0, height);
+    height.setText(getString(R.string.car_vehicle_height, formatHeight(heightCm) + " m"));
+  }
+
+  private void editVehicleHeight(@NonNull SwitchCompat clearance, @NonNull TextView height)
+  {
+    final EditText input = new EditText(requireContext());
+    input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+    input.setText(formatHeight(RoutingOptions.getVehicleHeightCm()));
+    input.setSelectAllOnFocus(true);
+    new MaterialAlertDialogBuilder(requireActivity(), R.style.MwmTheme_AlertDialog)
+        .setTitle(R.string.car_vehicle_height_dialog)
+        .setView(input)
+        .setPositiveButton(R.string.ok,
+                           (dialog, which) -> {
+                             final int heightCm = parseHeightCm(input.getText().toString());
+                             if (heightCm <= 0)
+                               return;
+                             RoutingOptions.setVehicleHeightCm(heightCm);
+                             rememberVehicleHeight(heightCm);
+                             clearance.setChecked(true);
+                             updateVehicleHeight(height);
+                           })
+        .setNegativeButton(R.string.cancel, null)
+        .show();
+  }
+
+  // Meters with a dot or comma, e.g. "2,9"; 0 for anything outside 1.00-4.99 m.
+  static int parseHeightCm(@NonNull String text)
+  {
+    try
+    {
+      final int heightCm = (int) Math.round(Double.parseDouble(text.trim().replace(',', '.')) * 100);
+      return heightCm >= MIN_VEHICLE_HEIGHT_CM && heightCm <= MAX_VEHICLE_HEIGHT_CM ? heightCm : 0;
+    }
+    catch (NumberFormatException e)
+    {
+      return 0;
+    }
   }
 
   private void bindOption(@NonNull View root, @IdRes int buttonId, @NonNull RoadType roadType)
