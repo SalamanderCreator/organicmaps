@@ -9,5 +9,7 @@ public enum RoadWarningMarkType
   STEPS,
   GATE,
   LIFT_GATE,
+  // Maps&Fly: a clearance lower than the vehicle.
+  LOW_CLEARANCE,
   UNKNOWN
 }
