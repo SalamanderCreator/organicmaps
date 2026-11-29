@@ -23794,35 +23794,35 @@ type sport-yoga
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8390
 type tourism-alpine_hut
   z11
-    symbol name=alpine_hut-s priority=5800 min_distance=24
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-s priority=6790 min_distance=24
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z12
-    symbol name=alpine_hut-s priority=5800 min_distance=24
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-s priority=6790 min_distance=24
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z13
-    symbol name=alpine_hut-s priority=5800 min_distance=24
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-s priority=6790 min_distance=24
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z14
-    symbol name=alpine_hut-m priority=5800 min_distance=24
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790 min_distance=24
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z15
-    symbol name=alpine_hut-m priority=5800 min_distance=24
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790 min_distance=24
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z16
-    symbol name=alpine_hut-m priority=5800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z17
-    symbol name=alpine_hut-m priority=5800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z18
-    symbol name=alpine_hut-m priority=5800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z19
-    symbol name=alpine_hut-m priority=5800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z20
-    symbol name=alpine_hut-m priority=5800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
+    symbol name=alpine_hut-m priority=6790
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
 type tourism-apartment
   z16
     symbol name=apartment-m priority=2570 min_distance=24
@@ -23982,36 +23982,36 @@ type tourism-camp_pitch
 type tourism-camp_site
   z13
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-s priority=3800 min_distance=12
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-s priority=6780 min_distance=12
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z14
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800 min_distance=12
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780 min_distance=12
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z15
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800 min_distance=12
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780 min_distance=12
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z16
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z17
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z18
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z19
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z20
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=3800
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+    symbol name=campsite-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
 type tourism-caravan_site
   z13
     symbol name=caravan_site-s priority=3800 min_distance=12
@@ -24371,31 +24371,31 @@ type tourism-viewpoint
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5050
 type tourism-wilderness_hut
   z12
-    symbol name=alpine_hut-s priority=3900 min_distance=24
+    symbol name=alpine_hut-s priority=6785 min_distance=24
   z13
-    symbol name=alpine_hut-s priority=3900 min_distance=24
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-s priority=6785 min_distance=24
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z14
-    symbol name=alpine_hut-m priority=3900 min_distance=24
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785 min_distance=24
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z15
-    symbol name=alpine_hut-m priority=3900 min_distance=24
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785 min_distance=24
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z16
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z17
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z18
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z19
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z20
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=alpine_hut-m priority=6785
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
 type tourism-zoo
   z13
     symbol name=zoo-s priority=5200 min_distance=12
