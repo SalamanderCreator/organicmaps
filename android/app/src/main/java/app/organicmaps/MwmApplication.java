@@ -132,6 +132,7 @@ public class MwmApplication extends Application implements Application.ActivityL
   {
     super.onCreate();
     Logger.i(TAG, "Initializing application");
+    app.organicmaps.car.AndroidAutoService.logDiagnostics(this);
 
     sInstance = this;
 

@@ -1,5 +1,12 @@
 package app.organicmaps.car;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.Build;
+import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.car.app.Session;
 import androidx.car.app.SessionInfo;
@@ -16,6 +23,7 @@ import app.organicmaps.sdk.display.DisplayType;
 import app.organicmaps.sdk.util.Config;
 import app.organicmaps.sdk.util.log.Logger;
 import java.io.IOException;
+import java.util.List;
 
 public final class AndroidAutoService extends CarAppServiceBase
 {
@@ -42,6 +50,7 @@ public final class AndroidAutoService extends CarAppServiceBase
   @Override
   public Session onCreateSession(@NonNull SessionInfo sessionInfo)
   {
+    Log.w(DIAG_TAG, "onCreateSession, display " + sessionInfo.getDisplayType());
     mDisplayManager.init(DisplayType.Car);
     return new AndroidAutoSession(mOrganicMapsContext, mDisplayManager, sessionInfo, /* isDebug */ BuildConfig.DEBUG,
                                   mInitFailed);
@@ -86,5 +95,33 @@ public final class AndroidAutoService extends CarAppServiceBase
             .setVibrationEnabled(false) // less annoying
             .build();
     notificationManager.createNotificationChannel(notificationChannel);
+  }
+
+  // Maps&Fly: logs what Android Auto sees of the app, to find out why it hides it.
+  public static void logDiagnostics(@NonNull Context context)
+  {
+    try
+    {
+      final PackageManager pm = context.getPackageManager();
+      final String pkg = context.getPackageName();
+      final String installer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                                 ? pm.getInstallSourceInfo(pkg).getInstallingPackageName()
+                                 : pm.getInstallerPackageName(pkg);
+      final ApplicationInfo ai = pm.getApplicationInfo(pkg, PackageManager.GET_META_DATA);
+      final Object carApp = ai.metaData == null ? null : ai.metaData.get("com.google.android.gms.car.application");
+      final Object minApi = ai.metaData == null ? null : ai.metaData.get("androidx.car.app.minCarApiLevel");
+      final List<ResolveInfo> services = pm.queryIntentServices(
+          new Intent("androidx.car.app.CarAppService").setPackage(pkg), PackageManager.GET_META_DATA);
+      final StringBuilder sb = new StringBuilder();
+      for (ResolveInfo ri : services)
+        sb.append(ri.serviceInfo.name).append(" exported=").append(ri.serviceInfo.exported)
+            .append(" enabled=").append(ri.serviceInfo.isEnabled()).append("; ");
+      Log.w(DIAG_TAG, "package " + pkg + ", installer " + installer + ", car meta-data " + carApp + ", minCarApiLevel "
+                          + minApi + ", services: " + sb);
+    }
+    catch (Exception e)
+    {
+      Log.w(DIAG_TAG, "Diagnostics failed", e);
+    }
   }
 }

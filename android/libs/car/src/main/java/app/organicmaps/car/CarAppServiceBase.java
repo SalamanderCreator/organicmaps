@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
+import android.util.Log;
 import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +25,8 @@ public abstract class CarAppServiceBase extends CarAppService
 {
   public static final String API_CAR_HOST = Const.AUTHORITY + ".car";
   public static final String ACTION_SHOW_NAVIGATION_SCREEN = Const.ACTION_PREFIX + ".SHOW_NAVIGATION_SCREEN";
+  // Maps&Fly: plain logcat tag to find out whether Android Auto binds the service at all.
+  public static final String DIAG_TAG = "MapsFlyAuto";
 
   @Nullable
   private static Class<? extends CarAppServiceBase> sCarService;
@@ -34,6 +37,7 @@ public abstract class CarAppServiceBase extends CarAppService
   {
     sCarService = getClass();
     mIsDebug = isDebug;
+    Log.w(DIAG_TAG, "CarAppService constructed");
   }
 
   @SuppressLint("PrivateResource")
@@ -41,6 +45,7 @@ public abstract class CarAppServiceBase extends CarAppService
   @Override
   public HostValidator createHostValidator()
   {
+    Log.w(DIAG_TAG, "createHostValidator, allow all hosts: " + mIsDebug);
     if (mIsDebug)
       return HostValidator.ALLOW_ALL_HOSTS_VALIDATOR;
 
@@ -57,6 +62,7 @@ public abstract class CarAppServiceBase extends CarAppService
   @Override
   public final Session onCreateSession()
   {
+    Log.w(DIAG_TAG, "onCreateSession");
     return onCreateSession(SessionInfo.DEFAULT_SESSION_INFO);
   }
 
@@ -65,6 +71,7 @@ public abstract class CarAppServiceBase extends CarAppService
   public void onCreate()
   {
     super.onCreate();
+    Log.w(DIAG_TAG, "CarAppService onCreate");
     NavigationService.setCarNotificationExtender(buildCarNotificationExtender());
   }
 
