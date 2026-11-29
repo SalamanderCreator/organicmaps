@@ -134,6 +134,14 @@ public:
   /// nullptr returns to normal routing.
   void SetFollowedTrack(std::shared_ptr<routing::TrackFollowingData const> track);
   bool IsFollowingTrack() const { return m_followedTrack != nullptr; }
+
+  /// Maps&Fly: adds the whole track, forwards or backwards, as a section of the planned route: its entry and exit
+  /// become route points where they lengthen the route the least, and the route follows the track between them.
+  /// Without a route it leads from the position (if known) to the track entry and ends at the exit.
+  /// @return false if the track is gone, too short or there is no room for two more route points.
+  bool InsertTrackSection(kml::TrackId trackId, bool reverse, std::string const & entryTitle,
+                          std::string const & exitTitle);
+  bool HasTrackSection() const { return m_trackSection != nullptr; }
   /// Maps&Fly: until navigation reaches the followed track, moves its entry to the point of |track| closest to
   /// the position, so the straight approach always leads there. |track| is the whole track, followed backwards
   /// with |reverse|. Call after SetFollowedTrack(), which stops it.
@@ -509,6 +517,11 @@ private:
   routing::RouterType m_currentRouterType = routing::RouterType::Count;
   bool m_loadAltitudes = false;
   std::shared_ptr<routing::TrackFollowingData const> m_followedTrack;
+  // Maps&Fly: the track inserted into the route, see InsertTrackSection(), and the index of its entry route point
+  // the router was made for.
+  std::shared_ptr<routing::TrackFollowingData const> m_trackSection;
+  std::optional<size_t> m_trackSectionEntryIdx;
+  std::optional<size_t> m_routerTrackSectionEntryIdx;
   std::shared_ptr<track_following::JoinedTrack const> m_liveEntryTrack;
   bool m_liveEntryReverse = false;
   std::optional<dp::DrapeID> m_trackApproachLineId;

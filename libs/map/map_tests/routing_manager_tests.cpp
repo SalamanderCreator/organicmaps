@@ -1694,4 +1694,53 @@ UNIT_TEST(RoutingManager_FollowedTrackLiveEntry)
     TEST(!manager.IsFollowingTrack(), ());
   });
 }
+// Maps&Fly: an inserted track becomes two route points where the route gets the least longer.
+UNIT_TEST(RoutingManager_InsertTrackSection)
+{
+  WithSavedRoute([](RoutingManager & manager, BookmarkManager & bookmarks, TestGuiThread &)
+  {
+    manager.SetRouter(routing::RouterType::Ruler);
+    manager.Init(std::make_shared<routing::NumMwmIds>());
+
+    kml::TrackId trackId;
+    {
+      kml::TrackData trackData;
+      trackData.m_layers.push_back(kml::TrackLayer());
+      trackData.m_geometry.AddLine({{{0.031, 0.001}, 1}, {{0.032, 0.002}, 2}, {{0.033, 0.001}, 3}});
+      trackData.m_geometry.AddTimestamps({});
+      auto es = bookmarks.GetEditSession();
+      trackId = es.CreateTrack(std::move(trackData))->GetId();
+    }
+
+    manager.AddRoutePoint(MakeRoutePointOnXAxis(RouteMarkType::Start, 0, 0.0), false /* optimize */);
+    manager.AddRoutePoint(MakeRoutePointOnXAxis(RouteMarkType::Intermediate, 0, 0.02), false /* optimize */);
+    manager.AddRoutePoint(MakeRoutePointOnXAxis(RouteMarkType::Finish, 0, 0.04), false /* optimize */);
+
+    TEST(manager.InsertTrackSection(trackId, true /* reverse */, "entry", "exit"), ());
+    TEST(manager.HasTrackSection(), ());
+    auto const points = manager.GetRoutePoints();
+    TEST_EQUAL(points.size(), 5, ());
+    // Between the stop and the finish, backwards.
+    TEST_EQUAL(points[1].m_position, m2::PointD(0.02, 0.0), ());
+    TEST_EQUAL(points[2].m_title, "entry", ());
+    TEST_EQUAL(points[2].m_position, m2::PointD(0.033, 0.001), ());
+    TEST(points[2].m_pointType == RouteMarkType::Intermediate, ());
+    TEST_EQUAL(points[3].m_title, "exit", ());
+    TEST_EQUAL(points[3].m_position, m2::PointD(0.031, 0.001), ());
+    TEST(points[4].m_pointType == RouteMarkType::Finish, ());
+
+    manager.CloseRouting(true /* removeRoutePoints */);
+    TEST(!manager.HasTrackSection(), ());
+
+    // Without a route and a position the track is the whole route.
+    TEST(manager.InsertTrackSection(trackId, false /* reverse */, "entry", "exit"), ());
+    auto const trackOnly = manager.GetRoutePoints();
+    TEST_EQUAL(trackOnly.size(), 2, ());
+    TEST(trackOnly[0].m_pointType == RouteMarkType::Start, ());
+    TEST_EQUAL(trackOnly[0].m_position, m2::PointD(0.031, 0.001), ());
+    TEST(trackOnly[1].m_pointType == RouteMarkType::Finish, ());
+    TEST_EQUAL(trackOnly[1].m_position, m2::PointD(0.033, 0.001), ());
+    manager.CloseRouting(true /* removeRoutePoints */);
+  });
+}
 }  // namespace routing_manager_tests

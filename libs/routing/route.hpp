@@ -156,6 +156,8 @@ public:
   }
 
   void SetTurnExits(uint32_t exitNum) { m_turn.m_exitNum = exitNum; }
+  /// Maps&Fly: for joining routes, see TrackSectionRouter.
+  void SetTurnIndex(uint32_t index) { m_turn.m_index = index; }
 
   turns::lanes::LanesInfo & GetTurnLanes() { return m_turn.m_lanes; }
 

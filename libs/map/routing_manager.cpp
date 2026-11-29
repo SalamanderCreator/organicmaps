@@ -13,6 +13,7 @@
 #include "routing/ruler_router.hpp"
 #include "routing/speed_camera.hpp"
 #include "routing/track_router.hpp"
+#include "routing/track_section_router.hpp"
 
 #include "storage/country_info_getter.hpp"
 #include "storage/routing_helpers.hpp"
@@ -569,6 +570,16 @@ void RoutingManager::SetRouterImpl(RouterType type)
     absentFinder = std::make_unique<AbsentRegionsFinder>(countryFileGetter, localFileChecker, m_numMwmIDs, dataSource);
   }
 
+  // Maps&Fly: a track inserted into the route.
+  m_routerTrackSectionEntryIdx.reset();
+  if (m_trackSection && m_trackSectionEntryIdx && !m_followedTrack && type != RouterType::Ruler &&
+      type != RouterType::Transit)
+  {
+    router =
+        std::make_unique<TrackSectionRouter>(std::move(router), vehicleType, m_trackSection, *m_trackSectionEntryIdx);
+    m_routerTrackSectionEntryIdx = m_trackSectionEntryIdx;
+  }
+
   m_routingSession.SetRoutingSettings(GetRoutingSettings(vehicleType));
   m_routingSession.SetRouter(std::move(router), std::move(absentFinder));
   m_currentRouterType = type;
@@ -1088,7 +1099,95 @@ void RoutingManager::CloseRouting(bool removeRoutePoints)
     // Maps&Fly: BuildRoute() closes the previous route without removing the points; the track stays then.
     if (m_followedTrack)
       SetFollowedTrack(nullptr);
+    m_trackSection.reset();
+    m_trackSectionEntryIdx.reset();
+    if (m_routerTrackSectionEntryIdx)
+      SetRouterImpl(m_currentRouterType);
   }
+}
+
+namespace
+{
+// Route points are copies of the track ends; a little more than the rounding of saved route points.
+bool IsTrackEnd(m2::PointD const & routePoint, geometry::PointWithAltitude const & trackEnd)
+{
+  return mercator::DistanceOnEarth(routePoint, trackEnd.GetPoint()) <= 1.0;
+}
+}  // namespace
+
+bool RoutingManager::InsertTrackSection(kml::TrackId trackId, bool reverse, std::string const & entryTitle,
+                                        std::string const & exitTitle)
+{
+  CHECK_THREAD_CHECKER(m_threadChecker, ());
+  auto const * track = m_bmManager->GetTrack(trackId);
+  if (track == nullptr || m_followedTrack)
+    return false;
+  // B1: the route along the track gets the terrain heights, as the track elevation profile.
+  track_following::JoinedTrack const joined(track->GetGeometryWithElevation());
+  if (joined.m_points.size() < 2)
+    return false;
+  auto section = track_following::MakeRemainder(
+      joined, track_following::AtDistance(joined, reverse ? joined.m_distFromBegM.back() : 0), reverse);
+  if (!section)
+    return false;
+
+  auto points = GetRoutePoints();
+  if (points.size() + 3 > RoutePointsLayout::kMaxRoutePointsCount)
+    return false;
+
+  RouteMarkData entry;
+  entry.m_title = entryTitle;
+  entry.m_position = section->m_points.front().GetPoint();
+  RouteMarkData exit;
+  exit.m_title = exitTitle;
+  exit.m_position = section->m_points.back().GetPoint();
+
+  bool const hasStart = !points.empty() && points.front().m_pointType == RouteMarkType::Start;
+  auto const & myPosition = m_bmManager->MyPositionMark();
+  if (!hasStart && myPosition.HasPosition())
+  {
+    RouteMarkData start;
+    start.m_isMyPosition = true;
+    start.m_position = myPosition.GetPivot();
+    points.insert(points.begin(), std::move(start));
+  }
+
+  // Between the route points where the straight detour is the least; without a finish, at the end.
+  size_t insertIdx = points.size();
+  bool const hasFinish = !points.empty() && points.back().m_pointType == RouteMarkType::Finish;
+  if (hasFinish)
+  {
+    insertIdx = 0;
+    double bestDetourM = std::numeric_limits<double>::max();
+    for (size_t i = 0; i + 1 < points.size(); ++i)
+    {
+      double const detourM = mercator::DistanceOnEarth(points[i].m_position, entry.m_position) +
+                             mercator::DistanceOnEarth(exit.m_position, points[i + 1].m_position) -
+                             mercator::DistanceOnEarth(points[i].m_position, points[i + 1].m_position);
+      if (detourM < bestDetourM)
+      {
+        bestDetourM = detourM;
+        insertIdx = i + 1;
+      }
+    }
+    // Only a finish and no position: the track comes first.
+  }
+  points.insert(points.begin() + insertIdx, {entry, exit});
+
+  RemoveRoutePoints();
+  for (size_t i = 0; i < points.size(); ++i)
+  {
+    auto & point = points[i];
+    point.m_pointType = i == 0                 ? RouteMarkType::Start
+                      : i + 1 == points.size() ? RouteMarkType::Finish
+                                               : RouteMarkType::Intermediate;
+    point.m_isPassed = false;
+    CHECK(AddRoutePoint(std::move(point), false /* optimize */), (i));
+  }
+  m_trackSection = std::move(section);
+  // BuildRoute() finds the entry among the route points.
+  m_trackSectionEntryIdx.reset();
+  return true;
 }
 
 std::unique_ptr<IRouter> RoutingManager::MakeTrackRouter(VehicleType vehicleType) const
@@ -1535,6 +1634,30 @@ void RoutingManager::BuildRoute(uint32_t timeoutSec)
   RemovePassedRoutePoints();
 
   auto routePoints = GetRoutePoints();
+
+  // Maps&Fly: the inserted track is followed between its entry and exit as long as they are consecutive route points.
+  if (m_trackSection)
+  {
+    m_trackSectionEntryIdx.reset();
+    for (size_t i = 0; i + 1 < routePoints.size(); ++i)
+    {
+      if (IsTrackEnd(routePoints[i].m_position, m_trackSection->m_points.front()) &&
+          IsTrackEnd(routePoints[i + 1].m_position, m_trackSection->m_points.back()))
+      {
+        m_trackSectionEntryIdx = i;
+        break;
+      }
+    }
+    if (!m_trackSectionEntryIdx)
+      m_trackSection.reset();
+  }
+  if (m_trackSectionEntryIdx != m_routerTrackSectionEntryIdx)
+  {
+    // The new router resets the session with its planning options.
+    SetRouterImpl(m_currentRouterType);
+    m_routingSession.SetRoutePlanningOptions(LoadRoutePlanningOptions(m_currentRouterType));
+  }
+
   if (routePoints.size() < 2)
   {
     CallRouteBuilded(RouterResultCode::Cancelled, storage::CountriesSet());
@@ -1566,7 +1689,10 @@ void RoutingManager::BuildRoute(uint32_t timeoutSec)
   {
     for (size_t j = i + 1; j < routePoints.size(); j++)
     {
-      if (routePoints[i].m_position.EqualDxDy(routePoints[j].m_position, mercator::kPointEqualityEps))
+      // Maps&Fly: a round trip track can end where it starts.
+      bool const isTrackSection = m_trackSectionEntryIdx == i && j == i + 1;
+      if (!isTrackSection &&
+          routePoints[i].m_position.EqualDxDy(routePoints[j].m_position, mercator::kPointEqualityEps))
       {
         CallRouteBuilded(RouterResultCode::Cancelled, storage::CountriesSet());
         return;
@@ -1599,8 +1725,8 @@ void RoutingManager::BuildRoute(uint32_t timeoutSec)
 bool RoutingManager::RebuildFollowedRoute()
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
-  // A followed track has its own checkpoints.
-  if (!m_routingSession.IsFollowing() || m_followedTrack || m_currentRouterType == RouterType::Ruler)
+  // A followed track has its own checkpoints, the router of a track section its entry index.
+  if (!m_routingSession.IsFollowing() || m_followedTrack || m_trackSection || m_currentRouterType == RouterType::Ruler)
     return false;
   auto const & myPosition = m_bmManager->MyPositionMark();
   if (!myPosition.HasPosition())
