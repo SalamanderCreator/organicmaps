@@ -206,7 +206,7 @@ private:
 
 enum class RoadWarningMarkType : uint8_t
 {
-  // Do not change the order, it uses in platforms.
+  // Do not change the order, it uses in platforms (Android RoadWarningMarkType.java must match).
   Toll = 0,
   Ferry = 1,
   Dirty = 2,
