@@ -429,6 +429,8 @@ private:
     m2::PointD m_startPoint;
     FeatureID m_featureId;
     double m_distance = 0.0;
+    // Maps&Fly: name of a toll section with a separate toll.
+    std::string m_name;
   };
   using RoadWarningsCollection = std::map<RoadWarningMarkType, std::vector<RoadInfo>>;
 

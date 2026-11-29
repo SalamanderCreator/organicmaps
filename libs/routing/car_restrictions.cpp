@@ -29,15 +29,14 @@ double constexpr kCellsPerDegree = 100.0;
 
 DECLARE_EXCEPTION(MaxHeightsFormatException, RootException);
 
-// Lat/lon boxes as m2::RectD(minLon, minLat, maxLon, maxLat).
 // Austria: ASFINAG "Streckenmaut", the only motorway sections the vignette does not cover.
-m2::RectD constexpr kAustriaSpecialToll[] = {
-    {11.36, 47.00, 11.53, 47.21},  // A13 Brenner Autobahn, Schönberg toll station to the Brenner pass
-    {13.43, 47.00, 13.67, 47.28},  // A10 Tauern Autobahn, Tauern and Katschberg tunnels
-    {13.97, 46.43, 14.09, 46.53},  // A11 Karawanken Autobahn, Karawanken tunnel
-    {14.31, 47.57, 14.40, 47.67},  // A9 Pyhrn Autobahn, Bosruck tunnel
-    {15.02, 47.18, 15.24, 47.32},  // A9 Pyhrn Autobahn, Gleinalm tunnel
-    {10.10, 47.11, 10.28, 47.16},  // S16 Arlberg Schnellstraße, Arlberg tunnel
+SpecialToll const kAustriaSpecialToll[] = {
+    {{11.36, 47.00, 11.53, 47.21}, "A13 Brenner Autobahn (Streckenmaut)", false /* tunnelOnly */},
+    {{13.43, 47.00, 13.67, 47.28}, "A10 Tauern- und Katschbergtunnel (Streckenmaut)"},
+    {{13.97, 46.43, 14.09, 46.53}, "A11 Karawankentunnel (Streckenmaut)"},
+    {{14.31, 47.57, 14.40, 47.67}, "A9 Bosrucktunnel (Streckenmaut)"},
+    {{15.02, 47.18, 15.24, 47.32}, "A9 Gleinalmtunnel (Streckenmaut)"},
+    {{10.10, 47.11, 10.28, 47.16}, "S16 Arlbergtunnel (Streckenmaut)"},
 };
 
 VignetteCountry const kVignetteCountries[] = {
@@ -87,12 +86,11 @@ double DistanceToPolylineM(ms::LatLon const & p, std::vector<ms::LatLon> const &
   return best;
 }
 
-bool InAnyRect(std::span<m2::RectD const> rects, std::vector<ms::LatLon> const & polyline)
+bool InRect(m2::RectD const & rect, std::vector<ms::LatLon> const & polyline)
 {
-  for (auto const & rect : rects)
-    for (auto const & ll : polyline)
-      if (rect.IsPointInside({ll.m_lon, ll.m_lat}))
-        return true;
+  for (auto const & ll : polyline)
+    if (rect.IsPointInside({ll.m_lon, ll.m_lat}))
+      return true;
   return false;
 }
 }  // namespace
@@ -117,19 +115,36 @@ VignetteCountry const * FindVignetteCountry(std::string_view mwmName)
   return nullptr;
 }
 
-bool IsSpecialTollRoad(VignetteCountry const & country, HighwayType type, std::vector<ms::LatLon> const & polyline)
+SpecialToll const * FindSpecialToll(VignetteCountry const & country, HighwayType type, bool isTunnel,
+                                    std::vector<ms::LatLon> const & polyline)
 {
-  return (IsMotorway(type) || IsTrunk(type)) && InAnyRect(country.m_specialToll, polyline);
+  if (!IsMotorway(type) && !IsTrunk(type))
+    return nullptr;
+  for (auto const & toll : country.m_specialToll)
+    if ((isTunnel || !toll.m_tunnelOnly) && InRect(toll.m_rect, polyline))
+      return &toll;
+  return nullptr;
 }
 
-bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll,
+SpecialToll const * FindSpecialToll(std::string_view mwmName, ms::LatLon const & point)
+{
+  auto const * country = FindVignetteCountry(mwmName);
+  if (!country)
+    return nullptr;
+  for (auto const & toll : country->m_specialToll)
+    if (toll.m_rect.IsPointInside({point.m_lon, point.m_lat}))
+      return &toll;
+  return nullptr;
+}
+
+bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll, bool isTunnel,
                     std::vector<ms::LatLon> const & polyline)
 {
   // Motorways need the vignette whether the toll is mapped or not; expressways are often mapped as trunk,
   // where only the toll tag tells them from ordinary trunk roads.
   if (!IsMotorway(type) && !(IsTrunk(type) && isToll))
     return false;
-  return !IsSpecialTollRoad(country, type, polyline);
+  return !FindSpecialToll(country, type, isTunnel, polyline);
 }
 
 // MaxHeights --------------------------------------------------------------------------------------

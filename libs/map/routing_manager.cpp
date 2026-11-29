@@ -116,10 +116,21 @@ void FillTurnsDistancesForRendering(std::vector<RouteSegment> const & segments, 
 
 void FillTrafficForRendering(std::vector<RouteSegment> const & segments, std::vector<traffic::SpeedGroup> & traffic)
 {
+  using Road = routing::RoutingOptions::Road;
   traffic.clear();
   traffic.reserve(segments.size());
   for (auto const & s : segments)
-    traffic.push_back(s.GetTraffic());
+  {
+    // Maps&Fly: there is no traffic data, so its colors mark a low clearance (red) and toll sections
+    // (orange) over their whole length.
+    auto const roads = s.GetRoadTypes();
+    if (roads.Has(Road::LowClearance))
+      traffic.push_back(traffic::SpeedGroup::G0);
+    else if (roads.Has(Road::Toll) && !roads.Has(Road::Vignette))
+      traffic.push_back(traffic::SpeedGroup::G3);
+    else
+      traffic.push_back(s.GetTraffic());
+  }
 }
 
 RouteMarkData GetLastPassedPoint(BookmarkManager * bmManager, std::vector<RouteMarkData> const & points)
@@ -625,7 +636,15 @@ void RoutingManager::CollectRoadWarnings(std::vector<routing::RouteSegment> cons
         auto const featureId =
             FeatureID(GetMwmId(segments[i].GetSegment().GetMwmId()), segments[i].GetSegment().GetFeatureId());
         auto const markPoint = i == 0 ? startPt : segments[i - 1].GetJunction().GetPoint();
-        roadWarnings[currentWarn].push_back(RoadInfo(markPoint, featureId));
+        RoadInfo info(markPoint, featureId);
+        if (currentWarn == RoadWarningMarkType::Toll && m_numMwmIDs)
+        {
+          auto const & mwmName = m_numMwmIDs->GetFile(segments[i].GetSegment().GetMwmId()).GetName();
+          if (auto const * toll =
+                  routing::FindSpecialToll(mwmName, mercator::ToLatLon(segments[i].GetJunction().GetPoint())))
+            info.m_name = toll->m_name;
+        }
+        roadWarnings[currentWarn].push_back(std::move(info));
       }
       lastWarn = currentWarn;
     }
@@ -676,6 +695,7 @@ void RoutingManager::CreateRoadWarningMarks(RoadWarningsCollection && roadWarnin
         mark->SetIndex(static_cast<uint32_t>(i));
         mark->SetRoadWarningType(type);
         mark->SetFeatureId(routeInfo.m_featureId);
+        mark->SetName(routeInfo.m_name);
         // Point warnings (gate/lift_gate) sit on a single vertex and carry no span length.
         if (routeInfo.m_distance > 0.0)
           mark->SetDistance(platform::Distance::CreateFormatted(routeInfo.m_distance).ToString());

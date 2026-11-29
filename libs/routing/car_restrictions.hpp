@@ -17,6 +17,16 @@ class Reader;
 
 namespace routing
 {
+/// Maps&Fly: a motorway section with a separate toll (Streckenmaut) that no vignette covers.
+struct SpecialToll
+{
+  /// Lat/lon box as m2::RectD(minLon, minLat, maxLon, maxLat).
+  m2::RectD m_rect;
+  std::string_view m_name;
+  /// Only the tunnels of the box are tolled, the approaches are vignette motorway.
+  bool m_tunnelOnly = true;
+};
+
 /// Maps&Fly: a country whose motorways are paid with a vignette instead of by distance.
 struct VignetteCountry
 {
@@ -24,8 +34,7 @@ struct VignetteCountry
   std::string_view m_code;
   /// Map files of the country start with it, e.g. "Austria_Tyrol".
   std::string_view m_mwmPrefix;
-  /// Lat/lon boxes of the motorway sections with a separate toll (Streckenmaut) that no vignette covers.
-  std::span<m2::RectD const> m_specialToll;
+  std::span<SpecialToll const> m_specialToll;
 };
 
 std::span<VignetteCountry const> GetVignetteCountries();
@@ -95,8 +104,11 @@ struct RoadRestrictions
 };
 
 /// True for a road of a vignette country that only the vignette pays for. |isToll| is the toll tag of the map.
-bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll,
+bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll, bool isTunnel,
                     std::vector<ms::LatLon> const & polyline);
-/// True when the road lies in a section with a separate toll.
-bool IsSpecialTollRoad(VignetteCountry const & country, HighwayType type, std::vector<ms::LatLon> const & polyline);
+/// The section with a separate toll the road belongs to, nullptr for other roads.
+SpecialToll const * FindSpecialToll(VignetteCountry const & country, HighwayType type, bool isTunnel,
+                                    std::vector<ms::LatLon> const & polyline);
+/// The section with a separate toll whose box contains |point| of a toll road of the map file, for its name.
+SpecialToll const * FindSpecialToll(std::string_view mwmName, ms::LatLon const & point);
 }  // namespace routing

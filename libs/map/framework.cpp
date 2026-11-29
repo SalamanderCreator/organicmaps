@@ -1133,7 +1133,7 @@ void Framework::FillRoadTypeMarkInfo(RoadWarningMark const & roadTypeMark, place
 
       info.SetRoadType(*ft, roadTypeMark.GetRoadWarningType(),
                        RoadWarningMark::GetLocalizedRoadWarningType(roadTypeMark.GetRoadWarningType()),
-                       roadTypeMark.GetDistance());
+                       roadTypeMark.GetDistance(), roadTypeMark.GetName());
       info.SetMercator(roadTypeMark.GetPivot());
       return;
     }

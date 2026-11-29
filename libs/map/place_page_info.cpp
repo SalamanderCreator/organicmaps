@@ -585,7 +585,7 @@ void Info::SetRoadType(RoadWarningMarkType type, std::string const & localizedTy
 }
 
 void Info::SetRoadType(FeatureType & ft, RoadWarningMarkType type, std::string const & localizedType,
-                       std::string const & distance)
+                       std::string const & distance, std::string const & name)
 {
   auto const addTitle = [this](std::string && str)
   {
@@ -609,7 +609,13 @@ void Info::SetRoadType(FeatureType & ft, RoadWarningMarkType type, std::string c
   m_roadType = type;
 
   std::vector<std::string> subtitle;
-  if (type == RoadWarningMarkType::Toll)
+  if (type == RoadWarningMarkType::Toll && !name.empty())
+  {
+    m_uiTitle = name;
+    addSubtitle(localizedType);
+    addSubtitle(distance);
+  }
+  else if (type == RoadWarningMarkType::Toll)
   {
     std::vector<std::string> title;
     for (auto const & shield : ftypes::GetRoadShields(ft))

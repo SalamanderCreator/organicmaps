@@ -240,6 +240,10 @@ public:
   void SetDistance(std::string const & distance);
   std::string GetDistance() const { return m_distance; }
 
+  /// Maps&Fly: the name of a toll section, e.g. "A9 Bosrucktunnel (Streckenmaut)", shown instead of the road.
+  void SetName(std::string const & name);
+  std::string const & GetName() const { return m_name; }
+
   drape_ptr<SymbolNameZoomInfo> GetSymbolNames() const override;
 
   static std::string GetLocalizedRoadWarningType(RoadWarningMarkType type);
@@ -249,6 +253,7 @@ private:
   FeatureID m_featureId;
   uint32_t m_index = 0;
   std::string m_distance;
+  std::string m_name;
 };
 
 std::string DebugPrint(RoadWarningMarkType type);

@@ -849,6 +849,12 @@ void RoadWarningMark::SetFeatureId(FeatureID const & featureId)
   m_featureId = featureId;
 }
 
+void RoadWarningMark::SetName(std::string const & name)
+{
+  SetDirty();
+  m_name = name;
+}
+
 void RoadWarningMark::SetDistance(std::string const & distance)
 {
   SetDirty();
@@ -938,8 +944,13 @@ RoadWarningMarkType ChooseRoadWarning(routing::RoutingOptions options, routing::
       {Road::Dirty, RoadWarningMarkType::Dirty},
   };
   for (auto const & [road, mark] : order)
+  {
+    // Maps&Fly: a vignette motorway is no toll section; the route panel lists its length.
+    if (road == Road::Toll && options.Has(Road::Vignette))
+      continue;
     if (options.Has(road) && IsWarningShownFor(mark, router))
       return mark;
+  }
   return RoadWarningMarkType::Count;
 }
 
