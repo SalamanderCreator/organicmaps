@@ -986,6 +986,16 @@
     <string name="car_vignette_at">Österreich</string>
     <!-- Maps&Fly car routing options: vignette of Czechia -->
     <string name="car_vignette_cz">Tschechien</string>
+    <!-- Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none" -->
+    <string name="car_max_speed">Höchstgeschwindigkeit: %s</string>
+    <!-- Maps&Fly car routing options: the highest speed on winding roads other than motorways -->
+    <string name="car_curvy_max_speed">Kurvige Straßen: höchstens %s</string>
+    <!-- Maps&Fly car routing options: no speed limit of one's own -->
+    <string name="car_speed_unlimited">keine Grenze</string>
+    <!-- Maps&Fly car routing options: dialog title, empty field for no limit -->
+    <string name="car_max_speed_dialog">Höchstgeschwindigkeit in km/h (leer für keine Grenze)</string>
+    <!-- Maps&Fly car routing options: dialog title for winding roads other than motorways, empty field for no limit -->
+    <string name="car_curvy_max_speed_dialog">Tempo auf kurvigen Straßen in km/h (leer für keine Grenze)</string>
     <!-- Maps&Fly car routing option: avoid tunnels, bridges and underpasses lower than the vehicle -->
     <string name="car_avoid_low_clearance">Zu niedrige Durchfahrten meiden</string>
     <!-- Maps&Fly car routing options: the vehicle height, e.g. "Vehicle height 3.00 m, tap to change" -->
