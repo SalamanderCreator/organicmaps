@@ -978,6 +978,28 @@
     <string name="route_path_grade_difficult_warning">Die Route führt über T3-Wege, die du meidest, z. B. wegen eines Zwischenstopps.</string>
     <!-- Maps&Fly routing option for walking and cycling: prefer natural ways, take asphalt only when the natural way is more than twice as long (like Komoot "nice" instead of "fast") -->
     <string name="avoid_paved">Naturnahe Wege bevorzugen (weniger Asphalt)</string>
+    <!-- Maps&Fly car routing options: header of the countries with a bought motorway vignette -->
+    <string name="car_vignettes_title">Vignette vorhanden</string>
+    <!-- Maps&Fly car routing options: what a vignette changes when tolls are avoided -->
+    <string name="car_vignettes_description">Autobahnen dieser Länder gelten als mautfrei. Strecken mit Sondermaut wie der Brenner bleiben Mautstraßen.</string>
+    <!-- Maps&Fly car routing options: vignette of Austria -->
+    <string name="car_vignette_at">Österreich</string>
+    <!-- Maps&Fly car routing options: vignette of Czechia -->
+    <string name="car_vignette_cz">Tschechien</string>
+    <!-- Maps&Fly car routing option: avoid tunnels, bridges and underpasses lower than the vehicle -->
+    <string name="car_avoid_low_clearance">Zu niedrige Durchfahrten meiden</string>
+    <!-- Maps&Fly car routing options: the vehicle height, e.g. "Vehicle height 3.00 m, tap to change" -->
+    <string name="car_vehicle_height">Fahrzeughöhe %s, zum Ändern antippen</string>
+    <!-- Maps&Fly car routing options: title of the dialog that asks for the vehicle height -->
+    <string name="car_vehicle_height_dialog">Fahrzeughöhe in Metern</string>
+    <!-- Maps&Fly car routing options: where the clearances come from -->
+    <string name="car_clearance_source">Durchfahrtshöhen aus OpenStreetMap (maxheight) in Tschechien, Österreich und Deutschland. Wo keine eingetragen ist, kann die App nicht warnen.</string>
+    <!-- Maps&Fly car route panel: length on motorways that need a vignette, e.g. "Vignette Austria: 120 km" -->
+    <string name="route_car_vignette">Vignette %1$s: %2$s</string>
+    <!-- Maps&Fly car route panel: length on toll roads that no vignette covers -->
+    <string name="route_car_toll">Mautstrecken: %s</string>
+    <!-- Maps&Fly car route panel: warning that the route passes a clearance lower than the vehicle, e.g. because the destination lies behind it -->
+    <string name="route_car_low_clearance">Achtung: Die Route führt durch eine Durchfahrt niedriger als %s!</string>
     <!-- Maps&Fly route panel: heading of the route length per way type -->
     <string name="route_way_types">Wegtypen</string>
     <!-- Maps&Fly route panel: heading of the route length per surface -->
