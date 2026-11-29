@@ -30,6 +30,8 @@
 "route_recalculating":"De route herberekenen",
 "proceed_to_the_track":"Ga naar de track.",
 "you_have_left_the_track":"U hebt de track verlaten.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Arriveert u.",
 "you_have_reached_the_destination":"Bestemming bereikt.",
 "in_20_meters":"Over twintig meter",

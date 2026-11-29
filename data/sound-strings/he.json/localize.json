@@ -30,6 +30,8 @@
 "route_recalculating":"חישוב מחדש של המסלול",
 "proceed_to_the_track":"המשך אל המסלול.",
 "you_have_left_the_track":"יצאת מהמסלול.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"תגיע ליעד.",
 "you_have_reached_the_destination":"הגעת ליעד",
 "in_20_meters":"In twenty meters",

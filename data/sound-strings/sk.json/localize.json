@@ -30,6 +30,8 @@
 "route_recalculating":"Prepočítanie trasy",
 "proceed_to_the_track":"Zamierte k stope.",
 "you_have_left_the_track":"Opustili ste stopu.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Dorazíte do cieľa.",
 "you_have_reached_the_destination":"Dorazili ste do cieľa.",
 "in_20_meters":"In twenty meters",

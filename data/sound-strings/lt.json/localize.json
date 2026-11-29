@@ -30,6 +30,8 @@
 "route_recalculating":"Maršrutas perskaičiuojamas",
 "proceed_to_the_track":"Judėkite link trasos.",
 "you_have_left_the_track":"Nukrypote nuo trasos.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Pasieksite kelionės tikslą.",
 "you_have_reached_the_destination":"Jūs pasieketė kelionės tikslą.",
 "in_20_meters":"In twenty meters",

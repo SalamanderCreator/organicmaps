@@ -1012,6 +1012,10 @@
     <string name="route_car_low_clearance_finish">The destination lies behind a clearance of %s. Set the destination before it, e.g. at a car park.</string>
     <!-- Maps&Fly car route panel: the start can only be left through a clearance lower than the vehicle, e.g. "2.00 m" -->
     <string name="route_car_low_clearance_start">The start lies behind a clearance of %s. Check the start point.</string>
+    <!-- Maps&Fly car navigation: shown early before a lower speed limit so the driver can roll out to save fuel. First %@ is the new limit, second the distance like "400 m". -->
+    <string name="nav_slowdown_speed_limit">Ease off the gas: %1$s in %2$s</string>
+    <!-- Maps&Fly car navigation: shown early before a roundabout so the driver can roll out to save fuel. %@ is the distance like "400 m". -->
+    <string name="nav_slowdown_roundabout">Ease off the gas: roundabout in %s</string>
     <!-- Maps&Fly: route warning mark at a tunnel, bridge or underpass lower than the vehicle -->
     <string name="road_warning_low_clearance">Clearance lower than the vehicle</string>
     <!-- Maps&Fly: title of a low clearance on the route, followed by its height, e.g. "Clearance 2.80 m" -->

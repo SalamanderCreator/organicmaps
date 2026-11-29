@@ -30,6 +30,8 @@
 "route_recalculating":"मार्ग की पुनर्गणना",
 "proceed_to_the_track":"ट्रैक की ओर बढ़ें।",
 "you_have_left_the_track":"आप ट्रैक से हट गए हैं।",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"गंतव्य स्थान",
 "you_have_reached_the_destination":"आप पहुंच गए हैं।",
 "in_20_meters":"In twenty meters",

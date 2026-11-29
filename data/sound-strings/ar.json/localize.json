@@ -30,6 +30,8 @@
 "route_recalculating":"إعادة حساب المسار",
 "proceed_to_the_track":"توجه إلى المسار.",
 "you_have_left_the_track":"لقد غادرت المسار.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"سوف تصل.",
 "you_have_reached_the_destination":"لقد وصلت.",
 "in_20_meters":"In twenty meters",

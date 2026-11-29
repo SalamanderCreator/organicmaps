@@ -30,6 +30,8 @@
 "route_recalculating":"重新計算路",
 "proceed_to_the_track":"請前往軌跡。",
 "you_have_left_the_track":"您已偏離軌跡。",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"即將到達目的地。",
 "you_have_reached_the_destination":"你已到達目的地。",
 "in_20_meters":"In twenty meters",

@@ -30,6 +30,8 @@
 "route_recalculating":"Räknar om rutten",
 "proceed_to_the_track":"Fortsätt till spåret.",
 "you_have_left_the_track":"Du har lämnat spåret.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Är du framme.",
 "you_have_reached_the_destination":"Du har anlänt.",
 "in_20_meters":"In twenty meters",

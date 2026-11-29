@@ -30,6 +30,8 @@
 "route_recalculating":"경로 다시 계산하기",
 "proceed_to_the_track":"트랙으로 이동하십시오.",
 "you_have_left_the_track":"트랙에서 벗어났습니다.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"도착할 예정입니다.",
 "you_have_reached_the_destination":"도착했습니다.",
 "in_20_meters":"In twenty meters",

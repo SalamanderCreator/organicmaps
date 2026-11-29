@@ -30,6 +30,8 @@
 "route_recalculating":"Recalculando itinerário",
 "proceed_to_the_track":"Dirija-se ao trajeto.",
 "you_have_left_the_track":"Saiu do trajeto.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Chegará ao seu destino.",
 "you_have_reached_the_destination":"Chegou ao seu destino.",
 "in_20_meters":"In twenty meters",

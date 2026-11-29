@@ -30,6 +30,8 @@
 "route_recalculating":"ルートの再計算",
 "proceed_to_the_track":"トラックへと進んでください。",
 "you_have_left_the_track":"トラックから外れました。",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"到着します。",
 "you_have_reached_the_destination":"目的地に到着しました。",
 "in_20_meters":"In twenty meters",

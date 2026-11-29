@@ -30,6 +30,8 @@
 "route_recalculating":"Menghitung ulang rute",
 "proceed_to_the_track":"Lanjutkan ke trek.",
 "you_have_left_the_track":"Anda telah keluar dari trek.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Anda akan tiba.",
 "you_have_reached_the_destination":"Anda sudah sampai.",
 "in_20_meters":"In twenty meters",

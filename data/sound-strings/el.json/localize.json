@@ -30,6 +30,8 @@
 "route_recalculating":"Επαναϋπολογισμός της διαδρομής",
 "proceed_to_the_track":"Κατευθυνθείτε προς το ίχνος.",
 "you_have_left_the_track":"Βγήκατε εκτός ίχνους.",
+"slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Θα φτάσετε.",
 "you_have_reached_the_destination":"Έχετε φτάσει.",
 "in_20_meters":"In twenty meters",
