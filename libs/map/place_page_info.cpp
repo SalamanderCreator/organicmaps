@@ -609,7 +609,8 @@ void Info::SetRoadType(FeatureType & ft, RoadWarningMarkType type, std::string c
   m_roadType = type;
 
   std::vector<std::string> subtitle;
-  if (type == RoadWarningMarkType::Toll && !name.empty())
+  // Maps&Fly: a toll section or the height of a low clearance.
+  if (!name.empty())
   {
     m_uiTitle = name;
     addSubtitle(localizedType);

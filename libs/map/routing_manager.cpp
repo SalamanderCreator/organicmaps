@@ -29,6 +29,8 @@
 #include "platform/country_file.hpp"
 #include "platform/distance.hpp"
 #include "platform/duration.hpp"
+#include "platform/localization.hpp"
+#include "platform/measurement_utils.hpp"
 #include "platform/platform.hpp"
 
 #include "geometry/algorithm.hpp"
@@ -112,6 +114,15 @@ void FillTurnsDistancesForRendering(std::vector<RouteSegment> const & segments, 
     }
     turns.push_back(s.GetDistFromBeginningMerc() - baseDistance);
   }
+}
+
+/// Maps&Fly: e.g. "Clearance 2.80 m", empty for an unknown height.
+std::string FormatClearance(uint16_t heightCm)
+{
+  if (heightCm == 0)
+    return {};
+  return platform::GetLocalizedString("road_warning_clearance_height") + " " +
+         measurement_utils::ToStringPrecision(heightCm / 100.0, 2) + " m";
 }
 
 void FillTrafficForRendering(std::vector<RouteSegment> const & segments, std::vector<traffic::SpeedGroup> & traffic)
@@ -619,16 +630,24 @@ void RoutingManager::CollectRoadWarnings(std::vector<routing::RouteSegment> cons
   double currentDistance = baseDistance;
   double startDistance = baseDistance;
   RoadWarningMarkType lastWarn = RoadWarningMarkType::Count;
+  // Maps&Fly: the points of a low clearance span, to name the mark with the clearance.
+  std::vector<ms::LatLon> clearancePoints;
+  auto const finishWarning = [&](double endDistance)
+  {
+    ASSERT(!roadWarnings[lastWarn].empty(), ());
+    auto & info = roadWarnings[lastWarn].back();
+    info.m_distance = endDistance - startDistance;
+    if (lastWarn == RoadWarningMarkType::LowClearance)
+      info.m_name = FormatClearance(routing::MaxHeights::Instance().GetMaxHeightCm(clearancePoints));
+  };
+
   for (size_t i = 0; i < segments.size(); ++i)
   {
     auto const currentWarn = ChooseRoadWarning(segments[i].GetRoadTypes(), m_currentRouterType);
     if (currentWarn != lastWarn)
     {
       if (lastWarn != RoadWarningMarkType::Count)
-      {
-        ASSERT(!roadWarnings[lastWarn].empty(), ());
-        roadWarnings[lastWarn].back().m_distance = segments[i].GetDistFromBeginningMeters() - startDistance;
-      }
+        finishWarning(segments[i].GetDistFromBeginningMeters());
 
       if (currentWarn != RoadWarningMarkType::Count)
       {
@@ -644,14 +663,17 @@ void RoutingManager::CollectRoadWarnings(std::vector<routing::RouteSegment> cons
                   routing::FindSpecialToll(mwmName, mercator::ToLatLon(segments[i].GetJunction().GetPoint())))
             info.m_name = toll->m_name;
         }
+        clearancePoints = {mercator::ToLatLon(markPoint)};
         roadWarnings[currentWarn].push_back(std::move(info));
       }
       lastWarn = currentWarn;
     }
+    if (lastWarn == RoadWarningMarkType::LowClearance)
+      clearancePoints.push_back(mercator::ToLatLon(segments[i].GetJunction().GetPoint()));
     currentDistance = segments[i].GetDistFromBeginningMeters();
   }
   if (lastWarn != RoadWarningMarkType::Count)
-    roadWarnings[lastWarn].back().m_distance = segments.back().GetDistFromBeginningMeters() - startDistance;
+    finishWarning(segments.back().GetDistFromBeginningMeters());
 }
 
 void RoutingManager::CollectRoadPointWarnings(RouteBase const & route, RoadWarningsCollection & roadWarnings)

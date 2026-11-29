@@ -944,7 +944,22 @@ RouterResultCode IndexRouter::CalculateSubroute(Checkpoints const & checkpoints,
   case WorldGraphMode::Joints: return CalculateSubrouteJointsMode(starter, delegate, progress, subroute);
   case WorldGraphMode::NoLeaps: return CalculateSubrouteNoLeapsMode(starter, delegate, progress, subroute);
   case WorldGraphMode::LeapsOnly:
-    return CalculateSubrouteLeapsOnlyMode(checkpoints, subrouteIdx, starter, delegate, progress, subroute);
+  {
+    auto const result = CalculateSubrouteLeapsOnlyMode(checkpoints, subrouteIdx, starter, delegate, progress, subroute);
+    // Maps&Fly: the precomputed weights between the maps know no clearances, so the leaps may pick a border
+    // crossing behind a low one. Such a route is built again without leaps, which avoids it in every map.
+    bool const lowClearance = base::AnyOf(subroute, [&starter](Segment const & s)
+    { return starter.GetRoutingOptions(s).Has(RoutingOptions::Road::LowClearance); });
+    if (result != RouterResultCode::NoError || !lowClearance)
+      return result;
+
+    LOG(LINFO, ("Route passes a low clearance, building it without leaps"));
+    starter.GetGraph().SetMode(WorldGraphMode::Joints);
+    std::vector<Segment> jointsSubroute;
+    if (CalculateSubrouteJointsMode(starter, delegate, progress, jointsSubroute) == RouterResultCode::NoError)
+      subroute = std::move(jointsSubroute);
+    return RouterResultCode::NoError;
+  }
   default: CHECK(false, ("Wrong WorldGraphMode here:", mode));
   }
   UNREACHABLE();

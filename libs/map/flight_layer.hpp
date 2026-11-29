@@ -133,8 +133,8 @@ public:
   /// A closed ring for each direction around |center|: a wedge from the center or, with |innerRadius|, a
   /// piece of a ring between both radii (in mercator). Neighbouring directions touch: 45 degrees each for
   /// 8 winds, 22.5 degrees for 16 winds.
-  static std::vector<std::vector<m2::PointD>> MakeSectors(m2::PointD const & center, uint16_t directions,
-                                                          double radius, double innerRadius = 0);
+  static std::vector<std::vector<m2::PointD>> MakeSectors(m2::PointD const & center, uint16_t directions, double radius,
+                                                          double innerRadius = 0);
   /// A closed circle of |radius| (in mercator).
   static std::vector<m2::PointD> MakeCircle(m2::PointD const & center, double radius, size_t pointsCount = 24);
 

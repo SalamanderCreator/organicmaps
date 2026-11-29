@@ -29,7 +29,7 @@ UNIT_TEST(RoadWarning_IsWarningShownFor)
   using enum RoadWarningMarkType;
 
   // Toll / Dirty / lift gate: car only.
-  for (auto const t : {Toll, Dirty, LiftGate})
+  for (auto const t : {Toll, Dirty, LiftGate, LowClearance})
   {
     TEST(IsWarningShownFor(t, RouterType::Vehicle), (t));
     TEST(!IsWarningShownFor(t, RouterType::Pedestrian), (t));
@@ -89,6 +89,10 @@ UNIT_TEST(RoadWarning_ChooseRoadWarning)
   for (auto const r : {RouterType::Vehicle, RouterType::Pedestrian, RouterType::Bicycle})
     TEST_EQUAL(ChooseRoadWarning(MakeOptions({Road::Ferry}), r), Ferry, (r));
 
+  // Maps&Fly: a low clearance wins over a toll tunnel; a vignette motorway shows no toll.
+  TEST_EQUAL(ChooseRoadWarning(MakeOptions({Road::Toll, Road::LowClearance}), RouterType::Vehicle), LowClearance, ());
+  TEST_EQUAL(ChooseRoadWarning(MakeOptions({Road::Toll, Road::Vignette}), RouterType::Vehicle), Count, ());
+
   // Transit / ruler never warn.
   TEST_EQUAL(ChooseRoadWarning(MakeOptions({Road::Ferry, Road::Steps}), RouterType::Transit), Count, ());
   TEST_EQUAL(ChooseRoadWarning(MakeOptions({Road::Dirty}), RouterType::Ruler), Count, ());
@@ -107,5 +111,7 @@ UNIT_TEST(RoadWarning_IsAvoidableRoadWarning)
   // No avoid option -> must not surface the "driving options" affordance.
   TEST(!IsAvoidableRoadWarning(Gate), ());
   TEST(!IsAvoidableRoadWarning(LiftGate), ());
+  // Maps&Fly: low clearances are always avoided when a vehicle height is set.
+  TEST(!IsAvoidableRoadWarning(LowClearance), ());
 }
 }  // namespace road_warning_tests
