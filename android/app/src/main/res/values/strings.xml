@@ -1006,6 +1006,10 @@
     <string name="route_car_toll">Toll roads: %s</string>
     <!-- Maps&Fly car route panel: warning that the route passes a clearance lower than the vehicle, e.g. because the destination lies behind it -->
     <string name="route_car_low_clearance">Warning: the route passes a clearance lower than %s!</string>
+    <!-- Maps&Fly: route warning mark at a tunnel, bridge or underpass lower than the vehicle -->
+    <string name="road_warning_low_clearance">Clearance lower than the vehicle</string>
+    <!-- Maps&Fly: title of a low clearance on the route, followed by its height, e.g. "Clearance 2.80 m" -->
+    <string name="road_warning_clearance_height">Clearance</string>
     <!-- Maps&Fly route panel: heading of the route length per way type -->
     <string name="route_way_types">Way types</string>
     <!-- Maps&Fly route panel: heading of the route length per surface -->
