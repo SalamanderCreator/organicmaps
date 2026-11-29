@@ -357,6 +357,7 @@ public:
   };
   /// Reads the features of the route; returns nullopt without a valid route.
   std::optional<RouteWayStats> GetRouteWayStats() const;
+  RouteWayStats GetRouteWayStats(routing::RouteBase const & route) const;
 
   /// \brief Interpolates a point along the current route polyline at the given distance from start.
   /// \return Nullopt if the route is invalid.
@@ -454,7 +455,8 @@ private:
   // Helper: build drape subroutes for a single route. |isActive| controls styling
   // (alternatives are dimmed). |roadWarnings| is appended for every route (active and alternatives)
   // so warning marks of all routes are shown together.
-  void InsertSingleRoute(routing::RouteBase const & route, bool isActive, double depthOffset,
+  // |showVariant|: Maps&Fly colors the natural and the fast walking or cycling variant while both are shown.
+  void InsertSingleRoute(routing::RouteBase const & route, bool isActive, bool showVariant, double depthOffset,
                          std::shared_ptr<TransitRouteDisplay> const & transitRouteDisplay,
                          RoadWarningsCollection & roadWarnings);
 

@@ -731,6 +731,20 @@ namespace
 // Multiplier applied to the alpha channel of subroute colors for alternative (non-active) routes.
 float constexpr kAlternativeRouteAlphaMul = 0.5f;
 
+// Maps&Fly: colors of the natural (dark brown) and the fast (dark grey) walking or cycling variant.
+std::string const kNaturalRouteColor = "BookmarkBrown";
+std::string const kFastRouteColor = "BookmarkGray";
+
+std::string FormatNaturalShare(std::string const & percent)
+{
+  // The Android string has a Java placeholder, the C++ strings an Objective-C one.
+  std::string format = platform::GetLocalizedString("route_natural_share");
+  for (std::string_view const placeholder : {"%1$s", "%s", "%@"})
+    if (auto const pos = format.find(placeholder); pos != std::string::npos)
+      return format.replace(pos, placeholder.size(), percent);
+  return percent;
+}
+
 }  // namespace
 
 void RoutingManager::CreateRouteAltMarks(routing::RoutesResult const & result)
@@ -760,7 +774,20 @@ void RoutingManager::CreateRouteAltMarks(routing::RoutesResult const & result)
     // to the geometric midpoint of the whole route.
     auto const & diffMid = r.GetDiffMidpoint();
     m2::PointD const pivot = diffMid ? *diffMid : r.GetMidpoint();
-    infos.push_back({pivot, platform::Duration(r.GetTotalTimeSec()).GetRoutingString(), i, i == result.m_activeIdx});
+    std::string text = platform::Duration(r.GetTotalTimeSec()).GetRoutingString();
+    // Maps&Fly: the natural and the fast walking or cycling variant also show their length and natural share.
+    if (r.PrefersNatural())
+    {
+      double const lengthM = r.GetRouteSegments().back().GetDistFromBeginningMeters();
+      text += " · " + platform::Distance::CreateFormatted(lengthM).ToString();
+      if (lengthM > 0)
+      {
+        auto const percent =
+            std::to_string(static_cast<int>(std::lround(100 * GetRouteWayStats(r).m_naturalM / lengthM)));
+        text += " · " + FormatNaturalShare(percent + " %");
+      }
+    }
+    infos.push_back({pivot, std::move(text), i, i == result.m_activeIdx});
   }
 
   GetPlatform().RunTask(Platform::Thread::Gui, [this, routesId = result.m_routesId, infos = std::move(infos)]()
@@ -837,12 +864,14 @@ bool RoutingManager::InsertRoute(RoutesResult const & result)
       // without corrupting the active route's distance/steps or duplicating its stop marks (the
       // alt's display is never asked for route info or marks).
       auto const altDisplay = isTransitRoute ? makeTransitRouteDisplay() : transitRouteDisplay;
-      InsertSingleRoute(result.m_routes[i], false /* isActive */, 0.0 /* depthOffset */, altDisplay, roadWarnings);
+      InsertSingleRoute(result.m_routes[i], false /* isActive */, true /* showVariant */, 0.0 /* depthOffset */,
+                        altDisplay, roadWarnings);
     }
   }
   // Lift the active route by 10 so it stays above alternative subroutes even when polylines overlap.
   // The offset must exceed the per-route subroute count (count is typically 1, so 10 is plenty).
-  InsertSingleRoute(result.GetActive(), true /* isActive */, 10.0 /* depthOffset */, transitRouteDisplay, roadWarnings);
+  InsertSingleRoute(result.GetActive(), true /* isActive */, !isFollowing && result.m_routes.size() > 1,
+                    10.0 /* depthOffset */, transitRouteDisplay, roadWarnings);
 
   if (!isFollowing && m_currentRouterType != RouterType::Ruler && result.m_routes.size() >= 2)
     CreateRouteAltMarks(result);
@@ -871,7 +900,7 @@ bool RoutingManager::InsertRoute(RoutesResult const & result)
   return hasDrivingOptionsWarning;
 }
 
-void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, double depthOffset,
+void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, bool showVariant, double depthOffset,
                                        std::shared_ptr<TransitRouteDisplay> const & transitRouteDisplay,
                                        RoadWarningsCollection & roadWarnings)
 {
@@ -879,6 +908,13 @@ void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, d
     return;
 
   float const alphaMul = isActive ? 1.0f : kAlternativeRouteAlphaMul;
+  auto const getColor = [&](std::string const & defaultColor) -> std::string const &
+  {
+    auto const & natural = route.PrefersNatural();
+    if (!showVariant || !natural)
+      return defaultColor;
+    return *natural ? kNaturalRouteColor : kFastRouteColor;
+  };
 
   std::vector<RouteSegment> segments;
   double distance = 0.0;
@@ -919,13 +955,13 @@ void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, d
     case RouterType::Pedestrian:
     {
       subroute->m_routeType = df::RouteType::Pedestrian;
-      subroute->AddStyle(df::SubrouteStyle(df::kRoutePedestrian, df::RoutePattern(4.0, 2.0)));
+      subroute->AddStyle(df::SubrouteStyle(getColor(df::kRoutePedestrian), df::RoutePattern(4.0, 2.0)));
       break;
     }
     case RouterType::Bicycle:
     {
       subroute->m_routeType = df::RouteType::Bicycle;
-      subroute->AddStyle(df::SubrouteStyle(df::kRouteBicycle, df::RoutePattern(8.0, 2.0)));
+      subroute->AddStyle(df::SubrouteStyle(getColor(df::kRouteBicycle), df::RoutePattern(8.0, 2.0)));
       if (isActive)
         FillTurnsDistancesForRendering(segments, subroute->m_baseDistance, subroute->m_turns);
       break;
@@ -1837,7 +1873,11 @@ std::optional<RoutingManager::RouteWayStats> RoutingManager::GetRouteWayStats() 
   auto const * route = m_routingSession.GetRoute();
   if (!route || !route->IsValid())
     return {};
+  return GetRouteWayStats(*route);
+}
 
+RoutingManager::RouteWayStats RoutingManager::GetRouteWayStats(routing::RouteBase const & route) const
+{
   static RouteWayClassifier const classifier;
   auto & dataSource = m_callbacks.m_dataSourceGetter();
 
@@ -1849,7 +1889,7 @@ std::optional<RoutingManager::RouteWayStats> RoutingManager::GetRouteWayStats() 
   routing::NumMwmId lastMwm = routing::kFakeNumMwmId;
   uint32_t lastFeature = 0;
   double prevDistance = 0;
-  for (auto const & routeSegment : route->GetRouteSegments())
+  for (auto const & routeSegment : route.GetRouteSegments())
   {
     double const length = routeSegment.GetDistFromBeginningMeters() - prevDistance;
     prevDistance = routeSegment.GetDistFromBeginningMeters();
