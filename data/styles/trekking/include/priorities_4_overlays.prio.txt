@@ -77,6 +77,15 @@ place-village                                       # caption z11-
 amenity-ferry_terminal                              # icon z11- (also has caption(optional) z16-)
 === 6800
 
+tourism-alpine_hut                                  # icon z11- (also has caption(optional) z11-)
+=== 6790
+
+tourism-wilderness_hut                              # icon z12- (also has caption(optional) z13-)
+=== 6785
+
+tourism-camp_site                                   # icon z13- (also has caption(optional) z13-, area z13-)
+=== 6780
+
 amenity-drinking_water                              # icon z12- (also has caption(optional) z14-)
 amenity-grave_yard                                  # icon z14- (also has caption(optional) z17-, area z14-)
 amenity-grave_yard-christian                        # icon z14- (also has caption(optional) z17-, area z14-)
@@ -311,7 +320,6 @@ highway-primary_link-tunnel                         # pathtext z11- (also has sh
 === 6100
 
 barrier-border_control                              # icon z12- (also has caption(optional) z14-)
-tourism-alpine_hut                                  # icon z11- (also has caption(optional) z11-)
 waterway-waterfall                                  # icon z10- (also has caption(optional) z11-)
 === 5800
 
@@ -444,11 +452,9 @@ amenity-pub                                         # icon z15- (also has captio
 amenity-shelter-basic_hut                           # icon z12- (also has caption(optional) z13-)
 amenity-shelter-lean_to                             # icon z12- (also has caption(optional) z13-)
 emergency-mountain_rescue                           # icon z12- (also has caption(optional) z12-)
-tourism-wilderness_hut                              # icon z12- (also has caption(optional) z13-)
 === 3900
 
 highway-rest_area                                   # icon z14- (also has caption(optional) z15-, area z15-)
-tourism-camp_site                                   # icon z13- (also has caption(optional) z13-, area z13-)
 tourism-caravan_site                                # icon z13- (also has caption(optional) z13-)
 tourism-chalet                                      # icon z14- (also has caption(optional) z14-)
 === 3800
@@ -1368,6 +1374,15 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-ferry_terminal                            # caption(optional) z16- (also has icon z11-)
 # === -3200
 
+# tourism-alpine_hut                                # caption(optional) z11- (also has icon z11-)
+# === -3210
+
+# tourism-wilderness_hut                            # caption(optional) z13- (also has icon z12-)
+# === -3215
+
+# tourism-camp_site                                 # caption(optional) z13- (also has icon z13-, area z13-)
+# === -3220
+
 # amenity-drinking_water                            # caption(optional) z14- (also has icon z12-)
 # amenity-grave_yard                                # caption(optional) z17- (also has icon z14-, area z14-)
 # amenity-grave_yard-christian                      # caption(optional) z17- (also has icon z14-, area z14-)
@@ -1554,7 +1569,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # === -3750
 
 # barrier-border_control                            # caption(optional) z14- (also has icon z12-)
-# tourism-alpine_hut                                # caption(optional) z11- (also has icon z11-)
 # waterway-waterfall                                # caption(optional) z11- (also has icon z10-)
 # === -4200
 
@@ -1670,11 +1684,9 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-shelter-basic_hut                         # caption(optional) z13- (also has icon z12-)
 # amenity-shelter-lean_to                           # caption(optional) z13- (also has icon z12-)
 # emergency-mountain_rescue                         # caption(optional) z12- (also has icon z12-)
-# tourism-wilderness_hut                            # caption(optional) z13- (also has icon z12-)
 # === -6100
 
 # highway-rest_area                                 # caption(optional) z15- (also has icon z14-, area z15-)
-# tourism-camp_site                                 # caption(optional) z13- (also has icon z13-, area z13-)
 # tourism-caravan_site                              # caption(optional) z13- (also has icon z13-)
 # tourism-chalet                                    # caption(optional) z14- (also has icon z14-)
 # === -6200
