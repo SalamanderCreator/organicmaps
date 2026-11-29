@@ -523,10 +523,13 @@ final class RoutingBottomMenuController
   private static final int[] VIGNETTE_NAMES = {R.string.car_vignette_at, R.string.car_vignette_cz};
 
   // Maps&Fly: km on vignette motorways and other toll roads of a car route, and a warning for a low clearance.
+  // Toll, low clearance length and height, clearance at start and at finish, then the vignettes.
+  private static final int VIGNETTE_OFFSET = 5;
+
   private void showCarStats()
   {
     final double[] stats = RoutingController.get().isVehicleRouterType() ? Framework.nativeGetRouteCarStats() : null;
-    if (stats == null || stats.length != 2 + VIGNETTE_NAMES.length)
+    if (stats == null || stats.length != VIGNETTE_OFFSET + VIGNETTE_NAMES.length)
     {
       UiUtils.hide(mCarTolls, mCarClearance);
       return;
@@ -536,9 +539,9 @@ final class RoutingBottomMenuController
     final double minLengthM = 10;
     final List<String> parts = new ArrayList<>();
     for (int i = 0; i < VIGNETTE_NAMES.length; ++i)
-      if (stats[2 + i] >= minLengthM)
+      if (stats[VIGNETTE_OFFSET + i] >= minLengthM)
         parts.add(mContext.getString(R.string.route_car_vignette, mContext.getString(VIGNETTE_NAMES[i]),
-                                     StringUtils.nativeFormatDistance(stats[2 + i]).toString(mContext)));
+                                     StringUtils.nativeFormatDistance(stats[VIGNETTE_OFFSET + i]).toString(mContext)));
     if (stats[0] >= minLengthM)
       parts.add(
           mContext.getString(R.string.route_car_toll, StringUtils.nativeFormatDistance(stats[0]).toString(mContext)));
@@ -548,8 +551,17 @@ final class RoutingBottomMenuController
     final int heightCm = RoutingOptions.getVehicleHeightCm();
     if (stats[1] > 0 && heightCm > 0)
     {
-      mCarClearance.setText(mContext.getString(R.string.route_car_low_clearance,
-                                               String.format(Locale.getDefault(), "%.2f m", heightCm / 100.0)));
+      // Name the clearance itself when it is known, and say when the start or destination lies behind it.
+      final double clearanceCm = stats[2] > 0 ? stats[2] : heightCm;
+      final String height = String.format(Locale.getDefault(), "%.2f m", clearanceCm / 100.0);
+      final int text;
+      if (stats[4] > 0)
+        text = R.string.route_car_low_clearance_finish;
+      else if (stats[3] > 0)
+        text = R.string.route_car_low_clearance_start;
+      else
+        text = stats[2] > 0 ? R.string.route_car_low_clearance_height : R.string.route_car_low_clearance;
+      mCarClearance.setText(mContext.getString(text, height));
       UiUtils.show(mCarClearance);
     }
     else

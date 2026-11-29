@@ -1896,14 +1896,42 @@ std::optional<RoutingManager::CarStats> RoutingManager::GetRouteCarStats() const
   auto const countries = routing::GetVignetteCountries();
   CarStats result;
   result.m_vignetteM.assign(countries.size(), 0);
-  double prevDistance = 0;
-  for (auto const & routeSegment : route->GetRouteSegments())
+  auto const & segments = route->GetRouteSegments();
+  double const totalM = segments.empty() ? 0 : segments.back().GetDistFromBeginningMeters();
+  // A clearance this close to the start or the destination is usually the only way there.
+  double constexpr kEndsM = 1000;
+  double firstClearanceM = -1;
+  double lastClearanceM = -1;
+  std::vector<ms::LatLon> clearance;
+  auto const addClearanceHeight = [&]()
   {
+    auto const cm = routing::MaxHeights::Instance().GetMaxHeightCm(clearance);
+    if (cm > 0 && (result.m_lowClearanceCm == 0 || cm < result.m_lowClearanceCm))
+      result.m_lowClearanceCm = cm;
+    clearance.clear();
+  };
+
+  double prevDistance = 0;
+  for (size_t i = 0; i < segments.size(); ++i)
+  {
+    auto const & routeSegment = segments[i];
     double const length = routeSegment.GetDistFromBeginningMeters() - prevDistance;
     prevDistance = routeSegment.GetDistFromBeginningMeters();
     auto const roads = routeSegment.GetRoadTypes();
     if (roads.Has(Road::LowClearance))
+    {
       result.m_lowClearanceM += length;
+      if (firstClearanceM < 0)
+        firstClearanceM = prevDistance - length;
+      lastClearanceM = prevDistance;
+      if (clearance.empty() && i > 0)
+        clearance.push_back(mercator::ToLatLon(segments[i - 1].GetJunction().GetPoint()));
+      clearance.push_back(mercator::ToLatLon(routeSegment.GetJunction().GetPoint()));
+    }
+    else if (!clearance.empty())
+    {
+      addClearanceHeight();
+    }
     if (roads.Has(Road::Vignette) && routeSegment.GetSegment().IsRealSegment())
     {
       auto const & name = m_numMwmIDs->GetFile(routeSegment.GetSegment().GetMwmId()).GetName();
@@ -1914,6 +1942,13 @@ std::optional<RoutingManager::CarStats> RoutingManager::GetRouteCarStats() const
     {
       result.m_tollM += length;
     }
+  }
+  if (!clearance.empty())
+    addClearanceHeight();
+  if (firstClearanceM >= 0)
+  {
+    result.m_lowClearanceAtStart = lastClearanceM <= kEndsM;
+    result.m_lowClearanceAtFinish = firstClearanceM >= totalM - kEndsM;
   }
   return result;
 }

@@ -1356,7 +1356,8 @@ JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRouteCarStats
   auto const stats = frm()->GetRoutingManager().GetRouteCarStats();
   if (!stats)
     return nullptr;
-  std::vector<jdouble> values = {stats->m_tollM, stats->m_lowClearanceM};
+  std::vector<jdouble> values = {stats->m_tollM, stats->m_lowClearanceM, static_cast<jdouble>(stats->m_lowClearanceCm),
+                                 stats->m_lowClearanceAtStart ? 1.0 : 0.0, stats->m_lowClearanceAtFinish ? 1.0 : 0.0};
   values.insert(values.end(), stats->m_vignetteM.begin(), stats->m_vignetteM.end());
   jdoubleArray result = env->NewDoubleArray(static_cast<jsize>(values.size()));
   env->SetDoubleArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());

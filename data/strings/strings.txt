@@ -46010,6 +46010,24 @@ tags = android-app
 en = Warning: the route passes a clearance lower than %@!
 de = Achtung: Die Route führt durch eine Durchfahrt niedriger als %@!
 
+[route_car_low_clearance_height]
+comment = Maps&Fly car route panel: the route passes a clearance lower than the vehicle, with its height, e.g. "2.00 m"
+tags = android-app
+en = Warning: the route passes a clearance of %@!
+de = Achtung: Die Route führt durch eine Durchfahrt von %@!
+
+[route_car_low_clearance_finish]
+comment = Maps&Fly car route panel: the destination can only be reached through a clearance lower than the vehicle, e.g. "2.00 m"
+tags = android-app
+en = The destination lies behind a clearance of %@. Set the destination before it, e.g. at a car park.
+de = Das Ziel liegt hinter einer Durchfahrt von %@. Setze das Ziel davor, z. B. auf einen Parkplatz.
+
+[route_car_low_clearance_start]
+comment = Maps&Fly car route panel: the start can only be left through a clearance lower than the vehicle, e.g. "2.00 m"
+tags = android-app
+en = The start lies behind a clearance of %@. Check the start point.
+de = Der Start liegt hinter einer Durchfahrt von %@. Prüfe den Startpunkt.
+
 [road_warning_low_clearance]
 comment = Maps&Fly: route warning mark at a tunnel, bridge or underpass lower than the vehicle
 tags = android-app

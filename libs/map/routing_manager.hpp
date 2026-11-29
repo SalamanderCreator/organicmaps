@@ -313,6 +313,11 @@ public:
     std::vector<double> m_vignetteM;
     double m_tollM = 0;
     double m_lowClearanceM = 0;
+    /// The lowest clearance on the route in cm, 0 when unknown.
+    uint16_t m_lowClearanceCm = 0;
+    /// Whether all low clearances lie close to the start or to the destination, which then lies behind them.
+    bool m_lowClearanceAtStart = false;
+    bool m_lowClearanceAtFinish = false;
   };
   /// Returns nullopt without a valid route.
   std::optional<CarStats> GetRouteCarStats() const;
