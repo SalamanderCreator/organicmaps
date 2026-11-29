@@ -88,6 +88,28 @@ public final class RoutingOptions
     nativeSetVignettes(String.join(",", new TreeSet<>(codes)));
   }
 
+  // Maps&Fly: highest speed of the car in km/h, 0 without a limit.
+  public static int getMaxSpeedKmh()
+  {
+    return nativeGetMaxSpeedKmh();
+  }
+
+  public static void setMaxSpeedKmh(int speedKmh)
+  {
+    nativeSetMaxSpeedKmh(speedKmh);
+  }
+
+  // Maps&Fly: highest speed on curvy roads other than motorways in km/h, 0 without a limit.
+  public static int getCurvyMaxSpeedKmh()
+  {
+    return nativeGetCurvyMaxSpeedKmh();
+  }
+
+  public static void setCurvyMaxSpeedKmh(int speedKmh)
+  {
+    nativeSetCurvyMaxSpeedKmh(speedKmh);
+  }
+
   private RoutingOptions() {}
 
   private static native int nativeGetOptions(int routerType);
@@ -101,6 +123,14 @@ public final class RoutingOptions
   private static native boolean nativeIsRouteOptimizationEnabled();
 
   private static native void nativeSetRouteOptimizationEnabled(boolean enabled);
+
+  private static native int nativeGetMaxSpeedKmh();
+
+  private static native void nativeSetMaxSpeedKmh(int speedKmh);
+
+  private static native int nativeGetCurvyMaxSpeedKmh();
+
+  private static native void nativeSetCurvyMaxSpeedKmh(int speedKmh);
 
   private static native int nativeGetVehicleHeightCm();
 

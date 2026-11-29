@@ -11,6 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.view.ViewCompat;
 import app.organicmaps.MwmApplication;
@@ -120,7 +121,8 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
   @NonNull
   private static String carSettings()
   {
-    return RoutingOptions.getVehicleHeightCm() + "|" + RoutingOptions.getVignettes();
+    return RoutingOptions.getVehicleHeightCm() + "|" + RoutingOptions.getVignettes() + "|"
+  + RoutingOptions.getMaxSpeedKmh() + "|" + RoutingOptions.getCurvyMaxSpeedKmh();
   }
 
   @Override
@@ -208,6 +210,20 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
     });
     height.setOnClickListener(v -> editVehicleHeight(clearance, height));
 
+    TextView maxSpeed = root.findViewById(R.id.car_max_speed);
+    TextView curvyMaxSpeed = root.findViewById(R.id.car_curvy_max_speed);
+    updateSpeeds(maxSpeed, curvyMaxSpeed);
+    maxSpeed.setOnClickListener(
+        v -> editSpeed(R.string.car_max_speed_dialog, RoutingOptions.getMaxSpeedKmh(), speed -> {
+          RoutingOptions.setMaxSpeedKmh(speed);
+          updateSpeeds(maxSpeed, curvyMaxSpeed);
+        }));
+    curvyMaxSpeed.setOnClickListener(
+        v -> editSpeed(R.string.car_curvy_max_speed_dialog, RoutingOptions.getCurvyMaxSpeedKmh(), speed -> {
+          RoutingOptions.setCurvyMaxSpeedKmh(speed);
+          updateSpeeds(maxSpeed, curvyMaxSpeed);
+        }));
+
     bindVignette(root, R.id.vignette_at_btn, "AT");
     bindVignette(root, R.id.vignette_cz_btn, "CZ");
   }
@@ -225,6 +241,48 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
         vignettes.remove(code);
       RoutingOptions.setVignettes(vignettes);
     });
+  }
+
+  private void updateSpeeds(@NonNull TextView maxSpeed, @NonNull TextView curvyMaxSpeed)
+  {
+    maxSpeed.setText(getString(R.string.car_max_speed, formatSpeed(RoutingOptions.getMaxSpeedKmh())));
+    curvyMaxSpeed.setText(getString(R.string.car_curvy_max_speed, formatSpeed(RoutingOptions.getCurvyMaxSpeedKmh())));
+  }
+
+  @NonNull
+  private String formatSpeed(int speedKmh)
+  {
+    return speedKmh > 0 ? speedKmh + " km/h" : getString(R.string.car_speed_unlimited);
+  }
+
+  private void editSpeed(@StringRes int titleId, int speedKmh, @NonNull java.util.function.IntConsumer onSet)
+  {
+    final EditText input = new EditText(requireContext());
+    input.setInputType(InputType.TYPE_CLASS_NUMBER);
+    input.setHint(R.string.car_speed_unlimited);
+    if (speedKmh > 0)
+      input.setText(String.valueOf(speedKmh));
+    input.setSelectAllOnFocus(true);
+    new MaterialAlertDialogBuilder(requireActivity(), R.style.MwmTheme_AlertDialog)
+        .setTitle(titleId)
+        .setView(input)
+        .setPositiveButton(R.string.ok, (dialog, which) -> onSet.accept(parseSpeedKmh(input.getText().toString())))
+        .setNegativeButton(R.string.cancel, null)
+        .show();
+  }
+
+  // km/h; 0 (no limit) for an empty field or anything outside 30-200 km/h.
+  static int parseSpeedKmh(@NonNull String text)
+  {
+    try
+    {
+      final int speed = Integer.parseInt(text.trim());
+      return speed >= 30 && speed <= 200 ? speed : 0;
+    }
+    catch (NumberFormatException e)
+    {
+      return 0;
+    }
   }
 
   private int lastVehicleHeightCm()

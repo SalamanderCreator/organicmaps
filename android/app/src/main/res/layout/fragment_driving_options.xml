@@ -293,6 +293,28 @@
         android:layout_height="wrap_content"
         android:divider="?android:attr/listDivider"
         android:showDividers="beginning|middle">
+        <TextView
+          android:id="@+id/car_max_speed"
+          android:background="?selectableItemBackground"
+          android:minHeight="@dimen/height_block_base"
+          android:gravity="center_vertical"
+          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:textColor="?android:attr/textColorPrimary"/>
+        <TextView
+          android:id="@+id/car_curvy_max_speed"
+          android:background="?selectableItemBackground"
+          android:minHeight="@dimen/height_block_base"
+          android:gravity="center_vertical"
+          android:textAppearance="?android:attr/textAppearanceMedium"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:textColor="?android:attr/textColorPrimary"/>
         <LinearLayout
           android:orientation="horizontal"
           android:minHeight="@dimen/height_block_base"

@@ -442,6 +442,29 @@ JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetVehicleH
   routing::CarRestrictions::SaveHeightCm(static_cast<uint16_t>(heightCm));
 }
 
+// Maps&Fly: highest speed of the car in km/h, 0 without a limit.
+JNIEXPORT jint Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetMaxSpeedKmh(JNIEnv *, jclass)
+{
+  return routing::CarRestrictions::LoadMaxSpeedKmh();
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetMaxSpeedKmh(JNIEnv *, jclass, jint speedKmh)
+{
+  routing::CarRestrictions::SaveMaxSpeedKmh(static_cast<uint16_t>(speedKmh));
+}
+
+// Maps&Fly: highest speed on curvy roads other than motorways in km/h, 0 without a limit.
+JNIEXPORT jint Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetCurvyMaxSpeedKmh(JNIEnv *, jclass)
+{
+  return routing::CarRestrictions::LoadCurvyMaxSpeedKmh();
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetCurvyMaxSpeedKmh(JNIEnv *, jclass,
+                                                                                         jint speedKmh)
+{
+  routing::CarRestrictions::SaveCurvyMaxSpeedKmh(static_cast<uint16_t>(speedKmh));
+}
+
 // Maps&Fly: comma separated ISO codes of the bought vignettes.
 JNIEXPORT jstring Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetVignettes(JNIEnv * env, jclass)
 {

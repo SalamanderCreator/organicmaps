@@ -83,6 +83,10 @@ struct CarRestrictions
   uint16_t m_heightCm = 0;
   /// ISO codes of the countries with a bought vignette.
   std::vector<std::string> m_vignettes;
+  /// Highest speed the car is driven at, 0 without a limit.
+  uint16_t m_maxSpeedKmh = 0;
+  /// Highest speed on curvy roads other than motorways, 0 without a limit.
+  uint16_t m_curvyMaxSpeedKmh = 0;
 
   bool HasVignette(std::string_view code) const;
 
@@ -92,6 +96,10 @@ struct CarRestrictions
   /// Comma separated ISO codes, e.g. "AT,CZ".
   static std::string LoadVignettes();
   static void SaveVignettes(std::string const & codes);
+  static uint16_t LoadMaxSpeedKmh();
+  static void SaveMaxSpeedKmh(uint16_t speedKmh);
+  static uint16_t LoadCurvyMaxSpeedKmh();
+  static void SaveCurvyMaxSpeedKmh(uint16_t speedKmh);
 };
 
 /// Maps&Fly: what a car road gets from the restrictions of its country.
@@ -101,7 +109,16 @@ struct RoadRestrictions
   bool m_hasVignette = false;
   uint16_t m_heightCm = 0;
   MaxHeights const * m_maxHeights = nullptr;
+  uint16_t m_maxSpeedKmh = 0;
+  uint16_t m_curvyMaxSpeedKmh = 0;
+
+  bool IsEmpty() const { return !m_country && !m_maxHeights && m_maxSpeedKmh == 0 && m_curvyMaxSpeedKmh == 0; }
 };
+
+/// Maps&Fly: total heading change of the polyline in degrees per 100 m.
+double GetCurvatureDegPer100m(std::vector<ms::LatLon> const & polyline);
+/// True for a road other than a motorway or trunk that winds so much that a car drives it slower.
+bool IsCurvyRoad(HighwayType type, std::vector<ms::LatLon> const & polyline);
 
 /// True for a road of a vignette country that only the vignette pays for. |isToll| is the toll tag of the map.
 bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll, bool isTunnel,

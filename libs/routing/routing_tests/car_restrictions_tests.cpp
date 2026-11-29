@@ -3,11 +3,14 @@
 #include "routing/car_restrictions.hpp"
 #include "routing/routing_options.hpp"
 
+#include "base/math.hpp"
+
 #include "platform/settings.hpp"
 
 #include "coding/reader.hpp"
 #include "coding/writer.hpp"
 
+#include <cmath>
 #include <string>
 #include <vector>
 
@@ -76,6 +79,25 @@ UNIT_TEST(VignetteRoad_MotorwaysAndSpecialToll)
 
   auto const & czech = *FindVignetteCountry("Czech_Praha");
   TEST(IsVignetteRoad(czech, HighwayMotorway, false /* isToll */, false /* isTunnel */, a13), ());
+}
+
+UNIT_TEST(CurvyRoad_Serpentines)
+{
+  // A straight 1 km road and a zigzag that turns 90° every 100 m.
+  Polyline const straight = {{48.0, 11.0}, {48.0, 11.0134}};
+  TEST_ALMOST_EQUAL_ABS(GetCurvatureDegPer100m(straight), 0.0, 1e-9, ());
+  TEST(!IsCurvyRoad(HighwayType::HighwaySecondary, straight), ());
+
+  double const step = 100.0 / 111320.0;
+  Polyline zigzag;
+  for (int i = 0; i < 10; ++i)
+    zigzag.emplace_back(48.0 + (i % 2) * step, 11.0 + i * step / std::cos(math::DegToRad(48.0)));
+  TEST_GREATER(GetCurvatureDegPer100m(zigzag), 50.0, ());
+  TEST(IsCurvyRoad(HighwayType::HighwaySecondary, zigzag), ());
+  TEST(!IsCurvyRoad(HighwayType::HighwayMotorway, zigzag), ());
+  // A single bend at a junction is no winding road.
+  Polyline const bend = {{48.0, 11.0}, {48.0, 11.0005}, {48.0005, 11.0005}};
+  TEST(!IsCurvyRoad(HighwayType::HighwaySecondary, bend), ());
 }
 
 UNIT_TEST(MaxHeights_MatchesTheLowWayOnly)

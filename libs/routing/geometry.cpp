@@ -290,7 +290,7 @@ void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType 
   }
   m_distances.assign(count - 1, -1);
 
-  if (m_highwayType && (restrictions.m_country || restrictions.m_maxHeights))
+  if (m_highwayType && !restrictions.IsEmpty())
     ApplyRestrictions(restrictions, IsTunnel(types));
 
   bool const isFerry = m_routingOptions.Has(RoutingOptions::Road::Ferry);
@@ -356,6 +356,24 @@ void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, bool
     uint16_t const maxHeightCm = restrictions.m_maxHeights->GetMaxHeightCm(polyline);
     if (maxHeightCm > 0 && maxHeightCm < restrictions.m_heightCm)
       m_routingOptions.Add(Road::LowClearance);
+  }
+
+  // The car is driven slower than the road allows, which also prefers shorter roads to faster detours.
+  double maxSpeed = restrictions.m_maxSpeedKmh > 0 ? restrictions.m_maxSpeedKmh : 0;
+  if (restrictions.m_curvyMaxSpeedKmh > 0 && IsCurvyRoad(*m_highwayType, polyline))
+    maxSpeed =
+        maxSpeed > 0 ? std::min<double>(maxSpeed, restrictions.m_curvyMaxSpeedKmh) : restrictions.m_curvyMaxSpeedKmh;
+  if (maxSpeed > 0)
+  {
+    auto const cap = [maxSpeed](SpeedKMpH & speed)
+    {
+      speed.m_weight = std::min(speed.m_weight, maxSpeed);
+      speed.m_eta = std::min(speed.m_eta, maxSpeed);
+    };
+    cap(m_forwardS);
+    cap(m_backwardS);
+    if (m_condS.IsValid())
+      cap(m_condS);
   }
 }
 

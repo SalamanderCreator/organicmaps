@@ -21,6 +21,20 @@ namespace
 {
 std::string_view constexpr kHeightKey = "CarHeightCm";
 std::string_view constexpr kVignettesKey = "CarVignettes";
+std::string_view constexpr kMaxSpeedKey = "CarMaxSpeedKmh";
+std::string_view constexpr kCurvyMaxSpeedKey = "CarCurvyMaxSpeedKmh";
+
+// A road turns on average more than this, like a mountain road with radii below ~300 m.
+double constexpr kCurvyDegPer100m = 20.0;
+// Shorter roads are bends of junctions and roundabouts rather than a winding road.
+double constexpr kCurvyMinLengthM = 300.0;
+
+uint16_t LoadUint16(std::string_view key, uint32_t defaultValue)
+{
+  uint32_t value = defaultValue;
+  settings::TryGet(key, value);
+  return static_cast<uint16_t>(std::min<uint32_t>(value, std::numeric_limits<uint16_t>::max()));
+}
 
 // Both points of a clearance must lie this close to the road; the maps keep the OpenStreetMap nodes.
 double constexpr kMatchDistanceM = 3.0;
@@ -147,6 +161,56 @@ bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isTo
   return !FindSpecialToll(country, type, isTunnel, polyline);
 }
 
+namespace
+{
+// Plane coordinates in meters around |origin|.
+std::pair<double, double> ToPlane(ms::LatLon const & ll, ms::LatLon const & origin)
+{
+  double const lonScale = std::cos(math::DegToRad(origin.m_lat));
+  return {(ll.m_lon - origin.m_lon) * lonScale * kMetersPerDegree, (ll.m_lat - origin.m_lat) * kMetersPerDegree};
+}
+
+double LengthM(std::vector<ms::LatLon> const & polyline)
+{
+  double length = 0;
+  for (size_t i = 0; i + 1 < polyline.size(); ++i)
+  {
+    auto const [x, y] = ToPlane(polyline[i + 1], polyline[i]);
+    length += std::hypot(x, y);
+  }
+  return length;
+}
+}  // namespace
+
+double GetCurvatureDegPer100m(std::vector<ms::LatLon> const & polyline)
+{
+  double const length = LengthM(polyline);
+  if (length <= 0)
+    return 0;
+
+  double turned = 0;
+  for (size_t i = 1; i + 1 < polyline.size(); ++i)
+  {
+    auto const [ax, ay] = ToPlane(polyline[i - 1], polyline[i]);
+    auto const [bx, by] = ToPlane(polyline[i + 1], polyline[i]);
+    // The angle between the incoming and the outgoing direction.
+    double const in = std::atan2(-ay, -ax);
+    double const out = std::atan2(by, bx);
+    double diff = std::fabs(out - in);
+    if (diff > math::pi)
+      diff = 2 * math::pi - diff;
+    turned += diff;
+  }
+  return math::RadToDeg(turned) / length * 100.0;
+}
+
+bool IsCurvyRoad(HighwayType type, std::vector<ms::LatLon> const & polyline)
+{
+  if (IsMotorway(type) || IsTrunk(type))
+    return false;
+  return LengthM(polyline) >= kCurvyMinLengthM && GetCurvatureDegPer100m(polyline) >= kCurvyDegPer100m;
+}
+
 // MaxHeights --------------------------------------------------------------------------------------
 MaxHeights::MaxHeights(std::vector<Entry> && entries) : m_entries(std::move(entries))
 {
@@ -261,6 +325,8 @@ CarRestrictions CarRestrictions::LoadFromSettings()
 {
   CarRestrictions result;
   result.m_heightCm = LoadHeightCm();
+  result.m_maxSpeedKmh = LoadMaxSpeedKmh();
+  result.m_curvyMaxSpeedKmh = LoadCurvyMaxSpeedKmh();
   for (auto const code : strings::Tokenize(LoadVignettes(), ","))
     result.m_vignettes.emplace_back(code);
   return result;
@@ -292,5 +358,29 @@ std::string CarRestrictions::LoadVignettes()
 void CarRestrictions::SaveVignettes(std::string const & codes)
 {
   settings::Set(kVignettesKey, codes);
+}
+
+// static
+uint16_t CarRestrictions::LoadMaxSpeedKmh()
+{
+  return LoadUint16(kMaxSpeedKey, 0);
+}
+
+// static
+void CarRestrictions::SaveMaxSpeedKmh(uint16_t speedKmh)
+{
+  settings::Set(kMaxSpeedKey, static_cast<uint32_t>(speedKmh));
+}
+
+// static
+uint16_t CarRestrictions::LoadCurvyMaxSpeedKmh()
+{
+  return LoadUint16(kCurvyMaxSpeedKey, 0);
+}
+
+// static
+void CarRestrictions::SaveCurvyMaxSpeedKmh(uint16_t speedKmh)
+{
+  settings::Set(kCurvyMaxSpeedKey, static_cast<uint32_t>(speedKmh));
 }
 }  // namespace routing

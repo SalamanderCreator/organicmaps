@@ -1828,8 +1828,9 @@ void FrontendRenderer::RenderRouteLayer(ScreenBase const & modelView)
     CHECK(m_context != nullptr, ());
     DEBUG_LABEL(m_context, "Route Layer");
     m_context->Clear(dp::ClearBits::DepthBit, dp::kClearBitsStoreAll);
-    m_routeRenderer->RenderRoute(m_context, make_ref(m_gpuProgramManager), modelView,
-                                 m_trafficRenderer->HasRenderData(), m_frameValues);
+    // Maps&Fly: there is no traffic layer; the segment colors mark toll sections and low clearances.
+    m_routeRenderer->RenderRoute(m_context, make_ref(m_gpuProgramManager), modelView, true /* trafficShown */,
+                                 m_frameValues);
   }
 }
 

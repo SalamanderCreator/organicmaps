@@ -55,6 +55,16 @@ public class DrivingOptionsFragmentTest
   }
 
   @Test
+  public void speedLimitIsKmhOrNone()
+  {
+    assertEquals(100, DrivingOptionsFragment.parseSpeedKmh("100"));
+    assertEquals(70, DrivingOptionsFragment.parseSpeedKmh(" 70 "));
+    assertEquals(0, DrivingOptionsFragment.parseSpeedKmh(""));
+    assertEquals(0, DrivingOptionsFragment.parseSpeedKmh("10"));
+    assertEquals(0, DrivingOptionsFragment.parseSpeedKmh("schnell"));
+  }
+
+  @Test
   public void modesWithoutAvoidOptionsOpenTheDrivingTab() throws ReflectiveOperationException
   {
     assertEquals(Router.Vehicle, initialRouter(Router.Ruler));

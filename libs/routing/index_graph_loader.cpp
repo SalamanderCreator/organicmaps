@@ -169,6 +169,8 @@ IndexGraphLoaderImpl::GeometryPtrT IndexGraphLoaderImpl::CreateGeometry(MwmSet::
     restrictions.m_heightCm = m_carRestrictions.m_heightCm;
     if (restrictions.m_heightCm > 0)
       restrictions.m_maxHeights = &MaxHeights::Instance();
+    restrictions.m_maxSpeedKmh = m_carRestrictions.m_maxSpeedKmh;
+    restrictions.m_curvyMaxSpeedKmh = m_carRestrictions.m_curvyMaxSpeedKmh;
   }
   return std::make_shared<Geometry>(
       GeometryLoader::Create(handle, m_vehicleType, vehicleModel, m_loadAltitudes, restrictions));
