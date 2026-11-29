@@ -140,6 +140,13 @@ public:
   m2::PointD GetPosition() const { return m_matchedPosition; }
   bool HasDistanceFromBegin() const { return m_hasDistanceFromBegin; }
   double GetDistanceFromBegin() const { return m_distanceFromBegin; }
+
+  /// Maps&Fly: the speed whose zoom the navigation shows, < 0 to zoom by the GPS speed.
+  void SetAutoZoomSpeedMps(double speedMps) { m_autoZoomSpeedMps = speedMps; }
+  double GetAutoZoomSpeedMps() const { return m_autoZoomSpeedMps; }
+
+private:
+  double m_autoZoomSpeedMps = -1.0;
 };
 
 enum EMyPositionMode

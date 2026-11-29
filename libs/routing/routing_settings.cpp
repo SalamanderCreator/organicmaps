@@ -64,7 +64,8 @@ RoutingSettings GetRoutingSettings(VehicleType vehicleType)
             .m_minOutgoingDistMeters = 120.0,
             .m_maxIngoingPointsCount = 2,
             .m_minIngoingDistMeters = 100.0,
-            .m_slowdownWarnings = true};
+            .m_slowdownWarnings = true,
+            .m_steadyAutoZoom = true};
   case VehicleType::Count: CHECK(false, ("Can't create GetRoutingSettings for", vehicleType));
   }
   UNREACHABLE();

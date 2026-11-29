@@ -55,6 +55,8 @@ struct RoutingSettings
   double m_maxTurnWarningM = 0;
   /// Maps&Fly: announce lower speed limits and roundabouts early enough to roll out (car only).
   bool m_slowdownWarnings = false;
+  /// Maps&Fly: zoom in steady steps by road and before turns instead of by every speed change (car only).
+  bool m_steadyAutoZoom = false;
 };
 
 RoutingSettings GetRoutingSettings(VehicleType vehicleType);

@@ -777,6 +777,15 @@ bool RoutingSession::MatchLocationToRoute(location::GpsInfo & location, location
   if (matchedToRoute)
     m_projectedToRoadGraph = false;
 
+  if (matchedToRoute && m_routingSettings.m_steadyAutoZoom && m_isFollowing && location.HasSpeed())
+  {
+    m_autoZoomStage = GetAutoZoomStage(m_autoZoomStage, m_route->GetCurrentSpeedLimit(), location.m_speed);
+    double distToTurnM = -1.0;
+    turns::TurnItem turn;
+    m_route->GetNearestTurn(distToTurnM, turn);
+    routeMatchingInfo.SetAutoZoomSpeedMps(GetAutoZoomSpeedMps(m_autoZoomStage, distToTurnM, location.m_speed));
+  }
+
   return matchedToRoute;
 }
 

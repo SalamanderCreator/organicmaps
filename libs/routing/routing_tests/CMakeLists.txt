@@ -42,6 +42,7 @@ set(SRC
   routing_session_test.cpp
   slowdown_warning_tests.cpp
   speed_cameras_tests.cpp
+  steady_auto_zoom_tests.cpp
   tools.cpp
   tools.hpp
   track_router_tests.cpp

@@ -168,6 +168,8 @@ set(SRC
   speed_camera_prohibition.hpp
   speed_camera_ser_des.cpp
   speed_camera_ser_des.hpp
+  steady_auto_zoom.cpp
+  steady_auto_zoom.hpp
   track_matcher.cpp
   track_matcher.hpp
   track_router.cpp

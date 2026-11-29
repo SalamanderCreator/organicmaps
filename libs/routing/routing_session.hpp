@@ -8,6 +8,7 @@
 #include "routing/routing_callbacks.hpp"
 #include "routing/slowdown_warning.hpp"
 #include "routing/speed_camera_manager.hpp"
+#include "routing/steady_auto_zoom.hpp"
 #include "routing/turns_notification_manager.hpp"
 
 #include "traffic/speed_groups.hpp"
@@ -230,6 +231,7 @@ private:
   std::optional<Slowdown> m_slowdown;
   std::optional<m2::PointD> m_announcedSlowdownPoint;
   std::vector<SignOnRoute> m_signsOnRoute;
+  AutoZoomStage m_autoZoomStage = AutoZoomStage::Rural;
 
   PositionAccumulator m_positionAccumulator;
 
