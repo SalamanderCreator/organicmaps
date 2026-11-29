@@ -27,9 +27,11 @@ double constexpr kMinSlowdownKmph = 20.0;
 // A lower limit is announced only when the car is faster than it by more than this.
 double constexpr kMinOverLimitKmph = 5.0;
 double constexpr kRoundaboutKmph = 30.0;
-double constexpr kGiveWayKmph = 20.0;
-// Rolling out in gear without braking.
-double constexpr kRollOutDecelerationMps2 = 0.5;
+double constexpr kGiveWayKmph = 30.0;
+// Rolling out to a stop ends with braking.
+double constexpr kStopKmph = 20.0;
+// Rolling out in gear without braking, as a van does: from 100 km/h to 70 in about 650 m, to 50 in about 900 m.
+double constexpr kRollOutDecelerationMps2 = 0.35;
 double constexpr kReactionSec = 3.0;
 
 // A sign is on the route closer than this, and before a junction closer than kSignToJunctionM.
@@ -225,7 +227,7 @@ std::optional<Slowdown> FindSlowdownToAnnounce(m2::PolylineD const & poly, std::
     double const distM = it->m_distFromBeginM - currentDistFromBeginM;
     if (distM > maxLookAheadM || (result && distM >= result->m_distM))
       break;
-    if (distM <= AnnounceDistanceM(speedMps, it->m_stop ? 0.0 : kGiveWayKmph))
+    if (distM <= AnnounceDistanceM(speedMps, it->m_stop ? kStopKmph : kGiveWayKmph))
       return Slowdown{
           .m_kind = it->m_stop ? SlowdownKind::Stop : SlowdownKind::GiveWay, .m_distM = distM, .m_point = it->m_point};
   }
