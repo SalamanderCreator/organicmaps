@@ -31,6 +31,8 @@
 "proceed_to_the_track":"Begeben Sie sich zum Träck.",
 "you_have_left_the_track":"Sie haben den Träck verlassen.",
 "slowdown_speed_limit":"Bald Tempo %d. Gas wegnehmen.",
+"slowdown_stop":"Stoppschild voraus. Gas wegnehmen.",
+"slowdown_give_way":"Vorfahrt gewähren voraus. Gas wegnehmen.",
 "slowdown_roundabout":"Kreisverkehr voraus. Gas wegnehmen.",
 "destination":"Kommen Sie an.",
 "you_have_reached_the_destination":"Ihr Ziel ist erreicht.",

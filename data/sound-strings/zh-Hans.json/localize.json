@@ -31,6 +31,8 @@
 "proceed_to_the_track":"请前往轨迹。",
 "you_have_left_the_track":"您已偏离轨迹。",
 "slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_stop":"Stop sign ahead. Ease off the gas.",
+"slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"即将到达目的地。",
 "you_have_reached_the_destination":"您已到达目的地。",

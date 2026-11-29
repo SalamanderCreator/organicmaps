@@ -31,6 +31,8 @@
 "proceed_to_the_track":"มุ่งหน้าไปยังเส้นทาง",
 "you_have_left_the_track":"คุณออกนอกเส้นทางแล้ว",
 "slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_stop":"Stop sign ahead. Ease off the gas.",
+"slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"คุณจะถึง",
 "you_have_reached_the_destination":"คุณมาถึงแล้ว",

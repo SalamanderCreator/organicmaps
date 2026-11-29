@@ -31,6 +31,8 @@
 "proceed_to_the_track":"Насочете се към пътеката.",
 "you_have_left_the_track":"Излязохте от пътеката.",
 "slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_stop":"Stop sign ahead. Ease off the gas.",
+"slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Ще стигнете местоназначението си.",
 "you_have_reached_the_destination":"Пристигнахте в местоназначението си.",

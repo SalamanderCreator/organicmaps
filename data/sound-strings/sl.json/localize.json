@@ -31,6 +31,8 @@
 "proceed_to_the_track":"Pojdite do sledi.",
 "you_have_left_the_track":"Zapustili ste sled.",
 "slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_stop":"Stop sign ahead. Ease off the gas.",
+"slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Prihajate na cilj.",
 "you_have_reached_the_destination":"Prispeli ste na cilj.",

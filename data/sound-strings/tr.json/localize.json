@@ -31,6 +31,8 @@
 "proceed_to_the_track":"İze doğru ilerleyin.",
 "you_have_left_the_track":"İzden çıktınız.",
 "slowdown_speed_limit":"Speed limit %d ahead. Ease off the gas.",
+"slowdown_stop":"Stop sign ahead. Ease off the gas.",
+"slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
 "destination":"Varacaksınız.",
 "you_have_reached_the_destination":"Hedef noktasına vardınız.",
