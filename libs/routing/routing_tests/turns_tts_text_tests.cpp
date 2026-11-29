@@ -95,6 +95,24 @@ UNIT_TEST(GetDirectionTextIdTest)
   TEST_EQUAL(GetDirectionTextId(notification5), "you_have_reached_the_destination", ());
 }
 
+UNIT_TEST(GetSlowdownNotificationsTest)
+{
+  GetTtsText text;
+  for (auto const & language : routing::turns::sound::kLanguageList)
+  {
+    auto const separator = language.first.find(':');
+    std::string const locale(language.first.substr(separator == std::string_view::npos ? 0 : separator + 1));
+    std::string json;
+    TEST(platform::GetJsonBuffer(platform::TextSource::TtsSound, locale, json), (locale));
+    text.ForTestingSetLocaleWithJson(json, locale);
+    TEST(!text.GetSlowdownNotification(true, 0).empty(), (locale));
+    TEST(text.GetSlowdownNotification(false, 70).find("70") != std::string::npos, (locale));
+  }
+  text.SetLocale("de");
+  TEST_EQUAL(text.GetSlowdownNotification(false, 50), "Bald Tempo 50. Gas wegnehmen.", ());
+  TEST_EQUAL(text.GetSlowdownNotification(true, 0), "Kreisverkehr voraus. Gas wegnehmen.", ());
+}
+
 UNIT_TEST(GetTrackNotificationsTest)
 {
   GetTtsText text;

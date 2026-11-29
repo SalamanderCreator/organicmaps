@@ -30,6 +30,9 @@ public:
 
   std::string GetTrackApproachNotification() const;
 
+  /// Maps&Fly: asks to roll out before a lower speed limit (in the sign's units) or a roundabout.
+  std::string GetSlowdownNotification(bool roundabout, int speedLimit) const;
+
   /// \brief Sets a locale.
   /// @param locale is a string representation of locale. For example "en", "ru", "zh-Hant" and so on.
   /// \note See data/sound-strings/ for the available locales.

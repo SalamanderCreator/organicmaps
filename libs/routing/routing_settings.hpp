@@ -53,6 +53,8 @@ struct RoutingSettings
   double m_turnWarningSeconds = 0;
   double m_minTurnWarningM = 0;
   double m_maxTurnWarningM = 0;
+  /// Maps&Fly: announce lower speed limits and roundabouts early enough to roll out (car only).
+  bool m_slowdownWarnings = false;
 };
 
 RoutingSettings GetRoutingSettings(VehicleType vehicleType);

@@ -115,6 +115,11 @@ std::string NotificationManager::GenerateOffTrackText() const
   return m_getTtsText.GetOffTrackNotification();
 }
 
+std::string NotificationManager::GenerateSlowdownText(bool roundabout, int speedLimit) const
+{
+  return m_getTtsText.GetSlowdownNotification(roundabout, speedLimit);
+}
+
 std::string NotificationManager::GenerateTrackApproachText() const
 {
   return m_getTtsText.GetTrackApproachNotification();

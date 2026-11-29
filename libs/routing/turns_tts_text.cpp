@@ -308,6 +308,16 @@ std::string GetTtsText::GetTrackApproachNotification() const
   return GetTextById("proceed_to_the_track");
 }
 
+std::string GetTtsText::GetSlowdownNotification(bool roundabout, int speedLimit) const
+{
+  if (roundabout)
+    return GetTextById("slowdown_roundabout");
+  auto text = GetTextById("slowdown_speed_limit");
+  if (auto const pos = text.find("%d"); pos != std::string::npos)
+    text.replace(pos, 2, std::to_string(speedLimit));
+  return text;
+}
+
 std::string GetTtsText::GetLocale() const
 {
   if (m_getCurLang == nullptr)

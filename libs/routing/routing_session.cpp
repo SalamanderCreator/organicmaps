@@ -1,5 +1,7 @@
 #include "routing/routing_session.hpp"
 
+#include "routing/road_access.hpp"
+
 #include "platform/distance.hpp"
 #include "platform/location.hpp"
 #include "platform/measurement_utils.hpp"
@@ -127,6 +129,7 @@ void RoutingSession::RemoveRoute()
 
   m_route.reset();
   m_lastResult.reset();
+  m_slowdown.reset();
   m_speedCameraManager.Reset();
   m_speedCameraManager.SetRoute(m_route);
 }
@@ -317,6 +320,7 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
     {
       SetState(SessionState::OnRoute);
       m_speedCameraManager.OnLocationPositionChanged(info);
+      UpdateSlowdown(info);
     }
 
     if (m_userCurrentPositionValid)
@@ -364,6 +368,27 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
   }
 
   return m_state;
+}
+
+double constexpr kSlowdownPointEps = 1e-6;
+
+void RoutingSession::UpdateSlowdown(location::GpsInfo const & info)
+{
+  m_slowdown.reset();
+  if (!m_routingSettings.m_slowdownWarnings || !m_isFollowing || !info.HasSpeed() || IsTrackRoute())
+    return;
+
+  auto const & segments = m_route->GetRouteSegments();
+  m_slowdown =
+      FindSlowdownToAnnounce(segments, m_route->GetCurrentIter().m_ind, m_route->GetCurrentDistanceFromBeginMeters(),
+                             info.m_speed, GetCurrentTimestamp());
+  if (!m_slowdown)
+    return;
+
+  // A lower limit starts where the previous segment ends; a roundabout is at the end of its segment.
+  size_t const idx = m_slowdown->m_roundabout || m_slowdown->m_segmentIdx == 0 ? m_slowdown->m_segmentIdx
+                                                                               : m_slowdown->m_segmentIdx - 1;
+  m_slowdownPoint = segments[idx].GetJunction().GetPoint();
 }
 
 void GetRoadShieldsInfo(RouteSegment::RoadNameInfo const & road, FollowingInfo::RoadShieldInfo & info)
@@ -477,6 +502,14 @@ void RoutingSession::GetRouteFollowingInfo(FollowingInfo & info) const
   else
     info.m_speedLimitMps = -1.0;
 
+  if (m_slowdown)
+  {
+    info.m_slowdownDistM = m_slowdown->m_distM;
+    info.m_slowdownRoundabout = m_slowdown->m_roundabout;
+    if (!m_slowdown->m_roundabout)
+      info.m_slowdownSpeedLimit = m_slowdown->m_speedLimit.GetSpeed();
+  }
+
   // The turn after the next one.
   if (m_routingSettings.m_showTurnAfterNext)
     info.m_nextTurn = m_turnNotificationsMgr.GetSecondTurnNotification();
@@ -586,6 +619,14 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   }
 
   m_speedCameraManager.GenerateNotifications(notifications);
+
+  if (m_slowdown &&
+      !(m_announcedSlowdownPoint && m_announcedSlowdownPoint->EqualDxDy(m_slowdownPoint, kSlowdownPointEps)))
+  {
+    m_announcedSlowdownPoint = m_slowdownPoint;
+    notifications.emplace_back(m_turnNotificationsMgr.GenerateSlowdownText(
+        m_slowdown->m_roundabout, m_slowdown->m_roundabout ? 0 : m_slowdown->m_speedLimit.GetSpeed()));
+  }
 
   // Log turn notifications TTS
   for (auto const & n : notifications)

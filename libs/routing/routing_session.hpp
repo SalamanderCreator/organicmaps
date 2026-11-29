@@ -6,6 +6,7 @@
 #include "routing/route.hpp"
 #include "routing/router.hpp"
 #include "routing/routing_callbacks.hpp"
+#include "routing/slowdown_warning.hpp"
 #include "routing/speed_camera_manager.hpp"
 #include "routing/turns_notification_manager.hpp"
 
@@ -183,6 +184,7 @@ private:
   void ResetTrackGuidance();
 
   void PassCheckpoints();
+  void UpdateSlowdown(location::GpsInfo const & info);
 
 private:
   std::unique_ptr<AsyncRouter> m_router;
@@ -223,6 +225,11 @@ private:
 
   SpeedCameraManager m_speedCameraManager;
   RoutingSettings m_routingSettings;
+
+  // Maps&Fly: the slowdown to roll out for now, and where the last announced one is (said once each).
+  std::optional<Slowdown> m_slowdown;
+  m2::PointD m_slowdownPoint;
+  std::optional<m2::PointD> m_announcedSlowdownPoint;
 
   PositionAccumulator m_positionAccumulator;
 

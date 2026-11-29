@@ -57,6 +57,7 @@ public:
 
   /// Generate text of the track departure notification.
   std::string GenerateOffTrackText() const;
+  std::string GenerateSlowdownText(bool roundabout, int speedLimit) const;
 
   /// Generate text of the initial track approach notification.
   std::string GenerateTrackApproachText() const;
