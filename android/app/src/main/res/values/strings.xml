@@ -1056,6 +1056,8 @@
     <string name="route_share_gpx">Share as GPX</string>
     <!-- Maps&Fly map layer: paragliding takeoffs and landings with weather and obstacles -->
     <string name="button_layer_flight">Flight prep</string>
+    <!-- Maps&Fly map layer: bigger colored icons for water, stations, food shops and sights on multi-day hikes -->
+    <string name="button_layer_trekking">Multi-day hike</string>
     <!-- Maps&Fly flight layer: a paragliding takeoff site -->
     <string name="flight_site_takeoff">Takeoff</string>
     <!-- Maps&Fly flight layer: a paragliding landing site -->
