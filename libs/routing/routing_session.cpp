@@ -588,9 +588,14 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   // Geometric rebuilds keep following the track rather than calculating a new road route.
   if (!IsTrackRoute() && m_routingRebuildCount > m_routingRebuildAnnounceCount)
   {
+    // Maps&Fly: hearing it after every missed turn is annoying, so only the first one is spoken.
+    bool const isFirst = m_routingRebuildAnnounceCount == 0;
     m_routingRebuildAnnounceCount = m_routingRebuildCount;
-    notifications.emplace_back(m_turnNotificationsMgr.GenerateRecalculatingText());
-    return;
+    if (isFirst)
+    {
+      notifications.emplace_back(m_turnNotificationsMgr.GenerateRecalculatingText());
+      return;
+    }
   }
 
   // Off-track metrics remain available, but turn guidance waits for a rejoin.

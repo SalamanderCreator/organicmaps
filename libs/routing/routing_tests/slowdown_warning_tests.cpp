@@ -111,8 +111,8 @@ UNIT_TEST(Slowdown_Roundabout)
 UNIT_TEST(Slowdown_NearestSignWins)
 {
   auto const route = MakeRoute({100, 100, 100, 100, 100, 70});
-  std::vector<SignOnRoute> const signs = {{.m_distFromBeginM = 50, .m_stop = true},
-                                          {.m_distFromBeginM = 300, .m_stop = false}};
+  std::vector<SignOnRoute> const signs = {{.m_distFromBeginM = 50, .m_point = {}, .m_stop = true},
+                                          {.m_distFromBeginM = 300, .m_point = {}, .m_stop = false}};
   // The stop sign 50 m behind is passed, the give way sign 300 m ahead is nearer than the 70 limit.
   auto const s = Find(route, 0, 0, 100, signs);
   TEST(s, ());

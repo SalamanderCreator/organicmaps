@@ -1641,10 +1641,14 @@ void RoutingManager::CheckLocationForRouting(location::GpsInfo const & info)
       (needRebuild || state == SessionState::OnRoute) && UpdateLiveTrackEntry(position, needRebuild);
   if (needRebuild || entryMoved)
   {
+    // Maps&Fly: adjusting only looks for a way back to the old route, so a car or a bike that took
+    // another turn was sent back. A full rebuild plans onward from the new road in the driving direction.
+    bool const plansOnward =
+        needRebuild && (m_currentRouterType == RouterType::Vehicle || m_currentRouterType == RouterType::Bicycle);
     m_routingSession.RebuildRoute(position, [this](RoutesResult const & result, RouterResultCode code)
     { OnRebuildRouteReady(result, code); }, nullptr /* needMoreMapsCallback */, nullptr /* removeRouteCallback */,
                                   RouterDelegate::kNoTimeout, SessionState::RouteRebuilding,
-                                  true /* adjustToPrevRoute */);
+                                  !plansOnward /* adjustToPrevRoute */);
   }
 }
 

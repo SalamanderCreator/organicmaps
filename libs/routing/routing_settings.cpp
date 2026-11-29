@@ -38,7 +38,8 @@ RoutingSettings GetRoutingSettings(VehicleType vehicleType)
             .m_maxIngoingPointsCount = 2,
             .m_minIngoingDistMeters = 4.0};
   case VehicleType::Bicycle:
-    return {.m_useDirectionForRouteBuilding = false,
+    // Maps&Fly: like the car, a rebuild after another turn plans onward instead of turning around.
+    return {.m_useDirectionForRouteBuilding = true,
             .m_matchRoute = true,
             .m_soundDirection = true,
             .m_matchingThresholdM = 30.0,
