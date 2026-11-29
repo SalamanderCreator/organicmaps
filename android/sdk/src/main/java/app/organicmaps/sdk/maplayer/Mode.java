@@ -119,6 +119,21 @@ public enum Mode
     }
   },
 
+  // Maps&Fly: multi-day hikes, bigger colored icons for water, stations, food and sights, see TrekkingLayer.
+  TREKKING {
+    @Override
+    public boolean isEnabled(@NonNull Context context)
+    {
+      return TrekkingLayer.isEnabled(context);
+    }
+
+    @Override
+    public void setEnabled(@NonNull Context context, boolean isEnabled)
+    {
+      TrekkingLayer.setEnabled(context, isEnabled);
+    }
+  },
+
   // Maps&Fly: paragliding takeoffs and landings with their weather and obstacles around them, see FlightLayer.
   FLIGHT {
     @Override

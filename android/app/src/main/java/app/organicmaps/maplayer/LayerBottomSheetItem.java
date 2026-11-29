@@ -74,6 +74,10 @@ public class LayerBottomSheetItem
       drawableResId = R.drawable.ic_layers_hiking;
       buttonTextResource = R.string.button_layer_hiking;
       break;
+    case TREKKING:
+      drawableResId = R.drawable.ic_layers_trekking;
+      buttonTextResource = R.string.button_layer_trekking;
+      break;
     case CYCLING:
       drawableResId = R.drawable.ic_layers_cycling;
       buttonTextResource = R.string.button_layer_cycling;

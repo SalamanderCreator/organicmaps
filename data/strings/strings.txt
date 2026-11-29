@@ -46160,6 +46160,12 @@ tags = android-app
 en = Flight prep
 de = Flugvorbereitung
 
+[button_layer_trekking]
+comment = Maps&Fly map layer: bigger colored icons for water, stations, food shops and sights on multi-day hikes
+tags = android-app
+en = Multi-day hike
+de = Mehrtagestour
+
 [flight_site_takeoff]
 comment = Maps&Fly flight layer: a paragliding takeoff site
 tags = android-app

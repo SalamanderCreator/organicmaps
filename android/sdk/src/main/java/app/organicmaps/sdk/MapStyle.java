@@ -15,7 +15,10 @@ public enum MapStyle
   OutdoorsDark(6),
   // Maps&Fly: the paragliding style of the flight preparation.
   FlightClear(7),
-  FlightDark(8);
+  FlightDark(8),
+  // Maps&Fly: the multi-day hiking style of the "Mehrtagestour" layer.
+  TrekkingClear(9),
+  TrekkingDark(10);
 
   MapStyle(int value)
   {

@@ -14,6 +14,9 @@ enum MapStyle
   // Maps&Fly: outdoors with the obstacles for paragliding, for flight preparation and the cockpit.
   MapStyleFlightLight = 7,
   MapStyleFlightDark = 8,
+  // Maps&Fly: outdoors with bigger, colored icons for multi-day hikes.
+  MapStyleTrekkingLight = 9,
+  MapStyleTrekkingDark = 10,
   // Add new map style here
 
   // Specifies number of MapStyle enum values, must be last

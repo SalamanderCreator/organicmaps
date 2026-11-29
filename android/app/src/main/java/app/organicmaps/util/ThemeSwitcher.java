@@ -12,6 +12,7 @@ import app.organicmaps.MwmApplication;
 import app.organicmaps.downloader.DownloaderStatusIcon;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.MapStyle;
+import app.organicmaps.sdk.maplayer.TrekkingLayer;
 import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.util.Config;
@@ -134,6 +135,8 @@ public enum ThemeSwitcher
       return dark ? MapStyle.VehicleDark : MapStyle.VehicleClear;
     else if (FlightLayer.isEnabled())
       return dark ? MapStyle.FlightDark : MapStyle.FlightClear;
+    else if (TrekkingLayer.isEnabled(mContext))
+      return dark ? MapStyle.TrekkingDark : MapStyle.TrekkingClear;
     else if (Framework.nativeIsOutdoorsLayerEnabled())
       return dark ? MapStyle.OutdoorsDark : MapStyle.OutdoorsClear;
     else
