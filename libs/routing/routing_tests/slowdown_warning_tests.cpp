@@ -73,9 +73,17 @@ UNIT_TEST(Slowdown_TooFarOrTooSmall)
   // 100 -> 90 is no real slowdown.
   TEST(!Find(MakeRoute({100, 90, 90}), 0, 0, 100), ());
   // Already slow enough for the new limit.
-  TEST(!Find(MakeRoute({100, 70, 70}), 0, 0, 80), ());
-  // Below 70 km/h nothing is announced.
-  TEST(!Find(MakeRoute({100, 30, 30}), 0, 0, 65), ());
+  TEST(!Find(MakeRoute({100, 70, 70}), 0, 0, 74), ());
+  // Below 70 km/h on the speedometer nothing is announced.
+  TEST(!Find(MakeRoute({100, 30, 30}), 0, 0, 60), ());
+}
+
+UNIT_TEST(Slowdown_GpsSpeedBelowSpeedometer)
+{
+  // 90 -> 70 driven at 88 km/h GPS speed.
+  auto const s = Find(MakeRoute({90, 90, 70}), 0, 0, 88);
+  TEST(s, ());
+  TEST_EQUAL(s->m_speedLimit.GetSpeed(), 70, ());
 }
 
 UNIT_TEST(Slowdown_TownAfterUnknownLimit)

@@ -79,8 +79,9 @@ private:
 };
 
 /// Finds the nearest place to announce now, when the car is at least kMinSlowdownSpeedKmph fast: a speed limit
-/// at least kMinSlowdownKmph below the current speed, a roundabout, or a sign of |signs| (sorted by distance).
-/// The announcement distance is the distance to roll out to the target speed plus a reaction time.
+/// at least kMinSlowdownKmph below the limit before (or the speed without one) which the car is faster than, a
+/// roundabout, or a sign of |signs| (sorted by distance). The announcement distance is the distance to roll out to the
+/// target speed plus a reaction time.
 std::optional<Slowdown> FindSlowdownToAnnounce(m2::PolylineD const & poly, std::vector<RouteSegment> const & segments,
                                                std::vector<SignOnRoute> const & signs, size_t currentIdx,
                                                double currentDistFromBeginM, double speedMps, time_t now);

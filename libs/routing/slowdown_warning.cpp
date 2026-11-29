@@ -21,8 +21,11 @@ namespace
 {
 DECLARE_EXCEPTION(StopSignsFormatException, RootException);
 
-double constexpr kMinSlowdownSpeedKmph = 70.0;
+// 70 km/h on the speedometer, which shows a bit more than GPS.
+double constexpr kMinSlowdownSpeedKmph = 65.0;
 double constexpr kMinSlowdownKmph = 20.0;
+// A lower limit is announced only when the car is faster than it by more than this.
+double constexpr kMinOverLimitKmph = 5.0;
 double constexpr kRoundaboutKmph = 30.0;
 double constexpr kGiveWayKmph = 20.0;
 // Rolling out in gear without braking.
@@ -189,9 +192,12 @@ std::optional<Slowdown> FindSlowdownToAnnounce(m2::PolylineD const & poly, std::
       if (auto const limit = segments[i].GetSpeedLimit(now); limit.IsNumeric())
       {
         double const limitKmph = limit.GetSpeedKmPH();
-        bool const drop = prevLimitKmph < 0 || limitKmph < prevLimitKmph;
+        // Compared with the sign before, as GPS speeds are a bit below the speedometer; with the speed after a road
+        // without a known limit.
+        bool const drop = prevLimitKmph < 0 ? limitKmph <= speedKmph - kMinSlowdownKmph
+                                            : limitKmph <= prevLimitKmph - kMinSlowdownKmph;
         prevLimitKmph = limitKmph;
-        if (drop && limitKmph <= speedKmph - kMinSlowdownKmph && startDistM <= AnnounceDistanceM(speedMps, limitKmph))
+        if (drop && limitKmph < speedKmph - kMinOverLimitKmph && startDistM <= AnnounceDistanceM(speedMps, limitKmph))
         {
           result = Slowdown{.m_kind = SlowdownKind::SpeedLimit,
                             .m_distM = startDistM,
