@@ -1216,6 +1216,10 @@
     <string name="layer_opacity">Opacity</string>
     <!-- Terrain layer settings: switch for the contour lines (the relief shading stays) -->
     <string name="contour_lines_title">Contour lines</string>
+    <!-- Map layers menu: heading of the layers that switch the whole map style (Outdoors, multi-day hike, camper, flight) -->
+    <string name="layers_group_modes">Map modes</string>
+    <!-- Map layers menu: heading of the layers shown on top of the map (terrain, routes, distance, radar, satellite) -->
+    <string name="layers_group_overlays">Overlays</string>
     <!-- Map layers menu: hint below the layer buttons -->
     <string name="layers_long_press_hint">Long press Terrain, Distance, Satellite or Rain radar for more options</string>
     <!-- Rain radar panel: button that plays the radar frames as an animation -->

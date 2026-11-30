@@ -1220,6 +1220,10 @@
     <string name="layer_opacity">Deckkraft</string>
     <!-- Terrain layer settings: switch for the contour lines (the relief shading stays) -->
     <string name="contour_lines_title">Höhenlinien</string>
+    <!-- Map layers menu: heading of the layers that switch the whole map style (Outdoors, multi-day hike, camper, flight) -->
+    <string name="layers_group_modes">Kartenmodi</string>
+    <!-- Map layers menu: heading of the layers shown on top of the map (terrain, routes, distance, radar, satellite) -->
+    <string name="layers_group_overlays">Einblendungen</string>
     <!-- Map layers menu: hint below the layer buttons -->
     <string name="layers_long_press_hint">Langes Drücken auf Gelände, Abstand, Satellit oder Regenradar öffnet weitere Optionen</string>
     <!-- Rain radar panel: button that plays the radar frames as an animation -->
