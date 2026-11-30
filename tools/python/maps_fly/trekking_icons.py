@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maps&Fly: writes the bigger, colored icons of the trekking style (layer "Mehrtagestour").
+"""Maps&Fly: writes the colored icons of the trekking (layer "Mehrtagestour") and camper (layer "Wohnmobil") styles.
 
 Each icon is a colored badge with a white rim and a white pictogram, some with a second accent color.
 Pictograms of train, cart, basket, bakery and marketplace are the Organic Maps ones; the rest are drawn
@@ -28,6 +28,19 @@ def om_pictogram(name):
     body = re.sub(r'<circle cx="12" cy="12" r="1[12]"[^>]*/>', '', body)
     body = re.sub(r'<rect (x="1" y="1" )?width="2[24]" height="2[24]"[^>]*/>', '', body)
     return body
+
+
+def om_embed(name, x=4.0, size=16.0, inner=None):
+    """An Organic Maps icon of any size placed into a square at (x, x). Its pictogram is made white, or, with
+    inner, keeps white parts and takes the inner color for the dark details."""
+    svg = (ROOT / 'data/styles/default/light/symbols' / f'{name}.svg').read_text()
+    view_box = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    body = re.search(r'<svg[^>]*>(.*)</svg>', svg, re.S).group(1)
+    body = re.sub(r'<title>.*?</title>', '', body)
+    body = re.sub(r'<circle( id="Oval")? cx="(9|12)" cy="(9|12)" r="(8\.25|9|11|12)"[^>]*/>', '', body)
+    body = re.sub(r'(fill|stroke)="#(?!fff")[0-9a-fA-F]{3,6}"', rf'\1="{inner or WHITE}"', body)
+    body = re.sub(r'opacity="[^"]*"', '', body)
+    return f'<svg x="{x}" y="{x}" width="{size}" height="{size}" viewBox="{view_box}">{body}</svg>'
 
 
 def badge(color, square=False):
@@ -113,10 +126,29 @@ ICONS = {
 }
 
 
+# Maps&Fly: the icons of the camper style (layer "Wohnmobil"), same look as the trekking icons.
+CAMPER_ICONS = {
+    'camper-caravan': badge('#00695C') + om_embed('caravan_site-m', 2.5, 19),
+    'camper-camp': ICONS['trek-camp'],
+    'camper-parking': badge('#1565C0', square=True) +
+                      f'<path d="M8.2 18.5V5.5h4.6a4.1 4.1 0 0 1 0 8.2h-2v4.8zm2.6-7.2h1.9a1.7 1.7 0 0 0 0-3.4h-1.9z"'
+                      f' fill="{WHITE}"/>',
+    'camper-toilets': badge('#455A64') + om_embed('toilets-m', 2.5, 19),
+    'camper-supermarket': ICONS['trek-supermarket'],
+    'camper-fuel': badge('#424242') + om_embed('fuel-m', 2.5, 19),
+    'camper-dump': badge('#6D4C41') + om_embed('dump-station-m', 3, 18),
+    'camper-water': ICONS['trek-water'],
+    'camper-rest-area': badge('#558B2F') + om_embed('picnic-m', 2.5, 19),
+    'camper-shower': badge('#0277BD') + om_embed('shower-m', 2.5, 19),
+    'camper-laundry': badge('#7B1FA2') + om_embed('laundry-m', 3, 18, inner='#7B1FA2'),
+}
+ICONS.update(CAMPER_ICONS)
+
+
 def main():
     for theme in ('light', 'dark'):
         out = Path(str(SYMBOLS).format(theme))
-        for old in out.glob('trek-*.svg'):
+        for old in [*out.glob('trek-*.svg'), *out.glob('camper-*.svg')]:
             old.unlink()
         for name, body in ICONS.items():
             for suffix, size in SIZES.items():
