@@ -1068,6 +1068,16 @@
     <string name="flight_site_takeoff">Startplatz</string>
     <!-- Maps&Fly flight layer: a paragliding landing site -->
     <string name="flight_site_landing">Landeplatz</string>
+    <!-- Maps&Fly: the own note and thumb of a map point or paragliding site, kept on the phone -->
+    <string name="poi_note_title">Eigene Notiz</string>
+    <!-- Maps&Fly: shown instead of the own note of a map point when there is none yet -->
+    <string name="poi_note_add">Notiz hinzufügen…</string>
+    <!-- Maps&Fly: hint in the text field of the own note of a map point -->
+    <string name="poi_note_hint">Nur auf diesem Handy, der Ort wird kein Lesezeichen</string>
+    <!-- Maps&Fly: accessibility label of the thumb up button of a map point -->
+    <string name="poi_thumb_up">Daumen hoch</string>
+    <!-- Maps&Fly: accessibility label of the thumb down button of a map point -->
+    <string name="poi_thumb_down">Daumen runter</string>
     <!-- Maps&Fly flight layer: where the site comes from, e.g. ParaglidingEarth, OpenStreetMap -->
     <string name="flight_site_source">Quelle: %s</string>
     <!-- Maps&Fly flight layer: height of the site above sea level -->
