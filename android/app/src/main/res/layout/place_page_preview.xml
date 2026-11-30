@@ -337,13 +337,14 @@
       android:layout_height="wrap_content"
       tools:layout="@layout/place_page_notes_fragment" />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/place_page_poi_note_fragment"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      tools:layout="@layout/place_page_poi_note_fragment" />
-
   </LinearLayout>
+
+  <!-- Maps&Fly: own notes on map points, outside of category_container, which only bookmarks show. -->
+  <androidx.fragment.app.FragmentContainerView
+    android:id="@+id/place_page_poi_note_fragment"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:layout="@layout/place_page_poi_note_fragment" />
 
   <LinearLayout
     android:id="@+id/osm_description_container"
