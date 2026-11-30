@@ -77,6 +77,11 @@ place-village                                       # caption z11-
 amenity-ferry_terminal                              # icon z11- (also has caption(optional) z16-)
 === 6800
 
+railway-halt                                        # icon z13- (also has caption(optional) z13-)
+railway-station                                     # icon z12- (also has caption(optional) z12-)
+railway-station-funicular                           # icon z12- (also has caption(optional) z12-)
+=== 6795
+
 tourism-alpine_hut                                  # icon z11- (also has caption(optional) z11-)
 === 6790
 
@@ -86,6 +91,13 @@ tourism-wilderness_hut                              # icon z12- (also has captio
 tourism-camp_site                                   # icon z13- (also has caption(optional) z13-, area z13-)
 === 6780
 
+amenity-bus_station                                 # icon z13- (also has caption(optional) z14-)
+highway-bus_stop                                    # icon z16- (also has caption(optional) z17-)
+railway-tram_stop                                   # icon z14- (also has caption(optional) z17-)
+=== 6775
+
+amenity-biergarten                                  # icon z15- (also has caption(optional) z15-)
+amenity-cafe                                        # icon z15- (also has caption(optional) z15-)
 amenity-drinking_water                              # icon z12- (also has caption(optional) z14-)
 amenity-grave_yard                                  # icon z14- (also has caption(optional) z17-, area z14-)
 amenity-grave_yard-christian                        # icon z14- (also has caption(optional) z17-, area z14-)
@@ -93,6 +105,11 @@ amenity-marketplace                                 # icon z16- (also has captio
 amenity-place_of_worship-christian                  # icon z14- (also has caption(optional) z14-, area z14-)
 amenity-place_of_worship-christian-jehovahs_witness  # icon z14- (also has caption(optional) z14-, area z14-)
 amenity-place_of_worship-christian-mormon           # icon z14- (also has caption(optional) z14-, area z14-)
+amenity-pub                                         # icon z15- (also has caption(optional) z15-)
+amenity-restaurant                                  # icon z15- (also has caption(optional) z15-)
+amenity-shelter                                     # icon z12- (also has caption(optional) z13-)
+amenity-shelter-basic_hut                           # icon z12- (also has caption(optional) z13-)
+amenity-shelter-lean_to                             # icon z12- (also has caption(optional) z13-)
 amenity-water_point                                 # icon z12- (also has caption(optional) z14-)
 amenity-water_point-drinking_water_no               # icon z12- (also has caption(optional) z14-)
 historic-castle                                     # icon z12- (also has caption(optional) z12-)
@@ -117,9 +134,6 @@ man_made-water_well-drinking_water_no               # icon z12- (also has captio
 natural-cave_entrance                               # icon z10- (also has caption(optional) z11-)
 natural-spring                                      # icon z12- (also has caption(optional) z14-)
 natural-spring-drinking_water_no                    # icon z12- (also has caption(optional) z14-)
-railway-halt                                        # icon z13- (also has caption(optional) z13-)
-railway-station                                     # icon z12- (also has caption(optional) z12-)
-railway-station-funicular                           # icon z12- (also has caption(optional) z12-)
 shop-bakery                                         # icon z16- (also has caption(optional) z16-)
 shop-butcher                                        # icon z16- (also has caption(optional) z16-)
 shop-convenience                                    # icon z16- (also has caption(optional) z16-)
@@ -166,9 +180,6 @@ barrier-toll_booth                                  # icon z12- (also has captio
 
 aerialway-station                                   # icon z12- (also has caption(optional) z15-)
 === 6500
-
-amenity-bus_station                                 # icon z13- (also has caption(optional) z14-)
-=== 6350
 
 railway-station-light_rail                          # icon z13- (also has caption(optional) z14-)
 railway-station-light_rail-berlin                   # icon z13- (also has caption(optional) z14-)
@@ -433,10 +444,6 @@ amenity-place_of_worship                            # icon z14- (also has captio
 historic-memorial                                   # icon z15- (also has caption(optional) z15-)
 === 4150
 
-amenity-cafe                                        # icon z15- (also has caption(optional) z15-)
-amenity-restaurant                                  # icon z15- (also has caption(optional) z15-)
-=== 4100
-
 amenity-fast_food                                   # icon z15- (also has caption(optional) z15-)
 amenity-food_court                                  # icon z15- (also has caption(optional) z15-)
 === 4050
@@ -444,13 +451,9 @@ amenity-food_court                                  # icon z15- (also has captio
 amenity-bar                                         # icon z15- (also has caption(optional) z15-)
 === 4000
 
-amenity-biergarten                                  # icon z15- (also has caption(optional) z15-)
 amenity-hookah_lounge                               # icon z15- (also has caption(optional) z15-)
-amenity-pub                                         # icon z15- (also has caption(optional) z15-)
 === 3950
 
-amenity-shelter-basic_hut                           # icon z12- (also has caption(optional) z13-)
-amenity-shelter-lean_to                             # icon z12- (also has caption(optional) z13-)
 emergency-mountain_rescue                           # icon z12- (also has caption(optional) z12-)
 === 3900
 
@@ -580,12 +583,6 @@ railway-subway_entrance-wuhan                       # icon z16- (also has captio
 railway-subway_entrance-yerevan                     # icon z16- (also has caption(optional) z17-)
 railway-subway_entrance-yokohama                    # icon z16- (also has caption(optional) z17-)
 === 3700
-
-railway-tram_stop                                   # icon z14- (also has caption(optional) z17-)
-=== 3650
-
-highway-bus_stop                                    # icon z16- (also has caption(optional) z17-)
-=== 3600
 
 isoline-step_1000                                   # pathtext z10- (also has line z10-)
 === 3400
@@ -1058,7 +1055,6 @@ tourism-artwork-architecture                        # icon z15- (also has captio
 tourism-artwork-painting                            # icon z15- (also has caption(optional) z15-)
 === 1550
 
-amenity-shelter                                     # icon z12- (also has caption(optional) z13-)
 amenity-shelter-public_transport                    # icon z14- (also has caption(optional) z14-)
 emergency-lifeguard                                 # icon z14- (also has caption(optional) z18-)
 leisure-fitness_station                             # icon z17- (also has caption(optional) z17-)
@@ -1374,6 +1370,11 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-ferry_terminal                            # caption(optional) z16- (also has icon z11-)
 # === -3200
 
+# railway-halt                                      # caption(optional) z13- (also has icon z13-)
+# railway-station                                   # caption(optional) z12- (also has icon z12-)
+# railway-station-funicular                         # caption(optional) z12- (also has icon z12-)
+# === -3205
+
 # tourism-alpine_hut                                # caption(optional) z11- (also has icon z11-)
 # === -3210
 
@@ -1383,6 +1384,13 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # tourism-camp_site                                 # caption(optional) z13- (also has icon z13-, area z13-)
 # === -3220
 
+# amenity-bus_station                               # caption(optional) z14- (also has icon z13-)
+# highway-bus_stop                                  # caption(optional) z17- (also has icon z16-)
+# railway-tram_stop                                 # caption(optional) z17- (also has icon z14-)
+# === -3225
+
+# amenity-biergarten                                # caption(optional) z15- (also has icon z15-)
+# amenity-cafe                                      # caption(optional) z15- (also has icon z15-)
 # amenity-drinking_water                            # caption(optional) z14- (also has icon z12-)
 # amenity-grave_yard                                # caption(optional) z17- (also has icon z14-, area z14-)
 # amenity-grave_yard-christian                      # caption(optional) z17- (also has icon z14-, area z14-)
@@ -1390,6 +1398,11 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-place_of_worship-christian                # caption(optional) z14- (also has icon z14-, area z14-)
 # amenity-place_of_worship-christian-jehovahs_witness  # caption(optional) z14- (also has icon z14-, area z14-)
 # amenity-place_of_worship-christian-mormon         # caption(optional) z14- (also has icon z14-, area z14-)
+# amenity-pub                                       # caption(optional) z15- (also has icon z15-)
+# amenity-restaurant                                # caption(optional) z15- (also has icon z15-)
+# amenity-shelter                                   # caption(optional) z13- (also has icon z12-)
+# amenity-shelter-basic_hut                         # caption(optional) z13- (also has icon z12-)
+# amenity-shelter-lean_to                           # caption(optional) z13- (also has icon z12-)
 # amenity-water_point                               # caption(optional) z14- (also has icon z12-)
 # amenity-water_point-drinking_water_no             # caption(optional) z14- (also has icon z12-)
 # historic-castle                                   # caption(optional) z12- (also has icon z12-)
@@ -1414,9 +1427,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # natural-cave_entrance                             # caption(optional) z11- (also has icon z10-)
 # natural-spring                                    # caption(optional) z14- (also has icon z12-)
 # natural-spring-drinking_water_no                  # caption(optional) z14- (also has icon z12-)
-# railway-halt                                      # caption(optional) z13- (also has icon z13-)
-# railway-station                                   # caption(optional) z12- (also has icon z12-)
-# railway-station-funicular                         # caption(optional) z12- (also has icon z12-)
 # shop-bakery                                       # caption(optional) z16- (also has icon z16-)
 # shop-butcher                                      # caption(optional) z16- (also has icon z16-)
 # shop-convenience                                  # caption(optional) z16- (also has icon z16-)
@@ -1442,9 +1452,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 
 # aerialway-station                                 # caption(optional) z15- (also has icon z12-)
 # === -3500
-
-# amenity-bus_station                               # caption(optional) z14- (also has icon z13-)
-# === -3650
 
 # railway-station-light_rail                        # caption(optional) z14- (also has icon z13-)
 # railway-station-light_rail-berlin                 # caption(optional) z14- (also has icon z13-)
@@ -1665,10 +1672,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # historic-memorial                                 # caption(optional) z15- (also has icon z15-)
 # === -5850
 
-# amenity-cafe                                      # caption(optional) z15- (also has icon z15-)
-# amenity-restaurant                                # caption(optional) z15- (also has icon z15-)
-# === -5900
-
 # amenity-fast_food                                 # caption(optional) z15- (also has icon z15-)
 # amenity-food_court                                # caption(optional) z15- (also has icon z15-)
 # === -5950
@@ -1676,13 +1679,9 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-bar                                       # caption(optional) z15- (also has icon z15-)
 # === -6000
 
-# amenity-biergarten                                # caption(optional) z15- (also has icon z15-)
 # amenity-hookah_lounge                             # caption(optional) z15- (also has icon z15-)
-# amenity-pub                                       # caption(optional) z15- (also has icon z15-)
 # === -6050
 
-# amenity-shelter-basic_hut                         # caption(optional) z13- (also has icon z12-)
-# amenity-shelter-lean_to                           # caption(optional) z13- (also has icon z12-)
 # emergency-mountain_rescue                         # caption(optional) z12- (also has icon z12-)
 # === -6100
 
@@ -1812,12 +1811,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # railway-subway_entrance-yerevan                   # caption(optional) z17- (also has icon z16-)
 # railway-subway_entrance-yokohama                  # caption(optional) z17- (also has icon z16-)
 # === -6300
-
-# railway-tram_stop                                 # caption(optional) z17- (also has icon z14-)
-# === -6350
-
-# highway-bus_stop                                  # caption(optional) z17- (also has icon z16-)
-# === -6400
 
 # aeroway-terminal                                  # caption(optional) z14- (also has icon z14-)
 # leisure-beach_resort                              # caption(optional) z16- (also has icon z16-, area z10-)
@@ -2092,7 +2085,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # tourism-artwork-painting                          # caption(optional) z15- (also has icon z15-)
 # === -8450
 
-# amenity-shelter                                   # caption(optional) z13- (also has icon z12-)
 # amenity-shelter-public_transport                  # caption(optional) z14- (also has icon z14-)
 # emergency-lifeguard                               # caption(optional) z18- (also has icon z14-)
 # leisure-fitness_station                           # caption(optional) z17- (also has icon z17-)

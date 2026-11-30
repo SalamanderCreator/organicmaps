@@ -1,9 +1,10 @@
-/* Maps&Fly: what matters on a multi-day hike, on top of the outdoors style. The icons are bigger and
-   colored (tools/python/maps_fly/trekking_icons.py) and show up as early as the downloaded maps
-   allow: a point is stored in the map file only from the zoom on which some Organic Maps style
-   shows it. Their priorities are raised in priorities_4_overlays.prio.txt. */
+/* Maps&Fly: what matters on a multi-day hike, on top of the outdoors style. The icons are colored
+   (tools/python/maps_fly/trekking_icons.py), small when zoomed out and normal from zoom 15. They show up
+   as early as the downloaded maps allow: a point is stored in the map file only from the zoom on which
+   some Organic Maps style shows it. Their priorities are raised in priorities_4_overlays.prio.txt. */
 
-/* Drinking water, taps, water points and wells */
+
+/* Built water: drinking water, taps, water points and wells */
 node|z12-[amenity=drinking_water],
 area|z12-[amenity=drinking_water],
 node|z12-[man_made=water_tap],
@@ -12,28 +13,64 @@ node|z12-[amenity=water_point],
 area|z12-[amenity=water_point],
 node|z12-[man_made=water_well],
 area|z12-[man_made=water_well],
-{icon-image: trek-water.svg; icon-min-distance: 0;}
+{icon-image: trek-water-s.svg; icon-min-distance: 0;}
+node|z15-[amenity=drinking_water],
+area|z15-[amenity=drinking_water],
+node|z15-[man_made=water_tap],
+area|z15-[man_made=water_tap],
+node|z15-[amenity=water_point],
+area|z15-[amenity=water_point],
+node|z15-[man_made=water_well],
+area|z15-[man_made=water_well],
+{icon-image: trek-water-m.svg; icon-min-distance: 0;}
 
+/* Natural water: springs */
 node|z12-[natural=spring],
 area|z12-[natural=spring],
-{icon-image: trek-spring.svg; icon-min-distance: 0;}
+{icon-image: trek-spring-s.svg; icon-min-distance: 0;}
+node|z15-[natural=spring],
+area|z15-[natural=spring],
+{icon-image: trek-spring-m.svg; icon-min-distance: 0;}
 
-node|z12-[natural=spring][drinking_water=not],
+/* Built water that is not drinkable */
 node|z12-[man_made=water_tap][drinking_water=not],
 node|z12-[amenity=water_point][drinking_water=not],
 node|z12-[man_made=water_well][drinking_water=not],
-{icon-image: trek-water-no.svg; icon-min-distance: 0;}
+{icon-image: trek-water-no-s.svg; icon-min-distance: 0;}
+node|z15-[man_made=water_tap][drinking_water=not],
+node|z15-[amenity=water_point][drinking_water=not],
+node|z15-[man_made=water_well][drinking_water=not],
+{icon-image: trek-water-no-m.svg; icon-min-distance: 0;}
+
+/* Springs that are not drinkable */
+node|z12-[natural=spring][drinking_water=not],
+{icon-image: trek-spring-no-s.svg; icon-min-distance: 0;}
+node|z15-[natural=spring][drinking_water=not],
+{icon-image: trek-spring-no-m.svg; icon-min-distance: 0;}
 
 /* Train stations and halts; subway stations are set again by Subways.mapcss */
 node|z12-[railway=station],
+{icon-image: trek-train-s.svg; icon-min-distance: 0;}
+node|z15-[railway=station],
+{icon-image: trek-train-m.svg; icon-min-distance: 0;}
 node|z13-[railway=halt],
-{icon-image: trek-train.svg; icon-min-distance: 0;}
+{icon-image: trek-train-s.svg; icon-min-distance: 0;}
+node|z15-[railway=halt],
+{icon-image: trek-train-m.svg; icon-min-distance: 0;}
+
+/* Bus stops, only when zoomed in */
+node|z16-[highway=bus_stop],
+{icon-image: trek-bus-s.svg; icon-min-distance: 0;}
+node|z17-[highway=bus_stop],
+{icon-image: trek-bus-m.svg; icon-min-distance: 0;}
 
 /* Food */
 node|z14-[shop=supermarket],
 area|z14-[shop=supermarket],
-{icon-image: trek-supermarket.svg; icon-min-distance: 0;}
-
+{icon-image: trek-supermarket-s.svg; icon-min-distance: 0;}
+node|z15-[shop=supermarket],
+area|z15-[shop=supermarket],
+{icon-image: trek-supermarket-m.svg; icon-min-distance: 0;}
 node|z16-[shop=convenience],
 area|z16-[shop=convenience],
 node|z16-[shop=greengrocer],
@@ -44,38 +81,133 @@ node|z16-[shop=deli],
 area|z16-[shop=deli],
 node|z16-[shop=farm],
 area|z16-[shop=farm],
-{icon-image: trek-food.svg; icon-min-distance: 0;}
-
+{icon-image: trek-food-s.svg; icon-min-distance: 0;}
+node|z17-[shop=convenience],
+area|z17-[shop=convenience],
+node|z17-[shop=greengrocer],
+area|z17-[shop=greengrocer],
+node|z17-[shop=butcher],
+area|z17-[shop=butcher],
+node|z17-[shop=deli],
+area|z17-[shop=deli],
+node|z17-[shop=farm],
+area|z17-[shop=farm],
+{icon-image: trek-food-m.svg; icon-min-distance: 0;}
 node|z16-[shop=bakery],
 area|z16-[shop=bakery],
-{icon-image: trek-bakery.svg; icon-min-distance: 0;}
-
+{icon-image: trek-bakery-s.svg; icon-min-distance: 0;}
+node|z17-[shop=bakery],
+area|z17-[shop=bakery],
+{icon-image: trek-bakery-m.svg; icon-min-distance: 0;}
 node|z16-[amenity=marketplace],
 area|z16-[amenity=marketplace],
-{icon-image: trek-marketplace.svg; icon-min-distance: 0;}
+{icon-image: trek-marketplace-s.svg; icon-min-distance: 0;}
+node|z17-[amenity=marketplace],
+area|z17-[amenity=marketplace],
+{icon-image: trek-marketplace-m.svg; icon-min-distance: 0;}
+
+/* Inns, restaurants and cafes */
+node|z15-[amenity=restaurant],
+area|z15-[amenity=restaurant],
+node|z15-[amenity=pub],
+area|z15-[amenity=pub],
+node|z15-[amenity=biergarten],
+area|z15-[amenity=biergarten],
+{icon-image: trek-restaurant-s.svg; icon-min-distance: 0;}
+node|z16-[amenity=restaurant],
+area|z16-[amenity=restaurant],
+node|z16-[amenity=pub],
+area|z16-[amenity=pub],
+node|z16-[amenity=biergarten],
+area|z16-[amenity=biergarten],
+{icon-image: trek-restaurant-m.svg; icon-min-distance: 0;}
+node|z15-[amenity=cafe],
+area|z15-[amenity=cafe],
+{icon-image: trek-cafe-s.svg; icon-min-distance: 0;}
+node|z16-[amenity=cafe],
+area|z16-[amenity=cafe],
+{icon-image: trek-cafe-m.svg; icon-min-distance: 0;}
+
+/* Huts: staffed mountain huts, self-catering huts, bivouac huts and shelters */
+node|z11-[tourism=alpine_hut],
+area|z11-[tourism=alpine_hut],
+{icon-image: trek-alpine-hut-s.svg; icon-min-distance: 0;}
+node|z15-[tourism=alpine_hut],
+area|z15-[tourism=alpine_hut],
+{icon-image: trek-alpine-hut-m.svg; icon-min-distance: 0;}
+node|z12-[tourism=wilderness_hut],
+area|z12-[tourism=wilderness_hut],
+{icon-image: trek-wilderness-hut-s.svg; icon-min-distance: 0;}
+node|z15-[tourism=wilderness_hut],
+area|z15-[tourism=wilderness_hut],
+{icon-image: trek-wilderness-hut-m.svg; icon-min-distance: 0;}
+node|z12-[amenity=shelter],
+area|z12-[amenity=shelter],
+{icon-image: trek-shelter-s.svg; icon-min-distance: 0;}
+node|z15-[amenity=shelter],
+area|z15-[amenity=shelter],
+{icon-image: trek-shelter-m.svg; icon-min-distance: 0;}
+node|z12-[amenity=shelter][shelter_type=basic_hut],
+area|z12-[amenity=shelter][shelter_type=basic_hut],
+{icon-image: trek-bivouac-hut-s.svg; icon-min-distance: 0;}
+node|z15-[amenity=shelter][shelter_type=basic_hut],
+area|z15-[amenity=shelter][shelter_type=basic_hut],
+{icon-image: trek-bivouac-hut-m.svg; icon-min-distance: 0;}
+
+/* Camp sites */
+node|z13-[tourism=camp_site],
+area|z13-[tourism=camp_site],
+{icon-image: trek-camp-s.svg; icon-min-distance: 0;}
+node|z15-[tourism=camp_site],
+area|z15-[tourism=camp_site],
+{icon-image: trek-camp-m.svg; icon-min-distance: 0;}
 
 /* Churches and chapels */
 node|z14-[amenity=place_of_worship][religion=christian],
 area|z14-[amenity=place_of_worship][religion=christian],
-{icon-image: trek-church.svg; icon-min-distance: 0;}
+{icon-image: trek-church-s.svg; icon-min-distance: 0;}
+node|z15-[amenity=place_of_worship][religion=christian],
+area|z15-[amenity=place_of_worship][religion=christian],
+{icon-image: trek-church-m.svg; icon-min-distance: 0;}
 
 /* Cemeteries */
 area|z14-[landuse=cemetery],
 area|z14-[amenity=grave_yard],
-{icon-image: trek-cemetery.svg; icon-min-distance: 0;}
+{icon-image: trek-cemetery-s.svg; icon-min-distance: 0;}
+area|z15-[landuse=cemetery],
+area|z15-[amenity=grave_yard],
+{icon-image: trek-cemetery-m.svg; icon-min-distance: 0;}
 
 /* Ruins, castles, palaces and forts */
 node|z15-[historic=ruins],
 area|z15-[historic=ruins],
-{icon-image: trek-ruins.svg; icon-min-distance: 0;}
-
+{icon-image: trek-ruins-s.svg; icon-min-distance: 0;}
+node|z16-[historic=ruins],
+area|z16-[historic=ruins],
+{icon-image: trek-ruins-m.svg; icon-min-distance: 0;}
 node|z12-[historic=castle],
 area|z12-[historic=castle],
 node|z12-[historic=fort],
 area|z12-[historic=fort],
-{icon-image: trek-castle.svg; icon-min-distance: 0;}
+{icon-image: trek-castle-s.svg; icon-min-distance: 0;}
+node|z15-[historic=castle],
+area|z15-[historic=castle],
+node|z15-[historic=fort],
+area|z15-[historic=fort],
+{icon-image: trek-castle-m.svg; icon-min-distance: 0;}
 
 /* Caves */
-node|z12-[natural=cave_entrance],
-area|z12-[natural=cave_entrance],
-{icon-image: trek-cave.svg; icon-min-distance: 0;}
+node|z11-[natural=cave_entrance],
+area|z11-[natural=cave_entrance],
+{icon-image: trek-cave-s.svg; icon-min-distance: 0;}
+node|z15-[natural=cave_entrance],
+area|z15-[natural=cave_entrance],
+{icon-image: trek-cave-m.svg; icon-min-distance: 0;}
+
+/* Bus shelters keep the outdoors look */
+node|z12-13[amenity=shelter][shelter_type=public_transport],
+area|z12-13[amenity=shelter][shelter_type=public_transport],
+{icon-image: none; text: none;}
+node|z14-[amenity=shelter][shelter_type=public_transport],
+area|z14-[amenity=shelter][shelter_type=public_transport],
+{icon-image: shelter-public_transport-m.svg;}
