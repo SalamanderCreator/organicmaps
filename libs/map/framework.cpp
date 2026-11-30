@@ -23,6 +23,7 @@
 #include "drape_frontend/clip_splines_builder.hpp"
 #include "drape_frontend/color_constants.hpp"
 #include "drape_frontend/gps_track_point.hpp"
+#include "drape_frontend/poi_decorations.hpp"
 #include "drape_frontend/relations_draw_info.hpp"
 #include "drape_frontend/tile_key.hpp"
 #include "drape_frontend/visual_params.hpp"
@@ -492,6 +493,9 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
   // m_trafficManager.SetEnabled(LoadTrafficEnabled());
 
   SetIsolinesEnabled(LoadIsolinesEnabled());
+  m_poiNotes = PoiNotes(GetPlatform().SettingsPathForFile("poi_notes.json"));
+  m_poiNotes.Load();
+  m_flightLayer.SetNoteFlags(m_poiNotes.GetSiteFlags());
   {
     bool enabled = false;
     settings::TryGet(kDistanceCirclesKey, enabled);
@@ -565,6 +569,8 @@ void Framework::OnCountryFileDownloaded(storage::CountryId const &, storage::Loc
   m_trafficManager.Invalidate();
   m_transitManager.Invalidate();
   InvalidateIsolines();
+  // Notes on features of the replaced map version move to the new one.
+  ResolvePoiNotes();
 
   InvalidateRect(rect);
 
@@ -793,7 +799,52 @@ void Framework::RegisterAllMaps()
     m_terrainProvider.RegisterBlock(file);
   m_terrainRegistered = true;
   // RegisterAllMaps can run on the map-loading thread.
-  GetPlatform().RunTask(Platform::Thread::Gui, [this] { OnTerrainChanged(mercator::Bounds::FullRect()); });
+  GetPlatform().RunTask(Platform::Thread::Gui, [this]
+  {
+    OnTerrainChanged(mercator::Bounds::FullRect());
+    ResolvePoiNotes();
+  });
+}
+
+void Framework::ResolvePoiNotes()
+{
+  m_poiNotes.Resolve(m_featuresFetcher.GetDataSource());
+  df::PoiDecorations::Instance().Set(m_poiNotes.GetFeatureFlags());
+  InvalidateRect(mercator::Bounds::FullRect());
+}
+
+std::optional<PoiNotes::Note> Framework::GetSelectedPoiNote() const
+{
+  if (!HasPlacePageInfo())
+    return {};
+  auto const & info = GetCurrentPlacePageInfo();
+  if (!info.IsFeature() || info.IsBookmark() || info.IsTrack())
+    return {};
+  return m_poiNotes.GetFeatureNote(info.GetID());
+}
+
+void Framework::SetSelectedPoiNote(PoiNotes::Note const & note)
+{
+  CHECK(GetSelectedPoiNote(), ("No map feature is selected"));
+  auto const & info = GetCurrentPlacePageInfo();
+  FeatureID const & id = info.GetID();
+  std::pair<std::string, std::string> description;
+  {
+    FeaturesLoaderGuard const guard(m_featuresFetcher.GetDataSource(), id.m_mwmId);
+    auto ft = guard.GetFeatureByIndex(id.m_index);
+    CHECK(ft, (id));
+    description = PoiNotes::Describe(*ft);
+  }
+  m_poiNotes.SetFeatureNote(id, mercator::ToLatLon(info.GetMercator()), description.first, description.second, note);
+  df::PoiDecorations::Instance().Set(m_poiNotes.GetFeatureFlags());
+  InvalidateRect(mercator::RectByCenterXYAndSizeInMeters(info.GetMercator(), 2000));
+}
+
+void Framework::SetFlightSiteNote(std::string const & siteId, ms::LatLon const & latLon, std::string const & name,
+                                  PoiNotes::Note const & note)
+{
+  m_poiNotes.SetSiteNote(siteId, latLon, name, note);
+  m_flightLayer.SetNoteFlags(m_poiNotes.GetSiteFlags());
 }
 
 void Framework::DeregisterAllMaps()

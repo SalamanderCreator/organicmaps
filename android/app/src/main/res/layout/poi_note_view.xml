@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly: the own note and thumb of a map point, see PoiNoteView. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  tools:orientation="vertical"
+  tools:parentTag="android.widget.LinearLayout">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:text="@string/poi_note_title"
+      android:textAppearance="@style/MwmTextAppearance.Body3" />
+
+    <ImageView
+      android:id="@+id/poi_thumb_up"
+      android:layout_width="44dp"
+      android:layout_height="40dp"
+      android:background="?selectableItemBackgroundBorderless"
+      android:contentDescription="@string/poi_thumb_up"
+      android:padding="@dimen/margin_half"
+      android:src="@drawable/ic_thumb_up" />
+
+    <ImageView
+      android:id="@+id/poi_thumb_down"
+      android:layout_width="44dp"
+      android:layout_height="40dp"
+      android:background="?selectableItemBackgroundBorderless"
+      android:contentDescription="@string/poi_thumb_down"
+      android:padding="@dimen/margin_half"
+      android:src="@drawable/ic_thumb_down" />
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/poi_note_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?clickableBackground"
+    android:drawablePadding="@dimen/margin_half"
+    android:minHeight="40dp"
+    android:gravity="center_vertical"
+    android:paddingVertical="@dimen/margin_quarter"
+    android:textAppearance="@style/MwmTextAppearance.Body2"
+    app:drawableEndCompat="@drawable/ic_edit"
+    app:drawableTint="?colorAccent" />
+</merge>
