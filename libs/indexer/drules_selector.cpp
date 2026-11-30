@@ -5,7 +5,12 @@
 #include "geometry/mercator.hpp"
 
 #include "base/assert.hpp"
+#include "base/control_flow.hpp"
 #include "base/logging.hpp"
+#include "base/string_utils.hpp"
+
+#include <array>
+#include <string_view>
 
 namespace drule
 {
@@ -159,6 +164,42 @@ bool HasName(FeatureType & ft, int)
   return ft.HasName();
 }
 
+// Maps&Fly: whether a name of the feature contains one of the lower case parts.
+template <size_t N>
+bool HasNamePart(FeatureType & ft, std::array<std::string_view, N> const & parts)
+{
+  bool found = false;
+  ft.GetNames().ForEach([&](int8_t, std::string_view name)
+  {
+    std::string const lower = strings::MakeLowerCase(std::string(name));
+    for (auto const part : parts)
+    {
+      if (lower.find(part) != std::string::npos)
+      {
+        found = true;
+        return base::ControlFlow::Break;
+      }
+    }
+    return base::ControlFlow::Continue;
+  });
+  return found;
+}
+
+// The maps don't tell bivouac places from camp sites, but their names usually do
+// ("Biwakplatz", "Bivouac", "Bivacco", "Bivak").
+bool HasBivouacName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 3> constexpr kParts = {"biwak", "bivouac", "biva"};
+  return HasNamePart(ft, kParts);
+}
+
+// Rest places for canoeists ("Wasserwanderrastplatz", "Wasserwander-Rastplatz").
+bool HasCanoeRestName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 1> constexpr kParts = {"wasserwander"};
+  return HasNamePart(ft, kParts);
+}
+
 // Feature tag value evaluator for tag 'bbox_area' (bounding box area in sq.meters)
 bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 {
@@ -195,6 +236,14 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
   else if (e.m_tag == "name")
   {
     return std::make_unique<HasSelector>(&HasName, e.m_operator);
+  }
+  else if (e.m_tag == "bivouac")
+  {
+    return std::make_unique<HasSelector>(&HasBivouacName, e.m_operator);
+  }
+  else if (e.m_tag == "canoe_rest")
+  {
+    return std::make_unique<HasSelector>(&HasCanoeRestName, e.m_operator);
   }
   else if (e.m_tag == "bbox_area")
   {

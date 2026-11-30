@@ -25,7 +25,10 @@ IsHatchingTerritoryChecker::TwoLevel45::TwoLevel45()
 IsHatchingTerritoryChecker::IsHatchingTerritoryChecker()
 {
   Classificator const & c = classif();
-  m_3level45 = c.GetTypeByPath({"boundary", "protected_area", "1"});
+  m_3level45 = {c.GetTypeByPath({"boundary", "protected_area", "1"}),
+                // Maps&Fly: nature reserves and landscape protection areas; only the trekking style gives them areas.
+                c.GetTypeByPath({"boundary", "protected_area", "4"}),
+                c.GetTypeByPath({"boundary", "protected_area", "5"})};
   m_2levelDash = c.GetTypeByPath({"natural", "wetland"});
 }
 
@@ -33,7 +36,8 @@ std::string_view IsHatchingTerritoryChecker::GetHatch(uint32_t type) const
 {
   // Matching with subtypes (see Stylist_IsHatching test).
 
-  if (m_3level45 == ftype::Trunc(type, 3))
+  auto const type3 = ftype::Trunc(type, 3);
+  if (std::find(m_3level45.begin(), m_3level45.end(), type3) != m_3level45.end())
     return dp::k45dHatching;
   if (m_2level45(type))
     return dp::k45dHatching;
