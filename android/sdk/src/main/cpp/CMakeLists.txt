@@ -23,6 +23,7 @@ set(SRC
 
   # JNI sources
   app/organicmaps/sdk/maplayer/FlightLayer.cpp
+  app/organicmaps/sdk/maplayer/WatersportLayer.cpp
   app/organicmaps/sdk/routing/RoutePreview.cpp
   app/organicmaps/sdk/search/DisplayedCategories.cpp
   app/organicmaps/sdk/search/SearchEngine.cpp

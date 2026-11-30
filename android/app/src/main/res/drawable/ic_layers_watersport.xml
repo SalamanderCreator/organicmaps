@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="54dp"
+    android:height="54dp"
+    android:viewportWidth="54"
+    android:viewportHeight="54">
+  <!-- Maps&Fly layer icon: a canoe with a paddle on blue water -->
+  <path
+      android:pathData="M10,0L44,0A10,10 0,0 1,54 10L54,44A10,10 0,0 1,44 54L10,54A10,10 0,0 1,0 44L0,10A10,10 0,0 1,10 0z"
+      android:fillColor="#BBDEFB"/>
+  <path android:pathData="M0,36h54v8A10,10 0,0 1,44 54L10,54A10,10 0,0 1,0 44z" android:fillColor="#1E88E5"/>
+  <path android:pathData="M7,29h40c-3.2,5.3 -9.6,8 -20,8s-16.8,-2.7 -20,-8z" android:fillColor="#E65100"/>
+  <path android:pathData="M15,11L39,38" android:strokeColor="#3E2723" android:strokeWidth="2.6"
+      android:strokeLineCap="round"/>
+  <path android:pathData="M37.4,35.6l4.4,4.4l-2.4,2.4l-4.4,-4.4z" android:fillColor="#FFD54F"/>
+  <path android:pathData="M6,46q5,-3.5 10,0t10,0 10,0 10,0" android:strokeColor="#FFFFFF" android:strokeWidth="2"
+      android:fillColor="#00000000" android:strokeLineCap="round"/>
+</vector>
