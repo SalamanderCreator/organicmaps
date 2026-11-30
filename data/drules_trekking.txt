@@ -4025,104 +4025,104 @@ type boundary-protected_area-3
     caption primary[height=12 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
 type boundary-protected_area-4
   z8
-    area color=#00888C38/#0047491D priority=20
+    area color=#662E7D32 priority=20
   z9
-    area color=#00888C38/#0047491D priority=20
+    area color=#662E7D32 priority=20
   z10
-    line width=1 color=#66888C38/#6647491D join=bevel cap=butt priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=bevel cap=butt priority=20
+    area color=#662E7D32 priority=20
     symbol name=nparkf-outline-s priority=6700
   z11
-    line width=1 color=#66888C38/#6647491D join=bevel cap=butt priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=bevel cap=butt priority=20
+    area color=#662E7D32 priority=20
     symbol name=nparkf-outline-s priority=6700 min_distance=20
     caption primary[height=10 color=#003A7921/#002B4918 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3300
   z12
-    line width=1 color=#66888C38/#6647491D join=bevel cap=butt priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=bevel cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-s priority=6700 min_distance=12
     caption primary[height=10 color=#003A7921/#002B4918 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3300
   z13
-    line width=1 color=#66888C38/#6647491D join=round cap=butt priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700 min_distance=12
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z14
-    line width=1 color=#66888C38/#6647491D join=round cap=butt priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700 min_distance=12
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z15
-    line width=1 color=#66888C38/#6647491D join=round cap=butt priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z16
-    line width=1 color=#66888C38/#6647491D join=round cap=round priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z17
-    line width=1 color=#66888C38/#6647491D join=round cap=round priority=20
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=12 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z18
-    line width=1 color=#66888C38/#6647491D join=round cap=round priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
   z19
-    line width=1 color=#66888C38/#6647491D join=round cap=round priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
   z20
-    line width=1 color=#66888C38/#6647491D join=round cap=round priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
 type boundary-protected_area-5
   z8
-    area color=#009E9D24 priority=20
+    area color=#669E9D24 priority=20
   z9
-    area color=#009E9D24 priority=20
+    area color=#669E9D24 priority=20
   z10
-    line width=1 color=#669E9D24 join=bevel cap=butt dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=bevel cap=butt dash=[5,3] priority=20
+    area color=#669E9D24 priority=20
     symbol name=nparkf-outline-s priority=6700
   z11
-    line width=1 color=#669E9D24 join=bevel cap=butt dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=bevel cap=butt dash=[5,3] priority=20
+    area color=#669E9D24 priority=20
     symbol name=nparkf-outline-s priority=6700 min_distance=20
     caption primary[height=10 color=#003A7921/#002B4918 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3300
   z12
-    line width=1 color=#669E9D24 join=bevel cap=butt dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=bevel cap=butt dash=[5,3] priority=20
+    area color=#8D9E9D24 priority=20
     symbol name=nparkf-outline-s priority=6700 min_distance=12
     caption primary[height=10 color=#003A7921/#002B4918 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3300
   z13
-    line width=1 color=#669E9D24 join=round cap=butt dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=butt dash=[5,3] priority=20
+    area color=#8D9E9D24 priority=20
     symbol name=nparkf-outline-m priority=6700 min_distance=12
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z14
-    line width=1 color=#669E9D24 join=round cap=butt dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=butt dash=[5,3] priority=20
+    area color=#8D9E9D24 priority=20
     symbol name=nparkf-outline-m priority=6700 min_distance=12
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z15
-    line width=1 color=#669E9D24 join=round cap=butt dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=butt dash=[5,3] priority=20
+    area color=#8D9E9D24 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z16
-    line width=1 color=#669E9D24 join=round cap=round dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=round dash=[5,3] priority=20
+    area color=#8D9E9D24 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z17
-    line width=1 color=#669E9D24 join=round cap=round dash=[4,3] priority=20
-    area color=#C09E9D24 priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=round dash=[5,3] priority=20
+    area color=#8D9E9D24 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=12 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z18
-    line width=1 color=#669E9D24 join=round cap=round dash=[4,3] priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=round dash=[5,3] priority=20
   z19
-    line width=1 color=#669E9D24 join=round cap=round dash=[4,3] priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=round dash=[5,3] priority=20
   z20
-    line width=1 color=#669E9D24 join=round cap=round dash=[4,3] priority=20
+    line width=1.6 color=#1A9E9D24 join=round cap=round dash=[5,3] priority=20
 type boundary-protected_area-6
   z10
     symbol name=nparkf-outline-s priority=6700
@@ -10519,41 +10519,55 @@ type leisure-miniature_golf
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
 type leisure-nature_reserve
   z8
-    area color=#00888C38/#0047491D priority=20
+    area color=#662E7D32 priority=20
   z9
-    area color=#00888C38/#0047491D priority=20
+    area color=#662E7D32 priority=20
     caption primary[height=10 color=#003A7921/#002B4918] priority=6700
   z10
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=bevel cap=butt priority=20
+    area color=#662E7D32 priority=20
     symbol name=nparkf-outline-s priority=6700
   z11
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=bevel cap=butt priority=20
+    area color=#662E7D32 priority=20
     symbol name=nparkf-outline-s priority=6700 min_distance=20
     caption primary[height=10 color=#003A7921/#002B4918 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3300
   z12
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=bevel cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-s priority=6700 min_distance=12
     caption primary[height=10 color=#003A7921/#002B4918 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3300
   z13
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700 min_distance=12
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z14
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700 min_distance=12
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z15
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=butt priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z16
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=11 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
   z17
-    area color=#CC888C38/#CC47491D priority=20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
+    area color=#8D2E7D32 priority=20
     symbol name=nparkf-outline-m priority=6700
     caption primary[height=12 color=#003A7921/#002B4918 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3300
+  z18
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
+  z19
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
+  z20
+    line width=1.6 color=#1A2E7D32 join=round cap=round priority=20
 type leisure-outdoor_seating
   z18
     symbol name=outdoor_seating-m priority=450
