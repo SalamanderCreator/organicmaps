@@ -22,7 +22,11 @@ hwtag-oneway::arrows                                # line::arrows z15-
 railway-tram::centerline                            # line::centerline z16- (also has line z16-)
 railway-tram-bridge::centerline                     # line::centerline z16- (also has line z16-, line::bridgeblack z17-, line::bridgewhite z16-)
 railway-tram-tunnel::centerline                     # line::centerline z16- (also has line z16-)
-waterway-weir                                       # line z15-
+waterway-river::flow                                # line::flow z12- (also has line z10-, pathtext z11-)
+waterway-river-intermittent::flow                   # line::flow z12- (also has line z10-, pathtext z11-)
+waterway-stream::flow                               # line::flow z15-
+waterway-stream-intermittent::flow                  # line::flow z15-
+waterway-weir                                       # line z15- (also has icon z14-)
 === 270
 
 barrier-city_wall                                   # line z15-
@@ -377,7 +381,7 @@ natural-wetland-marsh                               # area z11- (also has captio
 
 man_made-breakwater                                 # line z15- and area z13-
 man_made-pier                                       # line z15- and area z13-
-waterway-dam                                        # line z15- and area z15-
+waterway-dam                                        # line z15- and area z15- (also has icon z14-)
 === 20
 
 landuse-military                                    # area z12- (also has icon z16-, caption(optional) z17-)
