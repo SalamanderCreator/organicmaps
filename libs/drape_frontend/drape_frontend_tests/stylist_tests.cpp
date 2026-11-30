@@ -163,8 +163,11 @@ UNIT_TEST(Stylist_IntermittentWaterAreaPriority)
     auto const ditchDepthPriority = areaPriority({ditch, intermittent}, 14);
     drule::KeysT lineKeys;
     feature::GetDrawRule({river}, 14, feature::GeomType::Line, lineKeys);
-    auto const line =
-        std::find_if(lineKeys.begin(), lineKeys.end(), [](drule::Key const & k) { return k.m_type == drule::line; });
+    // The lowest line: the river itself, not the flow arrows of the Wassersport overlay above the water.
+    auto line = lineKeys.end();
+    for (auto it = lineKeys.begin(); it != lineKeys.end(); ++it)
+      if (it->m_type == drule::line && (line == lineKeys.end() || it->m_priority < line->m_priority))
+        line = it;
     CHECK(line != lineKeys.end(), ());
     // BG-top scales style priority by 0.1; gaps above 8 stay distinct even with a 16-bit depth buffer.
     TEST_GREATER(intermittentDepthPriority - line->m_priority, 8, (style));

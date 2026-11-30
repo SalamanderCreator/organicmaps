@@ -1,0 +1,53 @@
+/* Maps&Fly: the "Wassersport" overlay, imported by every map style except the vehicle one. Its rules apply
+   only while the overlay is on ([watersport] is a runtime switch, see drules_selector.cpp), together with any
+   map mode. The maps keep these places only from the zoom of the Organic Maps styles (16 for access points,
+   slipways, rentals and lock gates), so the rules start there; further out the overlay draws them from its
+   own file, see
+   libs/map/watersport_layer.hpp, which also adds what the maps lack (closures, portages, rapids, river
+   kilometers, clearances, buoys and fairways). */
+
+/* Flow direction along rivers */
+line|z12-14[waterway=river][!tunnel][watersport]::flow,
+{pattern-offset: 60; pattern-image: ws-flow-s.svg; pattern-spacing: 160;}
+line|z15-[waterway=river][!tunnel][watersport]::flow,
+line|z15-[waterway=stream][!tunnel][watersport]::flow,
+{pattern-offset: 80; pattern-image: ws-flow-m.svg; pattern-spacing: 200;}
+
+/* Canoe access points and rest places ("Wasserwanderrastplatz" in the name) */
+node|z16-[waterway=access_point][watersport],
+{icon-image: trek-canoe-m.svg; icon-min-distance: 0;}
+node|z13-[tourism=camp_site][canoe_rest][watersport],
+area|z13-[tourism=camp_site][canoe_rest][watersport],
+node|z14-[tourism=picnic_site][canoe_rest][watersport],
+area|z14-[tourism=picnic_site][canoe_rest][watersport],
+{icon-image: ws-rest-s.svg; icon-min-distance: 0;}
+node|z15-[tourism=camp_site][canoe_rest][watersport],
+area|z15-[tourism=camp_site][canoe_rest][watersport],
+node|z15-[tourism=picnic_site][canoe_rest][watersport],
+area|z15-[tourism=picnic_site][canoe_rest][watersport],
+{icon-image: ws-rest-m.svg; icon-min-distance: 0;}
+
+/* Slipways and boat rentals */
+node|z16-[leisure=slipway][watersport],
+node|z16-[amenity=boat_rental][watersport],
+area|z16-[amenity=boat_rental][watersport],
+{icon-min-distance: 0;}
+node|z16-[leisure=slipway][watersport],
+{icon-image: ws-slipway-m.svg;}
+node|z16-[amenity=boat_rental][watersport],
+area|z16-[amenity=boat_rental][watersport],
+{icon-image: ws-rental-m.svg;}
+
+/* Locks, weirs and dams */
+node|z16-[waterway=lock_gate][watersport],
+{icon-image: trek-lock-m.svg; icon-min-distance: 0;}
+node|z14-[waterway=weir][watersport],
+{icon-image: trek-weir-s.svg; icon-min-distance: 0;}
+node|z15-[waterway=weir][watersport],
+{icon-image: trek-weir-m.svg; icon-min-distance: 0;}
+node|z14-[waterway=dam][watersport],
+area|z14-[waterway=dam][watersport],
+{icon-image: trek-dam-s.svg; icon-min-distance: 0;}
+node|z15-[waterway=dam][watersport],
+area|z15-[waterway=dam][watersport],
+{icon-image: trek-dam-m.svg; icon-min-distance: 0;}

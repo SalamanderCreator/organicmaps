@@ -10,6 +10,7 @@
 #include "base/string_utils.hpp"
 
 #include <array>
+#include <atomic>
 #include <string_view>
 
 namespace drule
@@ -200,6 +201,14 @@ bool HasCanoeRestName(FeatureType & ft, int)
   return HasNamePart(ft, kParts);
 }
 
+std::atomic<bool> g_watersportEnabled = false;
+
+// The style rules of the "Wassersport" overlay, for any feature while the overlay is on.
+bool IsWatersportOn(FeatureType &, int)
+{
+  return g_watersportEnabled.load(std::memory_order_relaxed);
+}
+
 // Feature tag value evaluator for tag 'bbox_area' (bounding box area in sq.meters)
 bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 {
@@ -240,6 +249,10 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
   else if (e.m_tag == "bivouac")
   {
     return std::make_unique<HasSelector>(&HasBivouacName, e.m_operator);
+  }
+  else if (e.m_tag == "watersport")
+  {
+    return std::make_unique<HasSelector>(&IsWatersportOn, e.m_operator);
   }
   else if (e.m_tag == "canoe_rest")
   {
@@ -289,6 +302,16 @@ std::unique_ptr<ISelector> ParseSelector(std::vector<std::string> const & strs)
   }
 
   return std::unique_ptr<ISelector>(cs.release());
+}
+
+void SetWatersportEnabled(bool enabled)
+{
+  g_watersportEnabled.store(enabled, std::memory_order_relaxed);
+}
+
+bool IsWatersportEnabled()
+{
+  return g_watersportEnabled.load(std::memory_order_relaxed);
 }
 
 }  // namespace drule

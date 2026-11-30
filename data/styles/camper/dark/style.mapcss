@@ -120,5 +120,6 @@ colors
 }
 
 @import("../include/Camper.mapcss");
+@import("../../default/include/Watersport.mapcss");
 /* After the camper icons, so subway and light rail stations keep their own icons. */
 @import("../include/Subways.mapcss");
