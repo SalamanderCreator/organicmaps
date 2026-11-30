@@ -162,6 +162,68 @@ node|z15-[tourism=camp_site],
 area|z15-[tourism=camp_site],
 {icon-image: trek-camp-m.svg; icon-min-distance: 0;}
 
+/* Bivouac places: camp sites with "Biwak", "Bivouac", "Bivacco" or "Bivak" in their name */
+node|z13-[tourism=camp_site][bivouac],
+area|z13-[tourism=camp_site][bivouac],
+{icon-image: trek-bivouac-s.svg;}
+node|z15-[tourism=camp_site][bivouac],
+area|z15-[tourism=camp_site][bivouac],
+{icon-image: trek-bivouac-m.svg;}
+
+/* Canoe rest places ("Wasserwanderrastplatz" in the name) and canoe access points */
+node|z13-[tourism=camp_site][canoe_rest],
+area|z13-[tourism=camp_site][canoe_rest],
+node|z14-[tourism=picnic_site][canoe_rest],
+area|z14-[tourism=picnic_site][canoe_rest],
+node|z16-[waterway=access_point],
+{icon-image: trek-canoe-s.svg; icon-min-distance: 0;}
+node|z15-[tourism=camp_site][canoe_rest],
+area|z15-[tourism=camp_site][canoe_rest],
+node|z15-[tourism=picnic_site][canoe_rest],
+area|z15-[tourism=picnic_site][canoe_rest],
+node|z17-[waterway=access_point],
+{icon-image: trek-canoe-m.svg; icon-min-distance: 0;}
+
+/* Fast food */
+node|z15-[amenity=fast_food],
+area|z15-[amenity=fast_food],
+{icon-image: trek-fastfood-s.svg; icon-min-distance: 0;}
+node|z16-[amenity=fast_food],
+area|z16-[amenity=fast_food],
+{icon-image: trek-fastfood-m.svg; icon-min-distance: 0;}
+
+/* Locks, weirs and dams; weirs and dams drawn as lines keep their line. Closures for canoes are not
+   in the maps. */
+node|z14-[waterway=lock_gate],
+{icon-image: trek-lock-s.svg; icon-min-distance: 0;}
+node|z15-[waterway=lock_gate],
+{icon-image: trek-lock-m.svg; icon-min-distance: 0;}
+node|z14-[waterway=weir],
+{icon-image: trek-weir-s.svg; icon-min-distance: 0;}
+node|z15-[waterway=weir],
+{icon-image: trek-weir-m.svg; icon-min-distance: 0;}
+node|z14-[waterway=dam],
+area|z14-[waterway=dam],
+{icon-image: trek-dam-s.svg; icon-min-distance: 0;}
+node|z15-[waterway=dam],
+area|z15-[waterway=dam],
+{icon-image: trek-dam-m.svg; icon-min-distance: 0;}
+
+/* Protected areas, hatched (see IsHatchingTerritoryChecker): nature reserves dark green like
+   leisure=nature_reserve (protect_class 4), landscape protection areas olive (protect_class 5). */
+area|z8-17[boundary=protected_area][protect_class=4],
+{fill-color: @green6;}
+area|z10-17[boundary=protected_area][protect_class=4],
+{fill-opacity: 0.2;}
+area|z8-17[boundary=protected_area][protect_class=5],
+{fill-color: #9E9D24;}
+area|z10-17[boundary=protected_area][protect_class=5],
+{fill-opacity: 0.25;}
+line|z10-[boundary=protected_area][protect_class=4],
+{width: 1; color: @green6; opacity: 0.6;}
+line|z10-[boundary=protected_area][protect_class=5],
+{width: 1; color: #9E9D24; opacity: 0.6; dashes: 4,3;}
+
 /* Churches and chapels */
 node|z14-[amenity=place_of_worship][religion=christian],
 area|z14-[amenity=place_of_worship][religion=christian],

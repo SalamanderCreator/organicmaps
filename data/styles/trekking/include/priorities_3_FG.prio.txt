@@ -58,7 +58,7 @@ highway-steps                                       # line z12- (also has pathte
 highway-steps-bridge                                # line z12- (also has line::bridgeblack z17-, line::bridgewhite z15-, pathtext z13-)
 highway-steps-tunnel                                # line z12- (also has line::tunnelBackground z17-, line::tunnelCasing z17-, pathtext z13-)
 hwtag-oneway::arrows                                # line::arrows z15-
-waterway-weir                                       # line z14- (also has pathtext z15-)
+waterway-weir                                       # line z14- (also has icon z14-, pathtext z15-)
 === 330
 
 barrier-city_wall                                   # line z14- (also has pathtext z16-)
@@ -479,7 +479,7 @@ natural-wetland-marsh                               # area z11- (also has captio
 
 man_made-breakwater                                 # line z14- and area z12- (also has caption z17-)
 man_made-pier                                       # line z14- and area z12- (also has caption z17-)
-waterway-dam                                        # line z14- and area z14- (also has pathtext z15-)
+waterway-dam                                        # line z14- and area z14- (also has icon z14-, pathtext z15-)
 === 30
 
 landuse-military                                    # area z12- (also has icon z16-, caption(optional) z17-)
@@ -490,6 +490,8 @@ amenity-prison                                      # area z12- (also has icon z
 boundary-aboriginal_lands                           # line z8- and area z8-16 (also has caption z8-16)
 boundary-national_park                              # line z8- and area z8-17 (also has icon z10-17, caption z8-9, caption(optional) z11-17)
 boundary-protected_area-1                           # line z8- and area z8-17 (also has icon z10-17, caption z8-9, caption(optional) z11-17)
+boundary-protected_area-4                           # line z10- and area z8-17 (also has icon z10-17, caption(optional) z11-17)
+boundary-protected_area-5                           # line z10- and area z8-17 (also has icon z10-17, caption(optional) z11-17)
 leisure-nature_reserve                              # area z8-17 (also has icon z10-17, caption z9, caption(optional) z11-17)
 === 20
 

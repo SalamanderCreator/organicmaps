@@ -100,6 +100,32 @@ ICONS = {
                     f'<path d="M7.8 11v7.5M16.2 11v7.5M5.5 18.8h13" stroke="{WHITE}" stroke-width="1.6"/>',
     # Camp sites.
     'trek-camp': badge('#388E3C') + om_pictogram('campsite-m'),
+    # Bivouac places, told by their name: a small tent under a star.
+    'trek-bivouac': badge('#1B5E20') +
+                    f'<path d="M4.8 18.6 12 9.4l7.2 9.2z" fill="{WHITE}"/>'
+                    '<path d="M10.2 18.6 12 15.2l1.8 3.4z" fill="#1B5E20"/>'
+                    '<path d="m12 3.6.8 1.7 1.9.2-1.4 1.3.4 1.9L12 7.8l-1.7.9.4-1.9-1.4-1.3 1.9-.2z" fill="#FFD54F"/>',
+    # Canoe rest places and access points: a canoe with a paddle over water.
+    'trek-canoe': badge('#0277BD') +
+                  f'<path d="M4.5 12.5h15c-1.2 2-3.6 3-7.5 3s-6.3-1-7.5-3z" fill="{WHITE}"/>'
+                  f'<path d="M8 6.5 16.5 15" stroke="{WHITE}" stroke-width="1.2" stroke-linecap="round"/>'
+                  '<path d="m16 14.4 1.9 1.9-.9.9-1.9-1.9z" fill="#FFD54F"/>'
+                  f'<path d="M5.5 18.3q1.6-1.2 3.25 0t3.25 0 3.25 0 3.25 0" stroke="{WHITE}" stroke-width="1.3"'
+                  ' fill="none" stroke-linecap="round"/>',
+    # Fast food.
+    'trek-fastfood': badge('#D81B60') + om_pictogram('fastfood-m'),
+    # Locks, weirs and dams on rivers.
+    'trek-lock': badge('#283593', square=True) +
+                 f'<path d="M7 5v14M17 5v14" stroke="{WHITE}" stroke-width="2.2"/>'
+                 f'<path d="M7 11h10" stroke="{WHITE}" stroke-width="1.2"/>'
+                 '<path d="M8.1 14.5q1 -.8 2 0t2 0 2 0 2 0" stroke="#90CAF9" stroke-width="1.2" fill="none"/>',
+    'trek-weir': badge('#283593', square=True) +
+                 f'<path d="M4.5 9h7v6h8" stroke="{WHITE}" stroke-width="2" fill="none" stroke-linejoin="round"/>'
+                 '<path d="M11.5 9.5q1.6 2.5 0 5.5" stroke="#90CAF9" stroke-width="1.3" fill="none"/>'
+                 '<path d="M5 18q1.2-.9 2.4 0t2.4 0 2.4 0 2.4 0 2.4 0" stroke="#90CAF9" stroke-width="1.2" fill="none"/>',
+    'trek-dam': badge('#283593', square=True) +
+                f'<path d="M9 5h4l4.5 14h-13z" fill="{WHITE}"/>'
+                '<path d="M4.5 9q1-.8 2 0t2 0M4.5 12q1-.8 2 0t2 0" stroke="#90CAF9" stroke-width="1.2" fill="none"/>',
     # Churches and chapels: a white cross with a golden middle.
     'trek-church': badge('#6A1B9A') +
                    f'<path d="M10.8 4.5h2.4v3.6h3.6v2.4h-3.6v9h-2.4v-9H7.2V8.1h3.6z" fill="{WHITE}"/>'
