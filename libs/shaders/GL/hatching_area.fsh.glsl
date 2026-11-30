@@ -26,8 +26,11 @@ layout (binding = 0) uniform UBO
 // crisp at every fractional zoom and fade gracefully under minification - there is no mask texture to
 // mip or alias (issue #12804). Replaces the sampled area-hatching.png: 1px lines along x+y, every 8px.
 
-const float kPeriodPx = 8.0;     // distance between diagonal lines, in 'base' pixels
-const float kHalfWidthPx = 0.7;  // half line width along the x+y axis (~1px perpendicular)
+// Maps&Fly: lines 16px apart and a bit wider, over a light fill of the same colour, so a protected area
+// reads as a tinted area. The period must divide the 16px tile to stay continuous across tile seams.
+const float kPeriodPx = 16.0;    // distance between diagonal lines, in 'base' pixels
+const float kHalfWidthPx = 1.0;  // half line width along the x+y axis
+const float kFill = 0.2;         // coverage between the lines
 
 void main()
 {
@@ -45,7 +48,7 @@ void main()
   // one-pixel filter. The line is drawn as a soft ~3px band peaking at ~0.75 coverage, which keeps the
   // hatch a light tint (issue #4992). Halving aa makes it crisper and more prominent.
   float aa = fwidth(diag);
-  float coverage = 1.0 - smoothstep(kHalfWidthPx - aa, kHalfWidthPx + aa, dist);
+  float coverage = max(kFill, 1.0 - smoothstep(kHalfWidthPx - aa, kHalfWidthPx + aa, dist));
 
   // coverage is the line's alpha, rgb stays the surface colour: blending is straight
   // (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA), so scaling rgb would apply coverage a second time.

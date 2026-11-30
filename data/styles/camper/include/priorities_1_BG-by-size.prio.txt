@@ -14,19 +14,19 @@
 # - BG-top: water (linear and areal)
 # - BG-by-size: landcover areas sorted by their size
 
-amenity-parking                                     # area z15- (also has icon z11-, caption(optional) z16-)
-amenity-parking-fee                                 # area z15- (also has icon z11-, caption(optional) z16-)
-amenity-parking-lane                                # area z15- (also has icon z11-)
-amenity-parking-lane-fee                            # area z15- (also has icon z11-)
+amenity-parking                                     # area z15- (also has icon z10-, caption(optional) z16-)
+amenity-parking-fee                                 # area z15- (also has icon z10-, caption(optional) z16-)
+amenity-parking-lane                                # area z15- (also has icon z10-)
+amenity-parking-lane-fee                            # area z15- (also has icon z10-)
 amenity-parking-lane-private                        # area z15- (also has caption z18-)
 amenity-parking-multi-storey                        # area z15- (also has caption z16-)
 amenity-parking-multi-storey-fee                    # area z15- (also has caption z16-)
-amenity-parking-no-access                           # area z15- (also has icon z11-, caption(optional) z16-)
-amenity-parking-park_and_ride                       # area z15- (also has icon z11-, caption(optional) z16-)
-amenity-parking-permissive                          # area z15- (also has icon z11-, caption(optional) z16-)
+amenity-parking-no-access                           # area z15- (also has icon z10-, caption(optional) z16-)
+amenity-parking-park_and_ride                       # area z15- (also has icon z10-, caption(optional) z16-)
+amenity-parking-permissive                          # area z15- (also has icon z10-, caption(optional) z16-)
 amenity-parking-private                             # area z15- (also has caption z17-)
-amenity-parking-street_side                         # area z15- (also has icon z11-)
-amenity-parking-street_side-fee                     # area z15- (also has icon z11-)
+amenity-parking-street_side                         # area z15- (also has icon z10-)
+amenity-parking-street_side-fee                     # area z15- (also has icon z10-)
 amenity-parking-street_side-private                 # area z15- (also has caption z17-)
 === 160
 
@@ -39,8 +39,8 @@ landuse-cemetery                                    # area z14-
 landuse-cemetery-christian                          # area z14-
 === 120
 
-highway-rest_area                                   # area z14- (also has icon z11-, caption(optional) z14-)
-highway-services                                    # area z12- (also has icon z11-, caption(optional) z13-)
+highway-rest_area                                   # area z14- (also has icon z10-, caption(optional) z14-)
+highway-services                                    # area z12- (also has icon z10-, caption(optional) z13-)
 leisure-swimming_pool                               # area z13-
 leisure-swimming_pool-private                       # area z13-
 === 100

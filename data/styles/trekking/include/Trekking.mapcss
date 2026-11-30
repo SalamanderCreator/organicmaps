@@ -194,14 +194,14 @@ area|z16-[amenity=toilets],
    (protect_class 5), each with a clear border. */
 area|z8-17[leisure=nature_reserve],
 area|z8-17[boundary=protected_area][protect_class=4],
-{fill-color: #2E7D32; fill-opacity: 0.6;}
+{fill-color: #2E7D32; fill-opacity: 0.8;}
 area|z12-17[leisure=nature_reserve],
 area|z12-17[boundary=protected_area][protect_class=4],
-{fill-opacity: 0.45;}
+{fill-opacity: 0.65;}
 area|z8-17[boundary=protected_area][protect_class=5],
-{fill-color: #9E9D24; fill-opacity: 0.6;}
+{fill-color: #9E9D24; fill-opacity: 0.8;}
 area|z12-17[boundary=protected_area][protect_class=5],
-{fill-opacity: 0.45;}
+{fill-opacity: 0.65;}
 line|z10-[leisure=nature_reserve],
 line|z10-[boundary=protected_area][protect_class=4],
 {width: 1.6; color: #2E7D32; opacity: 0.9;}

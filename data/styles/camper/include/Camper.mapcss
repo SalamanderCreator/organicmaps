@@ -1,5 +1,5 @@
 /* Maps&Fly: what matters when travelling by camper van, on top of the vehicle style. The icons are
-   colored (tools/python/maps_fly/trekking_icons.py), small from zoom 11 (as in the Mehrtagestour layer)
+   colored (tools/python/maps_fly/trekking_icons.py), small from zoom 10 (where motorway numbers appear)
    and normal from zoom 15.
    They show up as early as the downloaded maps allow: a point is stored in the map file only from the
    zoom on which some Organic Maps style shows it. Their priorities are raised in
@@ -7,68 +7,68 @@
 
 
 /* Camper sites and camp sites */
-node|z11-[tourism=caravan_site],
-area|z11-[tourism=caravan_site],
+node|z10-[tourism=caravan_site],
+area|z10-[tourism=caravan_site],
 {icon-image: camper-caravan-s.svg; icon-min-distance: 0;}
 node|z15-[tourism=caravan_site],
 area|z15-[tourism=caravan_site],
 {icon-image: camper-caravan-m.svg; icon-min-distance: 0;}
-node|z11-[tourism=camp_site],
-area|z11-[tourism=camp_site],
+node|z10-[tourism=camp_site],
+area|z10-[tourism=camp_site],
 {icon-image: camper-camp-s.svg; icon-min-distance: 0;}
 node|z15-[tourism=camp_site],
 area|z15-[tourism=camp_site],
 {icon-image: camper-camp-m.svg; icon-min-distance: 0;}
 
 /* Parking; private, underground and multi-storey parkings are hidden below */
-node|z11-[amenity=parking],
-area|z11-[amenity=parking],
+node|z10-[amenity=parking],
+area|z10-[amenity=parking],
 {icon-image: camper-parking-s.svg; icon-min-distance: 0;}
 node|z16-[amenity=parking],
 area|z16-[amenity=parking],
 {icon-image: camper-parking-m.svg; icon-min-distance: 0;}
 
 /* Toilets, showers and laundries */
-node|z11-[amenity=toilets],
-area|z11-[amenity=toilets],
+node|z10-[amenity=toilets],
+area|z10-[amenity=toilets],
 {icon-image: camper-toilets-s.svg; icon-min-distance: 0;}
 node|z16-[amenity=toilets],
 area|z16-[amenity=toilets],
 {icon-image: camper-toilets-m.svg; icon-min-distance: 0;}
-node|z11-[amenity=shower],
-area|z11-[amenity=shower],
+node|z10-[amenity=shower],
+area|z10-[amenity=shower],
 {icon-image: camper-shower-s.svg; icon-min-distance: 0;}
 node|z18-[amenity=shower],
 area|z18-[amenity=shower],
 {icon-image: camper-shower-m.svg; icon-min-distance: 0;}
-node|z11-[shop=laundry],
-area|z11-[shop=laundry],
+node|z10-[shop=laundry],
+area|z10-[shop=laundry],
 {icon-image: camper-laundry-s.svg; icon-min-distance: 0;}
 node|z17-[shop=laundry],
 area|z17-[shop=laundry],
 {icon-image: camper-laundry-m.svg; icon-min-distance: 0;}
 
 /* Fuel */
-node|z11-[amenity=fuel],
-area|z11-[amenity=fuel],
+node|z10-[amenity=fuel],
+area|z10-[amenity=fuel],
 {icon-image: camper-fuel-s.svg; icon-min-distance: 0;}
 node|z15-[amenity=fuel],
 area|z15-[amenity=fuel],
 {icon-image: camper-fuel-m.svg; icon-min-distance: 0;}
 
 /* Dump stations */
-node|z11-[amenity=sanitary_dump_station],
-area|z11-[amenity=sanitary_dump_station],
+node|z10-[amenity=sanitary_dump_station],
+area|z10-[amenity=sanitary_dump_station],
 {icon-image: camper-dump-s.svg; icon-min-distance: 0;}
 node|z16-[amenity=sanitary_dump_station],
 area|z16-[amenity=sanitary_dump_station],
 {icon-image: camper-dump-m.svg; icon-min-distance: 0;}
 
 /* Water taps and water points; drinking fountains and water that is not drinkable are hidden below */
-node|z11-[amenity=water_point],
-area|z11-[amenity=water_point],
-node|z11-[man_made=water_tap],
-area|z11-[man_made=water_tap],
+node|z10-[amenity=water_point],
+area|z10-[amenity=water_point],
+node|z10-[man_made=water_tap],
+area|z10-[man_made=water_tap],
 {icon-image: camper-water-s.svg; icon-min-distance: 0;}
 node|z15-[amenity=water_point],
 area|z15-[amenity=water_point],
@@ -77,18 +77,18 @@ area|z15-[man_made=water_tap],
 {icon-image: camper-water-m.svg; icon-min-distance: 0;}
 
 /* Supermarkets */
-node|z11-[shop=supermarket],
-area|z11-[shop=supermarket],
+node|z10-[shop=supermarket],
+area|z10-[shop=supermarket],
 {icon-image: camper-supermarket-s.svg; icon-min-distance: 0;}
 node|z15-[shop=supermarket],
 area|z15-[shop=supermarket],
 {icon-image: camper-supermarket-m.svg; icon-min-distance: 0;}
 
 /* Rest areas and motorway services */
-node|z11-[highway=rest_area],
-area|z11-[highway=rest_area],
-node|z11-[highway=services],
-area|z11-[highway=services],
+node|z10-[highway=rest_area],
+area|z10-[highway=rest_area],
+node|z10-[highway=services],
+area|z10-[highway=services],
 {icon-image: camper-rest-area-s.svg; icon-min-distance: 0;}
 node|z15-[highway=rest_area],
 area|z15-[highway=rest_area],
@@ -97,16 +97,16 @@ area|z15-[highway=services],
 {icon-image: camper-rest-area-m.svg; icon-min-distance: 0;}
 
 /* Hidden: parkings a camper can't use, water that is not drinkable */
-node|z11-[amenity=parking][access=private],
-area|z11-[amenity=parking][access=private],
-node|z11-[amenity=parking][access=no],
-area|z11-[amenity=parking][access=no],
-node|z11-[amenity=parking][location=underground],
-area|z11-[amenity=parking][location=underground],
-node|z11-[amenity=parking][parking=underground],
-area|z11-[amenity=parking][parking=underground],
-node|z11-[amenity=parking][parking=multi-storey],
-area|z11-[amenity=parking][parking=multi-storey],
-node|z11-[amenity=water_point][drinking_water=not],
-node|z11-[man_made=water_tap][drinking_water=not],
+node|z10-[amenity=parking][access=private],
+area|z10-[amenity=parking][access=private],
+node|z10-[amenity=parking][access=no],
+area|z10-[amenity=parking][access=no],
+node|z10-[amenity=parking][location=underground],
+area|z10-[amenity=parking][location=underground],
+node|z10-[amenity=parking][parking=underground],
+area|z10-[amenity=parking][parking=underground],
+node|z10-[amenity=parking][parking=multi-storey],
+area|z10-[amenity=parking][parking=multi-storey],
+node|z10-[amenity=water_point][drinking_water=not],
+node|z10-[man_made=water_tap][drinking_water=not],
 {icon-image: none;}

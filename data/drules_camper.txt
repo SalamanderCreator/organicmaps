@@ -389,6 +389,8 @@ type amenity-fast_food
     symbol name=fastfood-m priority=250 min_distance=45
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-9750
 type amenity-fuel
+  z10
+    symbol name=camper-fuel-s priority=3990
   z11
     symbol name=camper-fuel-s priority=3990
   z12
@@ -507,6 +509,8 @@ type amenity-parcel_locker
     symbol name=parcel_locker-m priority=200
     caption primary[height=11 color=#00444444/#00666666 dy=1 optional] priority=-9800
 type amenity-parking
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -539,6 +543,8 @@ type amenity-parking
     symbol name=camper-parking-m priority=3990
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-6010
 type amenity-parking-fee
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -571,6 +577,8 @@ type amenity-parking-fee
     symbol name=camper-parking-m priority=3990
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-6010
 type amenity-parking-lane
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -598,6 +606,8 @@ type amenity-parking-lane
     area color=#00FCFCC2/#001F190A priority=-1840
     symbol name=camper-parking-m priority=3990
 type amenity-parking-lane-fee
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -677,6 +687,8 @@ type amenity-parking-multi-storey-fee
     area color=#00FCFCC2/#001F190A priority=-1840
     caption primary[height=14 color=#00444444/#00666666 dy=1] priority=3990
 type amenity-parking-no-access
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -709,6 +721,8 @@ type amenity-parking-no-access
     symbol name=camper-parking-m priority=3990
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-6010
 type amenity-parking-park_and_ride
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -741,6 +755,8 @@ type amenity-parking-park_and_ride
     symbol name=camper-parking-m priority=3990
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-6010
 type amenity-parking-permissive
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -790,6 +806,8 @@ type amenity-parking-private
     area color=#00FCFCC2/#001F190A priority=-1840
     caption primary[height=14 color=#00444444/#00666666 dy=1] priority=3990
 type amenity-parking-street_side
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -817,6 +835,8 @@ type amenity-parking-street_side
     area color=#00FCFCC2/#001F190A priority=-1840
     symbol name=camper-parking-m priority=3990
 type amenity-parking-street_side-fee
+  z10
+    symbol name=camper-parking-s priority=3990
   z11
     symbol name=camper-parking-s priority=3990
   z12
@@ -1152,6 +1172,8 @@ type amenity-restaurant
     symbol name=restaurant-m priority=750 min_distance=40
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-9250
 type amenity-sanitary_dump_station
+  z10
+    symbol name=camper-dump-s priority=3990
   z11
     symbol name=camper-dump-s priority=3990
   z12
@@ -1179,6 +1201,8 @@ type amenity-sanitary_dump_station
     symbol name=camper-dump-m priority=3990
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-6010
 type amenity-shower
+  z10
+    symbol name=camper-shower-s priority=3990
   z11
     symbol name=camper-shower-s priority=3990
   z12
@@ -1219,6 +1243,8 @@ type amenity-theatre
     symbol name=theatre-m priority=1100 min_distance=10
     caption primary[height=10 color=#00444444/#00666666 dy=1 optional] priority=-8900
 type amenity-toilets
+  z10
+    symbol name=camper-toilets-s priority=3990
   z11
     symbol name=camper-toilets-s priority=3990
   z12
@@ -1298,6 +1324,8 @@ type amenity-vending_machine-parking_tickets
     symbol name=parking-meter-m priority=2650
     caption primary[height=13 color=#00444444/#00666666 dy=1 optional] priority=-7350
 type amenity-water_point
+  z10
+    symbol name=camper-water-s priority=3990
   z11
     symbol name=camper-water-s priority=3990
   z12
@@ -3092,6 +3120,8 @@ type highway-residential-tunnel
     path_text primary[height=17 color=#00333333/#008C8C8C stroke=#00FFFFFF/#00060600] priority=3950
     shield height=11 color=#00FFFFFF/#00999999 stroke=#00000000/#00303030 text_color=#00000000/#00303030 priority=3910 min_distance=350
 type highway-rest_area
+  z10
+    symbol name=camper-rest-area-s priority=3990
   z11
     symbol name=camper-rest-area-s priority=3990
   z12
@@ -3588,6 +3618,8 @@ type highway-service-tunnel
     line width=7.2 color=#00FCFCFC/#004F4D4B join=round cap=round priority=140
     path_text primary[height=15 color=#00333333/#008C8C8C stroke=#00FFFFFF/#00060600] priority=2300
 type highway-services
+  z10
+    symbol name=camper-rest-area-s priority=3990
   z11
     symbol name=camper-rest-area-s priority=3990
   z12
@@ -6350,6 +6382,8 @@ type man_made-pier
     line width=8 color=#80E3E1D2/#80050505 join=round cap=round priority=20
     area color=#4DE3E1D2/#4D050505 priority=20
 type man_made-water_tap
+  z10
+    symbol name=camper-water-s priority=3990
   z11
     symbol name=camper-water-s priority=3990
   z12
@@ -14228,6 +14262,8 @@ type shop-convenience
     symbol name=convenience-m priority=250
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-9750
 type shop-laundry
+  z10
+    symbol name=camper-laundry-s priority=3990
   z11
     symbol name=camper-laundry-s priority=3990
   z12
@@ -14280,6 +14316,8 @@ type shop-motorcycle
   z20
     symbol name=motorcycle_shop-m priority=200
 type shop-supermarket
+  z10
+    symbol name=camper-supermarket-s priority=3990
   z11
     symbol name=camper-supermarket-s priority=3990
   z12
@@ -14377,6 +14415,8 @@ type tourism-attraction
     symbol name=tourism-m priority=1200 min_distance=36
     caption primary[height=10 color=#00444444/#00666666 dy=1 optional] priority=-8800
 type tourism-camp_site
+  z10
+    symbol name=camper-camp-s priority=3990
   z11
     symbol name=camper-camp-s priority=3990
   z12
@@ -14403,6 +14443,8 @@ type tourism-camp_site
     symbol name=ws-rest-m priority=3990
     caption primary[height=14 color=#00444444/#00666666 dy=1 optional] priority=-6010
 type tourism-caravan_site
+  z10
+    symbol name=camper-caravan-s priority=3990
   z11
     symbol name=camper-caravan-s priority=3990
   z12
