@@ -793,23 +793,23 @@ type amenity-bicycle_repair_station
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7500
 type amenity-biergarten
   z15
-    symbol name=pub-m priority=3950 min_distance=28
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-s priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-boat_rental
   z16
     symbol name=boat_rental-m priority=2600
@@ -847,47 +847,47 @@ type amenity-bureau_de_change
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7600
 type amenity-bus_station
   z13
-    symbol name=bus-s priority=6350 min_distance=1
+    symbol name=bus-s priority=6775 min_distance=1
   z14
-    symbol name=bus-s priority=6350
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3650
+    symbol name=bus-s priority=6775
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z15
-    symbol name=bus-m priority=6350
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3650
+    symbol name=bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3225
   z16
-    symbol name=bus-m priority=6350
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3650
+    symbol name=bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3225
   z17
-    symbol name=bus-m priority=6350
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3650
+    symbol name=bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z18
-    symbol name=bus-m priority=6350
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3650
+    symbol name=bus-m priority=6775
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z19
-    symbol name=bus-m priority=6350
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3650
+    symbol name=bus-m priority=6775
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z20
-    symbol name=bus-m priority=6350
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3650
+    symbol name=bus-m priority=6775
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
 type amenity-cafe
   z15
-    symbol name=cafe-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-cafe-s priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=cafe-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-cafe-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=cafe-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-cafe-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=cafe-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-cafe-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=cafe-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-cafe-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=cafe-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-cafe-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-car_rental
   z18
     symbol name=car_sharing-m priority=2500
@@ -1157,29 +1157,29 @@ type amenity-dojo
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8750
 type amenity-drinking_water
   z12
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z13
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z14
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-driving_school
   z17
@@ -1357,13 +1357,13 @@ type amenity-gambling
 type amenity-grave_yard
   z14
     area color=#27BCC87E/#272D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-s priority=6770
   z15
     area color=#00BCC87E/#002D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
   z16
     area color=#00B3C471/#00313715 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
   z17
     area color=#00B3C471/#00313715 priority=-1820
     symbol name=cemetery-m priority=6770
@@ -1383,13 +1383,13 @@ type amenity-grave_yard
 type amenity-grave_yard-christian
   z14
     area color=#27BCC87E/#272D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-s priority=6770
   z15
     area color=#00BCC87E/#002D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
   z16
     area color=#00B3C471/#00313715 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
   z17
     area color=#00B3C471/#00313715 priority=-1820
     symbol name=cemetery-m priority=6770
@@ -1594,23 +1594,23 @@ type amenity-luggage_locker
 type amenity-marketplace
   z16
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-marketplace priority=6770
+    symbol name=trek-marketplace-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-marketplace priority=6770
+    symbol name=trek-marketplace-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-marketplace priority=6770
+    symbol name=trek-marketplace-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-marketplace priority=6770
+    symbol name=trek-marketplace-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-marketplace priority=6770
+    symbol name=trek-marketplace-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-money_transfer
   z17
@@ -2138,89 +2138,89 @@ type amenity-place_of_worship-buddhist
 type amenity-place_of_worship-christian
   z14
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-place_of_worship-christian-jehovahs_witness
   z14
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-place_of_worship-christian-mormon
   z14
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
     area color=#00F0E2CE/#00262222 priority=-1760
-    symbol name=trek-church priority=6770
+    symbol name=trek-church-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-place_of_worship-hindu
   z14
@@ -2432,23 +2432,23 @@ type amenity-prison
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9150
 type amenity-pub
   z15
-    symbol name=pub-m priority=3950 min_distance=28
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-s priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=pub-m priority=3950 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-public_bath
   z17
     symbol name=public_bath-m priority=2400
@@ -2529,23 +2529,23 @@ type amenity-recycling-container
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9800
 type amenity-restaurant
   z15
-    symbol name=restaurant-m priority=4100 min_distance=28
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-restaurant-s priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=restaurant-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=restaurant-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=restaurant-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=restaurant-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=restaurant-m priority=4100 min_distance=12
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5900
+    symbol name=trek-restaurant-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-sanitary_dump_station
   z15
     symbol name=dump-station-m priority=1800 min_distance=20
@@ -2588,91 +2588,91 @@ type amenity-school
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8450
 type amenity-shelter
   z12
-    symbol name=shelter-s priority=1500 min_distance=10
+    symbol name=trek-shelter-s priority=6770
   z13
-    symbol name=shelter-s priority=1500 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=shelter-m priority=1500 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=shelter-m priority=1500 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=shelter-m priority=1500
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=shelter-m priority=1500
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=shelter-m priority=1500
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=shelter-m priority=1500
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=shelter-m priority=1500
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-basic_hut
   z12
-    symbol name=alpine_hut-s priority=3900 min_distance=10
+    symbol name=trek-bivouac-hut-s priority=6770
   z13
-    symbol name=alpine_hut-s priority=3900 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=alpine_hut-m priority=3900 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=alpine_hut-m priority=3900 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=alpine_hut-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-lean_to
   z12
-    symbol name=shelter-s priority=3900 min_distance=10
+    symbol name=trek-shelter-s priority=6770
   z13
-    symbol name=shelter-s priority=3900 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=shelter-m priority=3900 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=shelter-m priority=3900 min_distance=10
-    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=shelter-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=shelter-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=shelter-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=shelter-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=shelter-m priority=3900
-    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6100
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-public_transport
   z14
-    symbol name=shelter-public_transport-m priority=1500 min_distance=10
+    symbol name=shelter-public_transport-m priority=1500
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z15
-    symbol name=shelter-public_transport-m priority=1500 min_distance=10
+    symbol name=shelter-public_transport-m priority=1500
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z16
     symbol name=shelter-public_transport-m priority=1500
@@ -3079,55 +3079,55 @@ type amenity-waste_transfer_station
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9150
 type amenity-water_point
   z12
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z13
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z14
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-water_point-drinking_water_no
   z12
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
   z13
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
   z14
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type area:highway-footway
   z14
@@ -4903,19 +4903,19 @@ type highway-bridleway-tunnel
     path_text primary[height=12 color=#00333333/#00919191 stroke=#33FFFFFF/#33060600] priority=2820
 type highway-bus_stop
   z16
-    symbol name=bus-m priority=3600
+    symbol name=trek-bus-s priority=6775
   z17
-    symbol name=bus-m priority=3600
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6400
+    symbol name=trek-bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z18
-    symbol name=bus-m priority=3600
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6400
+    symbol name=trek-bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z19
-    symbol name=bus-m priority=3600
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6400
+    symbol name=trek-bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z20
-    symbol name=bus-m priority=3600
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6400
+    symbol name=trek-bus-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
 type highway-busway
   z15
     line width=1.2 color=#00F2F2F2/#00454545 join=round cap=butt priority=190
@@ -8226,311 +8226,311 @@ type historic-cannon
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9790
 type historic-castle
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-castrum
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-defensive
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-fortified_church
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-fortress
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-hillfort
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-kremlin
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-manor
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-palace
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-shiro
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-castle-stately
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-city_gate
   z13
@@ -8579,31 +8579,31 @@ type historic-citywalls
     path_text primary[height=10 color=#00444444/#00808080 stroke=#33EDEBDB/#33111100] priority=2957
 type historic-fort
   z12
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-castle priority=6770
+    symbol name=trek-castle-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type historic-gallows
   z15
@@ -8814,31 +8814,31 @@ type historic-pillory
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8450
 type historic-ruins
   z15 if "name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16 if "name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17 if "name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17 if "!name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
   z18 if "name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18 if "!name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
   z19 if "name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19 if "!name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
   z20 if "name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20 if "!name"
-    symbol name=trek-ruins priority=6770
+    symbol name=trek-ruins-m priority=6770
 type historic-ship
   z15
     symbol name=historic-ship-m priority=3050 min_distance=8
@@ -9234,14 +9234,14 @@ type landuse-basin-intermittent
 type landuse-cemetery
   z14
     area color=#27BCC87E/#272D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-s priority=6770
   z15
     area color=#00BCC87E/#002D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
     area color=#00B3C471/#00313715 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
     area color=#00B3C471/#00313715 priority=-1820
@@ -9262,14 +9262,14 @@ type landuse-cemetery
 type landuse-cemetery-christian
   z14
     area color=#27BCC87E/#272D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-s priority=6770
   z15
     area color=#00BCC87E/#002D3216 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
     area color=#00B3C471/#00313715 priority=-1820
-    symbol name=trek-cemetery priority=6770
+    symbol name=trek-cemetery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
     area color=#00B3C471/#00313715 priority=-1820
@@ -11547,55 +11547,55 @@ type man_made-utility_pole
     symbol name=mast-s priority=230
 type man_made-water_tap
   z12
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z13
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z14
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type man_made-water_tap-drinking_water_no
   z12
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
   z13
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
   z14
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type man_made-water_tower
   z13
@@ -11623,55 +11623,55 @@ type man_made-water_tower
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9550
 type man_made-water_well
   z12
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z13
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
   z14
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water priority=6770
+    symbol name=trek-water-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type man_made-water_well-drinking_water_no
   z12
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
   z13
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
   z14
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-water-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type man_made-water_works
   z16
@@ -11932,34 +11932,34 @@ type natural-cave_entrance
   z10
     symbol name=cave-s priority=6770 min_distance=20
   z11
-    symbol name=cave-s priority=6770 min_distance=20
+    symbol name=trek-cave-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z12
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-cave priority=6770
+    symbol name=trek-cave-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type natural-cliff
   z12
@@ -12449,55 +12449,55 @@ type natural-shingle
     area color=#00CCC7BA/#00242020 priority=-1920
 type natural-spring
   z12
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-s priority=6770
   z13
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-s priority=6770
   z14
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-spring priority=6770
+    symbol name=trek-spring-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type natural-spring-drinking_water_no
   z12
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-s priority=6770
   z13
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-s priority=6770
   z14
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-water-no priority=6770
+    symbol name=trek-spring-no-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type natural-strait
   z11
@@ -15197,29 +15197,29 @@ type railway-funicular-tunnel
     line width=3 color=#00818071/#0044374A join=round cap=round priority=320
 type railway-halt
   z13
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3205
   z14
-    symbol name=trek-train priority=6770
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] priority=-3205
   z15
-    symbol name=trek-train priority=6770
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3205
   z16
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3205
   z17
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z18
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z19
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z20
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
 type railway-level_crossing
   z17
     symbol name=railway-crossing-m priority=1700
@@ -16331,60 +16331,60 @@ type railway-rail-utility-tunnel
     line width=5 color=#00818071/#0044374A join=round cap=round priority=210
 type railway-station
   z12
-    symbol name=trek-train priority=6770
-    caption primary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=8 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=8 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3205
   z13
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3205
   z14
-    symbol name=trek-train priority=6770
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] priority=-3205
   z15
-    symbol name=trek-train priority=6770
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3205
   z16
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3205
   z17
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z18
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z19
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z20
-    symbol name=trek-train priority=6770
-    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=13 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
 type railway-station-funicular
   z12
-    symbol name=trek-train priority=6770
-    caption primary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=8 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=8 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3205
   z13
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] secondary[height=9 color=#00222222/#00A1A1A1 stroke=#66FFFFFF/#66060600 dy=1 optional] priority=-3205
   z14
-    symbol name=trek-train priority=6770
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-s priority=6795
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#4DFFFFFF/#4D060600 dy=1 optional] priority=-3205
   z15
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3205
   z16
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] secondary[height=11 color=#00222222/#00A1A1A1 stroke=#33FFFFFF/#33060600 dy=1 optional] priority=-3205
   z17
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z18
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z19
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
   z20
-    symbol name=trek-train priority=6770
-    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3230
+    symbol name=trek-train-m priority=6795
+    caption primary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3205
 type railway-station-light_rail
   z13
     symbol name=train-s priority=6250
@@ -21193,23 +21193,23 @@ type railway-tram-tunnel
     line width=1 color=#007A7A7A/#005C5C51 join=round cap=round priority=320
 type railway-tram_stop
   z14
-    symbol name=tram-s priority=3650
+    symbol name=tram-s priority=6775
   z15
-    symbol name=tram-m priority=3650
+    symbol name=tram-m priority=6775
   z16
-    symbol name=tram-m priority=3650
+    symbol name=tram-m priority=6775
   z17
-    symbol name=tram-m priority=3650
-    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6350
+    symbol name=tram-m priority=6775
+    caption primary[height=11 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z18
-    symbol name=tram-m priority=3650
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6350
+    symbol name=tram-m priority=6775
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z19
-    symbol name=tram-m priority=3650
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6350
+    symbol name=tram-m priority=6775
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
   z20
-    symbol name=tram-m priority=3650
-    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-6350
+    symbol name=tram-m priority=6775
+    caption primary[height=12 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] secondary[height=10 color=#00222222/#00A1A1A1 stroke=#1AFFFFFF/#1A060600 dy=1 optional] priority=-3225
 type roller_coaster-track
   z15
     line width=0.7 color=#4D9C7D65/#4D45372D join=round cap=butt priority=280
@@ -21373,19 +21373,19 @@ type shop-bag
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8400
 type shop-bakery
   z16
-    symbol name=trek-bakery priority=6770
+    symbol name=trek-bakery-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-bakery priority=6770
+    symbol name=trek-bakery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-bakery priority=6770
+    symbol name=trek-bakery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-bakery priority=6770
+    symbol name=trek-bakery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-bakery priority=6770
+    symbol name=trek-bakery-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-bathroom_furnishing
   z18
@@ -21493,19 +21493,19 @@ type shop-boutique
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7600
 type shop-butcher
   z16
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-camera
   z16
@@ -21904,19 +21904,19 @@ type shop-confectionery
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7450
 type shop-convenience
   z16
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-copyshop
   z16
@@ -21982,19 +21982,19 @@ type shop-dairy
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7600
 type shop-deli
   z16
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-department_store
   z16
@@ -22104,19 +22104,19 @@ type shop-fabric
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9500
 type shop-farm
   z16
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-fashion_accessories
   z18
@@ -22234,19 +22234,19 @@ type shop-gift
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8400
 type shop-greengrocer
   z16
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-s priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-food priority=6770
+    symbol name=trek-food-m priority=6770
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-grocery
   z16
@@ -22930,23 +22930,23 @@ type shop-storage_rental
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9500
 type shop-supermarket
   z14
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-s priority=6770
   z15
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-m priority=6770
   z16
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=trek-supermarket priority=6770
+    symbol name=trek-supermarket-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type shop-tattoo
   z16
@@ -23794,34 +23794,34 @@ type sport-yoga
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8390
 type tourism-alpine_hut
   z11
-    symbol name=alpine_hut-s priority=6790 min_distance=24
+    symbol name=trek-alpine-hut-s priority=6790
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z12
-    symbol name=alpine_hut-s priority=6790 min_distance=24
+    symbol name=trek-alpine-hut-s priority=6790
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z13
-    symbol name=alpine_hut-s priority=6790 min_distance=24
+    symbol name=trek-alpine-hut-s priority=6790
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z14
-    symbol name=alpine_hut-m priority=6790 min_distance=24
+    symbol name=trek-alpine-hut-s priority=6790
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z15
-    symbol name=alpine_hut-m priority=6790 min_distance=24
+    symbol name=trek-alpine-hut-m priority=6790
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z16
-    symbol name=alpine_hut-m priority=6790
+    symbol name=trek-alpine-hut-m priority=6790
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z17
-    symbol name=alpine_hut-m priority=6790
+    symbol name=trek-alpine-hut-m priority=6790
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z18
-    symbol name=alpine_hut-m priority=6790
+    symbol name=trek-alpine-hut-m priority=6790
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z19
-    symbol name=alpine_hut-m priority=6790
+    symbol name=trek-alpine-hut-m priority=6790
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
   z20
-    symbol name=alpine_hut-m priority=6790
+    symbol name=trek-alpine-hut-m priority=6790
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3210
 type tourism-apartment
   z16
@@ -23982,35 +23982,35 @@ type tourism-camp_pitch
 type tourism-camp_site
   z13
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-s priority=6780 min_distance=12
+    symbol name=trek-camp-s priority=6780
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z14
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780 min_distance=12
+    symbol name=trek-camp-s priority=6780
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z15
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780 min_distance=12
+    symbol name=trek-camp-m priority=6780
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z16
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z17
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z18
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z19
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z20
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=campsite-m priority=6780
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
 type tourism-caravan_site
   z13
@@ -24371,30 +24371,30 @@ type tourism-viewpoint
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-5050
 type tourism-wilderness_hut
   z12
-    symbol name=alpine_hut-s priority=6785 min_distance=24
+    symbol name=trek-wilderness-hut-s priority=6785
   z13
-    symbol name=alpine_hut-s priority=6785 min_distance=24
+    symbol name=trek-wilderness-hut-s priority=6785
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z14
-    symbol name=alpine_hut-m priority=6785 min_distance=24
+    symbol name=trek-wilderness-hut-s priority=6785
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z15
-    symbol name=alpine_hut-m priority=6785 min_distance=24
+    symbol name=trek-wilderness-hut-m priority=6785
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z16
-    symbol name=alpine_hut-m priority=6785
+    symbol name=trek-wilderness-hut-m priority=6785
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z17
-    symbol name=alpine_hut-m priority=6785
+    symbol name=trek-wilderness-hut-m priority=6785
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z18
-    symbol name=alpine_hut-m priority=6785
+    symbol name=trek-wilderness-hut-m priority=6785
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z19
-    symbol name=alpine_hut-m priority=6785
+    symbol name=trek-wilderness-hut-m priority=6785
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
   z20
-    symbol name=alpine_hut-m priority=6785
+    symbol name=trek-wilderness-hut-m priority=6785
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3215
 type tourism-zoo
   z13
