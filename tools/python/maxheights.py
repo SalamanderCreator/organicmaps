@@ -10,12 +10,17 @@ Only clearances below 5 m are kept, higher ones matter to no car or camper van.
 Format (little endian): "MXH1", uint32 count, then per entry int32 lat/lon of both points in 1e-7 degrees and
 uint16 height in cm. See libs/routing/car_restrictions.hpp.
 
-Usage: maxheights.py OUTPUT.bin [--countries AT,CZ,DE]
+The answers are kept per country in a cache folder and refreshed after a month, so a country that no Overpass
+server answers keeps its earlier clearances, and the first build of all Europe may take several runs: after
+--minutes no new country is asked, the next build continues.
+
+Usage: maxheights.py OUTPUT.bin [--countries AT,CZ,DE] [--cache-dir DIR] [--minutes 35]
 """
 
 import argparse
 import json
 import math
+import os
 import re
 import socket
 import struct
@@ -24,8 +29,12 @@ import time
 import urllib.parse
 import urllib.request
 
-# Europe without Russia and Belarus comes later; one Overpass query per country keeps the answers small.
-DEFAULT_COUNTRIES = ["AT", "CZ", "DE"]
+from kartenapp_countries import EUROPE_COUNTRIES
+
+# One Overpass query per country keeps the answers small.
+DEFAULT_COUNTRIES = EUROPE_COUNTRIES
+# Clearances change rarely; a month old answer is refreshed.
+MAX_AGE_S = 30 * 24 * 3600
 OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -120,10 +129,12 @@ def download(url, data, timeout):
         return response.read().decode("utf-8")
 
 
-def fetch_country(country):
+def fetch_country(country, deadline):
     data = urllib.parse.urlencode({"data": overpass_query(country)}).encode()
     for attempt in range(2):
         for url in OVERPASS_URLS:
+            if time.time() > deadline:
+                return None
             try:
                 text = download(url, data, timeout=960)
                 entries = parse_overpass(text)
@@ -146,23 +157,61 @@ def write_entries(path, entries):
     return len(entries)
 
 
+def read_cache(cache_dir, country):
+    """(fetched time, entries) of the cached answer, or None."""
+    try:
+        with open(os.path.join(cache_dir, f"{country}.json")) as f:
+            data = json.load(f)
+        return data["fetched"], [tuple(e) for e in data["entries"]]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def write_cache(cache_dir, country, entries):
+    os.makedirs(cache_dir, exist_ok=True)
+    path = os.path.join(cache_dir, f"{country}.json")
+    with open(path + ".tmp", "w") as f:
+        json.dump({"fetched": time.time(), "entries": entries}, f)
+    os.replace(path + ".tmp", path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("output")
     parser.add_argument("--countries", default=",".join(DEFAULT_COUNTRIES))
+    parser.add_argument("--cache-dir", default="maxheights-cache")
+    parser.add_argument("--minutes", type=float, default=35, help="no new Overpass query after this time")
     args = parser.parse_args()
 
     ipv4_only()
+    deadline = time.time() + args.minutes * 60
     entries = []
-    for country in args.countries.split(","):
-        country_entries = fetch_country(country.strip())
+    fetched = 0
+    missing = []
+    for country in (c.strip() for c in args.countries.split(",")):
+        cached = read_cache(args.cache_dir, country)
+        country_entries = None
+        if (not cached or time.time() - cached[0] > MAX_AGE_S) and time.time() < deadline:
+            country_entries = fetch_country(country, deadline)
+            if country_entries is not None:
+                write_cache(args.cache_dir, country, country_entries)
+                fetched += 1
+                time.sleep(5)  # Fair use of the public Overpass servers.
+        if country_entries is None and cached:
+            country_entries = cached[1]
         if country_entries is None:
-            # A partial file would silently drop a country: the build keeps the previous file instead.
-            log("no server answered for", country)
-            return 1
+            missing.append(country)
+            continue
         entries += country_entries
-    log("wrote", write_entries(args.output, entries), "clearances to", args.output)
-    return 0
+    if missing:
+        # The next build asks again; the routing ignores clearances of these countries until then.
+        log("no clearances yet for", ",".join(missing))
+        print(f"::warning::Clearances missing for {','.join(missing)}, the next build tries again.")
+    if not entries:
+        return 1
+    log("wrote", write_entries(args.output, entries), "clearances to", args.output, "-", fetched, "countries fetched")
+    # Exit code 0 tells the workflow to save the cache folder.
+    return 0 if fetched else 3
 
 
 if __name__ == "__main__":
