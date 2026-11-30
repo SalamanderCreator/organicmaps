@@ -977,11 +977,7 @@
     <!-- Maps&Fly car routing options: header of the countries with a bought motorway vignette -->
     <string name="car_vignettes_title">Vignette bought</string>
     <!-- Maps&Fly car routing options: what a vignette changes when tolls are avoided -->
-    <string name="car_vignettes_description">Motorways of these countries count as toll-free. Sections with a separate toll, like the Brenner, stay toll roads.</string>
-    <!-- Maps&Fly car routing options: vignette of Austria -->
-    <string name="car_vignette_at">Austria</string>
-    <!-- Maps&Fly car routing options: vignette of Czechia -->
-    <string name="car_vignette_cz">Czechia</string>
+    <string name="car_vignettes_description">Motorways of these countries count as toll-free, in Romania and Bulgaria also national roads, in Moldova all roads. Sections with a separate toll, like the Brenner or the Danube bridges, stay toll roads.</string>
     <!-- Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none" -->
     <string name="car_max_speed">Top speed: %s</string>
     <!-- Maps&Fly car routing options: the highest speed on winding roads other than motorways -->
