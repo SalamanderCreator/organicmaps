@@ -163,27 +163,28 @@ line|z15-[barrier=ditch],
   Set width = triangle height + base height.
 */
 
+/* Maps&Fly: fewer, smaller and lighter teeth than upstream, so dense rock areas don't hide the paths. */
 line|z12-13[natural=cliff],
 line|z12-13[natural=earth_bank],
-{color: @cliff; width: 2; dashes: 1.4,1.4; opacity: 0.5;}
+{color: @cliff; width: 1.6; dashes: 1.4,1.4; opacity: 0.4;}
 line|z14[natural=cliff],
 line|z14[natural=earth_bank],
-{width: 3; dashes: 1.5,1.5; opacity: 0.6;}
+{width: 2.2; dashes: 1.5,2; opacity: 0.45;}
 line|z15[natural=cliff],
 line|z15[natural=earth_bank],
-{width: 6.2; dashes: 3,3.5,4.5,1.2; opacity: 0.6;}
+{width: 3.8; dashes: 6,2.5,3,0.8; opacity: 0.5;}
 line|z16[natural=cliff],
 line|z16[natural=earth_bank],
-{width: 7.4; dashes: 3.5,5,6,1.4; opacity: 0.7;}
+{width: 4.6; dashes: 7,3,3.6,1; opacity: 0.55;}
 line|z17[natural=cliff],
 line|z17[natural=earth_bank],
-{width: 9.5; dashes: 4,6,8,1.5; opacity: 0.8;}
+{width: 5.8; dashes: 8,4,4.6,1.2; opacity: 0.6;}
 line|z18[natural=cliff],
 line|z18[natural=earth_bank],
-{width: 11.9; dashes: 5,7,10,1.9; opacity: 0.8;}
+{width: 7.2; dashes: 10,5,5.8,1.4; opacity: 0.6;}
 line|z19-[natural=cliff],
 line|z19-[natural=earth_bank],
-{width: 14.3; dashes: 6,8.5,12,2.3; opacity: 0.8;}
+{width: 8.7; dashes: 12,6,7,1.7; opacity: 0.6;}
 
 
 /* Ski pistes */
