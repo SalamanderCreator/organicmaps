@@ -192,6 +192,14 @@ node|z16-[amenity=fast_food],
 area|z16-[amenity=fast_food],
 {icon-image: trek-fastfood-m.svg; icon-min-distance: 0;}
 
+/* Toilets */
+node|z11-[amenity=toilets],
+area|z11-[amenity=toilets],
+{icon-image: trek-toilets-s.svg; icon-min-distance: 0;}
+node|z16-[amenity=toilets],
+area|z16-[amenity=toilets],
+{icon-image: trek-toilets-m.svg; icon-min-distance: 0;}
+
 /* Locks, weirs and dams; weirs and dams drawn as lines keep their line. Closures for canoes are not
    in the maps. */
 node|z11-[waterway=lock_gate],

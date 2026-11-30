@@ -170,6 +170,7 @@ CAMPER_ICONS = {
     'camper-laundry': badge('#7B1FA2') + om_embed('laundry-m', 3, 18, inner='#7B1FA2'),
 }
 ICONS.update(CAMPER_ICONS)
+ICONS['trek-toilets'] = CAMPER_ICONS['camper-toilets']
 
 
 def main():

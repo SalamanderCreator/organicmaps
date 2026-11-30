@@ -111,6 +111,7 @@ amenity-restaurant                                  # icon z11- (also has captio
 amenity-shelter                                     # icon z11- (also has caption(optional) z13-)
 amenity-shelter-basic_hut                           # icon z11- (also has caption(optional) z13-)
 amenity-shelter-lean_to                             # icon z11- (also has caption(optional) z13-)
+amenity-toilets                                     # icon z11- (also has caption(optional) z18-)
 amenity-water_point                                 # icon z11- (also has caption(optional) z14-)
 amenity-water_point-drinking_water_no               # icon z11- (also has caption(optional) z14-)
 historic-castle                                     # icon z11- (also has caption(optional) z12-)
@@ -1234,7 +1235,6 @@ shop-wholesale                                      # icon z18- (also has captio
 === 500
 
 amenity-shower                                      # icon z17- (also has caption(optional) z17-)
-amenity-toilets                                     # icon z15- (also has caption(optional) z18-)
 man_made-embankment                                 # pathtext z18- (also has line z16-)
 office                                              # icon z18- (also has caption(optional) z18-)
 office-security                                     # icon z17- (also has caption(optional) z17-)
@@ -1404,6 +1404,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-shelter                                   # caption(optional) z13- (also has icon z11-)
 # amenity-shelter-basic_hut                         # caption(optional) z13- (also has icon z11-)
 # amenity-shelter-lean_to                           # caption(optional) z13- (also has icon z11-)
+# amenity-toilets                                   # caption(optional) z18- (also has icon z11-)
 # amenity-water_point                               # caption(optional) z14- (also has icon z11-)
 # amenity-water_point-drinking_water_no             # caption(optional) z14- (also has icon z11-)
 # historic-castle                                   # caption(optional) z12- (also has icon z11-)
@@ -2243,7 +2244,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # === -9500
 
 # amenity-shower                                    # caption(optional) z17- (also has icon z17-)
-# amenity-toilets                                   # caption(optional) z18- (also has icon z15-)
 # office                                            # caption(optional) z18- (also has icon z18-)
 # office-security                                   # caption(optional) z17- (also has icon z17-)
 # post_office-post_partner                          # caption(optional) z18- (also has icon z18-)
