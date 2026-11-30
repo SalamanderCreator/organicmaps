@@ -132,24 +132,24 @@ jobs:
           path: android/app/src/main/assets/maxheights.bin
           key: maxheights-v1-${{ hashFiles('tools/python/maxheights.py') }}-${{ steps.month.outputs.month }}
 
-      # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus,
-      # rebuilt once a month. A country that Overpass does not answer keeps its places of an earlier build.
+      # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus.
+      # Each build asks Overpass for the countries without places of the last 30 days, as many as fit into
+      # half an hour, and packs all it has; the next builds fill the gaps.
       - name: Restore the watersport files
-        id: watersport_cache
         uses: actions/cache/restore@v4
         with:
           path: |
             android/app/src/main/assets/watersport.bin
             watersport-countries
-          key: watersport-v1-${{ hashFiles('tools/python/watersport.py') }}-${{ steps.month.outputs.month }}
-          restore-keys: watersport-v1-
+          key: watersport-v2-${{ github.run_id }}
+          restore-keys: watersport-v2-
 
       - name: Build the watersport file
         id: watersport
-        if: steps.watersport_cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
-          if timeout 3600 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries; then
+          if timeout 2400 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries \
+              --budget 1800; then
             cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
             echo "fresh=true" >> "$GITHUB_OUTPUT"
           elif [ -f android/app/src/main/assets/watersport.bin ]; then
@@ -165,7 +165,7 @@ jobs:
           path: |
             android/app/src/main/assets/watersport.bin
             watersport-countries
-          key: watersport-v1-${{ hashFiles('tools/python/watersport.py') }}-${{ steps.month.outputs.month }}
+          key: watersport-v2-${{ github.run_id }}
 
       - name: Compile
         shell: bash

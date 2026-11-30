@@ -111,6 +111,40 @@ class WatersportTest(unittest.TestCase):
         ptype, min_zoom, until_zoom, lat, lon = struct.unpack("<BBBii", data[8:19])
         self.assertEqual((ptype, min_zoom, until_zoom, lat, lon), (ws.ACCESS, 11, 16, 525000000, 134000000))
 
+    def test_timeout_remark_is_a_failure(self):
+        with self.assertRaises(RuntimeError):
+            ws.check_answer(json.dumps({"elements": [], "remark": "runtime error: Query timed out"}))
+        self.assertEqual(ws.check_answer(json.dumps({"elements": []}))["elements"], [])
+
+    def test_closures_only_on_navigable_waterways(self):
+        self.assertEqual(ws.classify(way({"waterway": "ditch", "boat": "no"}, [(1, 1), (1, 2)])), ([], []))
+
+    def test_run_asks_only_for_missing_countries(self):
+        asked = []
+
+        def fetch(country, deadline):
+            asked.append(country)
+            return None if country == "CZ" else ([(ws.ACCESS, 11, 0, 50.0, 14.0, "", "", "", f"n{country}")], [])
+
+        original = ws.fetch_country
+        ws.fetch_country = fetch
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cache = os.path.join(tmp, "cache")
+                os.makedirs(cache)
+                with open(os.path.join(cache, "AT.json"), "w") as f:
+                    json.dump([[[ws.WEIR, 11, 0, 47.0, 11.0, "", "", "", "nAT"]], []], f)
+                out = os.path.join(tmp, "w.bin")
+                sys.argv = ["watersport.py", out, "--countries", "AT,CZ,DE", "--cache", cache]
+                self.assertEqual(ws.main(), 0)
+                self.assertTrue(os.path.exists(os.path.join(cache, "DE.json")))
+                with open(out, "rb") as f:
+                    self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
+        finally:
+            ws.fetch_country = original
+        # AT is recent and kept; CZ fails and is left for the next build.
+        self.assertEqual(sorted(asked), ["CZ", "DE"])
+
 
 if __name__ == "__main__":
     unittest.main()

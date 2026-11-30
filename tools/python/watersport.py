@@ -10,10 +10,10 @@ Format (little endian): "WSP1", uint32 count of places, per place uint8 type, ui
 byte length and UTF-8. Then uint32 count of lines, per line uint8 type, uint8 whitewater grade, uint32 count of
 points and the points.
 
-With --cache, the places of each country are kept in that folder; a country that no server answers keeps the
-places of an earlier build.
+With --cache, the places of each country are kept in that folder for a month: each run asks Overpass only for
+the countries without recent places, as many as fit into --budget, and writes the file with all it has.
 
-Usage: watersport.py OUTPUT.bin [--countries AT,CZ,DE] [--cache DIR]
+Usage: watersport.py OUTPUT.bin [--countries AT,CZ,DE] [--cache DIR] [--budget SECONDS]
 """
 
 import argparse
@@ -28,15 +28,18 @@ import time
 import urllib.parse
 import urllib.request
 
-# Europe without Russia and Belarus (Marisa, 2026-11-30).
-DEFAULT_COUNTRIES = ["AD", "AL", "AT", "BA", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB",
-                     "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL",
-                     "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK", "SM", "UA", "XK"]
+# Europe without Russia and Belarus (Marisa, 2026-11-30), Marisa's countries and neighbours first.
+DEFAULT_COUNTRIES = ["DE", "AT", "CZ", "CH", "PL", "SI", "SK", "HU", "IT", "FR", "NL", "BE", "LU", "DK", "SE", "NO",
+                     "FI", "HR", "BA", "RS", "ME", "AL", "MK", "GR", "BG", "RO", "MD", "UA", "LT", "LV", "EE", "GB",
+                     "IE", "IS", "ES", "PT", "AD", "MC", "LI", "SM", "MT", "CY", "XK"]
 OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 ]
+QUERY_TIMEOUT_S = 600
+# Countries fetched less than this ago keep their places, so each build asks only for the missing or old ones.
+CACHE_MAX_AGE_S = 30 * 24 * 3600
 USER_AGENT = "Maps&Fly watersport builder (github.com/SalamanderCreator/organicmaps)"
 
 # Place types, as WatersportLayer::PointType.
@@ -45,6 +48,8 @@ ACCESS, REST, SLIPWAY, RENTAL, CLUB, LOCK, WEIR, DAM, RAPIDS, PORTAGE, CLOSED, K
 # Line types, as WatersportLayer::LineType.
 LINE_CLOSED, LINE_PORTAGE, LINE_WHITEWATER, LINE_FAIRWAY = range(4)
 
+# Closures count on these only; ditches and drains closed for boats are no news to canoeists.
+NAVIGABLE = ("river", "canal", "stream", "tidal_channel")
 BUOYS = "^(buoy|beacon)_(lateral|cardinal|isolated_danger|safe_water|special_purpose)$"
 # Tags shown when a place is tapped.
 INFO_KEYS = ["canoe", "canoe:conditional", "boat", "boat:conditional", "whitewater", "whitewater:section_grade",
@@ -81,13 +86,13 @@ def overpass_query(country):
         f"nwr{a}[tourism~\"^(camp_site|picnic_site)$\"][name~\"wasserwander\",i];",
         f"nwr{a}[tourism~\"^(camp_site|picnic_site)$\"][canoe=yes];",
         f"way{a}[waterway][lock=yes];",
-        f"way{a}[waterway][~\"^(canoe|boat)(:conditional)?$\"~\"^no\"];",
+        f"way{a}[waterway~\"^(river|canal|stream|tidal_channel)$\"][~\"^(canoe|boat)(:conditional)?$\"~\"^no\"];",
         f"way{a}[waterway][maxheight];",
         f"nwr{a}[\"seamark:type\"~\"{BUOYS}\"];",
         f"nwr{a}[\"seamark:type\"~\"^(bridge|fairway)$\"];",
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
-    return (f'[out:json][timeout:900];area["ISO3166-1"="{country}"][admin_level=2]->.c;('
+    return (f'[out:json][timeout:{QUERY_TIMEOUT_S}];area["ISO3166-1"="{country}"][admin_level=2]->.c;('
             + "".join(parts) + ");out tags geom;")
 
 
@@ -194,7 +199,7 @@ def classify(element):
     seamark = tags.get("seamark:type", "")
 
     # Lines first: closures, whitewater sections, portages and fairways.
-    if waterway and kind != "node" and is_closed_for_canoes(tags):
+    if waterway in NAVIGABLE and kind != "node" and is_closed_for_canoes(tags):
         lines += [(LINE_CLOSED, 0, pts) for pts in polylines(element)]
         place(CLOSED, 11)
         return places, lines
@@ -283,18 +288,29 @@ def download(url, data, timeout):
         return response.read().decode("utf-8")
 
 
-def fetch_country(country):
+def check_answer(text):
+    """The elements of an Overpass answer; a query that ran out of time or memory answers with a remark."""
+    answer = json.loads(text)
+    remark = answer.get("remark", "")
+    if "error" in remark:
+        raise RuntimeError(remark)
+    return answer
+
+
+def fetch_country(country, deadline):
+    """The places and lines of |country|, or None if no server answers before |deadline| (time.time())."""
     data = urllib.parse.urlencode({"data": overpass_query(country)}).encode()
-    for attempt in range(2):
-        for url in OVERPASS_URLS:
-            try:
-                text = download(url, data, timeout=960)
-                places, lines = parse_overpass(text)
-                log(country, "from", url, len(places), "places", len(lines), "lines")
-                return places, lines
-            except Exception as e:  # Any failure of a busy server: try the next one.
-                log(country, "failed at", url, e)
-        time.sleep(30 * (attempt + 1))
+    for url in OVERPASS_URLS:
+        left = deadline - time.time()
+        if left < 120:
+            break
+        try:
+            text = download(url, data, timeout=min(QUERY_TIMEOUT_S + 60, left))
+            places, lines = parse_overpass(json.dumps(check_answer(text)))
+            log(country, "from", url, len(places), "places", len(lines), "lines")
+            return places, lines
+        except Exception as e:  # Any failure of a busy server: try the next one.
+            log(country, "failed at", url, e)
     return None
 
 
@@ -324,30 +340,51 @@ def main():
     parser.add_argument("output")
     parser.add_argument("--countries", default=",".join(DEFAULT_COUNTRIES))
     parser.add_argument("--cache", help="folder with the places of each country of earlier builds")
+    parser.add_argument("--budget", type=int, default=0, help="seconds for queries, then the file is written")
     args = parser.parse_args()
 
     ipv4_only()
+    deadline = time.time() + args.budget if args.budget else float("inf")
+    countries = [c.strip() for c in args.countries.split(",")]
+
+    def cache_path(country):
+        return os.path.join(args.cache, f"{country}.json") if args.cache else None
+
+    def age(country):
+        path = cache_path(country)
+        return time.time() - os.path.getmtime(path) if path and os.path.exists(path) else float("inf")
+
+    # Countries without places first, then the oldest; recent ones are kept.
+    queue = sorted((c for c in countries if age(c) > CACHE_MAX_AGE_S), key=age, reverse=True)
+    results = {}
+    for country in queue:
+        if time.time() > deadline - 120:
+            log("out of time, left for the next build:", ",".join(c for c in queue if c not in results))
+            break
+        result = fetch_country(country, deadline)
+        if result is None:
+            continue
+        results[country] = result
+        if args.cache:
+            os.makedirs(args.cache, exist_ok=True)
+            with open(cache_path(country), "w") as f:
+                json.dump(result, f)
+
     places, lines = [], []
-    fresh = 0
-    for country in (c.strip() for c in args.countries.split(",")):
-        cache = os.path.join(args.cache, f"{country}.json") if args.cache else None
-        result = fetch_country(country)
-        if result is not None:
-            fresh += 1
-            if cache:
-                os.makedirs(args.cache, exist_ok=True)
-                with open(cache, "w") as f:
-                    json.dump(result, f)
-        elif cache and os.path.exists(cache):
-            log(country, "keeps the places of an earlier build")
-            with open(cache) as f:
+    missing = []
+    for country in countries:
+        result = results.get(country)
+        if result is None and cache_path(country) and os.path.exists(cache_path(country)):
+            with open(cache_path(country)) as f:
                 result = json.load(f)
-        else:
-            log("no server answered for", country)
+        if result is None:
+            missing.append(country)
             continue
         places += [tuple(p) for p in result[0]]
         lines += [(ltype, grade, [tuple(p) for p in points]) for ltype, grade, points in result[1]]
-    if fresh == 0:
+    if missing:
+        log("no places yet for", ",".join(missing))
+    if not places and not lines:
         log("no country answered")
         return 1
     # Countries share border rivers: the same element once.
