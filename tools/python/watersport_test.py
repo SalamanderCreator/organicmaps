@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Tests of watersport.py: python3 tools/python/watersport_test.py"""
+
+import json
+import os
+import struct
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import watersport as ws  # noqa: E402
+
+
+def node(tags, lat=52.5, lon=13.4, id=1):
+    return {"type": "node", "id": id, "lat": lat, "lon": lon, "tags": tags}
+
+
+def way(tags, points, id=2):
+    return {"type": "way", "id": id, "geometry": [{"lat": a, "lon": b} for a, b in points], "tags": tags}
+
+
+class WatersportTest(unittest.TestCase):
+    def test_grades(self):
+        self.assertEqual(ws.parse_grade("III"), 3)
+        self.assertEqual(ws.parse_grade("II-III"), 3)
+        self.assertEqual(ws.parse_grade("4+"), 4)
+        self.assertEqual(ws.parse_grade("VI"), 6)
+        self.assertEqual(ws.parse_grade(None), 0)
+        self.assertEqual(ws.parse_grade("unknown"), 0)
+
+    def test_closures(self):
+        self.assertTrue(ws.is_closed_for_canoes({"canoe": "no"}))
+        self.assertTrue(ws.is_closed_for_canoes({"boat": "no"}))
+        self.assertFalse(ws.is_closed_for_canoes({"boat": "no", "canoe": "yes"}))
+        self.assertTrue(ws.is_closed_for_canoes({"canoe:conditional": "no @ (Mar 01-Jun 30)"}))
+        self.assertFalse(ws.is_closed_for_canoes({"canoe": "yes"}))
+
+        places, lines = ws.classify(way({"waterway": "river", "canoe": "no"}, [(52.0, 13.0), (52.0, 13.2)]))
+        self.assertEqual([p[0] for p in places], [ws.CLOSED])
+        self.assertAlmostEqual(places[0][4], 13.1)
+        self.assertEqual([(t, len(pts)) for t, _, pts in lines], [(ws.LINE_CLOSED, 2)])
+        self.assertIn("canoe=no", places[0][7])
+
+    def test_access_points_until_the_maps_show_them(self):
+        places, _ = ws.classify(node({"waterway": "access_point", "name": "Einstieg"}))
+        self.assertEqual(places[0][:3], (ws.ACCESS, 11, 16))
+        self.assertEqual(places[0][5], "Einstieg")
+        places, _ = ws.classify(node({"canoe": "put_in"}))
+        self.assertEqual(places[0][:3], (ws.ACCESS, 11, 0))
+
+    def test_rest_places(self):
+        places, _ = ws.classify(node({"tourism": "camp_site", "name": "Wasserwanderrastplatz Zeuthen"}))
+        self.assertEqual(places[0][:3], (ws.REST, 11, 13))
+        places, _ = ws.classify(node({"tourism": "picnic_site", "canoe": "yes"}))
+        self.assertEqual(places[0][:3], (ws.REST, 11, 0))
+
+    def test_weirs_and_dams(self):
+        self.assertEqual(ws.classify(node({"waterway": "weir"}))[0][0][:3], (ws.WEIR, 11, 14))
+        self.assertEqual(ws.classify(way({"waterway": "weir"}, [(1, 1), (1, 2)]))[0][0][:3], (ws.WEIR, 11, 0))
+        closed = [(1, 1), (1, 2), (2, 2), (1, 1)]
+        self.assertEqual(ws.classify(way({"waterway": "dam"}, closed))[0][0][:3], (ws.DAM, 11, 14))
+
+    def test_whitewater_and_portages(self):
+        places, lines = ws.classify(way({"whitewater": "section", "whitewater:section_grade": "II-III"},
+                                        [(47, 11), (47, 11.1)]))
+        self.assertEqual(places[0][0], ws.RAPIDS)
+        self.assertEqual(places[0][6], "III")
+        self.assertEqual(lines[0][:2], (ws.LINE_WHITEWATER, 3))
+        places, lines = ws.classify(way({"canoe": "portage", "highway": "path"}, [(47, 11), (47, 11.01)]))
+        self.assertEqual(places[0][0], ws.PORTAGE)
+        self.assertEqual(lines[0][0], ws.LINE_PORTAGE)
+        places, _ = ws.classify(node({"whitewater": "rapid", "whitewater:rapid_grade": "4"}))
+        self.assertEqual((places[0][0], places[0][6]), (ws.RAPIDS, "IV"))
+
+    def test_kilometers_and_clearances(self):
+        self.assertEqual(ws.classify(node({"waterway": "milestone", "distance": "12"}))[0][0][1:3], (13, 0))
+        km = ws.classify(node({"waterway": "milestone", "distance": "12,5"}))[0][0]
+        self.assertEqual((km[1], km[6]), (15, "km 12.5"))
+        self.assertEqual(ws.classify(node({"waterway": "milestone", "distance": "x"})), ([], []))
+        places, _ = ws.classify(way({"bridge": "yes", "seamark:bridge:clearance_height": "3,20"}, [(1, 1), (1, 2)]))
+        self.assertEqual((places[0][0], places[0][6]), (ws.CLEARANCE, "3.2 m"))
+
+    def test_buoys(self):
+        red = node({"seamark:type": "buoy_lateral", "seamark:buoy_lateral:colour": "red"})
+        green = node({"seamark:type": "buoy_lateral", "seamark:buoy_lateral:category": "starboard"})
+        cardinal = node({"seamark:type": "beacon_cardinal"})
+        self.assertEqual(ws.classify(red)[0][0][0], ws.BUOY_RED)
+        self.assertEqual(ws.classify(green)[0][0][0], ws.BUOY_GREEN)
+        self.assertEqual(ws.classify(cardinal)[0][0][0], ws.BUOY_CARDINAL)
+
+    def test_fairways_are_lines_only(self):
+        places, lines = ws.classify(way({"seamark:type": "fairway"}, [(54, 10), (54, 10.1)]))
+        self.assertEqual(places, [])
+        self.assertEqual(lines[0][0], ws.LINE_FAIRWAY)
+
+    def test_file(self):
+        answer = json.dumps({"elements": [node({"waterway": "access_point"}),
+                                          node({"waterway": "access_point"}),
+                                          way({"waterway": "river", "boat": "no"}, [(52, 13), (52.1, 13)])]})
+        places, lines = ws.parse_overpass(answer)
+        self.assertEqual(len(places), 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "w.bin")
+            ws.write_file(path, places, lines)
+            with open(path, "rb") as f:
+                data = f.read()
+        self.assertEqual(data[:4], b"WSP1")
+        self.assertEqual(struct.unpack("<I", data[4:8])[0], 2)
+        ptype, min_zoom, until_zoom, lat, lon = struct.unpack("<BBBii", data[8:19])
+        self.assertEqual((ptype, min_zoom, until_zoom, lat, lon), (ws.ACCESS, 11, 16, 525000000, 134000000))
+
+
+if __name__ == "__main__":
+    unittest.main()

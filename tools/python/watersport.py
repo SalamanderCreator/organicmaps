@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Maps&Fly: builds the file of the "Wassersport" overlay (ODbL, OpenStreetMap contributors).
+
+The Organic Maps maps lack what canoeists need most: closures, portages, whitewater, river kilometers,
+clearances under bridges, buoys and fairways. They also keep access points, slipways and boat rentals only
+from zoom 16. One Overpass query per country gets them all; see libs/map/watersport_layer.hpp for the reader.
+
+Format (little endian): "WSP1", uint32 count of places, per place uint8 type, uint8 min zoom, uint8 until zoom
+(0: always), int32 lat and lon in 1e-7 degrees, then the strings name, label, info and OSM id, each a uint16
+byte length and UTF-8. Then uint32 count of lines, per line uint8 type, uint8 whitewater grade, uint32 count of
+points and the points.
+
+With --cache, the places of each country are kept in that folder; a country that no server answers keeps the
+places of an earlier build.
+
+Usage: watersport.py OUTPUT.bin [--countries AT,CZ,DE] [--cache DIR]
+"""
+
+import argparse
+import json
+import math
+import os
+import re
+import socket
+import struct
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+# Europe without Russia and Belarus (Marisa, 2026-11-30).
+DEFAULT_COUNTRIES = ["AD", "AL", "AT", "BA", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB",
+                     "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL",
+                     "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK", "SM", "UA", "XK"]
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
+USER_AGENT = "Maps&Fly watersport builder (github.com/SalamanderCreator/organicmaps)"
+
+# Place types, as WatersportLayer::PointType.
+ACCESS, REST, SLIPWAY, RENTAL, CLUB, LOCK, WEIR, DAM, RAPIDS, PORTAGE, CLOSED, KM, CLEARANCE, BUOY_RED, BUOY_GREEN, \
+    BUOY_YELLOW, BUOY_CARDINAL, BUOY_DANGER, BUOY_SAFE = range(19)
+# Line types, as WatersportLayer::LineType.
+LINE_CLOSED, LINE_PORTAGE, LINE_WHITEWATER, LINE_FAIRWAY = range(4)
+
+BUOYS = "^(buoy|beacon)_(lateral|cardinal|isolated_danger|safe_water|special_purpose)$"
+# Tags shown when a place is tapped.
+INFO_KEYS = ["canoe", "canoe:conditional", "boat", "boat:conditional", "whitewater", "whitewater:section_grade",
+             "whitewater:rapid_grade", "whitewater:section_name", "distance", "maxheight",
+             "seamark:bridge:clearance_height", "seamark:type", "opening_hours", "fee", "operator", "access",
+             "description", "note", "website", "phone"]
+ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI"}
+
+
+def ipv4_only():
+    # GitHub runners have no IPv6 route, and Python does not always fall back to IPv4.
+    original = socket.getaddrinfo
+
+    def getaddrinfo(host, port, family=0, *args, **kwargs):
+        return original(host, port, socket.AF_INET, *args, **kwargs)
+
+    socket.getaddrinfo = getaddrinfo
+
+
+def log(*args):
+    print("watersport:", *args, file=sys.stderr)
+
+
+def overpass_query(country):
+    a = "(area.c)"
+    parts = [
+        f"nwr{a}[waterway~\"^(access_point|lock_gate|weir|dam|milestone|fairway)$\"];",
+        f"nwr{a}[canoe~\"^(put_in|egress|portage)\"];",
+        f"nwr{a}[whitewater];",
+        f"nwr{a}[portage~\"^(yes|designated)$\"];",
+        f"nwr{a}[leisure=slipway];",
+        f"nwr{a}[amenity=boat_rental];",
+        f"nwr{a}[sport~\"(^|;)(canoe|kayak)(;|$)\"];",
+        f"nwr{a}[tourism~\"^(camp_site|picnic_site)$\"][name~\"wasserwander\",i];",
+        f"nwr{a}[tourism~\"^(camp_site|picnic_site)$\"][canoe=yes];",
+        f"way{a}[waterway][lock=yes];",
+        f"way{a}[waterway][~\"^(canoe|boat)(:conditional)?$\"~\"^no\"];",
+        f"way{a}[waterway][maxheight];",
+        f"nwr{a}[\"seamark:type\"~\"{BUOYS}\"];",
+        f"nwr{a}[\"seamark:type\"~\"^(bridge|fairway)$\"];",
+        f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
+    ]
+    return (f'[out:json][timeout:900];area["ISO3166-1"="{country}"][admin_level=2]->.c;('
+            + "".join(parts) + ");out tags geom;")
+
+
+def polylines(element):
+    """The polylines of an element as lists of (lat, lon): one for a way, the ways of a relation."""
+    if element["type"] == "way":
+        lines = [element.get("geometry", [])]
+    elif element["type"] == "relation":
+        lines = [m.get("geometry", []) for m in element.get("members", []) if m.get("type") == "way"]
+    else:
+        return []
+    return [pts for pts in ([(p["lat"], p["lon"]) for p in line if p] for line in lines) if len(pts) >= 2]
+
+
+def point_along(points, fraction):
+    """The point at |fraction| of the polyline length, points as (lat, lon)."""
+    lengths = []
+    for (lat1, lon1), (lat2, lon2) in zip(points, points[1:]):
+        scale = math.cos(math.radians((lat1 + lat2) / 2))
+        lengths.append(math.hypot(lat2 - lat1, (lon2 - lon1) * scale))
+    total = sum(lengths)
+    if total == 0:
+        return points[0]
+    target = total * fraction
+    for (start, end), length in zip(zip(points, points[1:]), lengths):
+        if target <= length and length > 0:
+            t = target / length
+            return (start[0] + (end[0] - start[0]) * t, start[1] + (end[1] - start[1]) * t)
+        target -= length
+    return points[-1]
+
+
+def position(element):
+    if element["type"] == "node":
+        return (element["lat"], element["lon"])
+    lines = polylines(element)
+    if not lines:
+        bounds = element.get("bounds")
+        if not bounds:
+            return None
+        return ((bounds["minlat"] + bounds["maxlat"]) / 2, (bounds["minlon"] + bounds["maxlon"]) / 2)
+    longest = max(lines, key=len)
+    return point_along(longest, 0.5)
+
+
+def is_closed_way(element):
+    geometry = element.get("geometry") or []
+    return element["type"] == "way" and len(geometry) > 3 and geometry[0] == geometry[-1]
+
+
+def parse_grade(value):
+    """The whitewater grade 1-6 of "III", "3", "II-III" or "3+" (the higher one), or 0."""
+    if not value:
+        return 0
+    best = 0
+    for token in re.findall(r"VI|IV|V|I{1,3}|[1-6]", value.upper()):
+        grade = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}.get(token) or int(token)
+        best = max(best, grade)
+    return best
+
+
+def parse_meters(value):
+    match = re.match(r"^\s*([0-9]+(?:[.,][0-9]+)?)\s*(m)?\s*$", value or "")
+    return float(match.group(1).replace(",", ".")) if match else None
+
+
+def format_number(value):
+    return f"{value:.1f}".rstrip("0").rstrip(".")
+
+
+def is_closed_for_canoes(tags):
+    canoe = tags.get("canoe", "")
+    if canoe == "no":
+        return True
+    if tags.get("boat") == "no" and canoe not in ("yes", "designated", "permissive", "permit"):
+        return True
+    for key in ("canoe:conditional", "boat:conditional"):
+        if tags.get(key, "").strip().startswith("no"):
+            return True
+    return False
+
+
+def info(tags):
+    return "\n".join(f"{k}={tags[k]}" for k in INFO_KEYS if tags.get(k))
+
+
+def classify(element):
+    """(places, lines) of one element; a place is (type, min zoom, until zoom, lat, lon, name, label, info, id)."""
+    tags = element.get("tags", {})
+    kind = element["type"]
+    osm_id = kind[0] + str(element["id"])
+    name = tags.get("name", "")
+    places, lines = [], []
+    pos = position(element)
+    if pos is None:
+        return places, lines
+
+    def place(ptype, min_zoom, until_zoom=0, label="", at=pos):
+        places.append((ptype, min_zoom, until_zoom, at[0], at[1], name, label, info(tags), osm_id))
+
+    waterway = tags.get("waterway", "")
+    whitewater = tags.get("whitewater", "")
+    canoe = tags.get("canoe", "")
+    seamark = tags.get("seamark:type", "")
+
+    # Lines first: closures, whitewater sections, portages and fairways.
+    if waterway and kind != "node" and is_closed_for_canoes(tags):
+        lines += [(LINE_CLOSED, 0, pts) for pts in polylines(element)]
+        place(CLOSED, 11)
+        return places, lines
+    if whitewater == "section":
+        grade = parse_grade(tags.get("whitewater:section_grade"))
+        lines += [(LINE_WHITEWATER, grade, pts) for pts in polylines(element)]
+        place(RAPIDS, 12, label=ROMAN.get(grade, ""))
+        return places, lines
+    if canoe == "portage" or whitewater == "portage_way" or tags.get("portage") in ("yes", "designated"):
+        if kind != "node":
+            lines += [(LINE_PORTAGE, 0, pts) for pts in polylines(element)]
+        place(PORTAGE, 12)
+        return places, lines
+    if seamark == "fairway" or waterway == "fairway":
+        lines += [(LINE_FAIRWAY, 0, pts) for pts in polylines(element)]
+        return places, lines
+
+    if waterway == "access_point" or canoe.startswith(("put_in", "egress")) or \
+            whitewater in ("put_in", "egress", "put_in;egress", "portage_put_in", "portage_take_out"):
+        # The maps keep access point nodes from z16.
+        place(ACCESS, 11, 16 if waterway == "access_point" and kind == "node" else 0)
+    elif whitewater in ("rapid", "hazard") or tags.get("whitewater:rapid_grade"):
+        grade = parse_grade(tags.get("whitewater:rapid_grade"))
+        place(RAPIDS, 11, label=ROMAN.get(grade, ""))
+    elif tags.get("tourism") in ("camp_site", "picnic_site"):
+        # The map style shows "Wasserwander..." camp sites from z13, picnic sites from z14.
+        by_name = "wasserwander" in name.lower()
+        until = (13 if tags["tourism"] == "camp_site" else 14) if by_name else 0
+        place(REST, 11, until)
+    elif tags.get("leisure") == "slipway":
+        place(SLIPWAY, 12, 16)
+    elif tags.get("amenity") == "boat_rental":
+        place(RENTAL, 13, 16)
+    elif waterway == "lock_gate":
+        place(LOCK, 11, 16 if kind == "node" else 0)
+    elif tags.get("lock") == "yes" and waterway:
+        place(LOCK, 11)
+    elif waterway in ("weir", "dam"):
+        # Nodes and dam areas get their icon from the map style from z14, weir and dam lines never.
+        styled = kind == "node" or (waterway == "dam" and is_closed_way(element))
+        place(WEIR if waterway == "weir" else DAM, 11, 14 if styled else 0)
+    elif waterway == "milestone":
+        distance = tags.get("distance", "").replace(",", ".")
+        try:
+            km = float(distance)
+        except ValueError:
+            return places, lines
+        whole = abs(km - round(km)) < 1e-6
+        place(KM, 13 if whole else 15, label=f"km {format_number(km)}")
+    elif re.match(BUOYS, seamark):
+        category = seamark.split("_", 1)[1]
+        colour = tags.get(f"seamark:{seamark}:colour", "")
+        if category == "lateral":
+            ptype = BUOY_GREEN if colour.startswith("green") or \
+                tags.get(f"seamark:{seamark}:category") == "starboard" else BUOY_RED
+        else:
+            ptype = {"cardinal": BUOY_CARDINAL, "isolated_danger": BUOY_DANGER, "safe_water": BUOY_SAFE,
+                     "special_purpose": BUOY_YELLOW}[category]
+        place(ptype, 13)
+    elif seamark == "bridge" or tags.get("seamark:bridge:clearance_height") or (waterway and tags.get("maxheight")):
+        meters = parse_meters(tags.get("seamark:bridge:clearance_height") or tags.get("maxheight"))
+        if meters is not None:
+            place(CLEARANCE, 13, label=f"{format_number(meters)} m")
+    elif re.search(r"(^|;)(canoe|kayak)(;|$)", tags.get("sport", "")):
+        place(CLUB, 13)
+    return places, lines
+
+
+def parse_overpass(text):
+    places, lines = [], []
+    seen = set()
+    for element in json.loads(text).get("elements", []):
+        key = (element["type"], element["id"])
+        if key in seen:
+            continue
+        seen.add(key)
+        element_places, element_lines = classify(element)
+        places += element_places
+        lines += element_lines
+    return places, lines
+
+
+def download(url, data, timeout):
+    request = urllib.request.Request(url, data=data, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read().decode("utf-8")
+
+
+def fetch_country(country):
+    data = urllib.parse.urlencode({"data": overpass_query(country)}).encode()
+    for attempt in range(2):
+        for url in OVERPASS_URLS:
+            try:
+                text = download(url, data, timeout=960)
+                places, lines = parse_overpass(text)
+                log(country, "from", url, len(places), "places", len(lines), "lines")
+                return places, lines
+            except Exception as e:  # Any failure of a busy server: try the next one.
+                log(country, "failed at", url, e)
+        time.sleep(30 * (attempt + 1))
+    return None
+
+
+def write_string(f, s):
+    data = s.encode("utf-8")[:65535]
+    f.write(struct.pack("<H", len(data)))
+    f.write(data)
+
+
+def write_file(path, places, lines):
+    with open(path, "wb") as f:
+        f.write(b"WSP1")
+        f.write(struct.pack("<I", len(places)))
+        for ptype, min_zoom, until_zoom, lat, lon, name, label, text, osm_id in places:
+            f.write(struct.pack("<BBBii", ptype, min_zoom, until_zoom, round(lat * 1e7), round(lon * 1e7)))
+            for s in (name, label, text, osm_id):
+                write_string(f, s)
+        f.write(struct.pack("<I", len(lines)))
+        for ltype, grade, points in lines:
+            f.write(struct.pack("<BBI", ltype, grade, len(points)))
+            for lat, lon in points:
+                f.write(struct.pack("<ii", round(lat * 1e7), round(lon * 1e7)))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("output")
+    parser.add_argument("--countries", default=",".join(DEFAULT_COUNTRIES))
+    parser.add_argument("--cache", help="folder with the places of each country of earlier builds")
+    args = parser.parse_args()
+
+    ipv4_only()
+    places, lines = [], []
+    fresh = 0
+    for country in (c.strip() for c in args.countries.split(",")):
+        cache = os.path.join(args.cache, f"{country}.json") if args.cache else None
+        result = fetch_country(country)
+        if result is not None:
+            fresh += 1
+            if cache:
+                os.makedirs(args.cache, exist_ok=True)
+                with open(cache, "w") as f:
+                    json.dump(result, f)
+        elif cache and os.path.exists(cache):
+            log(country, "keeps the places of an earlier build")
+            with open(cache) as f:
+                result = json.load(f)
+        else:
+            log("no server answered for", country)
+            continue
+        places += [tuple(p) for p in result[0]]
+        lines += [(ltype, grade, [tuple(p) for p in points]) for ltype, grade, points in result[1]]
+    if fresh == 0:
+        log("no country answered")
+        return 1
+    # Countries share border rivers: the same element once.
+    places = list(dict.fromkeys(places))
+    lines = list(dict.fromkeys((ltype, grade, tuple(points)) for ltype, grade, points in lines))
+    write_file(args.output, places, lines)
+    log("wrote", len(places), "places and", len(lines), "lines to", args.output)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

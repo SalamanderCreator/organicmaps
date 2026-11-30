@@ -132,6 +132,41 @@ jobs:
           path: android/app/src/main/assets/maxheights.bin
           key: maxheights-v1-${{ hashFiles('tools/python/maxheights.py') }}-${{ steps.month.outputs.month }}
 
+      # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus,
+      # rebuilt once a month. A country that Overpass does not answer keeps its places of an earlier build.
+      - name: Restore the watersport files
+        id: watersport_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            android/app/src/main/assets/watersport.bin
+            watersport-countries
+          key: watersport-v1-${{ hashFiles('tools/python/watersport.py') }}-${{ steps.month.outputs.month }}
+          restore-keys: watersport-v1-
+
+      - name: Build the watersport file
+        id: watersport
+        if: steps.watersport_cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          if timeout 3600 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries; then
+            cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          elif [ -f android/app/src/main/assets/watersport.bin ]; then
+            echo "::warning::Overpass did not answer, the APK keeps the watersport places of an earlier build."
+          else
+            echo "::warning::No watersport file, the overlay shows only what the maps have."
+          fi
+
+      - name: Save the watersport files
+        if: steps.watersport.outputs.fresh == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            android/app/src/main/assets/watersport.bin
+            watersport-countries
+          key: watersport-v1-${{ hashFiles('tools/python/watersport.py') }}-${{ steps.month.outputs.month }}
+
       - name: Compile
         shell: bash
         working-directory: android

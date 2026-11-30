@@ -88,6 +88,8 @@ set(SRC
   viewport_search_params.hpp
   viewport_search_callback.cpp
   viewport_search_callback.hpp
+  watersport_layer.cpp
+  watersport_layer.hpp
 )
 
 if (PLATFORM_DESKTOP)

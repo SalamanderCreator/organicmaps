@@ -22,6 +22,7 @@
 #include "map/track_statistics.hpp"
 #include "map/traffic_manager.hpp"
 #include "map/transit/transit_reader.hpp"
+#include "map/watersport_layer.hpp"
 
 #include "drape_frontend/drape_api.hpp"
 #include "drape_frontend/drape_engine.hpp"
@@ -190,6 +191,8 @@ protected:
   DistanceOverlay m_distanceOverlay{m_drapeApi};
   FlightLayer m_flightLayer{m_drapeApi};
   std::function<void(std::string const & siteId)> m_flightSiteTapFn;
+  WatersportLayer m_watersportLayer{m_drapeApi};
+  std::function<void(WatersportLayer::Point const &)> m_watersportTapFn;
 
   bool m_isRenderingEnabled;
 
@@ -519,6 +522,12 @@ public:
   }
   /// Called instead of opening the place page for a tap on a flight site.
   void SetFlightSiteTapFn(std::function<void(std::string const & siteId)> fn) { m_flightSiteTapFn = std::move(fn); }
+
+  /// Maps&Fly: the Wassersport overlay, together with any map style.
+  void SetWatersportLayerEnabled(bool enabled);
+  bool IsWatersportLayerEnabled() const { return m_watersportLayer.IsEnabled(); }
+  /// Called instead of opening the place page for a tap on a place of the Wassersport overlay.
+  void SetWatersportTapFn(std::function<void(WatersportLayer::Point const &)> fn) { m_watersportTapFn = std::move(fn); }
 
   /// Saves the built route as a track and shows it. Returns kml::kInvalidTrackId on failure.
   kml::TrackId SaveRoute();

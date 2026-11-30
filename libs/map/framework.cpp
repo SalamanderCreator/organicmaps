@@ -37,6 +37,7 @@
 #include "indexer/classificator.hpp"
 #include "indexer/classificator_loader.hpp"
 #include "indexer/drawing_rules.hpp"
+#include "indexer/drules_selector.hpp"
 #include "indexer/editable_map_object.hpp"
 #include "indexer/feature.hpp"
 #include "indexer/feature_algo.hpp"
@@ -220,6 +221,7 @@ namespace
 std::string_view constexpr kDistanceCirclesKey = "DistanceCircles";
 std::string_view constexpr kDistanceLineKey = "DistanceLine";
 std::string_view constexpr kFlightLayerKey = "FlightLayer";
+std::string_view constexpr kWatersportLayerKey = "WatersportLayer";
 }  // namespace
 
 void Framework::OnLocationError(TLocationError /*error*/)
@@ -363,6 +365,7 @@ void Framework::OnViewportChanged(ScreenBase const & screen)
   UpdateIsolinesAvailability();
   m_distanceOverlay.SetViewport(m_currentModelView);
   m_flightLayer.SetViewport(m_currentModelView);
+  m_watersportLayer.SetViewport(m_currentModelView);
 
   if (m_viewportChangedFn != nullptr)
     m_viewportChangedFn(screen);
@@ -440,6 +443,7 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
 
   m_routingManager.SetBookmarkManager(m_bmManager.get());
   m_searchMarks.SetBookmarkManager(m_bmManager.get());
+  m_watersportLayer.SetBookmarkManager(m_bmManager.get());
 
   m_routingManager.SetTransitManager(&m_transitManager);
 
@@ -502,6 +506,10 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
     enabled = false;
     settings::TryGet(kFlightLayerKey, enabled);
     m_flightLayer.SetEnabled(enabled);
+    enabled = false;
+    settings::TryGet(kWatersportLayerKey, enabled);
+    drule::SetWatersportEnabled(enabled);
+    m_watersportLayer.SetEnabled(enabled);
   }
 
   InitTransliteration();
@@ -2341,6 +2349,16 @@ void Framework::SetDistanceLineEnabled(bool enabled)
   m_distanceOverlay.SetLineEnabled(enabled);
 }
 
+void Framework::SetWatersportLayerEnabled(bool enabled)
+{
+  settings::Set(kWatersportLayerKey, enabled);
+  drule::SetWatersportEnabled(enabled);
+  m_watersportLayer.SetEnabled(enabled);
+  // The style rules of the overlay need the tiles read again.
+  if (m_drapeEngine)
+    m_drapeEngine->UpdateMapStyle();
+}
+
 void Framework::SetFlightLayerEnabled(bool enabled)
 {
   settings::Set(kFlightLayerKey, enabled);
@@ -2687,6 +2705,18 @@ void Framework::OnTapEvent(place_page::BuildInfo const & buildInfo)
       }
       return;
     }
+  }
+
+  if (buildInfo.m_userMarkId != kml::kInvalidMarkId &&
+      UserMark::GetMarkType(buildInfo.m_userMarkId) == UserMark::Type::WATERSPORT)
+  {
+    // FillUserMarkInfo has no WATERSPORT handler, the app shows the place itself.
+    auto const * mark = static_cast<WatersportMark const *>(GetBookmarkManager().GetUserMark(buildInfo.m_userMarkId));
+    auto const * point = mark ? m_watersportLayer.GetPoint(mark->GetIndex()) : nullptr;
+    DeactivateMapSelection();
+    if (point && m_watersportTapFn)
+      m_watersportTapFn(*point);
+    return;
   }
 
   // Taps on an alternative route's ETA balloon (ROUTE_ALT mark) or on its polyline,
