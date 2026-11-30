@@ -27,6 +27,10 @@ MapStyle MapStyleFromSettings(std::string const & str)
     return MapStyleTrekkingLight;
   else if (str == "MapStyleTrekkingDark")
     return MapStyleTrekkingDark;
+  else if (str == "MapStyleCamperLight")
+    return MapStyleCamperLight;
+  else if (str == "MapStyleCamperDark")
+    return MapStyleCamperDark;
 
   return kDefaultMapStyle;
 }
@@ -46,6 +50,8 @@ std::string MapStyleToString(MapStyle mapStyle)
   case MapStyleFlightLight: return "MapStyleFlightLight";
   case MapStyleTrekkingDark: return "MapStyleTrekkingDark";
   case MapStyleTrekkingLight: return "MapStyleTrekkingLight";
+  case MapStyleCamperDark: return "MapStyleCamperDark";
+  case MapStyleCamperLight: return "MapStyleCamperLight";
 
   case MapStyleCount: break;
   }
@@ -60,8 +66,8 @@ std::string DebugPrint(MapStyle mapStyle)
 
 bool MapStyleIsDark(MapStyle mapStyle)
 {
-  for (auto const darkStyle :
-       {MapStyleDefaultDark, MapStyleVehicleDark, MapStyleOutdoorsDark, MapStyleFlightDark, MapStyleTrekkingDark})
+  for (auto const darkStyle : {MapStyleDefaultDark, MapStyleVehicleDark, MapStyleOutdoorsDark, MapStyleFlightDark,
+                               MapStyleTrekkingDark, MapStyleCamperDark})
     if (mapStyle == darkStyle)
       return true;
   return false;
@@ -84,6 +90,7 @@ MapStyle GetDarkMapStyleVariant(MapStyle mapStyle)
   case MapStyleOutdoorsLight: return MapStyleOutdoorsDark;
   case MapStyleFlightLight: return MapStyleFlightDark;
   case MapStyleTrekkingLight: return MapStyleTrekkingDark;
+  case MapStyleCamperLight: return MapStyleCamperDark;
   default: CHECK(false, ()); return MapStyleDefaultDark;
   }
 }
@@ -100,6 +107,7 @@ MapStyle GetLightMapStyleVariant(MapStyle mapStyle)
   case MapStyleOutdoorsDark: return MapStyleOutdoorsLight;
   case MapStyleFlightDark: return MapStyleFlightLight;
   case MapStyleTrekkingDark: return MapStyleTrekkingLight;
+  case MapStyleCamperDark: return MapStyleCamperLight;
   default: CHECK(false, ()); return MapStyleDefaultLight;
   }
 }

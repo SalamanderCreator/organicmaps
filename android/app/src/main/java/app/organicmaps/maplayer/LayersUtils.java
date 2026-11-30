@@ -14,6 +14,7 @@ public class LayersUtils
     availableLayers.add(Mode.ISOLINES);
     availableLayers.add(Mode.HIKING);
     availableLayers.add(Mode.TREKKING);
+    availableLayers.add(Mode.CAMPER);
     availableLayers.add(Mode.CYCLING);
     availableLayers.add(Mode.DISTANCE);
     availableLayers.add(Mode.FLIGHT);

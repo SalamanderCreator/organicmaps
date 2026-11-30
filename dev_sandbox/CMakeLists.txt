@@ -154,6 +154,7 @@ if (PLATFORM_MAC)
     drules_outdoors.bin
     drules_flight.bin
     drules_trekking.bin
+    drules_camper.bin
     drules_vehicle.bin
     editor.config
     packed_polygons.bin

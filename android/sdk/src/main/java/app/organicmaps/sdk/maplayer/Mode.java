@@ -134,6 +134,21 @@ public enum Mode
     }
   },
 
+  // Maps&Fly: travelling by camper van, colored icons for camper sites, parking, water and more, see CamperLayer.
+  CAMPER {
+    @Override
+    public boolean isEnabled(@NonNull Context context)
+    {
+      return CamperLayer.isEnabled(context);
+    }
+
+    @Override
+    public void setEnabled(@NonNull Context context, boolean isEnabled)
+    {
+      CamperLayer.setEnabled(context, isEnabled);
+    }
+  },
+
   // Maps&Fly: paragliding takeoffs and landings with their weather and obstacles around them, see FlightLayer.
   FLIGHT {
     @Override

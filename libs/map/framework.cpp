@@ -3615,6 +3615,10 @@ bool Framework::ParseDrapeDebugCommand(std::string const & query)
     desiredStyle = MapStyleTrekkingLight;
   else if (query == "?tdark" || query == "mapstyle:trekking_dark")
     desiredStyle = MapStyleTrekkingDark;
+  else if (query == "?camper" || query == "mapstyle:camper_light")
+    desiredStyle = MapStyleCamperLight;
+  else if (query == "?cdark" || query == "mapstyle:camper_dark")
+    desiredStyle = MapStyleCamperDark;
 
   if (desiredStyle != MapStyleCount)
   {

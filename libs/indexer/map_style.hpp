@@ -17,6 +17,9 @@ enum MapStyle
   // Maps&Fly: outdoors with bigger, colored icons for multi-day hikes.
   MapStyleTrekkingLight = 9,
   MapStyleTrekkingDark = 10,
+  // Maps&Fly: vehicle with colored icons for travelling by camper van.
+  MapStyleCamperLight = 11,
+  MapStyleCamperDark = 12,
   // Add new map style here
 
   // Specifies number of MapStyle enum values, must be last

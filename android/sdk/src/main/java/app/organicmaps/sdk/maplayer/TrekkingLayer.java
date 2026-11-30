@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 /**
  * Maps&Fly: the "Mehrtagestour" layer switches the map to the trekking style, the outdoors style with
  * bigger, colored icons for water, stations, food shops, churches, cemeteries, ruins, caves and castles.
- * The app picks the map style from this flag, see ThemeSwitcher.
+ * The app picks the map style from this flag, see ThemeSwitcher. It can't be on together with CamperLayer.
  */
 public final class TrekkingLayer
 {
@@ -23,6 +23,8 @@ public final class TrekkingLayer
   public static void setEnabled(@NonNull Context context, boolean enabled)
   {
     prefs(context).edit().putBoolean(PREF_ENABLED, enabled).apply();
+    if (enabled)
+      CamperLayer.setEnabled(context, false);
   }
 
   @NonNull

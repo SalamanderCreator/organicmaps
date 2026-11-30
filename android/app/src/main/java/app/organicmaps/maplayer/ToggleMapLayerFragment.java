@@ -78,7 +78,7 @@ public class ToggleMapLayerFragment extends Fragment
     SharedPropertiesUtils.setLayerMarkerShownForLayerMode(mode);
     mode.setEnabled(context, !mode.isEnabled(context));
     // TODO: dirty hack :(
-    if (mode == Mode.OUTDOORS || mode == Mode.FLIGHT || mode == Mode.TREKKING)
+    if (mode == Mode.OUTDOORS || mode == Mode.FLIGHT || mode == Mode.TREKKING || mode == Mode.CAMPER)
       ThemeSwitcher.INSTANCE.synchronizeMapStyle(v.getContext(), true);
     mAdapter.notifyDataSetChanged();
     mMapButtonsController.updateLayerButton();

@@ -57,6 +57,8 @@ VariantsT FamilyVariants(MapStyle style)
   case MapStyleFlightDark: return {MapStyleFlightLight, MapStyleFlightDark};
   case MapStyleTrekkingLight:
   case MapStyleTrekkingDark: return {MapStyleTrekkingLight, MapStyleTrekkingDark};
+  case MapStyleCamperLight:
+  case MapStyleCamperDark: return {MapStyleCamperLight, MapStyleCamperDark};
   case MapStyleMerged: return {MapStyleMerged};
   case MapStyleCount: break;
   }

@@ -46166,6 +46166,12 @@ tags = android-app
 en = Multi-day hike
 de = Mehrtagestour
 
+[button_layer_camper]
+comment = Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water
+tags = android-app
+en = Camper van
+de = Wohnmobil
+
 [flight_site_takeoff]
 comment = Maps&Fly flight layer: a paragliding takeoff site
 tags = android-app
