@@ -126,8 +126,9 @@ class WatersportTest(unittest.TestCase):
             asked.append(country)
             return None if country == "CZ" else ([(ws.ACCESS, 11, 0, 50.0, 14.0, "", "", "", f"n{country}")], [])
 
-        original = ws.fetch_country
+        original = ws.fetch_country, ws.fetch_parts
         ws.fetch_country = fetch
+        ws.fetch_parts = lambda country, deadline: None
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 cache = os.path.join(tmp, "cache")
@@ -141,9 +142,44 @@ class WatersportTest(unittest.TestCase):
                 with open(out, "rb") as f:
                     self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
         finally:
-            ws.fetch_country = original
+            ws.fetch_country, ws.fetch_parts = original
         # AT is recent and kept; CZ fails and is left for the next build.
         self.assertEqual(sorted(asked), ["CZ", "DE"])
+
+
+    def test_big_countries_by_parts(self):
+        asked = []
+
+        def fetch(unit, deadline):
+            asked.append(unit)
+            if unit == "DE-HB":
+                return None
+            return ([(ws.ACCESS, 11, 0, 50.0, 10.0, "", "", "", "n1"), (ws.KM, 13, 0, 50.0, 10.1, "", "", "",
+                                                                         f"n{unit}")], [])
+
+        original = ws.fetch_country, ws.fetch_parts
+        ws.fetch_country = fetch
+        ws.fetch_parts = lambda country, deadline: ["DE-BY", "DE-HB"]
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cache = os.path.join(tmp, "cache")
+                out = os.path.join(tmp, "w.bin")
+                sys.argv = ["watersport.py", out, "--countries", "DE", "--cache", cache]
+                self.assertEqual(ws.main(), 0)
+                # Bavaria is there already, Bremen is missing: the file has the places of Bavaria.
+                self.assertFalse(os.path.exists(os.path.join(cache, "DE.json")))
+                with open(out, "rb") as f:
+                    self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
+                # The next build asks only for Bremen and then has all of Germany, the border place once.
+                ws.fetch_country = lambda unit, deadline: asked.append(unit) or ([
+                    (ws.ACCESS, 11, 0, 50.0, 10.0, "", "", "", "n1")], [])
+                self.assertEqual(ws.main(), 0)
+                self.assertTrue(os.path.exists(os.path.join(cache, "DE.json")))
+                with open(out, "rb") as f:
+                    self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
+        finally:
+            ws.fetch_country, ws.fetch_parts = original
+        self.assertEqual(asked, ["DE-BY", "DE-HB", "DE-HB"])
 
 
 if __name__ == "__main__":

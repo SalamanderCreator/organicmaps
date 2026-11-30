@@ -48,6 +48,8 @@ ACCESS, REST, SLIPWAY, RENTAL, CLUB, LOCK, WEIR, DAM, RAPIDS, PORTAGE, CLOSED, K
 # Line types, as WatersportLayer::LineType.
 LINE_CLOSED, LINE_PORTAGE, LINE_WHITEWATER, LINE_FAIRWAY = range(4)
 
+# Asked state by state.
+BIG_COUNTRIES = ("DE", "FR", "IT", "PL", "ES", "GB", "SE", "NO", "FI", "UA", "RO")
 # Closures count on these only; ditches and drains closed for boats are no news to canoeists.
 NAVIGABLE = ("river", "canal", "stream", "tidal_channel")
 BUOYS = "^(buoy|beacon)_(lateral|cardinal|isolated_danger|safe_water|special_purpose)$"
@@ -73,7 +75,14 @@ def log(*args):
     print("watersport:", *args, file=sys.stderr)
 
 
-def overpass_query(country):
+def area_filter(unit):
+    """The Overpass area of a country ("DE") or of one of its parts ("DE-BY")."""
+    if "-" in unit:
+        return f'area["ISO3166-2"="{unit}"]'
+    return f'area["ISO3166-1"="{unit}"][admin_level=2]'
+
+
+def overpass_query(unit):
     a = "(area.c)"
     parts = [
         f"nwr{a}[waterway~\"^(access_point|lock_gate|weir|dam|milestone|fairway)$\"];",
@@ -92,8 +101,30 @@ def overpass_query(country):
         f"nwr{a}[\"seamark:type\"~\"^(bridge|fairway)$\"];",
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
-    return (f'[out:json][timeout:{QUERY_TIMEOUT_S}];area["ISO3166-1"="{country}"][admin_level=2]->.c;('
+    return (f'[out:json][timeout:{QUERY_TIMEOUT_S}];{area_filter(unit)}->.c;('
             + "".join(parts) + ");out tags geom;")
+
+
+def parts_query(country):
+    return (f'[out:json][timeout:120];area["ISO3166-1"="{country}"][admin_level=2]->.c;'
+            f'rel(area.c)[boundary=administrative][admin_level=4]["ISO3166-2"~"^{country}-"];out tags;')
+
+
+def fetch_parts(country, deadline):
+    """The ISO 3166-2 codes of the states or regions of a big |country|, or None."""
+    data = urllib.parse.urlencode({"data": parts_query(country)}).encode()
+    for url in OVERPASS_URLS:
+        if deadline - time.time() < 120:
+            break
+        try:
+            answer = check_answer(download(url, data, timeout=180))
+            codes = sorted({e["tags"]["ISO3166-2"] for e in answer.get("elements", [])})
+            if codes:
+                log(country, "has the parts", ",".join(codes))
+                return codes
+        except Exception as e:  # Any failure of a busy server: try the next one.
+            log(country, "parts failed at", url, e)
+    return None
 
 
 def polylines(element):
@@ -298,7 +329,7 @@ def check_answer(text):
 
 
 def fetch_country(country, deadline):
-    """The places and lines of |country|, or None if no server answers before |deadline| (time.time())."""
+    """The places and lines of a country or part, or None if no server answers before |deadline| (time.time())."""
     data = urllib.parse.urlencode({"data": overpass_query(country)}).encode()
     for url in OVERPASS_URLS:
         left = deadline - time.time()
@@ -354,6 +385,22 @@ def main():
         path = cache_path(country)
         return time.time() - os.path.getmtime(path) if path and os.path.exists(path) else float("inf")
 
+    # Big countries are asked state by state: the busy servers give up on them as a whole.
+    def units(country):
+        if country not in BIG_COUNTRIES or not args.cache:
+            return [country]
+        path = os.path.join(args.cache, f"{country}.parts.json")
+        if os.path.exists(path):
+            with open(path) as f:
+                return json.load(f)
+        parts = fetch_parts(country, deadline)
+        if not parts:
+            return [country]
+        os.makedirs(args.cache, exist_ok=True)
+        with open(path, "w") as f:
+            json.dump(parts, f)
+        return parts
+
     # Countries without places first, then the oldest; recent ones are kept.
     queue = sorted((c for c in countries if age(c) > CACHE_MAX_AGE_S), key=age, reverse=True)
     results = {}
@@ -361,14 +408,33 @@ def main():
         if time.time() > deadline - 120:
             log("out of time, left for the next build:", ",".join(c for c in queue if c not in results))
             break
-        result = fetch_country(country, deadline)
-        if result is None:
-            continue
-        results[country] = result
-        if args.cache:
-            os.makedirs(args.cache, exist_ok=True)
-            with open(cache_path(country), "w") as f:
-                json.dump(result, f)
+        country_units = units(country)
+        for unit in country_units:
+            if unit != country and age(unit) <= CACHE_MAX_AGE_S:
+                continue
+            if time.time() > deadline - 120:
+                break
+            result = fetch_country(unit, deadline)
+            if result is None:
+                continue
+            if args.cache:
+                os.makedirs(args.cache, exist_ok=True)
+                with open(cache_path(unit), "w") as f:
+                    json.dump(result, f)
+            if unit == country:
+                results[country] = result
+        if country not in results and country_units != [country] and args.cache:
+            # A country of parts is complete when all its parts are; then it counts as one file.
+            if all(os.path.exists(cache_path(u)) for u in country_units):
+                merged = [[], []]
+                for unit in country_units:
+                    with open(cache_path(unit)) as f:
+                        part = json.load(f)
+                    merged[0] += part[0]
+                    merged[1] += part[1]
+                results[country] = merged
+                with open(cache_path(country), "w") as f:
+                    json.dump(merged, f)
 
     places, lines = [], []
     missing = []
@@ -377,6 +443,17 @@ def main():
         if result is None and cache_path(country) and os.path.exists(cache_path(country)):
             with open(cache_path(country)) as f:
                 result = json.load(f)
+        if result is None and args.cache and os.path.exists(os.path.join(args.cache, f"{country}.parts.json")):
+            # The parts that are there already, until the country is complete.
+            with open(os.path.join(args.cache, f"{country}.parts.json")) as f:
+                done = [u for u in json.load(f) if os.path.exists(cache_path(u))]
+            if done:
+                result = [[], []]
+                for unit in done:
+                    with open(cache_path(unit)) as f:
+                        part = json.load(f)
+                    result[0] += part[0]
+                    result[1] += part[1]
         if result is None:
             missing.append(country)
             continue
