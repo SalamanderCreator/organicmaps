@@ -142,12 +142,12 @@ ICONS = {
                   f'<path d="M5.5 19V11l1.6-1.4V8h1.8v3.5l1.6-1.2V13l1.5-.8 1.3 1.2V9.5l1.7-1.5 1.3 2V7.5h1.8'
                   f'V12l.9 1.5V19z" fill="{WHITE}"/>'
                   '<path d="M5.5 15.5h13M9 15.5v3.5M15 15.5v3.5M12 12.5v3" stroke="#8D6E63" stroke-width=".9"/>',
-    # Castles, palaces and forts: towers with a red flag.
+    # Castles, palaces and forts: two crenellated towers and a wall with a gate, like the OpenStreetMap symbol.
     'trek-castle': badge('#5D4037') +
-                   f'<path d="M5.5 19.5V9.5h1.4v1.3h1.2V9.5h1.4v1.3h1.2V9.5h2.6v1.3h1.2V9.5h1.4v1.3h1.2V9.5h1.4'
-                   f'v10h-4.6v-3.3a1.9 1.9 0 0 0-3.8 0v3.3z" fill="{WHITE}"/>'
-                   f'<path d="M12 9.5V4" stroke="{WHITE}" stroke-width="1.1"/>'
-                   '<path d="M12.4 4.1h4l-1.2 1.3 1.2 1.3h-4z" fill="#E53935"/>',
+                   f'<path d="M5 19.5V6.5h1.3v1.1h1.2V6.5h1.3v3.3H10V11h1V9.8h2V11h1V9.8h1.2V6.5h1.3v1.1h1.2V6.5H19'
+                   f'v13z" fill="{WHITE}"/>'
+                   '<path d="M10.6 19.5v-3a1.4 1.4 0 0 1 2.8 0v3z" fill="#5D4037"/>'
+                   '<path d="M6.3 10.2h1.2v2h-1.2zM16.5 10.2h1.2v2h-1.2z" fill="#5D4037"/>',
     # Caves: the arch of the OpenStreetMap / Organic Maps cave symbol.
     'trek-cave': badge('#4E4E4E') + om_embed('cave-m', 2, 20),
 }
