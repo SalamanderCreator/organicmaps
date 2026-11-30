@@ -148,10 +148,8 @@ ICONS = {
                    f'v10h-4.6v-3.3a1.9 1.9 0 0 0-3.8 0v3.3z" fill="{WHITE}"/>'
                    f'<path d="M12 9.5V4" stroke="{WHITE}" stroke-width="1.1"/>'
                    '<path d="M12.4 4.1h4l-1.2 1.3 1.2 1.3h-4z" fill="#E53935"/>',
-    # Caves: a dark opening in the rock.
-    'trek-cave': badge('#4E4E4E') +
-                 f'<path d="M4.5 18.5 9.5 7.5l2.5 2.6 2-2.1 5.5 10.5z" fill="{WHITE}"/>'
-                 '<path d="M9.2 18.5c0-2.6 1.3-4.6 2.8-4.6s2.8 2 2.8 4.6z" fill="#212121"/>',
+    # Caves: the arch of the OpenStreetMap / Organic Maps cave symbol.
+    'trek-cave': badge('#4E4E4E') + om_embed('cave-m', 2, 20),
 }
 
 
