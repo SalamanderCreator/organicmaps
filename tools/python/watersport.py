@@ -28,8 +28,9 @@ import time
 import urllib.parse
 import urllib.request
 
-# Europe without Russia and Belarus (Marisa, 2026-11-30), Marisa's countries and neighbours first.
-DEFAULT_COUNTRIES = ["DE", "AT", "CZ", "CH", "PL", "SI", "SK", "HU", "IT", "FR", "NL", "BE", "LU", "DK", "SE", "NO",
+# Europe without Russia and Belarus (Marisa, 2026-11-30), Marisa's countries and neighbours first; Slovenia
+# first of all for its whitewater (Marisa, 2026-11-30).
+DEFAULT_COUNTRIES = ["SI", "DE", "AT", "CZ", "CH", "PL", "SK", "HU", "IT", "FR", "NL", "BE", "LU", "DK", "SE", "NO",
                      "FI", "HR", "BA", "RS", "ME", "AL", "MK", "GR", "BG", "RO", "MD", "UA", "LT", "LV", "EE", "GB",
                      "IE", "IS", "ES", "PT", "AD", "MC", "LI", "SM", "MT", "CY", "XK"]
 OVERPASS_URLS = [

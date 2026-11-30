@@ -2354,9 +2354,10 @@ void Framework::SetWatersportLayerEnabled(bool enabled)
   settings::Set(kWatersportLayerKey, enabled);
   drule::SetWatersportEnabled(enabled);
   m_watersportLayer.SetEnabled(enabled);
-  // The style rules of the overlay need the tiles read again.
+  // The style rules of the overlay need the tiles read again. Not by UpdateMapStyle: that drops the
+  // overlay's marks and lines still on their way to the renderer.
   if (m_drapeEngine)
-    m_drapeEngine->UpdateMapStyle();
+    InvalidateRect(mercator::Bounds::FullRect());
 }
 
 void Framework::SetFlightLayerEnabled(bool enabled)

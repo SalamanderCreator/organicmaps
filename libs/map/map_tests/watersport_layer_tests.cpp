@@ -1,6 +1,12 @@
 #include "testing/testing.hpp"
 
+#include "map/bookmark_manager.hpp"
 #include "map/watersport_layer.hpp"
+
+#include "drape_frontend/drape_api.hpp"
+#include "drape_frontend/drape_frontend_tests/visual_params_fixture.hpp"
+
+#include "geometry/screenbase.hpp"
 
 #include "indexer/drules_selector.hpp"
 
@@ -177,5 +183,33 @@ UNIT_TEST(Watersport_StyleSwitch)
   drule::SetWatersportEnabled(true);
   TEST(drule::IsWatersportEnabled(), ());
   drule::SetWatersportEnabled(false);
+}
+using df::test_support::VisualParamsFixture;
+UNIT_CLASS_TEST(VisualParamsFixture, WatersportLayer_PutsMarksOnTheMap)
+{
+  BookmarkManager bm({[]() -> StringsBundle const &
+  {
+    static StringsBundle const bundle;
+    return bundle;
+  }, static_cast<BookmarkManager::Callbacks::GetSeacrhAPIFn>(nullptr),
+                      static_cast<BookmarkManager::Callbacks::CreatedBookmarksCallback>(nullptr),
+                      static_cast<BookmarkManager::Callbacks::UpdatedBookmarksCallback>(nullptr),
+                      static_cast<BookmarkManager::Callbacks::DeletedBookmarksCallback>(nullptr),
+                      static_cast<BookmarkManager::Callbacks::AttachedBookmarksCallback>(nullptr),
+                      static_cast<BookmarkManager::Callbacks::DetachedBookmarksCallback>(nullptr)});
+  df::DrapeApi drapeApi;
+  Layer layer(drapeApi);
+  layer.SetBookmarkManager(&bm);
+  auto const file = MakeFile();
+  MemReader reader(file.data(), file.size());
+  layer.SetData(Layer::Read(reader));
+  ScreenBase screen;
+  screen.SetFromRect(m2::AnyRectD(Around(52.5, 13.45, 20000)));
+  layer.SetViewport(screen);
+  layer.SetEnabled(true);
+  // The weir and the access point; river kilometers come from z13.
+  TEST_EQUAL(bm.GetUserMarkIds(UserMark::Type::WATERSPORT).size(), 2, ());
+  layer.SetEnabled(false);
+  TEST_EQUAL(bm.GetUserMarkIds(UserMark::Type::WATERSPORT).size(), 0, ());
 }
 }  // namespace watersport_layer_tests
