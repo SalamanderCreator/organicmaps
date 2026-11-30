@@ -46862,6 +46862,18 @@ tags = android-app
 en = Contour lines
 de = Höhenlinien
 
+[layers_group_modes]
+comment = Map layers menu: heading of the layers that switch the whole map style (Outdoors, multi-day hike, camper, flight)
+tags = android-app
+en = Map modes
+de = Kartenmodi
+
+[layers_group_overlays]
+comment = Map layers menu: heading of the layers shown on top of the map (terrain, routes, distance, radar, satellite)
+tags = android-app
+en = Overlays
+de = Einblendungen
+
 [layers_long_press_hint]
 comment = Map layers menu: hint below the layer buttons
 tags = android-app
