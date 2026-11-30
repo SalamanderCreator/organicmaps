@@ -19,9 +19,9 @@ leisure-stadium                                     # area z15- (also has icon z
 
 amenity-place_of_worship                            # area z14- (also has icon z14-, caption(optional) z14-)
 amenity-place_of_worship-buddhist                   # area z14- (also has icon z14-, caption(optional) z14-)
-amenity-place_of_worship-christian                  # area z14- (also has icon z14-, caption(optional) z14-)
-amenity-place_of_worship-christian-jehovahs_witness  # area z14- (also has icon z14-, caption(optional) z14-)
-amenity-place_of_worship-christian-mormon           # area z14- (also has icon z14-, caption(optional) z14-)
+amenity-place_of_worship-christian                  # area z14- (also has icon z11-, caption(optional) z14-)
+amenity-place_of_worship-christian-jehovahs_witness  # area z14- (also has icon z11-, caption(optional) z14-)
+amenity-place_of_worship-christian-mormon           # area z14- (also has icon z11-, caption(optional) z14-)
 amenity-place_of_worship-hindu                      # area z14- (also has icon z14-, caption(optional) z14-)
 amenity-place_of_worship-jewish                     # area z14- (also has icon z14-, caption(optional) z14-)
 amenity-place_of_worship-muslim                     # area z14- (also has icon z14-, caption(optional) z14-)
@@ -44,20 +44,20 @@ amenity-fountain                                    # area z16- (also has icon z
 leisure-sports_centre                               # area z15- (also has icon z17-, caption(optional) z17-)
 === 190
 
-amenity-grave_yard                                  # area z14- (also has icon z14-, caption(optional) z17-)
-amenity-grave_yard-christian                        # area z14- (also has icon z14-, caption(optional) z17-)
-landuse-cemetery                                    # area z14- (also has icon z14-, caption(optional) z15-)
-landuse-cemetery-christian                          # area z14- (also has icon z14-, caption(optional) z15-)
+amenity-grave_yard                                  # area z14- (also has icon z11-, caption(optional) z17-)
+amenity-grave_yard-christian                        # area z14- (also has icon z11-, caption(optional) z17-)
+landuse-cemetery                                    # area z14- (also has icon z11-, caption(optional) z15-)
+landuse-cemetery-christian                          # area z14- (also has icon z11-, caption(optional) z15-)
 === 180
 
-amenity-marketplace                                 # area z16- (also has icon z16-, caption(optional) z16-)
+amenity-marketplace                                 # area z16- (also has icon z11-, caption(optional) z16-)
 highway-pedestrian-area                             # area z14- (also has line z13)
 highway-rest_area                                   # area z15- (also has icon z14-, caption(optional) z15-)
 highway-services                                    # area z14- (also has icon z14-, caption(optional) z14-)
 landuse-retail                                      # area z15-
 leisure-resort                                      # area z15- (also has icon z16-, caption(optional) z16-)
 leisure-water_park                                  # area z16- (also has icon z16-, caption(optional) z16-)
-tourism-camp_site                                   # area z13- (also has icon z13-, caption(optional) z13-)
+tourism-camp_site                                   # area z13- (also has icon z11-, caption(optional) z13-)
 tourism-theme_park                                  # area z16- (also has icon z14-, caption(optional) z14-)
 === 170
 
