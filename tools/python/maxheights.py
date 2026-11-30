@@ -25,6 +25,7 @@ import re
 import socket
 import struct
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -129,10 +130,11 @@ def download(url, data, timeout):
         return response.read().decode("utf-8")
 
 
-def fetch_country(country, deadline):
+def fetch_country(country, deadline, first_server=0):
     data = urllib.parse.urlencode({"data": overpass_query(country)}).encode()
+    urls = OVERPASS_URLS[first_server:] + OVERPASS_URLS[:first_server]
     for attempt in range(2):
-        for url in OVERPASS_URLS:
+        for url in urls:
             if time.time() > deadline:
                 return None
             try:
@@ -185,31 +187,51 @@ def main():
 
     ipv4_only()
     deadline = time.time() + args.minutes * 60
-    entries = []
-    fetched = 0
-    missing = []
-    for country in (c.strip() for c in args.countries.split(",")):
-        cached = read_cache(args.cache_dir, country)
-        country_entries = None
-        if (not cached or time.time() - cached[0] > MAX_AGE_S) and time.time() < deadline:
-            country_entries = fetch_country(country, deadline)
+    countries = [c.strip() for c in args.countries.split(",")]
+    cache = {c: read_cache(args.cache_dir, c) for c in countries}
+    # Countries without clearances first, then the oldest answers.
+    outdated = sorted((c for c in countries if not cache[c] or time.time() - cache[c][0] > MAX_AGE_S),
+                      key=lambda c: cache[c][0] if cache[c] else 0)
+
+    lock = threading.Lock()
+    queue = list(outdated)
+    fetched = []
+
+    def worker(server):
+        while time.time() < deadline:
+            with lock:
+                if not queue:
+                    return
+                country = queue.pop(0)
+            country_entries = fetch_country(country, deadline, server)
             if country_entries is not None:
                 write_cache(args.cache_dir, country, country_entries)
-                fetched += 1
+                with lock:
+                    cache[country] = (time.time(), country_entries)
+                    fetched.append(country)
                 time.sleep(5)  # Fair use of the public Overpass servers.
-        if country_entries is None and cached:
-            country_entries = cached[1]
-        if country_entries is None:
+
+    # One query at a time per server, each worker starting at another one.
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(len(OVERPASS_URLS))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    entries = []
+    missing = []
+    for country in countries:
+        if cache[country]:
+            entries += cache[country][1]
+        else:
             missing.append(country)
-            continue
-        entries += country_entries
     if missing:
         # The next build asks again; the routing ignores clearances of these countries until then.
         log("no clearances yet for", ",".join(missing))
         print(f"::warning::Clearances missing for {','.join(missing)}, the next build tries again.")
     if not entries:
         return 1
-    log("wrote", write_entries(args.output, entries), "clearances to", args.output, "-", fetched, "countries fetched")
+    log("wrote", write_entries(args.output, entries), "clearances to", args.output, "-", len(fetched), "countries fetched")
     # Exit code 0 tells the workflow to save the cache folder.
     return 0 if fetched else 3
 
