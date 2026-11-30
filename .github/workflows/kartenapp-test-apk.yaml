@@ -132,6 +132,20 @@ jobs:
           path: android/app/src/main/assets/maxheights.bin
           key: maxheights-v1-${{ hashFiles('tools/python/maxheights.py') }}-${{ steps.month.outputs.month }}
 
+      # Maps&Fly: the SPIR-V of the Vulkan renderer from the current GLSL sources, with the glslc of the runner's
+      # NDK. Without it a shader change made where no glslc is at hand would only reach OpenGL phones.
+      - name: Regenerate the Vulkan shaders
+        shell: bash
+        run: |
+          GLSLC="$(ls -1 "$ANDROID_HOME"/ndk/*/shader-tools/linux-x86_64/glslc 2>/dev/null | sort -V | tail -1)"
+          if [ -n "$GLSLC" ] && PYTHONDONTWRITEBYTECODE=1 python3 libs/shaders/vulkan_shaders_preprocessor.py \
+              libs/shaders/GL shader_index.txt shaders_lib.glsl data/vulkan_shaders "$GLSLC" empty; then
+            git status --short data/vulkan_shaders
+          else
+            git checkout -- data/vulkan_shaders
+            echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
+          fi
+
       - name: Compile
         shell: bash
         working-directory: android
