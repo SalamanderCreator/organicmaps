@@ -40,7 +40,10 @@ def om_embed(name, x=4.0, size=16.0, inner=None):
     body = re.sub(r'<circle( id="Oval")? cx="(9|12)" cy="(9|12)" r="(8\.25|9|11|12)"[^>]*/>', '', body)
     body = re.sub(r'(fill|stroke)="#(?!fff")[0-9a-fA-F]{3,6}"', rf'\1="{inner or WHITE}"', body)
     body = re.sub(r'opacity="[^"]*"', '', body)
-    return f'<svg x="{x}" y="{x}" width="{size}" height="{size}" viewBox="{view_box}">{body}</svg>'
+    # A group with a transform instead of a nested <svg>, which the Qt SVG renderer of the skin generator ignores.
+    vx, vy, vw, _ = (float(v) for v in view_box.split())
+    scale = size / vw
+    return f'<g transform="translate({x} {x}) scale({scale:.4f}) translate({-vx} {-vy})">{body}</g>'
 
 
 def badge(color, square=False):
