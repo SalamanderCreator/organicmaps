@@ -173,7 +173,7 @@ boundary-protected_area-3                           # icon z10-17 (also has capt
 boundary-protected_area-4                           # icon z10-17 (also has caption(optional) z11-17, line z10-, area z8-17)
 boundary-protected_area-5                           # icon z10-17 (also has caption(optional) z11-17, line z10-, area z8-17)
 boundary-protected_area-6                           # icon z10-17 (also has caption(optional) z11-17)
-leisure-nature_reserve                              # icon z10-17 and caption z9 (also has caption(optional) z11-17, area z8-17)
+leisure-nature_reserve                              # icon z10-17 and caption z9 (also has caption(optional) z11-17, line z10-, area z8-17)
 === 6700
 
 natural-water-lake                                  # caption z8- (also has area z1-)
@@ -1445,7 +1445,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # boundary-protected_area-4                         # caption(optional) z11-17 (also has icon z10-17, line z10-, area z8-17)
 # boundary-protected_area-5                         # caption(optional) z11-17 (also has icon z10-17, line z10-, area z8-17)
 # boundary-protected_area-6                         # caption(optional) z11-17 (also has icon z10-17)
-# leisure-nature_reserve                            # caption(optional) z11-17 (also has icon z10-17, caption z9, area z8-17)
+# leisure-nature_reserve                            # caption(optional) z11-17 (also has icon z10-17, caption z9, line z10-, area z8-17)
 # === -3300
 
 # barrier-toll_booth                                # caption(optional) z14- (also has icon z12-)
