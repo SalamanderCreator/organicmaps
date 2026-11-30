@@ -1,6 +1,7 @@
 project(drape_frontend_tests)
 
 set(SRC
+  area_outline_tests.cpp
   area_shape_tests.cpp
   clip_splines_builder_tests.cpp
   frame_values_tests.cpp

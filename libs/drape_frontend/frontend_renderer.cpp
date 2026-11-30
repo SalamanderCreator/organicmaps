@@ -514,7 +514,8 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
     if (m_selectionShape != nullptr)
     {
       m_selectionShape->AddSelectionGeometry(msg->AcceptRenderData(), msg->GetRecacheId());
-      if (m_selectionShape->HasSelectionGeometry())
+      // An area border is highlighted where the user tapped, so the map must not jump.
+      if (msg->NeedFitViewport() && m_selectionShape->HasSelectionGeometry())
       {
         auto bbox = m_selectionShape->GetSelectionGeometryBoundingBox();
         CHECK(bbox.IsValid(), ());

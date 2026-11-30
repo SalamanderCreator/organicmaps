@@ -12,9 +12,12 @@
 
 #include "geometry/mercator.hpp"
 
+#include "base/assert.hpp"
 #include "base/buffer_vector.hpp"
 #include "base/math.hpp"
 
+#include <map>
+#include <utility>
 #include <vector>
 
 namespace df
@@ -342,5 +345,61 @@ drape_ptr<RenderNode> SelectionShapeGenerator::GenerateSelectionGeometry(ref_ptr
     batcher.InsertTriangleList(context, state, make_ref(&provider), nullptr);
   }
   return renderNode;
+}
+
+// static
+std::vector<std::vector<m2::PointD>> SelectionShapeGenerator::BuildAreaOutlines(
+    std::vector<m2::PointD> const & triangles)
+{
+  ASSERT_EQUAL(triangles.size() % 3, 0, ());
+  // Triangles of one feature share exactly decoded vertices, so inner edges appear twice.
+  using Edge = std::pair<m2::PointD, m2::PointD>;
+  auto const makeEdge = [](m2::PointD const & a, m2::PointD const & b) { return a < b ? Edge(a, b) : Edge(b, a); };
+  std::map<Edge, int> edgeCount;
+  for (size_t i = 0; i + 2 < triangles.size(); i += 3)
+    for (size_t k = 0; k < 3; ++k)
+      ++edgeCount[makeEdge(triangles[i + k], triangles[i + (k + 1) % 3])];
+
+  std::multimap<m2::PointD, m2::PointD> next;
+  for (auto const & [edge, count] : edgeCount)
+  {
+    if (count == 1 && edge.first != edge.second)
+    {
+      next.emplace(edge.first, edge.second);
+      next.emplace(edge.second, edge.first);
+    }
+  }
+
+  auto const takeEdge = [&next](m2::PointD const & from, m2::PointD const & to)
+  {
+    auto const range = next.equal_range(from);
+    for (auto it = range.first; it != range.second; ++it)
+    {
+      if (it->second == to)
+      {
+        next.erase(it);
+        return;
+      }
+    }
+  };
+
+  std::vector<std::vector<m2::PointD>> outlines;
+  while (!next.empty())
+  {
+    std::vector<m2::PointD> line = {next.begin()->first};
+    while (true)
+    {
+      auto const it = next.find(line.back());
+      if (it == next.end())
+        break;
+      m2::PointD const to = it->second;
+      next.erase(it);
+      takeEdge(to, line.back());
+      line.push_back(to);
+    }
+    if (line.size() > 1)
+      outlines.push_back(std::move(line));
+  }
+  return outlines;
 }
 }  // namespace df

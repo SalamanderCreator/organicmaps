@@ -611,15 +611,18 @@ using BaseFlushSelectionGeometryMessage =
 class FlushSelectionGeometryMessage : public BaseFlushSelectionGeometryMessage
 {
 public:
-  FlushSelectionGeometryMessage(drape_ptr<RenderNode> && renderNode, int recacheId)
+  FlushSelectionGeometryMessage(drape_ptr<RenderNode> && renderNode, int recacheId, bool fitViewport = true)
     : BaseFlushSelectionGeometryMessage(std::move(renderNode))
     , m_recacheId(recacheId)
+    , m_fitViewport(fitViewport)
   {}
 
   int GetRecacheId() const { return m_recacheId; }
+  bool NeedFitViewport() const { return m_fitViewport; }
 
 private:
   int const m_recacheId;
+  bool const m_fitViewport;
 };
 
 /// Posted from the main thread to the render (frontend) thread. Carries pre-built polylines

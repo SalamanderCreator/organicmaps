@@ -2571,8 +2571,12 @@ void Framework::ActivateMapSelection()
   if (m_drapeEngine)
   {
     auto const & bi = m_currentPlacePageInfo->GetBuildInfo();
+    // Maps&Fly: a selected area (e.g. a nature reserve) shows its border; buildings keep the usual marker.
+    bool const isArea = selObj == df::SelectionShape::OBJECT_POI &&
+                        m_currentPlacePageInfo->GetGeomType() == feature::GeomType::Area &&
+                        !m_currentPlacePageInfo->IsBuilding();
     m_drapeEngine->SelectObject(selObj, m_currentPlacePageInfo->GetMercator(), featureId, bi.m_needAnimationOnSelection,
-                                bi.m_isGeometrySelectionAllowed, true);
+                                bi.m_isGeometrySelectionAllowed || isArea, true);
   }
 
   // Maps&Fly: distances are shown for places, not for tracks or the own position.

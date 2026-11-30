@@ -646,28 +646,44 @@ void BackendRenderer::AcceptMessage(ref_ptr<Message> message)
   {
     ref_ptr<CheckSelectionGeometryMessage> msg = message;
 
-    // Read polyline points from metaline manager or mwm.
-    std::vector<m2::PointD> points;
+    // Read polyline points from metaline manager or mwm, or the borders of an area.
+    std::vector<std::vector<m2::PointD>> lines;
+    bool isArea = false;
     auto spline = m_metalineManager->GetMetaline(msg->GetFeature());
     if (spline.IsNull())
     {
-      m_readManager->GetMapDataProvider().ReadFeatures([&points](FeatureType & ft)
+      m_readManager->GetMapDataProvider().ReadFeatures([&lines, &isArea](FeatureType & ft)
       {
-        if (ft.GetGeomType() == feature::GeomType::Line)
-          assign_range(points, ft.GetPoints(scales::GetUpperScale()));
+        auto const geomType = ft.GetGeomType();
+        if (geomType == feature::GeomType::Line)
+        {
+          lines.emplace_back();
+          assign_range(lines.back(), ft.GetPoints(scales::GetUpperScale()));
+        }
+        else if (geomType == feature::GeomType::Area)
+        {
+          isArea = true;
+          auto const & triangles = ft.GetTrianglesAsPoints(scales::GetUpperScale());
+          lines = SelectionShapeGenerator::BuildAreaOutlines({triangles.begin(), triangles.end()});
+        }
       }, {msg->GetFeature()});
     }
     else
-      points = spline->GetPath();
-
-    auto renderNode = SelectionShapeGenerator::GenerateSelectionGeometry(
-        m_context, points, SelectionShapeGenerator::GetSelectionColor(), m_texMng);
-    if (renderNode && renderNode->GetBoundingBox().IsValid())
     {
-      m_commutator->PostMessage(
-          ThreadsCommutator::RenderThread,
-          make_unique_dp<FlushSelectionGeometryMessage>(std::move(renderNode), msg->GetRecacheId()),
-          MessagePriority::Normal);
+      lines.push_back(spline->GetPath());
+    }
+
+    for (auto const & points : lines)
+    {
+      auto renderNode = SelectionShapeGenerator::GenerateSelectionGeometry(
+          m_context, points, SelectionShapeGenerator::GetSelectionColor(), m_texMng);
+      if (renderNode && renderNode->GetBoundingBox().IsValid())
+      {
+        m_commutator->PostMessage(
+            ThreadsCommutator::RenderThread,
+            make_unique_dp<FlushSelectionGeometryMessage>(std::move(renderNode), msg->GetRecacheId(), !isArea),
+            MessagePriority::Normal);
+      }
     }
     break;
   }
@@ -810,7 +826,8 @@ void BackendRenderer::AcceptMessage(ref_ptr<Message> message)
   {
     // Through this thread to keep the order with the overlay image uploads above.
     ref_ptr<SetTileOverlayMessage> msg = message;
-    m_commutator->PostMessage(ThreadsCommutator::RenderThread, make_unique_dp<SetTileOverlayMessage>(msg->IsEnabled(), msg->IsReload()),
+    m_commutator->PostMessage(ThreadsCommutator::RenderThread,
+                              make_unique_dp<SetTileOverlayMessage>(msg->IsEnabled(), msg->IsReload()),
                               MessagePriority::Normal);
     break;
   }
