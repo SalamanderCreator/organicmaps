@@ -38,8 +38,8 @@ area|z16-[amenity=toilets],
 node|z10-[amenity=shower],
 area|z10-[amenity=shower],
 {icon-image: camper-shower-s.svg; icon-min-distance: 0;}
-node|z18-[amenity=shower],
-area|z18-[amenity=shower],
+node|z17-[amenity=shower],
+area|z17-[amenity=shower],
 {icon-image: camper-shower-m.svg; icon-min-distance: 0;}
 node|z10-[shop=laundry],
 area|z10-[shop=laundry],

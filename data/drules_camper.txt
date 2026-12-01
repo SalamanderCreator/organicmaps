@@ -1216,7 +1216,7 @@ type amenity-shower
   z16
     symbol name=camper-shower-s priority=3990
   z17
-    symbol name=camper-shower-s priority=3990
+    symbol name=camper-shower-m priority=3990
   z18
     symbol name=camper-shower-m priority=3990
   z19

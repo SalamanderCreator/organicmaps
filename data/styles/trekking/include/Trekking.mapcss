@@ -196,6 +196,11 @@ node|z16-[amenity=toilets],
 area|z16-[amenity=toilets],
 {icon-image: trek-toilets-m.svg; icon-min-distance: 0;}
 
+/* Public showers; the maps have them only from zoom 17, so they come big right away */
+node|z11-[amenity=shower],
+area|z11-[amenity=shower],
+{icon-image: trek-shower-m.svg; icon-min-distance: 0;}
+
 /* Protected areas, hatched (see IsHatchingTerritoryChecker) and stronger than in outdoors: nature
    reserves dark green (leisure=nature_reserve, protect_class 4), landscape protection areas olive
    (protect_class 5), each with a clear border. */

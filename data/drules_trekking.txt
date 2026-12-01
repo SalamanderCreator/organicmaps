@@ -2780,18 +2780,30 @@ type amenity-shelter-public_transport
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
 type amenity-shower
+  z11
+    symbol name=trek-shower-m priority=6770
+  z12
+    symbol name=trek-shower-m priority=6770
+  z13
+    symbol name=trek-shower-m priority=6770
+  z14
+    symbol name=trek-shower-m priority=6770
+  z15
+    symbol name=trek-shower-m priority=6770
+  z16
+    symbol name=trek-shower-m priority=6770
   z17
-    symbol name=shower-m priority=470
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9530
+    symbol name=trek-shower-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18
-    symbol name=shower-m priority=470
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9530
+    symbol name=trek-shower-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19
-    symbol name=shower-m priority=470
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9530
+    symbol name=trek-shower-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20
-    symbol name=shower-m priority=470
-    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9530
+    symbol name=trek-shower-m priority=6770
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-social_facility
   z17
     symbol name=social_facility-m priority=850

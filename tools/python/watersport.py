@@ -90,8 +90,18 @@ def area_filter(unit):
     return f'area["ISO3166-1"="{unit}"][admin_level=2]'
 
 
-# The bounds of the parts of big countries, (south, west, north, east), filled by fetch_parts.
-PART_BOUNDS = {}
+# The bounds of the parts of big countries, (south, west, north, east), filled by fetch_parts. Those of
+# Germany are known, so that a busy server cannot hold its states up.
+PART_BOUNDS = {
+    "DE-BB": (51.35, 11.25, 53.56, 14.77), "DE-BE": (52.33, 13.08, 52.68, 13.77),
+    "DE-BW": (47.53, 7.51, 49.80, 10.50), "DE-BY": (47.27, 8.97, 50.57, 13.84),
+    "DE-HB": (53.01, 8.48, 53.61, 8.99), "DE-HE": (49.39, 7.77, 51.66, 10.24),
+    "DE-HH": (53.39, 8.10, 53.97, 10.33), "DE-MV": (53.10, 10.59, 54.69, 14.42),
+    "DE-NI": (51.29, 6.65, 53.90, 11.60), "DE-NW": (50.32, 5.86, 52.53, 9.46),
+    "DE-RP": (48.97, 6.11, 50.94, 8.51), "DE-SH": (53.36, 7.86, 55.06, 11.32),
+    "DE-SL": (49.11, 6.36, 49.64, 7.41), "DE-SN": (50.17, 11.87, 51.69, 15.04),
+    "DE-ST": (50.94, 10.56, 53.04, 13.19), "DE-TH": (50.20, 9.87, 51.65, 12.65),
+}
 
 
 def overpass_query(unit):
@@ -435,11 +445,14 @@ def main():
             return [country]
         path = os.path.join(args.cache, f"{country}.parts.json")
         bounds_path = os.path.join(args.cache, f"{country}.bounds.json")
-        if os.path.exists(path) and os.path.exists(bounds_path):
-            with open(bounds_path) as f:
-                PART_BOUNDS.update({k: tuple(v) for k, v in json.load(f).items()})
+        if os.path.exists(path):
+            if os.path.exists(bounds_path):
+                with open(bounds_path) as f:
+                    PART_BOUNDS.update({k: tuple(v) for k, v in json.load(f).items()})
             with open(path) as f:
-                return json.load(f)
+                parts = json.load(f)
+            if all(p in PART_BOUNDS for p in parts):
+                return parts
         parts = fetch_parts(country, deadline)
         if not parts:
             if os.path.exists(path):
