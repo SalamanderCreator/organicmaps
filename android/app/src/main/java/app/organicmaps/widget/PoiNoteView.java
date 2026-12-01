@@ -6,12 +6,15 @@ import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import app.organicmaps.R;
 import app.organicmaps.sdk.maplayer.PoiNotes;
@@ -85,8 +88,13 @@ public class PoiNoteView extends LinearLayout
             .setNegativeButton(R.string.cancel, null);
     if (!mNote.mText.isEmpty())
       builder.setNeutralButton(R.string.delete, (dialog, which) -> change(new PoiNotes.Note("", mNote.mThumb)));
-    builder.show();
+    final AlertDialog dialog = builder.create();
+    // The keyboard opens right away, ready to write.
+    final Window window = dialog.getWindow();
+    if (window != null)
+      window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
     input.requestFocus();
+    dialog.show();
   }
 
   private void change(@NonNull PoiNotes.Note note)
