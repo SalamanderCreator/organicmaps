@@ -4,6 +4,8 @@
 
 #include "drape_frontend/drape_engine.hpp"
 
+#include "indexer/classificator.hpp"
+#include "indexer/drawing_rules.hpp"
 #include "indexer/scales.hpp"
 
 #include "platform/platform.hpp"
@@ -419,9 +421,33 @@ void SearchMarkPoint::SetMatchedName(std::string const & name)
   SetAttributeValue(m_matchedName, name);
 }
 
+// The icon the current map style draws for the type when zoomed in, without name-dependent variants.
+// static
+std::string SearchMarkPoint::GetStyleSymbol(uint32_t type)
+{
+  auto const * object = classif().GetObject(type);
+  if (object == nullptr)
+    return {};
+  for (auto const geomType : {feature::GeomType::Point, feature::GeomType::Area})
+  {
+    drule::KeysT keys;
+    object->GetSuitable(scales::GetUpperStyleScale(), geomType, keys);
+    for (auto const & key : keys)
+    {
+      if (key.m_type != drule::symbol)
+        continue;
+      auto const * rule = drule::GetCurrentRules().Find(key);
+      if (rule != nullptr && !rule->HasSelector() && rule->GetSymbol() != nullptr)
+        return rule->GetSymbol()->name;
+    }
+  }
+  return {};
+}
+
 void SearchMarkPoint::SetFromType(uint32_t type)
 {
   SetAttributeValue(m_type, GetSearchMarkType(type));
+  SetAttributeValue(m_styleSymbol, m_type == SearchMarkType::Default ? GetStyleSymbol(type) : std::string());
 }
 
 void SearchMarkPoint::SetNotFoundType()
@@ -443,6 +469,9 @@ std::string const * SearchMarkPoint::GetSymbolName() const
 
   if (!SearchMarks::HaveSizes())
     return symbolName;
+
+  if (!m_styleSymbol.empty())
+    return &m_styleSymbol;
 
   if (m_type >= SearchMarkType::Count)
   {
