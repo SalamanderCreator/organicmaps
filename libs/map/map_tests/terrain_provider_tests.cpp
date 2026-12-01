@@ -481,12 +481,12 @@ UNIT_CLASS_TEST(VisualParamsFixture, Framework_RealTerrainUnnamedAreaPlacePage)
   }
   TEST_EQUAL(framework.RegisterMap(country).second, MwmSet::RegResult::Success, ());
 
+  // Maps&Fly: a tap inside a background area does not select the area, it keeps the tap's elevation.
   build.m_match = place_page::BuildInfo::Match::Everything;
   framework.BuildAndSetPlacePageInfo(build);
   auto const & info = framework.GetCurrentPlacePageInfo();
-  TEST(info.IsFeature(), ());
-  TEST_EQUAL(info.GetPreviewSubtitle(), feature::FormatElevation(*tapElevation), ());
-  TEST(info.GetSubtitle().empty(), (info.GetSubtitle()));
+  TEST(!info.IsFeature(), ());
+  TEST_EQUAL(info.GetTerrainElevation(), tapElevation, ());
 
   // Windows cannot delete the map while it is still registered, i.e. open.
   framework.DeregisterAllMaps();
