@@ -1096,6 +1096,10 @@
     <string name="watersport_buoy_danger">Isolated danger mark</string>
     <!-- Maps&Fly water sports place type -->
     <string name="watersport_buoy_safe">Safe water mark</string>
+    <!-- Maps&Fly water sports place type: a notice board in or at the water (prohibition, speed limit) -->
+    <string name="watersport_notice">Waterway sign</string>
+    <!-- Maps&Fly water sports place type: a navigation light -->
+    <string name="watersport_light">Navigation light</string>
     <!-- Maps&Fly water sports place: data source note -->
     <string name="watersport_osm_note">From OpenStreetMap, may be incomplete or outdated. Check local signs.</string>
     <!-- Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water -->
