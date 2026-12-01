@@ -178,6 +178,7 @@ CAMPER_ICONS = {
 }
 ICONS.update(CAMPER_ICONS)
 ICONS['trek-toilets'] = CAMPER_ICONS['camper-toilets']
+ICONS['trek-shower'] = CAMPER_ICONS['camper-shower']
 
 
 def main():
