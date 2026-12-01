@@ -7556,14 +7556,14 @@ type natural-cape
   z20
     caption primary[height=8 color=#00444444/#00A6A6A6] priority=3250
 type natural-cliff
-  z12
+  z12 if "bbox_size>=500"
     line width=1.8 color=#80707070/#807A7A7A join=bevel cap=butt dash=[1.4,1.4] priority=100
-  z13
+  z13 if "bbox_size>=500"
     line width=1.8 color=#80707070/#807A7A7A join=round cap=butt dash=[1.4,1.4] priority=100
-  z14
+  z14 if "bbox_size>=300"
     line width=2.6 color=#73707070/#737A7A7A join=round cap=butt dash=[1.5,1.8] priority=100
     path_text primary[height=11 color=#00444444/#00808080 stroke=#33EDEBDB/#33111100] priority=1500
-  z15
+  z15 if "bbox_size>=150"
     line width=4.5 color=#66707070/#667A7A7A join=round cap=butt dash=[5,3,3.5,1] priority=100
     path_text primary[height=11 color=#00444444/#00808080 stroke=#33EDEBDB/#33111100] priority=1500
   z16
@@ -7671,13 +7671,13 @@ type natural-desert
     area color=#00EEE5B2/#00191007 priority=-1970
     caption primary[height=10 color=#00444444/#00A6A6A6] priority=3250
 type natural-earth_bank
-  z12
+  z12 if "bbox_size>=500"
     line width=1.8 color=#80707070/#807A7A7A join=bevel cap=butt dash=[1.4,1.4] priority=100
-  z13
+  z13 if "bbox_size>=500"
     line width=1.8 color=#80707070/#807A7A7A join=round cap=butt dash=[1.4,1.4] priority=100
-  z14
+  z14 if "bbox_size>=300"
     line width=2.6 color=#73707070/#737A7A7A join=round cap=butt dash=[1.5,1.8] priority=100
-  z15
+  z15 if "bbox_size>=150"
     line width=4.5 color=#66707070/#667A7A7A join=round cap=butt dash=[5,3,3.5,1] priority=100
   z16
     line width=5.4 color=#5A707070/#5A7A7A7A join=round cap=round dash=[6,3.5,4.2,1.2] priority=100
