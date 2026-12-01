@@ -83,8 +83,15 @@ def area_filter(unit):
     return f'area["ISO3166-1"="{unit}"][admin_level=2]'
 
 
+# The bounds of the parts of big countries, (south, west, north, east), filled by fetch_parts.
+PART_BOUNDS = {}
+
+
 def overpass_query(unit):
-    a = "(area.c)"
+    # Parts are asked by their bounds: the servers answer bounds quickly where areas time out or fail
+    # (Brandenburg, Hamburg), and the places of neighbours are dropped as duplicates at the end.
+    bounds = PART_BOUNDS.get(unit)
+    a = "" if bounds else "(area.c)"
     parts = [
         f"nwr{a}[waterway~\"^(access_point|lock_gate|weir|dam|milestone|fairway)$\"];",
         f"nwr{a}[canoe~\"^(put_in|egress|portage)\"];",
@@ -102,13 +109,16 @@ def overpass_query(unit):
         f"nwr{a}[\"seamark:type\"~\"^(bridge|fairway)$\"];",
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
+    if bounds:
+        return (f'[out:json][timeout:{QUERY_TIMEOUT_S}][bbox:{",".join(map(str, bounds))}];('
+                + "".join(parts) + ");out tags geom;")
     return (f'[out:json][timeout:{QUERY_TIMEOUT_S}];{area_filter(unit)}->.c;('
             + "".join(parts) + ");out tags geom;")
 
 
 def parts_query(country):
     return (f'[out:json][timeout:120];area["ISO3166-1"="{country}"][admin_level=2]->.c;'
-            f'rel(area.c)[boundary=administrative][admin_level=4]["ISO3166-2"~"^{country}-"];out tags;')
+            f'rel(area.c)[boundary=administrative][admin_level=4]["ISO3166-2"~"^{country}-"];out tags bb;')
 
 
 def fetch_parts(country, deadline):
@@ -119,7 +129,12 @@ def fetch_parts(country, deadline):
             break
         try:
             answer = check_answer(download(url, data, timeout=180))
-            codes = sorted({e["tags"]["ISO3166-2"] for e in answer.get("elements", [])})
+            elements = answer.get("elements", [])
+            for e in elements:
+                b = e.get("bounds")
+                if b:
+                    PART_BOUNDS[e["tags"]["ISO3166-2"]] = (b["minlat"], b["minlon"], b["maxlat"], b["maxlon"])
+            codes = sorted({e["tags"]["ISO3166-2"] for e in elements})
             if codes:
                 log(country, "has the parts", ",".join(codes))
                 return codes
@@ -384,22 +399,37 @@ def main():
 
     def age(country):
         path = cache_path(country)
-        return time.time() - os.path.getmtime(path) if path and os.path.exists(path) else float("inf")
+        if not path or not os.path.exists(path):
+            return float("inf")
+        if "-" in country:
+            # An empty part is an area the server did not know (Bremen), not a part without places.
+            with open(path) as f:
+                if json.load(f) == [[], []]:
+                    return float("inf")
+        return time.time() - os.path.getmtime(path)
 
     # Big countries are asked state by state: the busy servers give up on them as a whole.
     def units(country):
         if country not in BIG_COUNTRIES or not args.cache:
             return [country]
         path = os.path.join(args.cache, f"{country}.parts.json")
-        if os.path.exists(path):
+        bounds_path = os.path.join(args.cache, f"{country}.bounds.json")
+        if os.path.exists(path) and os.path.exists(bounds_path):
+            with open(bounds_path) as f:
+                PART_BOUNDS.update({k: tuple(v) for k, v in json.load(f).items()})
             with open(path) as f:
                 return json.load(f)
         parts = fetch_parts(country, deadline)
         if not parts:
+            if os.path.exists(path):
+                with open(path) as f:
+                    return json.load(f)
             return [country]
         os.makedirs(args.cache, exist_ok=True)
         with open(path, "w") as f:
             json.dump(parts, f)
+        with open(bounds_path, "w") as f:
+            json.dump({k: v for k, v in PART_BOUNDS.items() if k in parts}, f)
         return parts
 
     # Countries without places first, then the oldest; recent ones are kept.

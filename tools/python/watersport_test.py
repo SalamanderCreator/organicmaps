@@ -181,6 +181,15 @@ class WatersportTest(unittest.TestCase):
             ws.fetch_country, ws.fetch_parts = original
         self.assertEqual(asked, ["DE-BY", "DE-HB", "DE-HB"])
 
+    def test_parts_are_asked_by_bounds(self):
+        ws.PART_BOUNDS["XX-A"] = (51.0, 11.0, 53.0, 14.0)
+        try:
+            self.assertIn("[bbox:51.0,11.0,53.0,14.0]", ws.overpass_query("XX-A"))
+            self.assertNotIn("area", ws.overpass_query("XX-A"))
+            self.assertIn('area["ISO3166-1"="SI"]', ws.overpass_query("SI"))
+        finally:
+            del ws.PART_BOUNDS["XX-A"]
+
 
 if __name__ == "__main__":
     unittest.main()
