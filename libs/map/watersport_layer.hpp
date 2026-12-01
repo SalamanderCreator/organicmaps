@@ -52,6 +52,8 @@ public:
     BuoyCardinal,
     BuoyDanger,
     BuoySafe,
+    Notice,
+    Light,
     Count
   };
 

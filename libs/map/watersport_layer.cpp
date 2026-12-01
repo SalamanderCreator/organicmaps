@@ -45,17 +45,18 @@ m2::PointD ReadPoint(ReaderSource<ReaderPtr<Reader>> & src)
 }
 
 // Place types in the order they keep their place on a crowded screen.
-std::array<WatersportLayer::PointType, 19> constexpr kImportance = {
-    WatersportLayer::PointType::Closed,       WatersportLayer::PointType::Weir,
-    WatersportLayer::PointType::Dam,          WatersportLayer::PointType::Lock,
-    WatersportLayer::PointType::Rapids,       WatersportLayer::PointType::Portage,
-    WatersportLayer::PointType::Access,       WatersportLayer::PointType::Rest,
-    WatersportLayer::PointType::Clearance,    WatersportLayer::PointType::Slipway,
-    WatersportLayer::PointType::Rental,       WatersportLayer::PointType::Club,
-    WatersportLayer::PointType::Km,           WatersportLayer::PointType::BuoyDanger,
-    WatersportLayer::PointType::BuoyCardinal, WatersportLayer::PointType::BuoyRed,
-    WatersportLayer::PointType::BuoyGreen,    WatersportLayer::PointType::BuoySafe,
-    WatersportLayer::PointType::BuoyYellow};
+std::array<WatersportLayer::PointType, 21> constexpr kImportance = {
+    WatersportLayer::PointType::Closed,     WatersportLayer::PointType::Weir,
+    WatersportLayer::PointType::Dam,        WatersportLayer::PointType::Lock,
+    WatersportLayer::PointType::Rapids,     WatersportLayer::PointType::Portage,
+    WatersportLayer::PointType::Access,     WatersportLayer::PointType::Rest,
+    WatersportLayer::PointType::Clearance,  WatersportLayer::PointType::Slipway,
+    WatersportLayer::PointType::Rental,     WatersportLayer::PointType::Club,
+    WatersportLayer::PointType::Notice,     WatersportLayer::PointType::Km,
+    WatersportLayer::PointType::BuoyDanger, WatersportLayer::PointType::BuoyCardinal,
+    WatersportLayer::PointType::BuoyRed,    WatersportLayer::PointType::BuoyGreen,
+    WatersportLayer::PointType::BuoySafe,   WatersportLayer::PointType::BuoyYellow,
+    WatersportLayer::PointType::Light};
 static_assert(kImportance.size() == static_cast<size_t>(WatersportLayer::PointType::Count));
 
 int GetImportance(WatersportLayer::PointType type)
@@ -195,6 +196,14 @@ std::string WatersportLayer::GetSymbolName(PointType type, int zoom)
     break;
   case BuoySafe:
     name = "ws-buoy-safe";
+    small = true;
+    break;
+  case Notice:
+    name = "ws-notice";
+    small = true;
+    break;
+  case Light:
+    name = "ws-light";
     small = true;
     break;
   case Count: UNREACHABLE();

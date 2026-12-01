@@ -32,6 +32,8 @@ public final class WatersportLayer
   public static final int BUOY_CARDINAL = 16;
   public static final int BUOY_DANGER = 17;
   public static final int BUOY_SAFE = 18;
+  public static final int NOTICE = 19;
+  public static final int LIGHT = 20;
 
   /** A tapped place of the overlay. */
   public static final class Place

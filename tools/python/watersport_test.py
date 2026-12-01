@@ -90,6 +90,14 @@ class WatersportTest(unittest.TestCase):
         self.assertEqual(ws.classify(green)[0][0][0], ws.BUOY_GREEN)
         self.assertEqual(ws.classify(cardinal)[0][0][0], ws.BUOY_CARDINAL)
 
+    def test_notices_and_lights(self):
+        notice = node({"seamark:type": "notice", "seamark:notice:category": "speed_limit",
+                       "seamark:notice:information": "12 km/h"})
+        place = ws.classify(notice)[0][0]
+        self.assertEqual((place[0], place[1], place[6]), (ws.NOTICE, 13, "12 km/h"))
+        self.assertIn("seamark:notice:category=speed_limit", place[7])
+        self.assertEqual(ws.classify(node({"seamark:type": "light_minor"}))[0][0][0], ws.LIGHT)
+
     def test_fairways_are_lines_only(self):
         places, lines = ws.classify(way({"seamark:type": "fairway"}, [(54, 10), (54, 10.1)]))
         self.assertEqual(places, [])
@@ -133,14 +141,17 @@ class WatersportTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 cache = os.path.join(tmp, "cache")
                 os.makedirs(cache)
-                with open(os.path.join(cache, "AT.json"), "w") as f:
+                with open(ws.cache_file(cache, "AT"), "w") as f:
                     json.dump([[[ws.WEIR, 11, 0, 47.0, 11.0, "", "", "", "nAT"]], []], f)
+                # CZ of an older query: asked again, kept while the server fails.
+                with open(ws.cache_file(cache, "CZ", version=1), "w") as f:
+                    json.dump([[[ws.WEIR, 11, 0, 49.0, 14.0, "", "", "", "nCZ"]], []], f)
                 out = os.path.join(tmp, "w.bin")
                 sys.argv = ["watersport.py", out, "--countries", "AT,CZ,DE", "--cache", cache]
                 self.assertEqual(ws.main(), 0)
-                self.assertTrue(os.path.exists(os.path.join(cache, "DE.json")))
+                self.assertTrue(os.path.exists(ws.cache_file(cache, "DE")))
                 with open(out, "rb") as f:
-                    self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
+                    self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 3)
         finally:
             ws.fetch_country, ws.fetch_parts = original
         # AT is recent and kept; CZ fails and is left for the next build.
@@ -167,14 +178,14 @@ class WatersportTest(unittest.TestCase):
                 sys.argv = ["watersport.py", out, "--countries", "DE", "--cache", cache]
                 self.assertEqual(ws.main(), 0)
                 # Bavaria is there already, Bremen is missing: the file has the places of Bavaria.
-                self.assertFalse(os.path.exists(os.path.join(cache, "DE.json")))
+                self.assertFalse(os.path.exists(ws.cache_file(cache, "DE")))
                 with open(out, "rb") as f:
                     self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
                 # The next build asks only for Bremen and then has all of Germany, the border place once.
                 ws.fetch_country = lambda unit, deadline: asked.append(unit) or ([
                     (ws.ACCESS, 11, 0, 50.0, 10.0, "", "", "", "n1")], [])
                 self.assertEqual(ws.main(), 0)
-                self.assertTrue(os.path.exists(os.path.join(cache, "DE.json")))
+                self.assertTrue(os.path.exists(ws.cache_file(cache, "DE")))
                 with open(out, "rb") as f:
                     self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
         finally:

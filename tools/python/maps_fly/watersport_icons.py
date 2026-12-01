@@ -73,6 +73,16 @@ SMALL_ICONS = {
                       '<path d="M3.5 10h17v4h-17z" fill="#D32F2F"/>',
     'ws-buoy-safe': f'<circle cx="12" cy="12" r="11" fill="{WHITE}"/><circle cx="12" cy="12" r="9" fill="#D32F2F"/>'
                     f'<path d="M10 3.2h4v17.6h-4z" fill="{WHITE}"/>',
+    # Notice boards in the water (prohibitions, speed limits): a white board with a red frame and bar.
+    'ws-notice': '<rect x="1.5" y="1.5" width="21" height="21" rx="2" fill="#424242"/>'
+                 f'<rect x="3.5" y="3.5" width="17" height="17" fill="{WHITE}"/>'
+                 '<rect x="5" y="5" width="14" height="14" fill="none" stroke="#D32F2F" stroke-width="2.5"/>'
+                 '<path d="M6 18 18 6" stroke="#D32F2F" stroke-width="2.5"/>',
+    # Lights: a magenta flare as on nautical charts.
+    'ws-light': f'<path d="M12 1.5c3.2 4.2 5 7.4 5 10.3a5 5 0 0 1-10 0c0-2.9 1.8-6.1 5-10.3z" fill="{WHITE}"'
+                f' stroke="{WHITE}" stroke-width="3" stroke-linejoin="round"/>'
+                '<path d="M12 3c2.8 3.7 4.2 6.4 4.2 8.8a4.2 4.2 0 0 1-8.4 0c0-2.4 1.4-5.1 4.2-8.8z" fill="#C2185B"/>'
+                '<circle cx="12" cy="19.5" r="2.5" fill="#212121"/>',
 }
 
 # The flow direction along rivers, drawn by the map style: a chevron pointing right, along the line.

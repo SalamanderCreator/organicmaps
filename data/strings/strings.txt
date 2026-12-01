@@ -46280,6 +46280,18 @@ tags = android-app
 en = Safe water mark
 de = Ansteuerungszeichen (sicheres Wasser)
 
+[watersport_notice]
+comment = Maps&Fly water sports place type: a notice board in or at the water (prohibition, speed limit)
+tags = android-app
+en = Waterway sign
+de = Schifffahrtszeichen (Tafel)
+
+[watersport_light]
+comment = Maps&Fly water sports place type: a navigation light
+tags = android-app
+en = Navigation light
+de = Leuchtfeuer
+
 [watersport_osm_note]
 comment = Maps&Fly water sports place: data source note
 tags = android-app

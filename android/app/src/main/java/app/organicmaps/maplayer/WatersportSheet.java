@@ -69,6 +69,8 @@ public final class WatersportSheet
       case WatersportLayer.BUOY_CARDINAL -> R.string.watersport_buoy_cardinal;
       case WatersportLayer.BUOY_DANGER -> R.string.watersport_buoy_danger;
       case WatersportLayer.BUOY_SAFE -> R.string.watersport_buoy_safe;
+      case WatersportLayer.NOTICE -> R.string.watersport_notice;
+      case WatersportLayer.LIGHT -> R.string.watersport_light;
       default -> R.string.watersport_buoy_special;
     };
   }

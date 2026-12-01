@@ -149,6 +149,8 @@ UNIT_TEST(WatersportLayer_SymbolNames)
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Access, 15), "trek-canoe-m", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::BuoyRed, 15), "ws-buoy-red-s", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::BuoyRed, 16), "ws-buoy-red-m", ());
+  TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Notice, 13), "ws-notice-s", ());
+  TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Light, 16), "ws-light-m", ());
 }
 
 UNIT_TEST(WatersportMark_HidesWhereTheMapsShowThePlace)

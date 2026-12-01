@@ -41,11 +41,17 @@ OVERPASS_URLS = [
 QUERY_TIMEOUT_S = 600
 # Countries fetched less than this ago keep their places, so each build asks only for the missing or old ones.
 CACHE_MAX_AGE_S = 30 * 24 * 3600
+# Raised when the query changes (2: notices and lights): older places are asked again and kept until then.
+CACHE_VERSION = 2
+
+
+def cache_file(cache, unit, version=CACHE_VERSION):
+    return os.path.join(cache, f"{unit}.json" if version == 1 else f"{unit}.v{version}.json")
 USER_AGENT = "Maps&Fly watersport builder (github.com/SalamanderCreator/organicmaps)"
 
 # Place types, as WatersportLayer::PointType.
 ACCESS, REST, SLIPWAY, RENTAL, CLUB, LOCK, WEIR, DAM, RAPIDS, PORTAGE, CLOSED, KM, CLEARANCE, BUOY_RED, BUOY_GREEN, \
-    BUOY_YELLOW, BUOY_CARDINAL, BUOY_DANGER, BUOY_SAFE = range(19)
+    BUOY_YELLOW, BUOY_CARDINAL, BUOY_DANGER, BUOY_SAFE, NOTICE, LIGHT = range(21)
 # Line types, as WatersportLayer::LineType.
 LINE_CLOSED, LINE_PORTAGE, LINE_WHITEWATER, LINE_FAIRWAY = range(4)
 
@@ -57,8 +63,9 @@ BUOYS = "^(buoy|beacon)_(lateral|cardinal|isolated_danger|safe_water|special_pur
 # Tags shown when a place is tapped.
 INFO_KEYS = ["canoe", "canoe:conditional", "boat", "boat:conditional", "whitewater", "whitewater:section_grade",
              "whitewater:rapid_grade", "whitewater:section_name", "distance", "maxheight",
-             "seamark:bridge:clearance_height", "seamark:type", "opening_hours", "fee", "operator", "access",
-             "description", "note", "website", "phone"]
+             "seamark:bridge:clearance_height", "seamark:type", "seamark:notice:category", "seamark:notice:function",
+             "seamark:notice:information", "seamark:light:colour", "seamark:light:character", "seamark:light:period",
+             "opening_hours", "fee", "operator", "access", "description", "note", "website", "phone"]
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI"}
 
 
@@ -107,6 +114,7 @@ def overpass_query(unit):
         f"way{a}[waterway][maxheight];",
         f"nwr{a}[\"seamark:type\"~\"{BUOYS}\"];",
         f"nwr{a}[\"seamark:type\"~\"^(bridge|fairway)$\"];",
+        f"nwr{a}[\"seamark:type\"~\"^(notice|light|light_minor|light_major)$\"];",
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
     if bounds:
@@ -306,6 +314,11 @@ def classify(element):
             ptype = {"cardinal": BUOY_CARDINAL, "isolated_danger": BUOY_DANGER, "safe_water": BUOY_SAFE,
                      "special_purpose": BUOY_YELLOW}[category]
         place(ptype, 13)
+    elif seamark == "notice":
+        board = tags.get("seamark:notice:information", "")
+        place(NOTICE, 13, label=board if len(board) <= 12 else "")
+    elif seamark in ("light", "light_minor", "light_major"):
+        place(LIGHT, 13)
     elif seamark == "bridge" or tags.get("seamark:bridge:clearance_height") or (waterway and tags.get("maxheight")):
         meters = parse_meters(tags.get("seamark:bridge:clearance_height") or tags.get("maxheight"))
         if meters is not None:
@@ -394,8 +407,16 @@ def main():
     deadline = time.time() + args.budget if args.budget else float("inf")
     countries = [c.strip() for c in args.countries.split(",")]
 
-    def cache_path(country):
-        return os.path.join(args.cache, f"{country}.json") if args.cache else None
+    def cache_path(country, version=CACHE_VERSION):
+        return cache_file(args.cache, country, version) if args.cache else None
+
+    def cached(country):
+        """The newest cache file of |country|, also of an older query, or None."""
+        for version in range(CACHE_VERSION, 0, -1):
+            path = cache_path(country, version)
+            if path and os.path.exists(path):
+                return path
+        return None
 
     def age(country):
         path = cache_path(country)
@@ -471,17 +492,17 @@ def main():
     missing = []
     for country in countries:
         result = results.get(country)
-        if result is None and cache_path(country) and os.path.exists(cache_path(country)):
-            with open(cache_path(country)) as f:
+        if result is None and cached(country):
+            with open(cached(country)) as f:
                 result = json.load(f)
         if result is None and args.cache and os.path.exists(os.path.join(args.cache, f"{country}.parts.json")):
             # The parts that are there already, until the country is complete.
             with open(os.path.join(args.cache, f"{country}.parts.json")) as f:
-                done = [u for u in json.load(f) if os.path.exists(cache_path(u))]
+                done = [u for u in json.load(f) if cached(u)]
             if done:
                 result = [[], []]
                 for unit in done:
-                    with open(cache_path(unit)) as f:
+                    with open(cached(unit)) as f:
                         part = json.load(f)
                     result[0] += part[0]
                     result[1] += part[1]
