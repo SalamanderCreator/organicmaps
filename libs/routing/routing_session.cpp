@@ -72,6 +72,7 @@ void RoutingSession::BuildRoute(Checkpoints const & checkpoints, uint32_t timeou
   m_isFollowing = false;
   m_routingRebuildCount = -1;  // -1 for the first rebuild.
   m_routingRebuildAnnounceCount = 0;
+  m_lastRecalculatingAnnounce.reset();
   ResetTrackGuidance();
 
   RebuildRoute(checkpoints.GetStart(), m_buildReadyCallback, m_needMoreMapsCallback, m_removeRouteCallback, timeoutSec,
@@ -246,6 +247,7 @@ void RoutingSession::Reset()
   // reset announcement counters
   m_routingRebuildCount = -1;
   m_routingRebuildAnnounceCount = 0;
+  m_lastRecalculatingAnnounce.reset();
   ResetTrackGuidance();
 }
 
@@ -588,11 +590,11 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   // Geometric rebuilds keep following the track rather than calculating a new road route.
   if (!IsTrackRoute() && m_routingRebuildCount > m_routingRebuildAnnounceCount)
   {
-    // Maps&Fly: hearing it after every missed turn is annoying, so only the first one is spoken.
-    bool const isFirst = m_routingRebuildAnnounceCount == 0;
+    auto const now = std::chrono::steady_clock::now();
     m_routingRebuildAnnounceCount = m_routingRebuildCount;
-    if (isFirst)
+    if (!m_lastRecalculatingAnnounce || now - *m_lastRecalculatingAnnounce >= kRecalculatingAnnouncePeriod)
     {
+      m_lastRecalculatingAnnounce = now;
       notifications.emplace_back(m_turnNotificationsMgr.GenerateRecalculatingText());
       return;
     }

@@ -23,6 +23,7 @@
 
 #include "base/thread_checker.hpp"
 
+#include <chrono>
 #include <memory>
 #include <optional>
 #include <string>
@@ -250,6 +251,9 @@ private:
   // Rerouting count
   int m_routingRebuildCount = -1;         // -1 for the first rebuild called in BuildRoute().
   int m_routingRebuildAnnounceCount = 0;  // track TTS announcement state (ignore the first build)
+  // Maps&Fly: a rebuild is spoken at most once a minute, after several missed turns in a row it is still announced.
+  static auto constexpr kRecalculatingAnnouncePeriod = std::chrono::minutes(1);
+  std::optional<std::chrono::steady_clock::time_point> m_lastRecalculatingAnnounce;
   mutable double m_lastCompletionPercent = 0.0;
 
   DECLARE_THREAD_CHECKER(m_threadChecker);

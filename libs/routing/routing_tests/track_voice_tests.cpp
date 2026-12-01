@@ -551,7 +551,7 @@ UNIT_CLASS_TEST(TrackVoiceTest, OrdinaryRouteKeepsRecalculationSpeech)
   Rebuild(200, 240);
   TEST_EQUAL(Notifications(), std::vector<std::string>({kRecalculating}), ());
 
-  // Later recalculations stay silent, after a new route build the first one is spoken again.
+  // A recalculation within a minute stays silent, after a new route build it is spoken again.
   Rebuild(200, 220);
   for (auto const & text : Notifications())
     TEST_NOT_EQUAL(text, kRecalculating, ());
