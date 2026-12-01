@@ -163,16 +163,17 @@ line|z15-[barrier=ditch],
   Set width = triangle height + base height.
 */
 
-/* Maps&Fly: fewer and a bit smaller teeth than upstream, so dense rock areas don't hide the paths. */
-line|z12-13[natural=cliff],
-line|z12-13[natural=earth_bank],
+/* Maps&Fly: fewer and a bit smaller teeth than upstream, so dense rock areas don't hide the paths.
+   Zoomed out, only the longer cliffs are drawn (bbox_size: bounding box diagonal in meters). */
+line|z12-13[natural=cliff][bbox_size>=500],
+line|z12-13[natural=earth_bank][bbox_size>=500],
 {color: @cliff; width: 1.8; dashes: 1.4,1.4; opacity: 0.5;}
-line|z14[natural=cliff],
-line|z14[natural=earth_bank],
-{width: 2.6; dashes: 1.5,1.8; opacity: 0.55;}
-line|z15[natural=cliff],
-line|z15[natural=earth_bank],
-{width: 4.5; dashes: 5,3,3.5,1; opacity: 0.6;}
+line|z14[natural=cliff][bbox_size>=300],
+line|z14[natural=earth_bank][bbox_size>=300],
+{color: @cliff; width: 2.6; dashes: 1.5,1.8; opacity: 0.55;}
+line|z15[natural=cliff][bbox_size>=150],
+line|z15[natural=earth_bank][bbox_size>=150],
+{color: @cliff; width: 4.5; dashes: 5,3,3.5,1; opacity: 0.6;}
 line|z16[natural=cliff],
 line|z16[natural=earth_bank],
 {width: 5.4; dashes: 6,3.5,4.2,1.2; opacity: 0.65;}

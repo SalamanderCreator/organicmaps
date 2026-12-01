@@ -217,6 +217,18 @@ bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
   sqM = mercator::AreaOnEarth(ft.GetLimitRect(zoom));
   return true;
 }
+
+// Maps&Fly: feature tag value evaluator for tag 'bbox_size' (bounding box diagonal of a line in meters),
+// used to show only the longer cliffs when zoomed out.
+bool GetBoundingBoxSize(FeatureType & ft, int zoom, double & meters)
+{
+  if (feature::GeomType::Line != ft.GetGeomType())
+    return false;
+
+  auto const rect = ft.GetLimitRect(zoom);
+  meters = mercator::DistanceOnEarth(rect.LeftBottom(), rect.RightTop());
+  return true;
+}
 }  // namespace
 
 std::unique_ptr<ISelector> ParseSelector(std::string const & str)
@@ -266,6 +278,17 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
       return {};
     }
     return std::make_unique<Selector<double>>(&GetBoundingBoxArea, e.m_operator, value);
+  }
+  else if (e.m_tag == "bbox_size")
+  {
+    double value = 0;
+    if (!e.m_value.empty() && (!strings::to_double(e.m_value, value) || value < 0))
+    {
+      // bad string format
+      LOG(LDEBUG, ("Invalid selector:", str));
+      return {};
+    }
+    return std::make_unique<Selector<double>>(&GetBoundingBoxSize, e.m_operator, value);
   }
   //  else if (e.m_tag == "extra_tag")
   //  {

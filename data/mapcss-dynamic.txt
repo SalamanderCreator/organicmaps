@@ -5,3 +5,4 @@ rating
 bivouac
 canoe_rest
 boofe
+bbox_size
