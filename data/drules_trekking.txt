@@ -2669,114 +2669,114 @@ type amenity-school
     symbol name=school-m priority=1550
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8450
 type amenity-shelter
-  z11
-    symbol name=trek-shelter-s priority=6770
-  z12
-    symbol name=trek-shelter-s priority=6770
-  z13
-    symbol name=trek-shelter-s priority=6770
+  z11 if "boofe"
+    symbol name=trek-boofe-s priority=6770
+  z12 if "boofe"
+    symbol name=trek-boofe-s priority=6770
+  z13 if "boofe"
+    symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z14
-    symbol name=trek-shelter-s priority=6770
+  z14 if "boofe"
+    symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z15
-    symbol name=trek-shelter-m priority=6770
+  z15 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z16
-    symbol name=trek-shelter-m priority=6770
+  z16 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z17
-    symbol name=trek-shelter-m priority=6770
+  z17 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z18
-    symbol name=trek-shelter-m priority=6770
+  z18 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z19
-    symbol name=trek-shelter-m priority=6770
+  z19 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z20
-    symbol name=trek-shelter-m priority=6770
+  z20 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-basic_hut
-  z11
-    symbol name=trek-bivouac-hut-s priority=6770
-  z12
-    symbol name=trek-bivouac-hut-s priority=6770
-  z13
-    symbol name=trek-bivouac-hut-s priority=6770
+  z11 if "boofe"
+    symbol name=trek-boofe-s priority=6770
+  z12 if "boofe"
+    symbol name=trek-boofe-s priority=6770
+  z13 if "boofe"
+    symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z14
-    symbol name=trek-bivouac-hut-s priority=6770
+  z14 if "boofe"
+    symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z15
-    symbol name=trek-bivouac-hut-m priority=6770
+  z15 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z16
-    symbol name=trek-bivouac-hut-m priority=6770
+  z16 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z17
-    symbol name=trek-bivouac-hut-m priority=6770
+  z17 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z18
-    symbol name=trek-bivouac-hut-m priority=6770
+  z18 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z19
-    symbol name=trek-bivouac-hut-m priority=6770
+  z19 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z20
-    symbol name=trek-bivouac-hut-m priority=6770
+  z20 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-lean_to
-  z11
-    symbol name=trek-shelter-s priority=6770
-  z12
-    symbol name=trek-shelter-s priority=6770
-  z13
-    symbol name=trek-shelter-s priority=6770
+  z11 if "boofe"
+    symbol name=trek-boofe-s priority=6770
+  z12 if "boofe"
+    symbol name=trek-boofe-s priority=6770
+  z13 if "boofe"
+    symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z14
-    symbol name=trek-shelter-s priority=6770
+  z14 if "boofe"
+    symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z15
-    symbol name=trek-shelter-m priority=6770
+  z15 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z16
-    symbol name=trek-shelter-m priority=6770
+  z16 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z17
-    symbol name=trek-shelter-m priority=6770
+  z17 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z18
-    symbol name=trek-shelter-m priority=6770
+  z18 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z19
-    symbol name=trek-shelter-m priority=6770
+  z19 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
-  z20
-    symbol name=trek-shelter-m priority=6770
+  z20 if "boofe"
+    symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-public_transport
-  z11
-    symbol name=trek-shelter-s priority=1500
-  z14
+  z11 if "boofe"
+    symbol name=trek-boofe-s priority=1500
+  z14 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
-  z15
+  z15 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
-  z16
+  z16 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
-  z17
+  z17 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
-  z18
+  z18 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
-  z19
+  z19 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
-  z20
+  z20 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
 type amenity-shower
@@ -3544,17 +3544,17 @@ type barrier-debris
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7700
 type barrier-ditch
   z15
-    line width=1.8 color=#338A9A84/#336E7B69 join=round cap=butt dash=[0.9,0.9] priority=70
+    line width=1.8 color=#33707070/#337A7A7A join=round cap=butt dash=[0.9,0.9] priority=70
   z16
-    line width=1.8 color=#338A9A84/#336E7B69 join=round cap=round dash=[0.9,0.9] priority=70
+    line width=1.8 color=#33707070/#337A7A7A join=round cap=round dash=[0.9,0.9] priority=70
   z17
-    line width=1.8 color=#338A9A84/#336E7B69 join=round cap=round dash=[0.9,0.9] priority=70
+    line width=1.8 color=#33707070/#337A7A7A join=round cap=round dash=[0.9,0.9] priority=70
   z18
-    line width=1.8 color=#338A9A84/#336E7B69 join=round cap=round dash=[0.9,0.9] priority=70
+    line width=1.8 color=#33707070/#337A7A7A join=round cap=round dash=[0.9,0.9] priority=70
   z19
-    line width=1.8 color=#338A9A84/#336E7B69 join=round cap=round dash=[0.9,0.9] priority=70
+    line width=1.8 color=#33707070/#337A7A7A join=round cap=round dash=[0.9,0.9] priority=70
   z20
-    line width=1.8 color=#338A9A84/#336E7B69 join=round cap=round dash=[0.9,0.9] priority=70
+    line width=1.8 color=#33707070/#337A7A7A join=round cap=round dash=[0.9,0.9] priority=70
 type barrier-entrance
   z16
     symbol name=entrance-barrier-s priority=220
@@ -12183,29 +12183,29 @@ type natural-cave_entrance
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type natural-cliff
   z12
-    line width=1.6 color=#998A9A84/#996E7B69 join=bevel cap=butt dash=[1.4,1.4] priority=100
+    line width=1.8 color=#80707070/#807A7A7A join=bevel cap=butt dash=[1.4,1.4] priority=100
   z13
-    line width=1.6 color=#998A9A84/#996E7B69 join=round cap=butt dash=[1.4,1.4] priority=100
+    line width=1.8 color=#80707070/#807A7A7A join=round cap=butt dash=[1.4,1.4] priority=100
   z14
-    line width=2.2 color=#8D8A9A84/#8D6E7B69 join=round cap=butt dash=[1.5,2] priority=100
+    line width=2.6 color=#73707070/#737A7A7A join=round cap=butt dash=[1.5,1.8] priority=100
     path_text primary[height=11 color=#00444444/#00808080 stroke=#33EDEBDB/#33111100] priority=1500
   z15
-    line width=3.8 color=#808A9A84/#806E7B69 join=round cap=butt dash=[6,2.5,3,0.8] priority=100
+    line width=4.5 color=#66707070/#667A7A7A join=round cap=butt dash=[5,3,3.5,1] priority=100
     path_text primary[height=11 color=#00444444/#00808080 stroke=#33EDEBDB/#33111100] priority=1500
   z16
-    line width=4.6 color=#738A9A84/#736E7B69 join=round cap=round dash=[7,3,3.6,1] priority=100
+    line width=5.4 color=#5A707070/#5A7A7A7A join=round cap=round dash=[6,3.5,4.2,1.2] priority=100
     path_text primary[height=12 color=#00333333/#00919191 stroke=#33FFFFFF/#33060600] priority=1500
   z17
-    line width=5.8 color=#668A9A84/#666E7B69 join=round cap=round dash=[8,4,4.6,1.2] priority=100
+    line width=6.8 color=#4D707070/#4D7A7A7A join=round cap=round dash=[7,4.5,5.4,1.4] priority=100
     path_text primary[height=12 color=#00333333/#00919191 stroke=#33FFFFFF/#33060600] priority=1500
   z18
-    line width=7.2 color=#668A9A84/#666E7B69 join=round cap=round dash=[10,5,5.8,1.4] priority=100
+    line width=8.4 color=#4D707070/#4D7A7A7A join=round cap=round dash=[8.5,5.5,6.8,1.6] priority=100
     path_text primary[height=12 color=#00333333/#00919191 stroke=#33FFFFFF/#33060600] priority=1500
   z19
-    line width=8.7 color=#668A9A84/#666E7B69 join=round cap=round dash=[12,6,7,1.7] priority=100
+    line width=10.4 color=#4D707070/#4D7A7A7A join=round cap=round dash=[10,7,8.4,2] priority=100
     path_text primary[height=12 color=#00333333/#00919191 stroke=#33FFFFFF/#33060600] priority=1500
   z20
-    line width=8.7 color=#668A9A84/#666E7B69 join=round cap=round dash=[12,6,7,1.7] priority=100
+    line width=10.4 color=#4D707070/#4D7A7A7A join=round cap=round dash=[10,7,8.4,2] priority=100
     path_text primary[height=12 color=#00333333/#00919191 stroke=#33FFFFFF/#33060600] priority=1500
 type natural-coastline
   z1
@@ -12298,23 +12298,23 @@ type natural-desert
     caption primary[height=10 color=#00444444/#00A6A6A6] priority=3250
 type natural-earth_bank
   z12
-    line width=1.6 color=#998A9A84/#996E7B69 join=bevel cap=butt dash=[1.4,1.4] priority=100
+    line width=1.8 color=#80707070/#807A7A7A join=bevel cap=butt dash=[1.4,1.4] priority=100
   z13
-    line width=1.6 color=#998A9A84/#996E7B69 join=round cap=butt dash=[1.4,1.4] priority=100
+    line width=1.8 color=#80707070/#807A7A7A join=round cap=butt dash=[1.4,1.4] priority=100
   z14
-    line width=2.2 color=#8D8A9A84/#8D6E7B69 join=round cap=butt dash=[1.5,2] priority=100
+    line width=2.6 color=#73707070/#737A7A7A join=round cap=butt dash=[1.5,1.8] priority=100
   z15
-    line width=3.8 color=#808A9A84/#806E7B69 join=round cap=butt dash=[6,2.5,3,0.8] priority=100
+    line width=4.5 color=#66707070/#667A7A7A join=round cap=butt dash=[5,3,3.5,1] priority=100
   z16
-    line width=4.6 color=#738A9A84/#736E7B69 join=round cap=round dash=[7,3,3.6,1] priority=100
+    line width=5.4 color=#5A707070/#5A7A7A7A join=round cap=round dash=[6,3.5,4.2,1.2] priority=100
   z17
-    line width=5.8 color=#668A9A84/#666E7B69 join=round cap=round dash=[8,4,4.6,1.2] priority=100
+    line width=6.8 color=#4D707070/#4D7A7A7A join=round cap=round dash=[7,4.5,5.4,1.4] priority=100
   z18
-    line width=7.2 color=#668A9A84/#666E7B69 join=round cap=round dash=[10,5,5.8,1.4] priority=100
+    line width=8.4 color=#4D707070/#4D7A7A7A join=round cap=round dash=[8.5,5.5,6.8,1.6] priority=100
   z19
-    line width=8.7 color=#668A9A84/#666E7B69 join=round cap=round dash=[12,6,7,1.7] priority=100
+    line width=10.4 color=#4D707070/#4D7A7A7A join=round cap=round dash=[10,7,8.4,2] priority=100
   z20
-    line width=8.7 color=#668A9A84/#666E7B69 join=round cap=round dash=[12,6,7,1.7] priority=100
+    line width=10.4 color=#4D707070/#4D7A7A7A join=round cap=round dash=[10,7,8.4,2] priority=100
 type natural-geyser
   z10
     symbol name=geyser-s priority=4650 min_distance=24

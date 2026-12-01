@@ -97,6 +97,13 @@ ICONS = {
                         f'<path d="M5.5 18.5v-5a6.5 6.5 0 0 1 13 0v5z" fill="{WHITE}"/>'
                         '<path d="M8.2 18.5v-5a3.8 3.8 0 0 1 7.6 0v5" stroke="#E65100" stroke-width="1" fill="none"/>'
                         '<rect x="10.8" y="14.5" width="2.4" height="4" fill="#E65100"/>',
+    # Boofen (rock overhangs to sleep under, told by their name): a sleeping bag under an overhanging rock.
+    'trek-boofe': badge('#8D6E63') +
+                  f'<path d="M4.5 11.5C5.2 7.6 8.8 5.2 13.2 5.3c3.7.1 6.3 2.3 6.3 5.6v7.6H17v-6.7c0-1.3-1.1-2-2.6-2'
+                  f'H8.2c-1.6 0-2.8.6-3.7 1.7z" fill="{WHITE}"/>'
+                  f'<rect x="6" y="15.3" width="8.4" height="2.4" rx="1.2" fill="{WHITE}"/>'
+                  f'<circle cx="15.4" cy="16.5" r="1.2" fill="{WHITE}"/>'
+                  f'<path d="M4.5 18.8h15" stroke="{WHITE}" stroke-width="1.1"/>',
     # Shelters and lean-tos: a roof on posts.
     'trek-shelter': badge('#546E7A') +
                     f'<path d="M12 5.5 4.5 11.5h2.3L12 7.6l5.2 3.9h2.3z" fill="{WHITE}"/>'

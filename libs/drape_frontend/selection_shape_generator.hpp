@@ -34,9 +34,5 @@ public:
   static drape_ptr<RenderNode> GenerateSelectionGeometry(ref_ptr<dp::GraphicsContext> context,
                                                          std::vector<m2::PointD> const & points,
                                                          dp::Color const & color, ref_ptr<dp::TextureManager> mng);
-
-  /// Outer and inner borders of an area given as triangles (3 points each): the edges used by exactly
-  /// one triangle, chained into closed polylines.
-  static std::vector<std::vector<m2::PointD>> BuildAreaOutlines(std::vector<m2::PointD> const & triangles);
 };
 }  // namespace df

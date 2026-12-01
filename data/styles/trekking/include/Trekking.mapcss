@@ -153,6 +153,13 @@ area|z11-[amenity=shelter][shelter_type=basic_hut],
 node|z15-[amenity=shelter][shelter_type=basic_hut],
 area|z15-[amenity=shelter][shelter_type=basic_hut],
 {icon-image: trek-bivouac-hut-m.svg; icon-min-distance: 0;}
+/* Boofen: rock overhangs for the night in Saxon Switzerland, told by their name */
+node|z11-[amenity=shelter][boofe],
+area|z11-[amenity=shelter][boofe],
+{icon-image: trek-boofe-s.svg; icon-min-distance: 0;}
+node|z15-[amenity=shelter][boofe],
+area|z15-[amenity=shelter][boofe],
+{icon-image: trek-boofe-m.svg; icon-min-distance: 0;}
 
 /* Camp sites */
 node|z11-[tourism=camp_site],
