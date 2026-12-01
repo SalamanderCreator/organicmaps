@@ -6,3 +6,4 @@ bivouac
 canoe_rest
 watersport
 boofe
+bbox_size
