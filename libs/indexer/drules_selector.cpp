@@ -200,6 +200,13 @@ bool HasCanoeRestName(FeatureType & ft, int)
   return HasNamePart(ft, kParts);
 }
 
+// Rock overhangs used as shelters in Saxon Switzerland ("Boofe", "Boofen").
+bool HasBoofeName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 1> constexpr kParts = {"boofe"};
+  return HasNamePart(ft, kParts);
+}
+
 // Feature tag value evaluator for tag 'bbox_area' (bounding box area in sq.meters)
 bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 {
@@ -240,6 +247,10 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
   else if (e.m_tag == "bivouac")
   {
     return std::make_unique<HasSelector>(&HasBivouacName, e.m_operator);
+  }
+  else if (e.m_tag == "boofe")
+  {
+    return std::make_unique<HasSelector>(&HasBoofeName, e.m_operator);
   }
   else if (e.m_tag == "canoe_rest")
   {
