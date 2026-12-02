@@ -14,6 +14,7 @@ import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.MapStyle;
 import app.organicmaps.sdk.maplayer.CamperLayer;
 import app.organicmaps.sdk.maplayer.TrekkingLayer;
+import app.organicmaps.sdk.maplayer.WatersportLayer;
 import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.util.Config;
@@ -93,6 +94,8 @@ public enum ThemeSwitcher
   {
     var isDarkMode = ThemeUtils.isDarkTheme(context);
     var mapStyle = calculateMapStyle(isDarkMode);
+    // Maps&Fly: canoe places only clutter the map while driving.
+    WatersportLayer.setHidden(RoutingController.get().isVehicleNavigation());
 
     if (MapStyle.get() != mapStyle)
       setMapStyle(mapStyle, isRendererActive);

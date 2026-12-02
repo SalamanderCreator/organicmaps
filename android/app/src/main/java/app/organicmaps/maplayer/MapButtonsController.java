@@ -28,14 +28,16 @@ import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.downloader.MapManager;
 import app.organicmaps.sdk.downloader.UpdateInfo;
 import app.organicmaps.sdk.location.TrackRecorder;
-import app.organicmaps.sdk.maplayer.isolines.IsolinesManager;
+import app.organicmaps.sdk.maplayer.CamperLayer;
 import app.organicmaps.sdk.maplayer.flight.FlightLayer;
+import app.organicmaps.sdk.maplayer.isolines.IsolinesManager;
 import app.organicmaps.sdk.maplayer.radar.RainRadar;
 import app.organicmaps.sdk.maplayer.subway.SubwayManager;
 import app.organicmaps.sdk.maplayer.traffic.TrafficManager;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.util.Config;
 import app.organicmaps.search.SearchPageViewModel;
+import app.organicmaps.util.ThemeSwitcher;
 import app.organicmaps.util.ThemeUtils;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.Utils;
@@ -122,6 +124,19 @@ public class MapButtonsController extends Fragment
     if (bookmarksButton != null)
       bookmarksButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.bookmarks));
     final View myPosition = mFrame.findViewById(R.id.my_position);
+    // Maps&Fly: the camper layer during the car navigation.
+    final LayersButton camperButton = mFrame.findViewById(R.id.btn_camper);
+    if (camperButton != null && RoutingController.get().isVehicleNavigation())
+    {
+      camperButton.setVisibility(View.VISIBLE);
+      camperButton.setHasActiveLayers(CamperLayer.isEnabled(camperButton.getContext()));
+      camperButton.setOnClickListener(v -> {
+        final boolean enabled = !CamperLayer.isEnabled(v.getContext());
+        CamperLayer.setEnabled(v.getContext(), enabled);
+        camperButton.setHasActiveLayers(enabled);
+        ThemeSwitcher.INSTANCE.synchronizeMapStyle(v.getContext(), true);
+      });
+    }
     mNavMyPosition =
         new MyPositionButton(myPosition, (v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.myPosition));
     mCompass = new CompassButton(mFrame.findViewById(R.id.compass_button));
@@ -335,8 +350,7 @@ public class MapButtonsController extends Fragment
                                 || SubwayManager.isEnabled() || Framework.nativeIsOutdoorsLayerEnabled()
                                 || Framework.nativeIsHikingLayerEnabled() || Framework.nativeIsCyclingLayerEnabled()
                                 || Framework.nativeIsBackgroundTilesEnabled()
-                                || RainRadar.isEnabled(mToggleMapLayerButton.getContext())
-                                || FlightLayer.isEnabled();
+                                || RainRadar.isEnabled(mToggleMapLayerButton.getContext()) || FlightLayer.isEnabled();
     mToggleMapLayerButton.setHasActiveLayers(buttonSelected);
   }
 

@@ -513,10 +513,9 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
     enabled = false;
     settings::TryGet(kFlightLayerKey, enabled);
     m_flightLayer.SetEnabled(enabled);
-    enabled = false;
-    settings::TryGet(kWatersportLayerKey, enabled);
-    drule::SetWatersportEnabled(enabled);
-    m_watersportLayer.SetEnabled(enabled);
+    settings::TryGet(kWatersportLayerKey, m_watersportWanted);
+    drule::SetWatersportEnabled(m_watersportWanted);
+    m_watersportLayer.SetEnabled(m_watersportWanted);
   }
 
   InitTransliteration();
@@ -2406,8 +2405,25 @@ void Framework::SetDistanceLineEnabled(bool enabled)
 void Framework::SetWatersportLayerEnabled(bool enabled)
 {
   settings::Set(kWatersportLayerKey, enabled);
-  drule::SetWatersportEnabled(enabled);
-  m_watersportLayer.SetEnabled(enabled);
+  m_watersportWanted = enabled;
+  ApplyWatersportLayer();
+}
+
+void Framework::SetWatersportLayerHidden(bool hidden)
+{
+  if (m_watersportHidden == hidden)
+    return;
+  m_watersportHidden = hidden;
+  ApplyWatersportLayer();
+}
+
+void Framework::ApplyWatersportLayer()
+{
+  bool const shown = m_watersportWanted && !m_watersportHidden;
+  if (shown == m_watersportLayer.IsEnabled())
+    return;
+  drule::SetWatersportEnabled(shown);
+  m_watersportLayer.SetEnabled(shown);
   // The style rules of the overlay need the tiles read again. Not by UpdateMapStyle: that drops the
   // overlay's marks and lines still on their way to the renderer.
   if (m_drapeEngine)
