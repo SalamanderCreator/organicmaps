@@ -330,4 +330,21 @@ std::optional<Slowdown> FindSlowdownToAnnounce(SlowdownRoute const & route, size
   result.m_speedLimit = lowest->m_speedLimit;
   return result;
 }
+
+std::vector<SpeedLimitSign> CollectSpeedLimitSigns(std::vector<RouteSegment> const & segments, time_t now)
+{
+  std::vector<SpeedLimitSign> signs;
+  std::optional<MaxspeedType> prevKmph;
+  for (size_t i = 0; i < segments.size(); ++i)
+  {
+    auto const limit = segments[i].GetSpeedLimit(now);
+    if (!limit.IsNumeric())
+      continue;
+    // The first limit is shown by the speed widget; a new one starts at the end of the previous segment.
+    if (prevKmph && *prevKmph != limit.GetSpeedKmPH())
+      signs.push_back({segments[i - 1].GetJunction().GetPoint(), limit});
+    prevKmph = limit.GetSpeedKmPH();
+  }
+  return signs;
+}
 }  // namespace routing

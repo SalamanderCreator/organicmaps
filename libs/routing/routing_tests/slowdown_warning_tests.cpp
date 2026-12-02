@@ -192,4 +192,16 @@ UNIT_TEST(StopSigns_OnlyOwnRoadBeforeJunction)
   TEST(found[1].m_kind == SlowdownKind::Stop, ());
   TEST_ALMOST_EQUAL_ABS(found[1].m_distFromBeginM, 280.0, 0.5, ());
 }
+
+UNIT_TEST(SpeedLimitSigns_WhereTheLimitChanges)
+{
+  // Unknown limits in between keep the previous one, raised limits get a sign too.
+  auto const route = MakeRoute({100, 100, 70, 0, 70, 100});
+  auto const signs = CollectSpeedLimitSigns(route.m_segments, kNow);
+  TEST_EQUAL(signs.size(), 2, ());
+  TEST(signs[0].m_point.EqualDxDy(route.m_poly.GetPoint(2), 1e-9), ());
+  TEST_EQUAL(signs[0].m_limit.GetSpeed(), 70, ());
+  TEST(signs[1].m_point.EqualDxDy(route.m_poly.GetPoint(5), 1e-9), ());
+  TEST_EQUAL(signs[1].m_limit.GetSpeed(), 100, ());
+}
 }  // namespace slowdown_warning_tests

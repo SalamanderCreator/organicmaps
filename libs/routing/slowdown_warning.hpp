@@ -97,4 +97,14 @@ struct SlowdownRoute
 std::optional<Slowdown> FindSlowdownToAnnounce(SlowdownRoute const & route, size_t currentIdx,
                                                double currentDistFromBeginM, double speedMps, time_t now,
                                                std::vector<m2::PointD> const & announced);
+
+/// A speed limit sign of the route: where a new limit starts, in the units of the sign.
+struct SpeedLimitSign
+{
+  m2::PointD m_point;
+  SpeedInUnits m_limit;
+};
+
+/// Maps&Fly: the places where the speed limit of the route changes to a new numeric one, for the map.
+std::vector<SpeedLimitSign> CollectSpeedLimitSigns(std::vector<RouteSegment> const & segments, time_t now);
 }  // namespace routing

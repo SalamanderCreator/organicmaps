@@ -931,6 +931,8 @@ bool Framework::FillUserMarkInfo(UserMark const * mark, place_page::Info & outIn
     FillSpeedCameraMarkInfo(*static_cast<SpeedCameraMark const *>(mark), outInfo);
     break;
   }
+  // Maps&Fly: the speed limit signs of the route only show the limit.
+  case UserMark::Type::SPEED_LIMIT: return false;
   default: CHECK(false, ("Unexpected user mark type", mark->GetMarkType()));
   }
 

@@ -584,6 +584,7 @@ void RoutingManager::RemoveRoute(bool deactivateFollowing)
       auto es = m_bmManager->GetEditSession();
       es.ClearGroup(UserMark::Type::TRANSIT);
       es.ClearGroup(UserMark::Type::SPEED_CAM);
+      es.ClearGroup(UserMark::Type::SPEED_LIMIT);
       es.ClearGroup(UserMark::Type::ROAD_WARNING);
       es.ClearGroup(UserMark::Type::ROUTE_ALT);
     }
@@ -908,6 +909,7 @@ void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, d
       {
         FillTrafficForRendering(segments, subroute->m_traffic);
         FillTurnsDistancesForRendering(segments, subroute->m_baseDistance, subroute->m_turns);
+        CreateSpeedLimitMarks(CollectSpeedLimitSigns(segments, time(nullptr)));
       }
       break;
     }
@@ -953,6 +955,19 @@ void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, d
   // Point warnings (barrier nodes) are precomputed on the routing thread (IndexRouter::RedressRoute)
   // and stored in the route; read them once (route-global, not per-subroute).
   CollectRoadPointWarnings(route, roadWarnings);
+}
+
+void RoutingManager::CreateSpeedLimitMarks(std::vector<routing::SpeedLimitSign> && signs)
+{
+  if (signs.empty())
+    return;
+  // After the marks of the previous route are cleared by RemoveRoute, which runs on the same thread.
+  GetPlatform().RunTask(Platform::Thread::Gui, [this, signs = std::move(signs)]()
+  {
+    auto es = m_bmManager->GetEditSession();
+    for (auto const & sign : signs)
+      es.CreateUserMark<SpeedLimitMark>(sign.m_point)->SetLimit(strings::to_string(sign.m_limit.GetSpeed()));
+  });
 }
 
 void RoutingManager::FollowRoute()
