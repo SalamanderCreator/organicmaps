@@ -46040,6 +46040,12 @@ tags = android-app
 en = Ease off the gas: roundabout in %@
 de = Gas wegnehmen: Kreisverkehr in %@
 
+[nav_slowdown_level_crossing]
+comment = Maps&Fly car navigation: shown early before a railway level crossing so the driver can roll out to save fuel. %@ is the distance like "400 m".
+tags = android-app
+en = Ease off the gas: railway crossing in %@
+de = Gas wegnehmen: Bahnübergang in %@
+
 [road_warning_low_clearance]
 comment = Maps&Fly: route warning mark at a tunnel, bridge or underpass lower than the vehicle
 tags = android-app

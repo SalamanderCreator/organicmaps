@@ -149,36 +149,36 @@ jobs:
             echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
           fi
 
-      # Maps&Fly: the OpenStreetMap stop and give way signs of the car navigation, rebuilt once a month.
-      - name: Restore the stop signs file
-        id: stop_signs_cache
+      # Maps&Fly: the OpenStreetMap stop and give way signs and level crossings of the car navigation. Like the
+      # clearances each country is asked again after a month and the cache folder keeps the answers.
+      - name: Restore the stop signs cache
         uses: actions/cache/restore@v4
         with:
-          path: android/app/src/main/assets/stop_signs.bin
-          key: stop-signs-v1-${{ hashFiles('tools/python/stop_signs.py') }}-${{ steps.month.outputs.month }}
-          restore-keys: stop-signs-v1-
+          path: stop-signs-cache
+          key: stop-signs-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: stop-signs-v2-
 
       - name: Build the stop signs file
         id: stop_signs
-        if: steps.stop_signs_cache.outputs.cache-hit != 'true'
         shell: bash
-        # Without an answer from Overpass the file of an earlier build stays, or the navigation warns of no signs.
         run: |
-          if timeout 2400 python3 tools/python/stop_signs.py /tmp/stop_signs.bin; then
-            cp /tmp/stop_signs.bin android/app/src/main/assets/stop_signs.bin
-            echo "fresh=true" >> "$GITHUB_OUTPUT"
-          elif [ -f android/app/src/main/assets/stop_signs.bin ]; then
-            echo "::warning::Overpass did not answer, the APK keeps the stop signs of an earlier build."
-          else
+          rc=0
+          timeout 2400 python3 tools/python/stop_signs.py android/app/src/main/assets/stop_signs.bin \
+            --cache-dir stop-signs-cache --minutes 20 || rc=$?
+          # 0: countries fetched, 3: all from the cache.
+          if [ "$rc" != 0 ] && [ "$rc" != 3 ]; then
             echo "::warning::No stop signs file, the navigation warns of no stop or give way signs."
           fi
+          if [ "$rc" = 0 ] || [ "$rc" = 124 ]; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Save the stop signs file
+      - name: Save the stop signs cache
         if: steps.stop_signs.outputs.fresh == 'true'
         uses: actions/cache/save@v4
         with:
-          path: android/app/src/main/assets/stop_signs.bin
-          key: stop-signs-v1-${{ hashFiles('tools/python/stop_signs.py') }}-${{ steps.month.outputs.month }}
+          path: stop-signs-cache
+          key: stop-signs-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus.
       # Each build asks Overpass for the countries without places of the last 30 days, as many as fit into

@@ -51,6 +51,7 @@ public final class RoutingInfo
   public static final int SLOWDOWN_ROUNDABOUT = 1;
   public static final int SLOWDOWN_STOP = 2;
   public static final int SLOWDOWN_GIVE_WAY = 3;
+  public static final int SLOWDOWN_LEVEL_CROSSING = 4;
   public final double slowdownDistM;
   public final int slowdownSpeedLimit;
   public final int slowdownKind;

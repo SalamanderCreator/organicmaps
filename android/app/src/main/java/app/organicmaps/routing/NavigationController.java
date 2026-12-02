@@ -203,6 +203,8 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
       case RoutingInfo.SLOWDOWN_ROUNDABOUT -> mFrame.getContext().getString(R.string.nav_slowdown_roundabout, dist);
       case RoutingInfo.SLOWDOWN_STOP -> mFrame.getContext().getString(R.string.nav_slowdown_stop, dist);
       case RoutingInfo.SLOWDOWN_GIVE_WAY -> mFrame.getContext().getString(R.string.nav_slowdown_give_way, dist);
+      case RoutingInfo.SLOWDOWN_LEVEL_CROSSING ->
+        mFrame.getContext().getString(R.string.nav_slowdown_level_crossing, dist);
       default ->
         mFrame.getContext().getString(R.string.nav_slowdown_speed_limit, String.valueOf(info.slowdownSpeedLimit), dist);
     };

@@ -372,17 +372,15 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
   return m_state;
 }
 
-double constexpr kSlowdownPointEps = 1e-6;
-
 void RoutingSession::UpdateSlowdown(location::GpsInfo const & info)
 {
   m_slowdown.reset();
   if (!m_routingSettings.m_slowdownWarnings || !m_isFollowing || !info.HasSpeed() || IsTrackRoute())
     return;
 
-  m_slowdown = FindSlowdownToAnnounce(m_route->GetPoly(), m_route->GetRouteSegments(), m_signsOnRoute,
+  m_slowdown = FindSlowdownToAnnounce({m_route->GetPoly(), m_route->GetRouteSegments(), m_signsOnRoute},
                                       m_route->GetCurrentIter().m_ind, m_route->GetCurrentDistanceFromBeginMeters(),
-                                      info.m_speed, GetCurrentTimestamp());
+                                      info.m_speed, GetCurrentTimestamp(), m_announcedSlowdowns);
 }
 
 void GetRoadShieldsInfo(RouteSegment::RoadNameInfo const & road, FollowingInfo::RoadShieldInfo & info)
@@ -619,10 +617,16 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
 
   m_speedCameraManager.GenerateNotifications(notifications);
 
-  if (m_slowdown &&
-      !(m_announcedSlowdownPoint && m_announcedSlowdownPoint->EqualDxDy(m_slowdown->m_point, kSlowdownPointEps)))
+  if (m_slowdown && std::none_of(m_announcedSlowdowns.cbegin(), m_announcedSlowdowns.cend(),
+                                 [this](m2::PointD const & p) { return p.EqualDxDy(m_slowdown->m_point, 1e-6); }))
   {
-    m_announcedSlowdownPoint = m_slowdown->m_point;
+    // Places stay announced across rebuilds, which change the distances; only the recent ones matter.
+    m_announcedSlowdowns.insert(m_announcedSlowdowns.end(), m_slowdown->m_covered.cbegin(),
+                                m_slowdown->m_covered.cend());
+    size_t constexpr kMaxAnnounced = 64;
+    if (m_announcedSlowdowns.size() > kMaxAnnounced)
+      m_announcedSlowdowns.erase(m_announcedSlowdowns.begin(),
+                                 m_announcedSlowdowns.end() - static_cast<std::ptrdiff_t>(kMaxAnnounced));
     notifications.emplace_back(m_turnNotificationsMgr.GenerateSlowdownText(
         m_slowdown->m_kind, m_slowdown->m_kind == SlowdownKind::SpeedLimit ? m_slowdown->m_speedLimit.GetSpeed() : 0));
   }

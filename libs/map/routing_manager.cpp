@@ -563,9 +563,11 @@ void RoutingManager::SetRouterImpl(RouterType type)
     auto const getMwmRectByName = [this](std::string const & countryId)
     { return m_callbacks.m_countryInfoGetter().GetLimitRectForLeaf(countryId); };
 
-    router = std::make_unique<IndexRouter>(vehicleType, m_loadAltitudes, m_callbacks.m_countryParentNameGetterFn,
-                                           countryFileGetter, getMwmRectByName, m_numMwmIDs, m_numMwmTree,
-                                           m_routingSession, dataSource);
+    // Maps&Fly: the car route gets altitudes too, as the slowdown warning comes earlier downhill; the chart stays
+    // off for it (HasRouteAltitude).
+    router = std::make_unique<IndexRouter>(vehicleType, true /* loadAltitudes */,
+                                           m_callbacks.m_countryParentNameGetterFn, countryFileGetter, getMwmRectByName,
+                                           m_numMwmIDs, m_numMwmTree, m_routingSession, dataSource);
     absentFinder = std::make_unique<AbsentRegionsFinder>(countryFileGetter, localFileChecker, m_numMwmIDs, dataSource);
   }
 

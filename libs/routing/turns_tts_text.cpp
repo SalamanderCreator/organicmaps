@@ -315,6 +315,7 @@ std::string GetTtsText::GetSlowdownNotification(SlowdownKind kind, int speedLimi
   case SlowdownKind::Roundabout: return GetTextById("slowdown_roundabout");
   case SlowdownKind::Stop: return GetTextById("slowdown_stop");
   case SlowdownKind::GiveWay: return GetTextById("slowdown_give_way");
+  case SlowdownKind::LevelCrossing: return GetTextById("slowdown_level_crossing");
   case SlowdownKind::SpeedLimit:
   {
     auto text = GetTextById("slowdown_speed_limit");
