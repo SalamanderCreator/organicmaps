@@ -293,8 +293,17 @@ std::string GetTtsText::GetRecalculatingNotification() const
   return GetTextById("route_recalculating");
 }
 
-std::string GetTtsText::GetSpeedCameraNotification() const
+std::string GetTtsText::GetSpeedCameraNotification(int speedLimit) const
 {
+  if (speedLimit > 0)
+  {
+    auto text = GetTextById("camera_ahead_speed");
+    if (auto const pos = text.find("%d"); pos != std::string::npos)
+    {
+      text.replace(pos, 2, std::to_string(speedLimit));
+      return text;
+    }
+  }
   return GetTextById("unknown_camera");
 }
 

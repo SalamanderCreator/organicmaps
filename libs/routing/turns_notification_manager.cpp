@@ -105,9 +105,9 @@ std::string NotificationManager::GenerateRecalculatingText() const
   return m_getTtsText.GetRecalculatingNotification();
 }
 
-std::string NotificationManager::GenerateSpeedCameraText() const
+std::string NotificationManager::GenerateSpeedCameraText(int speedLimit) const
 {
-  return m_getTtsText.GetSpeedCameraNotification();
+  return m_getTtsText.GetSpeedCameraNotification(speedLimit);
 }
 
 std::string NotificationManager::GenerateOffTrackText() const

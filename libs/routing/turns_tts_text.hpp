@@ -26,7 +26,8 @@ public:
 
   std::string GetRecalculatingNotification() const;
 
-  std::string GetSpeedCameraNotification() const;
+  /// Maps&Fly: with the camera's speed limit when |speedLimit| > 0 and the locale has a text for it.
+  std::string GetSpeedCameraNotification(int speedLimit = 0) const;
 
   std::string GetOffTrackNotification() const;
 

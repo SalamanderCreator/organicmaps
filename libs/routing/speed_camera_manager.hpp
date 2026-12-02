@@ -116,6 +116,11 @@ private:
   // of entering to the camera influence zone - |kInfluenceZoneMeters|.
   static double constexpr kBeepSignalTime = 2.0;
 
+  // Maps&Fly: every camera is announced this far ahead, plus kAnnounceSec at the current speed; the beep comes only
+  // when the car is too fast.
+  static double constexpr kAnnounceM = 100.0;
+  static double constexpr kAnnounceSec = 12.0;
+
   // Number of notifications for different types.
   static uint32_t constexpr kVoiceNotificationNumber = 1;
   static uint32_t constexpr kBeepSignalNumber = 1;

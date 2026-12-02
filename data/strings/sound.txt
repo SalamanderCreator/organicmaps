@@ -905,6 +905,11 @@ comment = Maps&Fly: spoken early before a roundabout, so the driver can roll out
 en = Roundabout ahead. Ease off the gas.
 de = Kreisverkehr voraus. Gas wegnehmen.
 
+[camera_ahead_speed]
+comment = Maps&Fly: spoken before every speed camera on the route. %d is the camera's speed limit.
+en = Speed camera ahead, limit %d.
+de = Blitzer voraus, Tempo %d.
+
 [slowdown_level_crossing]
 comment = Maps&Fly: spoken early before a railway level crossing, so the driver can roll out to save fuel.
 en = Railway crossing ahead. Ease off the gas.
