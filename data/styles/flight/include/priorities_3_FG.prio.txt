@@ -58,7 +58,11 @@ highway-steps                                       # line z14- (also has pathte
 highway-steps-bridge                                # line z14- (also has line::bridgeblack z17-, line::bridgewhite z15-, pathtext z14-)
 highway-steps-tunnel                                # line z14- (also has line::tunnelBackground z17-, line::tunnelCasing z17-, pathtext z14-)
 hwtag-oneway::arrows                                # line::arrows z15-
-waterway-weir                                       # line z14-
+waterway-river::flow                                # line::flow z12- (also has line z10-)
+waterway-river-intermittent::flow                   # line::flow z12- (also has line z10-)
+waterway-stream::flow                               # line::flow z15- (also has line z12-)
+waterway-stream-intermittent::flow                  # line::flow z15- (also has line z13-)
+waterway-weir                                       # line z14- (also has icon z14-)
 === 330
 
 barrier-city_wall                                   # line z14-
@@ -479,7 +483,7 @@ natural-wetland-marsh                               # area z11- (also has captio
 
 man_made-breakwater                                 # line z14- and area z12- (also has caption z17-)
 man_made-pier                                       # line z14- and area z12- (also has caption z17-)
-waterway-dam                                        # line z14- and area z14-
+waterway-dam                                        # line z14- and area z14- (also has icon z14-)
 === 30
 
 landuse-military                                    # area z12- (also has caption z17-)

@@ -179,25 +179,8 @@ node|z15-[tourism=camp_site][bivouac],
 area|z15-[tourism=camp_site][bivouac],
 {icon-image: trek-bivouac-m.svg;}
 
-/* Picnic sites that are no canoe rest places keep the outdoors look; the rule only makes them a variant of
-   their own next to the canoe_rest one, because the map style is split by the runtime conditions. */
-node|z11-[tourism=picnic_site][!canoe_rest],
-area|z11-[tourism=picnic_site][!canoe_rest],
-{}
-
-/* Canoe rest places ("Wasserwanderrastplatz" in the name) and canoe access points */
-node|z11-[tourism=camp_site][canoe_rest],
-area|z11-[tourism=camp_site][canoe_rest],
-node|z11-[tourism=picnic_site][canoe_rest],
-area|z11-[tourism=picnic_site][canoe_rest],
-node|z11-[waterway=access_point],
-{icon-image: trek-canoe-s.svg; icon-min-distance: 0;}
-node|z15-[tourism=camp_site][canoe_rest],
-area|z15-[tourism=camp_site][canoe_rest],
-node|z15-[tourism=picnic_site][canoe_rest],
-area|z15-[tourism=picnic_site][canoe_rest],
-node|z17-[waterway=access_point],
-{icon-image: trek-canoe-m.svg; icon-min-distance: 0;}
+/* Canoe rest places, access points, locks, weirs and dams are in the "Wassersport" overlay, see
+   Watersport.mapcss. */
 
 /* Fast food */
 node|z11-[amenity=fast_food],
@@ -219,23 +202,6 @@ area|z16-[amenity=toilets],
 node|z11-[amenity=shower],
 area|z11-[amenity=shower],
 {icon-image: trek-shower-m.svg; icon-min-distance: 0;}
-
-/* Locks, weirs and dams; weirs and dams drawn as lines keep their line. Closures for canoes are not
-   in the maps. */
-node|z11-[waterway=lock_gate],
-{icon-image: trek-lock-s.svg; icon-min-distance: 0;}
-node|z15-[waterway=lock_gate],
-{icon-image: trek-lock-m.svg; icon-min-distance: 0;}
-node|z11-[waterway=weir],
-{icon-image: trek-weir-s.svg; icon-min-distance: 0;}
-node|z15-[waterway=weir],
-{icon-image: trek-weir-m.svg; icon-min-distance: 0;}
-node|z11-[waterway=dam],
-area|z11-[waterway=dam],
-{icon-image: trek-dam-s.svg; icon-min-distance: 0;}
-node|z15-[waterway=dam],
-area|z15-[waterway=dam],
-{icon-image: trek-dam-m.svg; icon-min-distance: 0;}
 
 /* Protected areas, hatched (see IsHatchingTerritoryChecker) and stronger than in outdoors: nature
    reserves dark green (leisure=nature_reserve, protect_class 4), landscape protection areas olive

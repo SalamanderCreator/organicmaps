@@ -811,16 +811,28 @@ type amenity-biergarten
     symbol name=pub-m priority=3950 min_distance=12
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6050
 type amenity-boat_rental
-  z16
+  z16 if "watersport"
+    symbol name=ws-rental-m priority=2600
+  z16 if "!watersport"
     symbol name=boat_rental-m priority=2600
-  z17
+  z17 if "watersport"
+    symbol name=ws-rental-m priority=2600
+  z17 if "!watersport"
     symbol name=boat_rental-m priority=2600
-  z18
+  z18 if "watersport"
+    symbol name=ws-rental-m priority=2600
+  z18 if "!watersport"
     symbol name=boat_rental-m priority=2600
-  z19
+  z19 if "watersport"
+    symbol name=ws-rental-m priority=2600
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7400
+  z19 if "!watersport"
     symbol name=boat_rental-m priority=2600
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7400
-  z20
+  z20 if "watersport"
+    symbol name=ws-rental-m priority=2600
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7400
+  z20 if "!watersport"
     symbol name=boat_rental-m priority=2600
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7400
 type amenity-brothel
@@ -10819,18 +10831,32 @@ type leisure-sauna
     symbol name=public_bath-m priority=1600 min_distance=10
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8400
 type leisure-slipway
-  z16
+  z16 if "watersport"
+    symbol name=ws-slipway-m priority=120
+  z16 if "!watersport"
     symbol name=slipway-m priority=120
-  z17
+  z17 if "watersport"
+    symbol name=ws-slipway-m priority=120
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
+  z17 if "!watersport"
     symbol name=slipway-m priority=120
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
-  z18
+  z18 if "watersport"
+    symbol name=ws-slipway-m priority=120
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
+  z18 if "!watersport"
     symbol name=slipway-m priority=120
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
-  z19
+  z19 if "watersport"
+    symbol name=ws-slipway-m priority=120
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
+  z19 if "!watersport"
     symbol name=slipway-m priority=120
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
-  z20
+  z20 if "watersport"
+    symbol name=ws-slipway-m priority=120
+    caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
+  z20 if "!watersport"
     symbol name=slipway-m priority=120
     caption primary[height=10 color=#00444444/#00A6A6A6 dy=1 optional] priority=-9880
 type leisure-sports_centre
@@ -23956,35 +23982,67 @@ type tourism-camp_pitch
   z20
     caption primary[height=10 color=#0065655E/#008F8F8F] priority=3300
 type tourism-camp_site
-  z13
+  z13 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-s priority=3800
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z13 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-s priority=3800 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z14
+  z14 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-s priority=3800
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z14 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z15
+  z15 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-m priority=3800
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z15 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z16
+  z16 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-m priority=3800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z16 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z17
+  z17 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-m priority=3800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z17 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z18
+  z18 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-m priority=3800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z18 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z19
+  z19 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-m priority=3800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z19 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
-  z20
+  z20 if "canoe_rest" and "watersport"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=ws-rest-m priority=3800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
+  z20 if "!canoe_rest"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=campsite-m priority=3800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-6200
@@ -24268,25 +24326,46 @@ type tourism-museum
     symbol name=museum-m priority=5200 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4800
 type tourism-picnic_site
-  z14
+  z14 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-s priority=1800
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z14 if "!canoe_rest"
     symbol name=picnic-m priority=1800 min_distance=10
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
-  z15
+  z15 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-m priority=1800
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z15 if "!canoe_rest"
     symbol name=picnic-m priority=1800 min_distance=10
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
-  z16
+  z16 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-m priority=1800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z16 if "!canoe_rest"
     symbol name=picnic-m priority=1800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
-  z17
+  z17 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-m priority=1800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z17 if "!canoe_rest"
     symbol name=picnic-m priority=1800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
-  z18
+  z18 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-m priority=1800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z18 if "!canoe_rest"
     symbol name=picnic-m priority=1800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
-  z19
+  z19 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-m priority=1800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z19 if "!canoe_rest"
     symbol name=picnic-m priority=1800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
-  z20
+  z20 if "canoe_rest" and "watersport"
+    symbol name=ws-rest-m priority=1800
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
+  z20 if "!canoe_rest"
     symbol name=picnic-m priority=1800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8200
 type tourism-theme_park
@@ -24417,15 +24496,25 @@ type tourism-zoo-petting
     symbol name=petting_zoo-m priority=2450 min_distance=8
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-7550
 type waterway-access_point
-  z16
+  z16 if "watersport"
+    symbol name=trek-canoe-m priority=120
+  z16 if "!watersport"
     symbol name=waterway-access_point-m priority=120
-  z17
+  z17 if "watersport"
+    symbol name=trek-canoe-m priority=120
+  z17 if "!watersport"
     symbol name=waterway-access_point-m priority=120
-  z18
+  z18 if "watersport"
+    symbol name=trek-canoe-m priority=120
+  z18 if "!watersport"
     symbol name=waterway-access_point-m priority=120
-  z19
+  z19 if "watersport"
+    symbol name=trek-canoe-m priority=120
+  z19 if "!watersport"
     symbol name=waterway-access_point-m priority=120
-  z20
+  z20 if "watersport"
+    symbol name=trek-canoe-m priority=120
+  z20 if "!watersport"
     symbol name=waterway-access_point-m priority=120
 type waterway-canal
   z12
@@ -24482,30 +24571,64 @@ type waterway-canal-intermittent
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round dash=[10,5] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
 type waterway-dam
-  z14
+  z14 if "watersport"
     line width=1.5 color=#80C2C0B3/#80424242 join=round cap=butt priority=30
     area color=#80C9C8BB/#803B3B3B priority=30
-  z15
+    symbol name=trek-dam-s priority=3150
+  z14 if "!watersport"
+    line width=1.5 color=#80C2C0B3/#80424242 join=round cap=butt priority=30
+    area color=#80C9C8BB/#803B3B3B priority=30
+  z15 if "watersport"
+    line width=2 color=#80C2C0B3/#80424242 join=round cap=butt priority=30
+    area color=#00C9C8BB/#003B3B3B priority=30
+    symbol name=trek-dam-m priority=3150
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
+  z15 if "!watersport"
     line width=2 color=#80C2C0B3/#80424242 join=round cap=butt priority=30
     area color=#00C9C8BB/#003B3B3B priority=30
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
-  z16
+  z16 if "watersport"
+    line width=3 color=#80C2C0B3/#80424242 join=round cap=round priority=30
+    area color=#00C9C8BB/#003B3B3B border[width=1 color=#00A1A096/#00616161 join=round cap=round] priority=30
+    symbol name=trek-dam-m priority=3150
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
+  z16 if "!watersport"
     line width=3 color=#80C2C0B3/#80424242 join=round cap=round priority=30
     area color=#00C9C8BB/#003B3B3B border[width=1 color=#00A1A096/#00616161 join=round cap=round] priority=30
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
-  z17
+  z17 if "watersport"
+    line width=4.5 color=#80C2C0B3/#80424242 join=round cap=round priority=30
+    area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
+    symbol name=trek-dam-m priority=3150
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
+  z17 if "!watersport"
     line width=4.5 color=#80C2C0B3/#80424242 join=round cap=round priority=30
     area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
-  z18
+  z18 if "watersport"
+    line width=6 color=#80C2C0B3/#80424242 join=round cap=round priority=30
+    area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
+    symbol name=trek-dam-m priority=3150
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
+  z18 if "!watersport"
     line width=6 color=#80C2C0B3/#80424242 join=round cap=round priority=30
     area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
-  z19
+  z19 if "watersport"
+    line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=30
+    area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
+    symbol name=trek-dam-m priority=3150
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
+  z19 if "!watersport"
     line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=30
     area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
-  z20
+  z20 if "watersport"
+    line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=30
+    area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
+    symbol name=trek-dam-m priority=3150
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
+  z20 if "!watersport"
     line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=30
     area color=#00C2C0B3/#00424242 border[width=1 color=#009B9A8F/#00696969 join=round cap=round] priority=30
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=3150
@@ -24669,15 +24792,25 @@ type waterway-fish_pass-intermittent
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round dash=[10,5] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
 type waterway-lock_gate
-  z16
+  z16 if "watersport"
+    symbol name=trek-lock-m priority=700
+  z16 if "!watersport"
     symbol name=dot-m priority=700
-  z17
+  z17 if "watersport"
+    symbol name=trek-lock-m priority=700
+  z17 if "!watersport"
     symbol name=dot-m priority=700
-  z18
+  z18 if "watersport"
+    symbol name=trek-lock-m priority=700
+  z18 if "!watersport"
     symbol name=dot-m priority=700
-  z19
+  z19 if "watersport"
+    symbol name=trek-lock-m priority=700
+  z19 if "!watersport"
     symbol name=dot-m priority=700
-  z20
+  z20 if "watersport"
+    symbol name=trek-lock-m priority=700
+  z20 if "!watersport"
     symbol name=dot-m priority=700
 type waterway-river
   z10
@@ -24685,31 +24818,67 @@ type waterway-river
   z11
     line width=2 color=#4D36B0BF/#4D004545 join=bevel cap=butt priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z12
+  z12 if "watersport"
+    line width=2 color=#4D36B0BF/#4D004545 join=bevel cap=butt priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-s step=144 offset=60 priority=330
+    path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z12 if "!watersport"
     line width=2 color=#4D36B0BF/#4D004545 join=bevel cap=butt priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z13
+  z13 if "watersport"
+    line width=2.7 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-s step=144 offset=60 priority=330
+    path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z13 if "!watersport"
     line width=2.7 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z14
+  z14 if "watersport"
+    line width=3.5 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-s step=144 offset=60 priority=330
+    path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z14 if "!watersport"
     line width=3.5 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z15
+  z15 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z15 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z16
+  z16 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z16 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z17
+  z17 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z17 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z18
+  z18 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z18 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z19
+  z19 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z19 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z20
+  z20 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z20 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
 type waterway-river-intermittent
@@ -24718,31 +24887,67 @@ type waterway-river-intermittent
   z11
     line width=2 color=#4D36B0BF/#4D004545 join=bevel cap=butt dash=[5,5] priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z12
+  z12 if "watersport"
+    line width=2 color=#4D36B0BF/#4D004545 join=bevel cap=butt dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-s step=144 offset=60 priority=330
+    path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z12 if "!watersport"
     line width=2 color=#4D36B0BF/#4D004545 join=bevel cap=butt dash=[5,5] priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z13
+  z13 if "watersport"
+    line width=2.7 color=#0036B0BF/#00004545 join=round cap=butt dash=[7,7] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-s step=144 offset=60 priority=330
+    path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z13 if "!watersport"
     line width=2.7 color=#0036B0BF/#00004545 join=round cap=butt dash=[7,7] priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z14
+  z14 if "watersport"
+    line width=3.5 color=#0036B0BF/#00004545 join=round cap=butt dash=[9,9] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-s step=144 offset=60 priority=330
+    path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z14 if "!watersport"
     line width=3.5 color=#0036B0BF/#00004545 join=round cap=butt dash=[9,9] priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z15
+  z15 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=butt dash=[12,12] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z15 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=butt dash=[12,12] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z16
+  z16 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z16 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z17
+  z17 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z17 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z18
+  z18 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z18 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z19
+  z19 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z19 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
-  z20
+  z20 if "watersport"
+    line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
+  z20 if "!watersport"
     line width=4.6 color=#0036B0BF/#00004545 join=round cap=round dash=[12,12] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=3150
 type waterway-stream
@@ -24754,22 +24959,46 @@ type waterway-stream
   z14
     line width=1.8 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z15
+  z15 if "watersport"
+    line width=2.4 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z15 if "!watersport"
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=butt priority=-990
     path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z16
+  z16 if "watersport"
+    line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z16 if "!watersport"
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z17
+  z17 if "watersport"
+    line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z17 if "!watersport"
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z18
+  z18 if "watersport"
+    line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z18 if "!watersport"
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z19
+  z19 if "watersport"
+    line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z19 if "!watersport"
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z20
+  z20 if "watersport"
+    line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z20 if "!watersport"
     line width=2.4 color=#0036B0BF/#00004545 join=round cap=round priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
 type waterway-stream-intermittent
@@ -24779,22 +25008,46 @@ type waterway-stream-intermittent
   z14
     line width=1.4 color=#0036B0BF/#00004545 join=round cap=butt dash=[3.5,3.5] priority=-990
     path_text primary[height=10 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z15
+  z15 if "watersport"
+    line width=2 color=#0036B0BF/#00004545 join=round cap=butt dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z15 if "!watersport"
     line width=2 color=#0036B0BF/#00004545 join=round cap=butt dash=[5,5] priority=-990
     path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z16
+  z16 if "watersport"
+    line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z16 if "!watersport"
     line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
     path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z17
+  z17 if "watersport"
+    line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z17 if "!watersport"
     line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
     path_text primary[height=11 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z18
+  z18 if "watersport"
+    line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z18 if "!watersport"
     line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z19
+  z19 if "watersport"
+    line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z19 if "!watersport"
     line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
-  z20
+  z20 if "watersport"
+    line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
+    line width=0 color=#00000000 join=round cap=round pathsym=ws-flow-m step=184 offset=80 priority=330
+    path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
+  z20 if "!watersport"
     line width=2 color=#0036B0BF/#00004545 join=round cap=round dash=[5,5] priority=-990
     path_text primary[height=12 color=#004499BB/#00005768 stroke=#CCFFFFFF/#CC000000] priority=2900
 type waterway-waterfall
@@ -24831,24 +25084,51 @@ type waterway-waterfall
     symbol name=waterfall-m priority=5800
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-4200
 type waterway-weir
-  z14
+  z14 if "watersport"
     line width=1.5 color=#80C2C0B3/#80424242 join=round cap=butt priority=330
-  z15
+    symbol name=trek-weir-s priority=2900
+  z14 if "!watersport"
+    line width=1.5 color=#80C2C0B3/#80424242 join=round cap=butt priority=330
+  z15 if "watersport"
+    line width=2 color=#80C2C0B3/#80424242 join=round cap=butt priority=330
+    symbol name=trek-weir-m priority=2900
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
+  z15 if "!watersport"
     line width=2 color=#80C2C0B3/#80424242 join=round cap=butt priority=330
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
-  z16
+  z16 if "watersport"
+    line width=3 color=#80C2C0B3/#80424242 join=round cap=round priority=330
+    symbol name=trek-weir-m priority=2900
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
+  z16 if "!watersport"
     line width=3 color=#80C2C0B3/#80424242 join=round cap=round priority=330
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
-  z17
+  z17 if "watersport"
+    line width=4.5 color=#80C2C0B3/#80424242 join=round cap=round priority=330
+    symbol name=trek-weir-m priority=2900
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
+  z17 if "!watersport"
     line width=4.5 color=#80C2C0B3/#80424242 join=round cap=round priority=330
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
-  z18
+  z18 if "watersport"
+    line width=6 color=#80C2C0B3/#80424242 join=round cap=round priority=330
+    symbol name=trek-weir-m priority=2900
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
+  z18 if "!watersport"
     line width=6 color=#80C2C0B3/#80424242 join=round cap=round priority=330
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
-  z19
+  z19 if "watersport"
+    line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=330
+    symbol name=trek-weir-m priority=2900
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
+  z19 if "!watersport"
     line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=330
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
-  z20
+  z20 if "watersport"
+    line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=330
+    symbol name=trek-weir-m priority=2900
+    path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
+  z20 if "!watersport"
     line width=8 color=#80C2C0B3/#80424242 join=round cap=round priority=330
     path_text primary[height=10 color=#00444444/#00A6A6A6] priority=2900
 type xmas:feature-market

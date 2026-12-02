@@ -37,6 +37,6 @@ landuse-basin-intermittent                          # area z12-
 natural-water-intermittent                          # area z1- (also has caption z10-)
 === 20
 
-waterway-river                                      # line z10- (also has pathtext z11-)
-waterway-river-intermittent                         # line z10- (also has pathtext z11-)
+waterway-river                                      # line z10- (also has line::flow z12-, pathtext z11-)
+waterway-river-intermittent                         # line z10- (also has line::flow z12-, pathtext z11-)
 === 10

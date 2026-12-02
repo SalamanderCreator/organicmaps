@@ -149,6 +149,55 @@ jobs:
             echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
           fi
 
+      # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus.
+      # Each build asks Overpass for the countries without places of the last 30 days, as many as fit into
+      # half an hour, and packs all it has; the next builds fill the gaps.
+      - name: Restore the watersport files
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            android/app/src/main/assets/watersport.bin
+            watersport-countries
+          key: watersport-v2-${{ github.run_id }}
+          restore-keys: watersport-v2-
+
+      - name: Build the watersport file
+        id: watersport
+        shell: bash
+        run: |
+          if timeout 2400 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries \
+              --budget 1800; then
+            cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          elif [ -f android/app/src/main/assets/watersport.bin ]; then
+            echo "::warning::Overpass did not answer, the APK keeps the watersport places of an earlier build."
+          else
+            echo "::warning::No watersport file, the overlay shows only what the maps have."
+          fi
+
+      - name: Save the watersport files
+        if: steps.watersport.outputs.fresh == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            android/app/src/main/assets/watersport.bin
+            watersport-countries
+          key: watersport-v2-${{ github.run_id }}
+
+      # Maps&Fly: the SPIR-V of the Vulkan renderer from the current GLSL sources, with the glslc of the runner's
+      # NDK. Without it a shader change made where no glslc is at hand would only reach OpenGL phones.
+      - name: Regenerate the Vulkan shaders
+        shell: bash
+        run: |
+          GLSLC="$(ls -1 "$ANDROID_HOME"/ndk/*/shader-tools/linux-x86_64/glslc 2>/dev/null | sort -V | tail -1)"
+          if [ -n "$GLSLC" ] && PYTHONDONTWRITEBYTECODE=1 python3 libs/shaders/vulkan_shaders_preprocessor.py \
+              libs/shaders/GL shader_index.txt shaders_lib.glsl data/vulkan_shaders "$GLSLC" empty; then
+            git status --short data/vulkan_shaders
+          else
+            git checkout -- data/vulkan_shaders
+            echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
+          fi
+
       - name: Compile
         shell: bash
         working-directory: android

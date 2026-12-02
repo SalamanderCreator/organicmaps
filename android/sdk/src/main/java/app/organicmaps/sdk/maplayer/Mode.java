@@ -164,6 +164,21 @@ public enum Mode
     }
   },
 
+  // Maps&Fly: canoe tours, on top of any map mode, see WatersportLayer.
+  WATERSPORT {
+    @Override
+    public boolean isEnabled(@NonNull Context context)
+    {
+      return WatersportLayer.isEnabled();
+    }
+
+    @Override
+    public void setEnabled(@NonNull Context context, boolean isEnabled)
+    {
+      WatersportLayer.setEnabled(isEnabled);
+    }
+  },
+
   SATELLITE {
     @Override
     public boolean isEnabled(@NonNull Context context)

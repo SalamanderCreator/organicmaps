@@ -2,5 +2,7 @@
    food shops, churches, cemeteries, ruins, caves and castles. */
 @import("../../outdoors/dark/style.mapcss");
 @import("../include/Trekking.mapcss");
+/* Maps&Fly: again after the own rules, so the Wassersport overlay wins. */
+@import("../../default/include/Watersport.mapcss");
 /* Again after the trekking icons, so subway and light rail stations keep their own icons. */
 @import("../include/Subways.mapcss");

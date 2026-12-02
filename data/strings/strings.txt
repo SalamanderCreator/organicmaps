@@ -46154,6 +46154,138 @@ tags = android-app
 en = Multi-day hike
 de = Mehrtagestour
 
+[button_layer_watersport]
+comment = Maps&Fly map layer: canoe access points, rest places, locks, weirs, closures, whitewater and buoys
+tags = android-app
+en = Water sports
+de = Wassersport
+
+[watersport_access]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Canoe access point
+de = Ein-/Ausstieg
+
+[watersport_rest]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Canoe rest place
+de = Wasserwanderrastplatz
+
+[watersport_slipway]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Slipway
+de = Slipanlage
+
+[watersport_rental]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Boat rental
+de = Bootsverleih
+
+[watersport_club]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Canoe club
+de = Kanuverein / Bootshaus
+
+[watersport_lock]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Lock
+de = Schleuse
+
+[watersport_weir]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Weir
+de = Wehr
+
+[watersport_dam]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Dam
+de = Damm / Staumauer
+
+[watersport_rapids]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Whitewater / rapids
+de = Wildwasser / Stromschnelle
+
+[watersport_portage]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Portage
+de = Umtragestelle
+
+[watersport_closed]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Closed for canoes or boats
+de = Befahrungsverbot für Kanus oder Boote
+
+[watersport_km]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = River kilometer
+de = Flusskilometer
+
+[watersport_clearance]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Clearance under a bridge
+de = Durchfahrtshöhe unter einer Brücke
+
+[watersport_buoy_lateral]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Lateral mark (buoy or beacon)
+de = Fahrwassermarkierung (Tonne oder Bake)
+
+[watersport_buoy_special]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Special mark
+de = Sonderzeichen
+
+[watersport_buoy_cardinal]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Cardinal mark
+de = Kardinalzeichen
+
+[watersport_buoy_danger]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Isolated danger mark
+de = Einzelgefahrenzeichen
+
+[watersport_buoy_safe]
+comment = Maps&Fly water sports place type
+tags = android-app
+en = Safe water mark
+de = Ansteuerungszeichen (sicheres Wasser)
+
+[watersport_notice]
+comment = Maps&Fly water sports place type: a notice board in or at the water (prohibition, speed limit)
+tags = android-app
+en = Waterway sign
+de = Schifffahrtszeichen (Tafel)
+
+[watersport_light]
+comment = Maps&Fly water sports place type: a navigation light
+tags = android-app
+en = Navigation light
+de = Leuchtfeuer
+
+[watersport_osm_note]
+comment = Maps&Fly water sports place: data source note
+tags = android-app
+en = From OpenStreetMap, may be incomplete or outdated. Check local signs.
+de = Aus OpenStreetMap, kann unvollständig oder veraltet sein. Beschilderung vor Ort beachten.
+
 [button_layer_camper]
 comment = Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water
 tags = android-app
