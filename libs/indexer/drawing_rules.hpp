@@ -43,6 +43,7 @@ public:
 
   // Set runtime feature style selector
   void SetSelector(std::unique_ptr<ISelector> && selector);
+  bool HasSelector() const { return m_selector != nullptr; }
 
 private:
   std::unique_ptr<ISelector> m_selector;

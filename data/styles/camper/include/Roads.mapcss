@@ -1,0 +1,2 @@
+/* Maps&Fly: the camper style takes the vehicle rules; changes are in Camper.mapcss. */
+@import("../../vehicle/include/Roads.mapcss");

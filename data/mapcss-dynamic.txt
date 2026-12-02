@@ -2,3 +2,7 @@ population
 name
 bbox_area
 rating
+bivouac
+canoe_rest
+boofe
+bbox_size

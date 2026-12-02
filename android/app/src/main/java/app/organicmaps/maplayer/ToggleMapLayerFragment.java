@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import app.organicmaps.MwmActivity;
 import app.organicmaps.MwmApplication;
@@ -18,7 +18,6 @@ import app.organicmaps.sdk.util.SharedPropertiesUtils;
 import app.organicmaps.util.ThemeSwitcher;
 import app.organicmaps.util.Utils;
 import app.organicmaps.util.bottomsheet.MenuBottomSheetFragment;
-import app.organicmaps.widget.recycler.SpanningLinearLayoutManager;
 import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,8 +25,9 @@ import java.util.List;
 public class ToggleMapLayerFragment extends Fragment
 {
   private static final String LAYERS_MENU_ID = "LAYERS_MENU_BOTTOM_SHEET";
-  @Nullable
-  private LayersAdapter mAdapter;
+  // Maps&Fly: map modes and overlays are two groups, each with its own grid.
+  private static final int COLUMNS = 4;
+  private final List<LayersAdapter> mAdapters = new ArrayList<>();
   private MapButtonsController mMapButtonsController;
 
   @Nullable
@@ -42,26 +42,30 @@ public class ToggleMapLayerFragment extends Fragment
     MaterialButton mCloseButton = mRoot.findViewById(R.id.close_button);
     mCloseButton.setOnClickListener(view -> closeLayerBottomSheet());
 
-    initRecycler(mRoot);
+    initRecyclers(mRoot);
     return mRoot;
   }
 
-  private void initRecycler(@NonNull View root)
+  private void initRecyclers(@NonNull View root)
   {
-    RecyclerView recycler = root.findViewById(R.id.recycler);
-    RecyclerView.LayoutManager layoutManager =
-        new SpanningLinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false);
-    recycler.setLayoutManager(layoutManager);
-    mAdapter = new LayersAdapter(getLayersItems());
-    recycler.setAdapter(mAdapter);
+    mAdapters.clear();
+    initRecycler(root.findViewById(R.id.recycler_modes), LayersUtils.getAvailableModes());
+    initRecycler(root.findViewById(R.id.recycler), LayersUtils.getAvailableOverlays());
+  }
+
+  private void initRecycler(@NonNull RecyclerView recycler, @NonNull List<Mode> layers)
+  {
+    recycler.setLayoutManager(new GridLayoutManager(requireContext(), COLUMNS));
+    final LayersAdapter adapter = new LayersAdapter(getLayersItems(layers));
+    mAdapters.add(adapter);
+    recycler.setAdapter(adapter);
     recycler.setNestedScrollingEnabled(false);
   }
 
-  private List<LayerBottomSheetItem> getLayersItems()
+  private List<LayerBottomSheetItem> getLayersItems(@NonNull List<Mode> layers)
   {
-    List<Mode> availableLayers = LayersUtils.getAvailableLayers();
     List<LayerBottomSheetItem> items = new ArrayList<>();
-    for (Mode layer : availableLayers)
+    for (Mode layer : layers)
     {
       final LayerBottomSheetItem item = LayerBottomSheetItem.create(requireContext(), layer, this::onItemClick);
       if (LayerSettingsPanel.hasSettings(layer))
@@ -78,9 +82,11 @@ public class ToggleMapLayerFragment extends Fragment
     SharedPropertiesUtils.setLayerMarkerShownForLayerMode(mode);
     mode.setEnabled(context, !mode.isEnabled(context));
     // TODO: dirty hack :(
-    if (mode == Mode.OUTDOORS || mode == Mode.FLIGHT)
+    if (mode == Mode.OUTDOORS || mode == Mode.FLIGHT || mode == Mode.TREKKING || mode == Mode.CAMPER)
       ThemeSwitcher.INSTANCE.synchronizeMapStyle(v.getContext(), true);
-    mAdapter.notifyDataSetChanged();
+    // Turning one mode on can turn another off, so both groups are refreshed.
+    for (LayersAdapter adapter : mAdapters)
+      adapter.notifyDataSetChanged();
     mMapButtonsController.updateLayerButton();
     if (MwmApplication.from(context).getIsolinesManager().shouldShowNotification())
       Utils.showSnackbar(context, v.getRootView(), R.string.isolines_toast_zooms_1_10);

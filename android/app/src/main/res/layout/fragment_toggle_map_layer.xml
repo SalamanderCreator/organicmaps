@@ -38,11 +38,26 @@
       app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Button.Round" />
   </androidx.constraintlayout.widget.ConstraintLayout>
 
+  <!-- Maps&Fly: map modes (whole map style) and overlays (on top of the map) are two groups. -->
+  <TextView
+    style="@style/LayersGroupTitle"
+    android:text="@string/layers_group_modes" />
+
+  <androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/recycler_modes"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/margin_half_plus_eight"
+    android:paddingEnd="@dimen/margin_half_plus_eight" />
+
+  <TextView
+    style="@style/LayersGroupTitle"
+    android:text="@string/layers_group_overlays" />
+
   <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/recycler"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/toggle_map_layer_frame_height"
     android:paddingStart="@dimen/margin_half_plus_eight"
     android:paddingEnd="@dimen/margin_half_plus_eight" />
 

@@ -45923,20 +45923,8 @@ de = Vignette vorhanden
 [car_vignettes_description]
 comment = Maps&Fly car routing options: what a vignette changes when tolls are avoided
 tags = android-app
-en = Motorways of these countries count as toll-free. Sections with a separate toll, like the Brenner, stay toll roads.
-de = Autobahnen dieser Länder gelten als mautfrei. Strecken mit Sondermaut wie der Brenner bleiben Mautstraßen.
-
-[car_vignette_at]
-comment = Maps&Fly car routing options: vignette of Austria
-tags = android-app
-en = Austria
-de = Österreich
-
-[car_vignette_cz]
-comment = Maps&Fly car routing options: vignette of Czechia
-tags = android-app
-en = Czechia
-de = Tschechien
+en = Motorways of these countries count as toll-free, in Romania and Bulgaria also national roads, in Moldova all roads. Sections with a separate toll, like the Brenner or the Danube bridges, stay toll roads.
+de = Autobahnen dieser Länder gelten als mautfrei, in Rumänien und Bulgarien auch Nationalstraßen, in Moldau alle Straßen. Strecken mit Sondermaut wie der Brenner oder die Donaubrücken bleiben Mautstraßen.
 
 [car_max_speed]
 comment = Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none"
@@ -46183,6 +46171,18 @@ comment = Maps&Fly map layer: paragliding takeoffs and landings with weather and
 tags = android-app
 en = Flight prep
 de = Flugvorbereitung
+
+[button_layer_trekking]
+comment = Maps&Fly map layer: bigger colored icons for water, stations, food shops and sights on multi-day hikes
+tags = android-app
+en = Multi-day hike
+de = Mehrtagestour
+
+[button_layer_camper]
+comment = Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water
+tags = android-app
+en = Camper van
+de = Wohnmobil
 
 [flight_site_takeoff]
 comment = Maps&Fly flight layer: a paragliding takeoff site
@@ -46873,6 +46873,18 @@ comment = Terrain layer settings: switch for the contour lines (the relief shadi
 tags = android-app
 en = Contour lines
 de = Höhenlinien
+
+[layers_group_modes]
+comment = Map layers menu: heading of the layers that switch the whole map style (Outdoors, multi-day hike, camper, flight)
+tags = android-app
+en = Map modes
+de = Kartenmodi
+
+[layers_group_overlays]
+comment = Map layers menu: heading of the layers shown on top of the map (terrain, routes, distance, radar, satellite)
+tags = android-app
+en = Overlays
+de = Einblendungen
 
 [layers_long_press_hint]
 comment = Map layers menu: hint below the layer buttons

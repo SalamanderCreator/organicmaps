@@ -86,7 +86,7 @@ public:
 
 private:
   /// Maps&Fly: vignette, separate toll and low clearance of a car road.
-  void ApplyRestrictions(RoadRestrictions const & restrictions, bool isTunnel);
+  void ApplyRestrictions(RoadRestrictions const & restrictions, RoadStructure structure);
 
   std::vector<LatLonWithAltitude> m_junctions;
   mutable std::vector<double> m_distances;  ///< as cache, @see GetDistance()

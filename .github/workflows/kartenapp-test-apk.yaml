@@ -101,36 +101,53 @@ jobs:
           path: android/app/src/main/assets/flight_sites.json
           key: flight-sites-${{ github.run_id }}
 
-      # Maps&Fly: the OpenStreetMap clearances of the car routing, rebuilt once a month.
-      - name: Restore the clearances file
-        id: maxheights_cache
+      # Maps&Fly: the OpenStreetMap clearances of the car routing for Europe without Russia and Belarus. Each
+      # country is asked again after a month; the cache folder keeps the answers, so a busy Overpass server only
+      # delays a country, and the first fill of all Europe may take several builds.
+      - name: Restore the clearances cache
         uses: actions/cache/restore@v4
         with:
-          path: android/app/src/main/assets/maxheights.bin
-          key: maxheights-v1-${{ hashFiles('tools/python/maxheights.py') }}-${{ steps.month.outputs.month }}
-          restore-keys: maxheights-v1-
+          path: maxheights-cache
+          key: maxheights-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: maxheights-v2-
 
       - name: Build the clearances file
         id: maxheights
-        if: steps.maxheights_cache.outputs.cache-hit != 'true'
         shell: bash
-        # Without an answer from Overpass the file of an earlier build stays, or the car routing ignores clearances.
         run: |
-          if timeout 2400 python3 tools/python/maxheights.py /tmp/maxheights.bin; then
+          rc=0
+          timeout 3600 python3 tools/python/maxheights.py /tmp/maxheights.bin --cache-dir maxheights-cache \
+            --minutes 35 || rc=$?
+          # 0: countries fetched, 3: all from the cache.
+          if [ "$rc" = 0 ] || [ "$rc" = 3 ]; then
             cp /tmp/maxheights.bin android/app/src/main/assets/maxheights.bin
-            echo "fresh=true" >> "$GITHUB_OUTPUT"
-          elif [ -f android/app/src/main/assets/maxheights.bin ]; then
-            echo "::warning::Overpass did not answer, the APK keeps the clearances of an earlier build."
           else
             echo "::warning::No clearances file, the car routing ignores clearances."
           fi
+          if [ "$rc" = 0 ] || [ "$rc" = 124 ]; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Save the clearances file
+      - name: Save the clearances cache
         if: steps.maxheights.outputs.fresh == 'true'
         uses: actions/cache/save@v4
         with:
-          path: android/app/src/main/assets/maxheights.bin
-          key: maxheights-v1-${{ hashFiles('tools/python/maxheights.py') }}-${{ steps.month.outputs.month }}
+          path: maxheights-cache
+          key: maxheights-v2-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Maps&Fly: the SPIR-V of the Vulkan renderer from the current GLSL sources, with the glslc of the runner's
+      # NDK. Without it a shader change made where no glslc is at hand would only reach OpenGL phones.
+      - name: Regenerate the Vulkan shaders
+        shell: bash
+        run: |
+          GLSLC="$(ls -1 "$ANDROID_HOME"/ndk/*/shader-tools/linux-x86_64/glslc 2>/dev/null | sort -V | tail -1)"
+          if [ -n "$GLSLC" ] && PYTHONDONTWRITEBYTECODE=1 python3 libs/shaders/vulkan_shaders_preprocessor.py \
+              libs/shaders/GL shader_index.txt shaders_lib.glsl data/vulkan_shaders "$GLSLC" empty; then
+            git status --short data/vulkan_shaders
+          else
+            git checkout -- data/vulkan_shaders
+            echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
+          fi
 
       # Maps&Fly: the OpenStreetMap stop and give way signs of the car navigation, rebuilt once a month.
       - name: Restore the stop signs file

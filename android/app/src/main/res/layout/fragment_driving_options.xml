@@ -377,50 +377,12 @@
           android:paddingTop="@dimen/margin_half"
           android:paddingBottom="@dimen/margin_half"
           android:textColor="?android:attr/textColorSecondary"/>
+        <!-- Maps&Fly: one switch per vignette country, added by DrivingOptionsFragment. -->
         <LinearLayout
-          android:orientation="horizontal"
-          android:minHeight="@dimen/height_block_base"
+          android:id="@+id/vignettes"
+          android:orientation="vertical"
           android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:paddingEnd="@dimen/margin_base"
-          android:paddingStart="@dimen/margin_base">
-          <TextView
-            android:labelFor="@id/vignette_at_btn"
-            android:text="@string/car_vignette_at"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:textColor="?android:attr/textColorPrimary"/>
-          <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/vignette_at_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:padding="@dimen/margin_half_double_plus"/>
-        </LinearLayout>
-        <LinearLayout
-          android:orientation="horizontal"
-          android:minHeight="@dimen/height_block_base"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:paddingEnd="@dimen/margin_base"
-          android:paddingStart="@dimen/margin_base">
-          <TextView
-            android:labelFor="@id/vignette_cz_btn"
-            android:text="@string/car_vignette_cz"
-            android:textAppearance="?android:attr/textAppearanceMedium"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:textColor="?android:attr/textColorPrimary"/>
-          <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/vignette_cz_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:padding="@dimen/margin_half_double_plus"/>
-        </LinearLayout>
+          android:layout_height="wrap_content"/>
       </LinearLayout>
     </LinearLayout>
   </androidx.core.widget.NestedScrollView>

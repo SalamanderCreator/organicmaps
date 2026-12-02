@@ -5,6 +5,7 @@
 
 #include "coding/reader.hpp"
 
+#include "base/assert.hpp"
 #include "base/exception.hpp"
 #include "base/logging.hpp"
 #include "base/math.hpp"
@@ -43,9 +44,11 @@ double constexpr kCellsPerDegree = 100.0;
 
 DECLARE_EXCEPTION(MaxHeightsFormatException, RootException);
 
+using enum RoadStructure;
+
 // Austria: ASFINAG "Streckenmaut", the only motorway sections the vignette does not cover.
 SpecialToll const kAustriaSpecialToll[] = {
-    {{11.36, 47.00, 11.53, 47.21}, "A13 Brenner Autobahn (Streckenmaut)", false /* tunnelOnly */},
+    {{11.36, 47.00, 11.53, 47.21}, "A13 Brenner Autobahn (Streckenmaut)", None},
     {{13.43, 47.00, 13.67, 47.28}, "A10 Tauern- und Katschbergtunnel (Streckenmaut)"},
     {{13.97, 46.43, 14.09, 46.53}, "A11 Karawankentunnel (Streckenmaut)"},
     {{14.31, 47.57, 14.40, 47.67}, "A9 Bosrucktunnel (Streckenmaut)"},
@@ -53,9 +56,40 @@ SpecialToll const kAustriaSpecialToll[] = {
     {{10.10, 47.11, 10.28, 47.16}, "S16 Arlbergtunnel (Streckenmaut)"},
 };
 
+// Slovenia: the Karawanken tunnel is tolled on both sides of the border.
+SpecialToll const kSloveniaSpecialToll[] = {
+    {{13.97, 46.43, 14.09, 46.53}, "A2 Karawankentunnel (Tunnelmaut)"},
+};
+
+// Switzerland: the Great St Bernard tunnel is the only tolled road the vignette does not cover.
+SpecialToll const kSwitzerlandSpecialToll[] = {
+    {{7.12, 45.82, 7.22, 45.92}, "Grosser-St.-Bernhard-Tunnel (Tunnelmaut)"},
+};
+
+// Romania and Bulgaria: the Danube bridges are tolled separately from the vignette. Only bridges are matched,
+// so the boxes may be generous.
+SpecialToll const kRomaniaSpecialToll[] = {
+    {{27.80, 44.30, 28.07, 44.42}, "A2 Donaubrücken Fetești–Cernavodă (Brückenmaut)", Bridge},
+    {{27.84, 44.72, 27.96, 44.80}, "DN2A Donaubrücke Giurgeni–Vadu Oii (Brückenmaut)", Bridge},
+    {{25.95, 43.86, 26.03, 43.91}, "Donaubrücke Giurgiu–Russe (Brückenmaut)", Bridge},
+    {{22.88, 43.92, 23.00, 43.975}, "Donaubrücke Calafat–Widin (Brückenmaut)", Bridge},
+};
+SpecialToll const kBulgariaSpecialToll[] = {
+    {{25.95, 43.86, 26.03, 43.91}, "Donaubrücke Russe–Giurgiu (Brückenmaut)", Bridge},
+    {{22.88, 43.92, 23.00, 43.975}, "Donaubrücke Widin–Calafat (Brückenmaut)", Bridge},
+};
+
+// Europe without Russia and Belarus. Other countries toll by distance, which the maps mark as toll roads.
 VignetteCountry const kVignetteCountries[] = {
     {"AT", "Austria", kAustriaSpecialToll},
+    {"BG", "Bulgaria", kBulgariaSpecialToll, VignetteCountry::Roads::NationalRoads},
+    {"CH", "Switzerland", kSwitzerlandSpecialToll},
     {"CZ", "Czech", {}},
+    {"HU", "Hungary", {}},
+    {"MD", "Moldova", {}, VignetteCountry::Roads::AllRoads},
+    {"RO", "Romania", kRomaniaSpecialToll, VignetteCountry::Roads::NationalRoads},
+    {"SI", "Slovenia", kSloveniaSpecialToll},
+    {"SK", "Slovakia", {}},
 };
 
 bool IsMotorway(HighwayType type)
@@ -66,6 +100,23 @@ bool IsMotorway(HighwayType type)
 bool IsTrunk(HighwayType type)
 {
   return type == HighwayType::HighwayTrunk || type == HighwayType::HighwayTrunkLink;
+}
+
+bool IsPrimary(HighwayType type)
+{
+  return type == HighwayType::HighwayPrimary || type == HighwayType::HighwayPrimaryLink;
+}
+
+// The roads a vignette of the country can be needed on; for motorway countries trunk only with a toll tag.
+bool IsVignetteHighway(VignetteCountry const & country, HighwayType type)
+{
+  switch (country.m_roads)
+  {
+  case VignetteCountry::Roads::Motorways: return IsMotorway(type) || IsTrunk(type);
+  case VignetteCountry::Roads::NationalRoads: return IsMotorway(type) || IsTrunk(type) || IsPrimary(type);
+  case VignetteCountry::Roads::AllRoads: return true;
+  }
+  UNREACHABLE();
 }
 
 uint64_t CellKey(int64_t latCell, int64_t lonCell)
@@ -129,13 +180,13 @@ VignetteCountry const * FindVignetteCountry(std::string_view mwmName)
   return nullptr;
 }
 
-SpecialToll const * FindSpecialToll(VignetteCountry const & country, HighwayType type, bool isTunnel,
+SpecialToll const * FindSpecialToll(VignetteCountry const & country, HighwayType type, RoadStructure structure,
                                     std::vector<ms::LatLon> const & polyline)
 {
-  if (!IsMotorway(type) && !IsTrunk(type))
+  if (!IsVignetteHighway(country, type))
     return nullptr;
   for (auto const & toll : country.m_specialToll)
-    if ((isTunnel || !toll.m_tunnelOnly) && InRect(toll.m_rect, polyline))
+    if ((toll.m_tolled == None || toll.m_tolled == structure) && InRect(toll.m_rect, polyline))
       return &toll;
   return nullptr;
 }
@@ -151,14 +202,16 @@ SpecialToll const * FindSpecialToll(std::string_view mwmName, ms::LatLon const &
   return nullptr;
 }
 
-bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll, bool isTunnel,
+bool IsVignetteRoad(VignetteCountry const & country, HighwayType type, bool isToll, RoadStructure structure,
                     std::vector<ms::LatLon> const & polyline)
 {
   // Motorways need the vignette whether the toll is mapped or not; expressways are often mapped as trunk,
   // where only the toll tag tells them from ordinary trunk roads.
-  if (!IsMotorway(type) && !(IsTrunk(type) && isToll))
+  if (!IsVignetteHighway(country, type))
     return false;
-  return !FindSpecialToll(country, type, isTunnel, polyline);
+  if (country.m_roads == VignetteCountry::Roads::Motorways && IsTrunk(type) && !isToll)
+    return false;
+  return !FindSpecialToll(country, type, structure, polyline);
 }
 
 namespace

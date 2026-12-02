@@ -153,4 +153,13 @@ UNIT_TEST(SelectingNextResultVisitsHotelAndPreservesResults)
 {
   CheckHotelDeparture(false /* closePlacePage */);
 }
+
+// Maps&Fly: a result without a search mark of its own shows the map icon instead of a dot.
+UNIT_TEST(StyleSymbolOfResultWithoutOwnSearchMark)
+{
+  Framework framework({}, false /* loadMaps */);
+  auto const & c = classif();
+  TEST_EQUAL(SearchMarkPoint::GetStyleSymbol(c.GetTypeByPath({"amenity", "shower"})), "shower-m", ());
+  TEST(SearchMarkPoint::GetStyleSymbol(c.GetTypeByPath({"highway", "residential"})).empty(), ());
+}
 }  // namespace search_mark_lifecycle_tests

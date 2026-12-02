@@ -471,6 +471,19 @@ JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetCurvyMax
   routing::CarRestrictions::SaveCurvyMaxSpeedKmh(static_cast<uint16_t>(speedKmh));
 }
 
+// Maps&Fly: comma separated ISO codes of all vignette countries, in the order of routing::GetVignetteCountries().
+JNIEXPORT jstring Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetVignetteCountries(JNIEnv * env, jclass)
+{
+  std::string codes;
+  for (auto const & country : routing::GetVignetteCountries())
+  {
+    if (!codes.empty())
+      codes += ',';
+    codes += country.m_code;
+  }
+  return jni::ToJavaString(env, codes);
+}
+
 // Maps&Fly: comma separated ISO codes of the bought vignettes.
 JNIEXPORT jstring Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetVignettes(JNIEnv * env, jclass)
 {
