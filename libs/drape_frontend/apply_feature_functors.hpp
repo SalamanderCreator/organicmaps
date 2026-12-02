@@ -65,7 +65,7 @@ public:
 
   void ProcessPointRules(drule::SymbolRule const * symbolRule, drule::CaptionRule const * captionRule,
                          drule::CaptionRule const * houseNumberRule, m2::PointD const & centerPoint,
-                         ref_ptr<dp::TextureManager> texMng);
+                         ref_ptr<dp::TextureManager> texMng, uint8_t poiDecorations = 0);
 
 protected:
   void ExtractCaptionParams(drule::CaptionDef const * primary, drule::CaptionDef const * secondary,
@@ -74,6 +74,10 @@ protected:
 
 private:
   virtual bool HasArea() const { return false; }
+  /// Maps&Fly: the yellow rim and the thumb badge of an own note, over the icon of |symbolParams|.
+  void AddPoiDecorations(PoiSymbolViewParams const & symbolParams, m2::PointF const & symbolSize,
+                         m2::PointD const & centerPoint, ref_ptr<dp::TextureManager> texMng,
+                         uint8_t poiDecorations) const;
 };
 
 class ApplyAreaFeature : public ApplyPointFeature

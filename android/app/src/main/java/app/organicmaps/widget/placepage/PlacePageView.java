@@ -77,6 +77,7 @@ import app.organicmaps.widget.placepage.sections.PlacePageLinksFragment;
 import app.organicmaps.widget.placepage.sections.PlacePageNotesFragment;
 import app.organicmaps.widget.placepage.sections.PlacePageOpeningHoursFragment;
 import app.organicmaps.widget.placepage.sections.PlacePagePhoneFragment;
+import app.organicmaps.widget.placepage.sections.PlacePagePoiNoteFragment;
 import app.organicmaps.widget.placepage.sections.PlacePageProductsFragment;
 import app.organicmaps.widget.placepage.sections.PlacePageTrackFragment;
 import app.organicmaps.widget.placepage.sections.PlacePageTrackRecordingFragment;
@@ -94,6 +95,7 @@ public class PlacePageView extends Fragment implements View.OnClickListener, Vie
   private static final String PREF_DID_SHOW_TRACK_CANDIDATES_EDU = "tip_track_selector_popup";
   private static final long TRACK_CANDIDATES_EDU_DELAY_MS = 300L;
   private static final String NOTES_FRAGMENT_TAG = "NOTES_FRAGMENT_TAG";
+  private static final String POI_NOTE_FRAGMENT_TAG = "POI_NOTE_FRAGMENT_TAG";
   private static final String TRACK_FRAGMENT_TAG = "TRACK_FRAGMENT_TAG";
   private static final String TRACK_RECORDING_FRAGMENT_TAG = "TRACK_RECORDING_FRAGMENT_TAG";
   private static final String PRODUCTS_FRAGMENT_TAG = "PRODUCTS_FRAGMENT_TAG";
@@ -472,6 +474,14 @@ public class PlacePageView extends Fragment implements View.OnClickListener, Vie
                        mMapObject.isBookmark() || mMapObject.isTrack());
   }
 
+  // Maps&Fly: own notes on map points; the fragment hides itself for selections without one.
+  private void updatePoiNoteView()
+  {
+    updateViewFragment(PlacePagePoiNoteFragment.class, POI_NOTE_FRAGMENT_TAG, R.id.place_page_poi_note_fragment,
+                       !mMapObject.isBookmark() && !mMapObject.isTrack() && !mMapObject.isTrackRecording()
+                           && !mMapObject.isMyPosition());
+  }
+
   private void updateTrackView()
   {
     updateViewFragment(PlacePageTrackFragment.class, TRACK_FRAGMENT_TAG, R.id.place_page_track_fragment,
@@ -760,6 +770,7 @@ public class PlacePageView extends Fragment implements View.OnClickListener, Vie
     updateProductsView();
     updateWikipediaView();
     updateNotesView();
+    updatePoiNoteView();
     updatePhoneView();
     updateTrackView();
     updateTrackRecordingView();

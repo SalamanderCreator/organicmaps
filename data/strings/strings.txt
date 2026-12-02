@@ -46196,6 +46196,36 @@ tags = android-app
 en = Landing
 de = Landeplatz
 
+[poi_note_title]
+comment = Maps&Fly: the own note and thumb of a map point or paragliding site, kept on the phone
+tags = android-app
+en = My note
+de = Eigene Notiz
+
+[poi_note_add]
+comment = Maps&Fly: shown instead of the own note of a map point when there is none yet
+tags = android-app
+en = Add a note…
+de = Notiz hinzufügen…
+
+[poi_note_hint]
+comment = Maps&Fly: hint in the text field of the own note of a map point
+tags = android-app
+en = Only on this phone, the place does not become a bookmark
+de = Nur auf diesem Handy, der Ort wird kein Lesezeichen
+
+[poi_thumb_up]
+comment = Maps&Fly: accessibility label of the thumb up button of a map point
+tags = android-app
+en = Thumb up
+de = Daumen hoch
+
+[poi_thumb_down]
+comment = Maps&Fly: accessibility label of the thumb down button of a map point
+tags = android-app
+en = Thumb down
+de = Daumen runter
+
 [flight_site_source]
 comment = Maps&Fly flight layer: where the site comes from, e.g. ParaglidingEarth, OpenStreetMap
 tags = android-app

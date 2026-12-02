@@ -7,6 +7,7 @@
 #include "drape_frontend/line_shape.hpp"
 #include "drape_frontend/path_symbol_shape.hpp"
 #include "drape_frontend/path_text_shape.hpp"
+#include "drape_frontend/poi_decorations.hpp"
 #include "drape_frontend/poi_symbol_shape.hpp"
 #include "drape_frontend/text_layout.hpp"
 #include "drape_frontend/text_shape.hpp"
@@ -402,7 +403,7 @@ double BaseApplyFeature::PriorityToDepth(int priority, drule::TypeT ruleType, do
 
 void ApplyPointFeature::ProcessPointRules(drule::SymbolRule const * symbolRule, drule::CaptionRule const * captionRule,
                                           drule::CaptionRule const * houseNumberRule, m2::PointD const & centerPoint,
-                                          ref_ptr<dp::TextureManager> texMng)
+                                          ref_ptr<dp::TextureManager> texMng, uint8_t poiDecorations)
 {
   auto const [createdByEditor, obsoleteInEditor] = m_params.GetEditStatus(m_f.GetID());
   m2::PointF symbolSize(0, 0);
@@ -432,7 +433,11 @@ void ApplyPointFeature::ProcessPointRules(drule::SymbolRule const * symbolRule, 
     symbolSize = region.GetPixelSize();
 
     if (region.IsValid())
+    {
       m_params.m_insertShape(make_unique_dp<PoiSymbolShape>(centerPoint, params, m_params.m_tileKey, 0));
+      if (poiDecorations != 0)
+        AddPoiDecorations(params, symbolSize, centerPoint, texMng, poiDecorations);
+    }
     else
       LOG(LERROR, ("Style error. Symbol name must be valid for feature", m_f.GetID()));
   }
@@ -494,6 +499,52 @@ void ApplyPointFeature::ProcessPointRules(drule::SymbolRule const * symbolRule, 
     }
     m_params.m_insertShape(make_unique_dp<TextShape>(centerPoint, params, m_params.m_tileKey, symbolSize,
                                                      m2::PointF(0, 0), dp::Center, 0));
+  }
+}
+
+void ApplyPointFeature::AddPoiDecorations(PoiSymbolViewParams const & symbolParams, m2::PointF const & symbolSize,
+                                          m2::PointD const & centerPoint, ref_ptr<dp::TextureManager> texMng,
+                                          uint8_t poiDecorations) const
+{
+  // The rings come in whole pixels at mdpi, see tools/python/maps_fly/poi_note_symbols.py.
+  int constexpr kMinRing = 8;
+  int constexpr kMaxRing = 32;
+  // The skin generator keeps 2 empty pixels around each symbol.
+  float constexpr kSymbolPadding = 4;
+
+  // Shown only with their icon (one overlay rank higher, the same overlay id) and never hiding it.
+  PoiSymbolViewParams params = symbolParams;
+  params.m_startOverlayRank = dp::OverlayRank1;
+  params.m_isBound = false;
+  params.m_extendingSize = 0;
+  params.m_depth += 1;
+  params.m_maskColor.clear();
+
+  auto const insert = [&](std::string name)
+  {
+    dp::TextureManager::SymbolRegion region;
+    texMng->GetSymbolRegion(name, region);
+    if (!region.IsValid())
+      return;
+    params.m_symbolName = std::move(name);
+    m_params.m_insertShape(make_unique_dp<PoiSymbolShape>(centerPoint, params, m_params.m_tileKey, 0));
+  };
+
+  double const vs = m_params.m_vparams.GetVisualScale();
+  if (poiDecorations & PoiDecorations::kHasText)
+  {
+    int const size =
+        std::clamp(static_cast<int>(std::lround((symbolSize.x - kSymbolPadding) / vs)), kMinRing, kMaxRing);
+    insert("poi-note-ring-" + std::to_string(size));
+  }
+
+  if (poiDecorations & (PoiDecorations::kThumbUp | PoiDecorations::kThumbDown))
+  {
+    // At the top right corner of the icon, a bit inside it.
+    m2::PointF const iconSize = symbolSize - m2::PointF(kSymbolPadding, kSymbolPadding);
+    params.m_offset = m2::PointF(iconSize.x * 0.4f, -iconSize.y * 0.4f);
+    params.m_depth += 1;
+    insert((poiDecorations & PoiDecorations::kThumbUp) ? "poi-thumb-up" : "poi-thumb-down");
   }
 }
 

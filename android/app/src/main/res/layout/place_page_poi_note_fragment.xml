@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly: the own note of a map point on the place page. -->
+<app.organicmaps.widget.PoiNoteView xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:layout_marginStart="@dimen/margin_base"
+  android:layout_marginTop="@dimen/margin_half"
+  android:layout_marginEnd="@dimen/margin_base"
+  android:layout_marginBottom="@dimen/margin_half"
+  android:visibility="gone" />
