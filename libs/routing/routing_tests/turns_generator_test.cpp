@@ -320,4 +320,30 @@ UNIT_TEST(GetNextRoutePointIndex)
                                false /* forward */, nextIndex),
        ());
 }
+UNIT_TEST(FollowsSameRoad_HairpinWithMinorBranches)
+{
+  using ftypes::HighwayClass;
+  LoadedPathSegment ingoing;
+  ingoing.m_highwayClass = HighwayClass::Secondary;
+  ingoing.m_roadNameInfo.m_ref = "S193";
+  LoadedPathSegment outgoing = ingoing;
+
+  Segment const route(0, 1, 0, true);
+  Segment const branch(0, 2, 0, true);
+  vector<TurnCandidate> candidates = {{-150.0, route, HighwayClass::Secondary, false},
+                                      {10.0, branch, HighwayClass::Service, false}};
+  TEST(FollowsSameRoad(ingoing, outgoing, candidates, route), ());
+
+  // A branch of the same size needs an announcement.
+  candidates[1].m_highwayClass = HighwayClass::Secondary;
+  TEST(!FollowsSameRoad(ingoing, outgoing, candidates, route), ());
+  candidates[1].m_highwayClass = HighwayClass::Service;
+
+  // Another road, or a road without name and number, too.
+  outgoing.m_roadNameInfo.m_ref = "S194";
+  TEST(!FollowsSameRoad(ingoing, outgoing, candidates, route), ());
+  ingoing.m_roadNameInfo.m_ref.clear();
+  outgoing.m_roadNameInfo.m_ref.clear();
+  TEST(!FollowsSameRoad(ingoing, outgoing, candidates, route), ());
+}
 }  // namespace turn_generator_test

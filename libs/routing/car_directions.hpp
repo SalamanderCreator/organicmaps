@@ -1,6 +1,8 @@
 #pragma once
 
 #include "routing/directions_engine.hpp"
+#include "routing/loaded_path_segment.hpp"
+#include "routing/turn_candidate.hpp"
 
 #include "routing/route.hpp"
 #include "routing_common/num_mwm_id.hpp"
@@ -50,6 +52,11 @@ size_t CheckUTurnOnRoute(turns::IRoutingResult const & result, size_t const outg
  *   (b) and there is a way(s) besides outgoing edge to leave the junction (the roundabout)
  *       but it is (they are) relevantly small.
  */
+/// \returns true when the route keeps following the same named or numbered road and every other way out of the
+/// junction is a smaller road, as at a hairpin bend: the driver follows the road without an announcement.
+bool FollowsSameRoad(LoadedPathSegment const & ingoing, LoadedPathSegment const & outgoing,
+                     std::vector<turns::TurnCandidate> const & candidates, Segment const & firstOutgoingSeg);
+
 turns::CarDirection GetRoundaboutDirectionBasic(bool isIngoingEdgeRoundabout, bool isOutgoingEdgeRoundabout,
                                                 bool isMultiTurnJunction, bool keepTurnByHighwayClass);
 
