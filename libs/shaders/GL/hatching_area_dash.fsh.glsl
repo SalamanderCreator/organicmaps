@@ -25,9 +25,11 @@ layout (binding = 0) uniform UBO
 // brick-staggered by half a period - matching the legacy dash-hatching.png but computed procedurally
 // with fwidth() anti-aliasing, so it never shimmers on zoom-pan (issue #12804) and needs no mask texture.
 
-const float kRowPeriodPx = 8.0;    // vertical distance between dash rows
+// Maps&Fly: rows 16px apart (one per tile, so no brick stagger), thicker dashes over a light fill.
+const float kRowPeriodPx = 16.0;   // vertical distance between dash rows
 const float kRowCenterPx = 3.5;    // first row center (matches the legacy tile)
-const float kHalfThickPx = 0.5;    // half dash thickness -> ~1px
+const float kHalfThickPx = 0.9;    // half dash thickness
+const float kFill = 0.2;           // coverage between the dashes
 const float kDashPeriodPx = 16.0;  // dash + gap length
 const float kDashHalfPx = 4.0;     // half dash length -> 8px dash
 
@@ -47,14 +49,12 @@ void main()
   float aaY = fwidth(px.y);
   float onRow = 1.0 - smoothstep(kHalfThickPx - aaY, kHalfThickPx + aaY, yDist);
 
-  // Dashes along each row, staggered by row parity.
-  float rowIdx = floor((px.y - kRowCenterPx) / kRowPeriodPx + 0.5);
-  float xPhase = px.x + mod(rowIdx, 2.0) * (kDashPeriodPx * 0.5);
-  float xDist = abs(mod(xPhase, kDashPeriodPx) - kDashHalfPx);
+  // Dashes along each row.
+  float xDist = abs(mod(px.x, kDashPeriodPx) - kDashHalfPx);
   float aaX = fwidth(px.x);
   float onDash = 1.0 - smoothstep(kDashHalfPx - aaX, kDashHalfPx + aaX, xDist);
 
   // Alpha only - see the note in hatching_area.fsh.glsl.
-  color.a *= onRow * onDash * u_opacity;
+  color.a *= max(kFill, onRow * onDash) * u_opacity;
   v_FragColor = color;
 }

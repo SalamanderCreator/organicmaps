@@ -46148,6 +46148,18 @@ tags = android-app
 en = Flight prep
 de = Flugvorbereitung
 
+[button_layer_trekking]
+comment = Maps&Fly map layer: bigger colored icons for water, stations, food shops and sights on multi-day hikes
+tags = android-app
+en = Multi-day hike
+de = Mehrtagestour
+
+[button_layer_camper]
+comment = Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water
+tags = android-app
+en = Camper van
+de = Wohnmobil
+
 [flight_site_takeoff]
 comment = Maps&Fly flight layer: a paragliding takeoff site
 tags = android-app
@@ -46837,6 +46849,18 @@ comment = Terrain layer settings: switch for the contour lines (the relief shadi
 tags = android-app
 en = Contour lines
 de = Höhenlinien
+
+[layers_group_modes]
+comment = Map layers menu: heading of the layers that switch the whole map style (Outdoors, multi-day hike, camper, flight)
+tags = android-app
+en = Map modes
+de = Kartenmodi
+
+[layers_group_overlays]
+comment = Map layers menu: heading of the layers shown on top of the map (terrain, routes, distance, radar, satellite)
+tags = android-app
+en = Overlays
+de = Einblendungen
 
 [layers_long_press_hint]
 comment = Map layers menu: hint below the layer buttons

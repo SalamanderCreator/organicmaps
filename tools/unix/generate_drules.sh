@@ -41,6 +41,12 @@ BuildStyle outdoors dark     "$TMP_DIR/outdoors_dark"
 # Maps&Fly: the paragliding style, outdoors with stronger obstacles.
 BuildStyle flight   light    "$TMP_DIR/flight_light"
 BuildStyle flight   dark     "$TMP_DIR/flight_dark"
+# Maps&Fly: the multi-day hiking style, outdoors with bigger colored icons.
+BuildStyle trekking light    "$TMP_DIR/trekking_light"
+BuildStyle trekking dark     "$TMP_DIR/trekking_dark"
+# Maps&Fly: the camper van style, vehicle with colored icons.
+BuildStyle camper   light    "$TMP_DIR/camper_light"
+BuildStyle camper   dark     "$TMP_DIR/camper_dark"
 # Keep vehicle style last to produce the same visibility.txt & classificator.txt.
 BuildStyle vehicle  light    "$TMP_DIR/vehicle_light"
 BuildStyle vehicle  dark     "$TMP_DIR/vehicle_dark"
@@ -53,6 +59,10 @@ python3 "$KOTHIC/merge_variants.py" "$DATA_PATH/drules_outdoors" \
   light "$TMP_DIR/outdoors_light.bin" dark "$TMP_DIR/outdoors_dark.bin"
 python3 "$KOTHIC/merge_variants.py" "$DATA_PATH/drules_flight" \
   light "$TMP_DIR/flight_light.bin"   dark "$TMP_DIR/flight_dark.bin"
+python3 "$KOTHIC/merge_variants.py" "$DATA_PATH/drules_trekking" \
+  light "$TMP_DIR/trekking_light.bin" dark "$TMP_DIR/trekking_dark.bin"
+python3 "$KOTHIC/merge_variants.py" "$DATA_PATH/drules_camper" \
+  light "$TMP_DIR/camper_light.bin"   dark "$TMP_DIR/camper_dark.bin"
 python3 "$KOTHIC/merge_variants.py" "$DATA_PATH/drules_vehicle" \
   light "$TMP_DIR/vehicle_light.bin"  dark "$TMP_DIR/vehicle_dark.bin"
 

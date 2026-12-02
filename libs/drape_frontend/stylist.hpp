@@ -7,6 +7,7 @@
 
 #include "base/buffer_vector.hpp"
 
+#include <array>
 #include <string>
 
 class FeatureType;
@@ -36,9 +37,10 @@ private:
   {
     TwoLevel45();
   } m_2level45;
-  uint32_t m_3level45;
+  std::array<uint32_t, 2> m_3level45;
 
   uint32_t m_2levelDash;  // dash hatch
+  uint32_t m_3levelDash;
 };
 
 // Maps area types to an analytic, single-pass fill pattern. The dots modulate the surface colour in place:

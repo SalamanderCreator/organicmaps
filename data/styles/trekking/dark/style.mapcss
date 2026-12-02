@@ -1,0 +1,6 @@
+/* Maps&Fly: style for multi-day hikes, the outdoors style with bigger, colored icons for water, stations,
+   food shops, churches, cemeteries, ruins, caves and castles. */
+@import("../../outdoors/dark/style.mapcss");
+@import("../include/Trekking.mapcss");
+/* Again after the trekking icons, so subway and light rail stations keep their own icons. */
+@import("../include/Subways.mapcss");

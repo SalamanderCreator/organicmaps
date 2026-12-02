@@ -29,6 +29,10 @@ std::string GetStyleRulesFamily(MapStyle mapStyle)
   case MapStyleOutdoorsDark: return "outdoors";
   case MapStyleFlightLight:
   case MapStyleFlightDark: return "flight";
+  case MapStyleTrekkingLight:
+  case MapStyleTrekkingDark: return "trekking";
+  case MapStyleCamperLight:
+  case MapStyleCamperDark: return "camper";
   case MapStyleMerged: return "merged";
 
   case MapStyleCount: break;
@@ -59,11 +63,15 @@ std::string GetStyleResourcesSuffix(MapStyle mapStyle)
   case MapStyleDefaultDark:
   case MapStyleVehicleDark:
   case MapStyleOutdoorsDark:
-  case MapStyleFlightDark: return kSuffixDark;
+  case MapStyleFlightDark:
+  case MapStyleTrekkingDark:
+  case MapStyleCamperDark: return kSuffixDark;
   case MapStyleDefaultLight:
   case MapStyleVehicleLight:
   case MapStyleOutdoorsLight:
-  case MapStyleFlightLight: return kSuffixLight;
+  case MapStyleFlightLight:
+  case MapStyleTrekkingLight:
+  case MapStyleCamperLight: return kSuffixLight;
   case MapStyleMerged: return {};
 
   case MapStyleCount: break;

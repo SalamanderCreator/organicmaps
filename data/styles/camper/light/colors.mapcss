@@ -1,0 +1,2 @@
+/* Maps&Fly: the colors of the vehicle style. */
+@import("../../vehicle/light/colors.mapcss");
