@@ -6,6 +6,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <optional>
 #include <set>
 #include <string>
@@ -51,6 +52,8 @@ public:
     bool m_labeled = false;
     /// The closed ring of a known landing or takeoff area, or empty.
     std::vector<m2::PointD> m_area;
+    /// PoiNotes::Flags of an own note: a yellow rim and a thumb badge.
+    uint8_t m_noteFlags = 0;
   };
 
   /// Zooms from which takeoffs and landings show up, on the normal map like railway stations and camp sites
@@ -89,6 +92,8 @@ public:
 
   /// Replaces all sites.
   void SetSites(std::vector<Site> && sites);
+  /// PoiNotes::Flags of the sites with own notes, by site id, kept for later sites too.
+  void SetNoteFlags(std::map<std::string, uint8_t> && flags);
   /// Sets the rating of the sites with these ids, keeping the others.
   void SetRatings(std::vector<std::tuple<std::string, uint8_t, bool>> const & ratings);
   /// Told the center of the map and the zoom after each redraw in the layer, to rate the sites around.
@@ -128,8 +133,11 @@ private:
     int m_shade = 2;
     uint8_t m_rating = 0;
     bool m_star = false;
+    /// The flags of a single takeoff, or only the rim when any of several has a note.
+    uint8_t m_noteFlags = 0;
   };
 
+  void ApplyNoteFlags();
   bool IsVisible(Site const & site, int zoom) const;
   /// The visible takeoffs in |rect|, near ones together in the layer; |scale| in mercator per pixel.
   std::vector<Cluster> MakeTakeoffClusters(m2::RectD const & rect, int zoom, double scale) const;
@@ -146,6 +154,7 @@ private:
   bool m_enabled = false;
   ViewportFn m_viewportFn;
   std::vector<Site> m_sites;
+  std::map<std::string, uint8_t> m_noteFlags;
   std::vector<std::vector<m2::PointD>> m_cables;
   std::vector<m2::RectD> m_cableRects;
   std::optional<ScreenBase> m_screen;

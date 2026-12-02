@@ -13,6 +13,7 @@ set(SRC
   feature_getters_tests.cpp
   flight_layer_tests.cpp
   watersport_layer_tests.cpp
+  poi_notes_tests.cpp
   framework_track_tests.cpp
   framework_viewport_tests.cpp
   gps_track_collection_test.cpp

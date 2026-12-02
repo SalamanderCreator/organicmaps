@@ -9,6 +9,7 @@
 #include "map/isolines_manager.hpp"
 #include "map/mwm_url.hpp"
 #include "map/place_page_info.hpp"
+#include "map/poi_notes.hpp"
 #include "map/power_management/power_management_schemas.hpp"
 #include "map/power_management/power_manager.hpp"
 #include "map/raster_tile_provider.hpp"
@@ -193,6 +194,7 @@ protected:
   std::function<void(std::string const & siteId)> m_flightSiteTapFn;
   WatersportLayer m_watersportLayer{m_drapeApi};
   std::function<void(WatersportLayer::Point const &)> m_watersportTapFn;
+  PoiNotes m_poiNotes;
 
   bool m_isRenderingEnabled;
 
@@ -272,6 +274,8 @@ public:
 
   /// Deregisters all registered map files.
   void DeregisterAllMaps();
+  /// Maps&Fly: finds the features of the own notes in the registered maps and marks them on the map.
+  void ResolvePoiNotes();
 
   /// Registers a local map file in internal indexes.
   std::pair<MwmSet::MwmId, MwmSet::RegResult> RegisterMap(platform::LocalCountryFile const & localFile);
@@ -528,6 +532,13 @@ public:
   bool IsWatersportLayerEnabled() const { return m_watersportLayer.IsEnabled(); }
   /// Called instead of opening the place page for a tap on a place of the Wassersport overlay.
   void SetWatersportTapFn(std::function<void(WatersportLayer::Point const &)> fn) { m_watersportTapFn = std::move(fn); }
+  /// Maps&Fly: own notes and thumbs on map features and flight sites, see PoiNotes.
+  /// The note of the selected map feature, none for other selections like bookmarks.
+  std::optional<PoiNotes::Note> GetSelectedPoiNote() const;
+  void SetSelectedPoiNote(PoiNotes::Note const & note);
+  PoiNotes::Note GetFlightSiteNote(std::string const & siteId) const { return m_poiNotes.GetSiteNote(siteId); }
+  void SetFlightSiteNote(std::string const & siteId, ms::LatLon const & latLon, std::string const & name,
+                         PoiNotes::Note const & note);
 
   /// Saves the built route as a track and shows it. Returns kml::kInvalidTrackId on failure.
   kml::TrackId SaveRoute();
