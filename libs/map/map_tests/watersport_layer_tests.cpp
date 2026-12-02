@@ -162,7 +162,7 @@ UNIT_TEST(WatersportMark_HidesWhereTheMapsShowThePlace)
   point.m_label = "x";
   WatersportMark mark(m2::PointD(0, 0));
   mark.Set(7, point);
-  TEST_EQUAL(mark.GetIndex(), 7, ());
+  TEST_EQUAL(mark.GetPlaceIndex(), 7, ());
   TEST_EQUAL(mark.GetMinZoom(), 11, ());
   auto const symbols = mark.GetSymbolNames();
   TEST_EQUAL(*symbols, (df::UserPointMark::SymbolNameZoomInfo{{11, "trek-canoe-s"}, {15, "trek-canoe-m"}, {16, ""}}),

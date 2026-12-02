@@ -150,12 +150,15 @@ public:
 
   void Set(uint32_t index, WatersportLayer::Point const & point);
 
-  uint32_t GetIndex() const override { return m_index; }
+  uint32_t GetPlaceIndex() const { return m_index; }
   int GetMinZoom() const override { return m_minZoom; }
   drape_ptr<SymbolNameZoomInfo> GetSymbolNames() const override;
   drape_ptr<TitlesInfo> GetTitleDecl() const override;
   bool SymbolIsPOI() const override { return true; }
   bool IsSymbolSelectable() const override { return true; }
+  // In the overlay layer, which takes part in the displacement: the overlay handles of a selectable POI mark in
+  // the user mark layer are never placed and so never drawn.
+  df::DepthLayer GetDepthLayer() const override { return df::DepthLayer::OverlayLayer; }
 
 private:
   uint32_t m_index = 0;

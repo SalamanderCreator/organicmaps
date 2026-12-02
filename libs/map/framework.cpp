@@ -2712,7 +2712,7 @@ void Framework::OnTapEvent(place_page::BuildInfo const & buildInfo)
   {
     // FillUserMarkInfo has no WATERSPORT handler, the app shows the place itself.
     auto const * mark = static_cast<WatersportMark const *>(GetBookmarkManager().GetUserMark(buildInfo.m_userMarkId));
-    auto const * point = mark ? m_watersportLayer.GetPoint(mark->GetIndex()) : nullptr;
+    auto const * point = mark ? m_watersportLayer.GetPoint(mark->GetPlaceIndex()) : nullptr;
     DeactivateMapSelection();
     if (point && m_watersportTapFn)
       m_watersportTapFn(*point);
