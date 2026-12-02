@@ -58,6 +58,8 @@ struct PoiSymbolViewParams : CommonOverlayViewParams
   float m_posZ = 0;
   bool m_hasArea = false;
   bool m_prioritized = false;
+  /// A bound symbol displaced by another overlay displaces the overlays of a lower rank with its id too.
+  bool m_isBound = true;
   std::string m_maskColor;
   dp::Anchor m_anchor = dp::Center;
   m2::PointF m_offset{0, 0};

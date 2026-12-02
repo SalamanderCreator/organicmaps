@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly: editing the own note of a map point, see PoiNoteView. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:paddingHorizontal="@dimen/margin_base_plus"
+  android:paddingTop="@dimen/margin_half">
+
+  <com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/poi_note_input_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="@string/poi_note_hint">
+
+    <com.google.android.material.textfield.TextInputEditText
+      android:id="@+id/poi_note_input"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="top|start"
+      android:inputType="textMultiLine|textCapSentences"
+      android:minLines="3" />
+  </com.google.android.material.textfield.TextInputLayout>
+</FrameLayout>

@@ -56,6 +56,8 @@ set(SRC
   colored_symbol_shape.cpp
   colored_symbol_shape.hpp
   custom_features_context.hpp
+  poi_decorations.cpp
+  poi_decorations.hpp
   debug_rect_renderer.cpp
   debug_rect_renderer.hpp
   drape_api.cpp

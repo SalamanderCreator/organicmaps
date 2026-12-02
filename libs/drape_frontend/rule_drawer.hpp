@@ -3,6 +3,7 @@
 #include "drape_frontend/apply_feature_params.hpp"
 #include "drape_frontend/custom_features_context.hpp"
 #include "drape_frontend/map_shape.hpp"
+#include "drape_frontend/poi_decorations.hpp"
 #include "drape_frontend/relations_draw_info.hpp"
 #include "drape_frontend/stylist.hpp"
 #include "drape_frontend/traffic_generator.hpp"
@@ -74,6 +75,8 @@ private:
   void FlushGeometryShapes();
 
   bool IsDiscardCustomFeature(FeatureID const & id) const;
+  /// Maps&Fly: PoiDecorations flags of a feature with an own note or thumb.
+  uint8_t GetPoiDecorations(FeatureID const & id) const;
 
   /// Smooth terrain hillshading: the area-weighted per-vertex normals over the shared
   /// mesh give the Lambert intensity interpolated by the terrain shade shader.
@@ -93,6 +96,7 @@ private:
 
   ref_ptr<EngineContext> m_context;
   CustomFeaturesContextPtr m_customFeaturesContext;
+  std::shared_ptr<PoiDecorations::Map const> m_poiDecorations;
   std::unordered_set<m2::Spline const *> m_usedMetalines;
 
   TrafficSegmentsGeometry m_trafficGeometry;

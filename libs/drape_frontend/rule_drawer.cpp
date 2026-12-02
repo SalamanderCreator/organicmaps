@@ -172,6 +172,7 @@ RuleDrawer::RuleDrawer(TIsCountryLoadedByNameFn const & isLoadedFn, ref_ptr<Engi
   : m_isLoadedFn(isLoadedFn)
   , m_context(engineContext)
   , m_customFeaturesContext(engineContext->GetCustomFeaturesContext().lock())
+  , m_poiDecorations(PoiDecorations::Instance().Get())
   , m_mapStyle(GetStyleReader().GetCurrentStyle())
   , m_deviceLang(deviceLang)
   , m_drawTerrain(drawTerrain)
@@ -226,6 +227,14 @@ bool RuleDrawer::CheckCancelled() const
 bool RuleDrawer::IsDiscardCustomFeature(FeatureID const & id) const
 {
   return m_customFeaturesContext && m_customFeaturesContext->NeedDiscardGeometry(id);
+}
+
+uint8_t RuleDrawer::GetPoiDecorations(FeatureID const & id) const
+{
+  if (m_poiDecorations->empty())
+    return 0;
+  auto const it = m_poiDecorations->find(id);
+  return it == m_poiDecorations->end() ? 0 : it->second;
 }
 
 bool RuleDrawer::CheckCoastlines(FeatureType & f)
@@ -329,7 +338,7 @@ void RuleDrawer::ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s)
   if (applyPointStyle && !IsDiscardCustomFeature(f.GetID()))
   {
     apply.ProcessPointRules(s.m_symbolRule, s.m_captionRule, s.m_houseNumberRule, featureCenter,
-                            m_context->GetTextureManager());
+                            m_context->GetTextureManager(), GetPoiDecorations(f.GetID()));
   }
 }
 
@@ -410,7 +419,7 @@ void RuleDrawer::ProcessPointStyle(FeatureType & f, Stylist const & s)
 
   ApplyPointFeature apply(m_applyParams, f, s.m_captionDescriptor);
   apply.ProcessPointRules(s.m_symbolRule, s.m_captionRule, s.m_houseNumberRule, f.GetCenter(),
-                          m_context->GetTextureManager());
+                          m_context->GetTextureManager(), GetPoiDecorations(f.GetID()));
 }
 
 void RuleDrawer::operator()(FeatureType & f)

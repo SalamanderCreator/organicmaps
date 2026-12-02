@@ -13,9 +13,11 @@ import androidx.annotation.StringRes;
 import androidx.core.widget.TextViewCompat;
 import app.organicmaps.R;
 import app.organicmaps.sdk.Framework;
+import app.organicmaps.sdk.maplayer.PoiNotes;
 import app.organicmaps.sdk.maplayer.flight.FlightDirections;
 import app.organicmaps.sdk.maplayer.flight.FlightSite;
 import app.organicmaps.util.Utils;
+import app.organicmaps.widget.PoiNoteView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,12 +39,20 @@ public final class FlightSiteSheet
 
     @StringRes
     final int type = site.mLanding ? R.string.flight_site_landing : R.string.flight_site_takeoff;
-    ((TextView) view.findViewById(R.id.flight_site_name)).setText(site.mName.isEmpty() ? context.getString(type)
-                                                                                       : site.mName);
+    ((TextView) view.findViewById(R.id.flight_site_name))
+        .setText(site.mName.isEmpty() ? context.getString(type) : site.mName);
     ((TextView) view.findViewById(R.id.flight_site_type))
         .setText(context.getString(type) + " · " + context.getString(R.string.flight_site_source, sources(site)));
 
     final LinearLayout sections = view.findViewById(R.id.flight_site_sections);
+    // Maps&Fly: the own note and thumb of the site, on the map as a yellow rim and a thumb badge.
+    final PoiNoteView noteView = new PoiNoteView(context);
+    noteView.setNote(PoiNotes.getSite(site.mId));
+    noteView.setListener(note -> PoiNotes.setSite(site.mId, site.mLat, site.mLon, site.mName, note));
+    final LinearLayout.LayoutParams noteParams =
+        new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+    noteParams.topMargin = context.getResources().getDimensionPixelSize(R.dimen.margin_half);
+    sections.addView(noteView, noteParams);
     final List<String> facts = new ArrayList<>();
     if (site.hasAltitude())
     {
@@ -143,7 +153,9 @@ public final class FlightSiteSheet
         case FlightSite.ACCESS_CAR -> ways.add(context.getString(R.string.flight_site_access_car));
         case FlightSite.ACCESS_PUBLIC_TRANSPORT -> ways.add(context.getString(R.string.flight_site_access_public));
         case FlightSite.ACCESS_FOOT -> ways.add(context.getString(R.string.flight_site_access_foot));
-        default -> {}
+        default ->
+        {
+        }
         }
       }
     }
