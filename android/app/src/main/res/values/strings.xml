@@ -1016,6 +1016,8 @@
     <string name="nav_slowdown_give_way">Ease off the gas: give way in %s</string>
     <!-- Maps&Fly car navigation: shown early before a roundabout so the driver can roll out to save fuel. %@ is the distance like "400 m". -->
     <string name="nav_slowdown_roundabout">Ease off the gas: roundabout in %s</string>
+    <!-- Maps&Fly car navigation: shown early before a railway level crossing so the driver can roll out to save fuel. %@ is the distance like "400 m". -->
+    <string name="nav_slowdown_level_crossing">Ease off the gas: railway crossing in %s</string>
     <!-- Maps&Fly: route warning mark at a tunnel, bridge or underpass lower than the vehicle -->
     <string name="road_warning_low_clearance">Clearance lower than the vehicle</string>
     <!-- Maps&Fly: title of a low clearance on the route, followed by its height, e.g. "Clearance 2.80 m" -->

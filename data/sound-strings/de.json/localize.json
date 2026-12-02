@@ -34,6 +34,8 @@
 "slowdown_stop":"Stoppschild voraus. Gas wegnehmen.",
 "slowdown_give_way":"Vorfahrt gewähren voraus. Gas wegnehmen.",
 "slowdown_roundabout":"Kreisverkehr voraus. Gas wegnehmen.",
+"camera_ahead_speed":"Blitzer voraus, Tempo %d.",
+"slowdown_level_crossing":"Bahnübergang voraus. Gas wegnehmen.",
 "destination":"Kommen Sie an.",
 "you_have_reached_the_destination":"Ihr Ziel ist erreicht.",
 "in_20_meters":"In zwanzig Metern",

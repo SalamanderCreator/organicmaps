@@ -34,6 +34,8 @@
 "slowdown_stop":"Stop sign ahead. Ease off the gas.",
 "slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
+"camera_ahead_speed":"Speed camera ahead, limit %d.",
+"slowdown_level_crossing":"Railway crossing ahead. Ease off the gas.",
 "destination":"就嚟到目的地。",
 "you_have_reached_the_destination":"你已經到咗目的地。",
 "in_20_meters":"In twenty meters",

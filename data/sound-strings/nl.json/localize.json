@@ -34,6 +34,8 @@
 "slowdown_stop":"Stop sign ahead. Ease off the gas.",
 "slowdown_give_way":"Give way ahead. Ease off the gas.",
 "slowdown_roundabout":"Roundabout ahead. Ease off the gas.",
+"camera_ahead_speed":"Speed camera ahead, limit %d.",
+"slowdown_level_crossing":"Railway crossing ahead. Ease off the gas.",
 "destination":"Arriveert u.",
 "you_have_reached_the_destination":"Bestemming bereikt.",
 "in_20_meters":"Over twintig meter",
