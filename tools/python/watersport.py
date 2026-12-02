@@ -454,7 +454,9 @@ def main():
                 parts = json.load(f)
             if all(p in PART_BOUNDS for p in parts):
                 return parts
-        parts = fetch_parts(country, deadline)
+        # Known parts need no parts query, which the busy servers often refuse.
+        known = sorted(p for p in PART_BOUNDS if p.startswith(country + "-"))
+        parts = known or fetch_parts(country, deadline)
         if not parts:
             if os.path.exists(path):
                 with open(path) as f:
