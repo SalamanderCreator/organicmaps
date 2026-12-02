@@ -79,6 +79,8 @@ class WatersportTest(unittest.TestCase):
         km = ws.classify(node({"waterway": "milestone", "distance": "12,5"}))[0][0]
         self.assertEqual((km[1], km[6]), (15, "km 12.5"))
         self.assertEqual(ws.classify(node({"waterway": "milestone", "distance": "x"})), ([], []))
+        km = ws.classify(node({"seamark:type": "distance_mark", "seamark:distance_mark:distance": "16.0"}))[0][0]
+        self.assertEqual((km[0], km[6]), (ws.KM, "km 16"))
         places, _ = ws.classify(way({"bridge": "yes", "seamark:bridge:clearance_height": "3,20"}, [(1, 1), (1, 2)]))
         self.assertEqual((places[0][0], places[0][6]), (ws.CLEARANCE, "3.2 m"))
 

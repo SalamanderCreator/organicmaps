@@ -56,7 +56,7 @@ ICONS = {
 }
 
 # Small marks without a badge, their size in pixels at mdpi: medium and small.
-SMALL_SIZES = {'m': 11, 's': 8}
+SMALL_SIZES = {'m': 14, 's': 11}
 SMALL_ICONS = {
     # River kilometers.
     'ws-km': f'<circle cx="12" cy="12" r="11" fill="{WHITE}"/><circle cx="12" cy="12" r="7.5" fill="#1565C0"/>',

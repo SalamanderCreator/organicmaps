@@ -41,8 +41,9 @@ OVERPASS_URLS = [
 QUERY_TIMEOUT_S = 600
 # Countries fetched less than this ago keep their places, so each build asks only for the missing or old ones.
 CACHE_MAX_AGE_S = 30 * 24 * 3600
-# Raised when the query changes (2: notices and lights): older places are asked again and kept until then.
-CACHE_VERSION = 2
+# Raised when the query changes (2: notices and lights, 3: distance marks): older places are asked again
+# and kept until then.
+CACHE_VERSION = 3
 
 
 def cache_file(cache, unit, version=CACHE_VERSION):
@@ -124,7 +125,7 @@ def overpass_query(unit):
         f"way{a}[waterway][maxheight];",
         f"nwr{a}[\"seamark:type\"~\"{BUOYS}\"];",
         f"nwr{a}[\"seamark:type\"~\"^(bridge|fairway)$\"];",
-        f"nwr{a}[\"seamark:type\"~\"^(notice|light|light_minor|light_major)$\"];",
+        f"nwr{a}[\"seamark:type\"~\"^(notice|light|light_minor|light_major|distance_mark)$\"];",
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
     if bounds:
@@ -306,8 +307,8 @@ def classify(element):
         # Nodes and dam areas get their icon from the map style from z14, weir and dam lines never.
         styled = kind == "node" or (waterway == "dam" and is_closed_way(element))
         place(WEIR if waterway == "weir" else DAM, 11, 14 if styled else 0)
-    elif waterway == "milestone":
-        distance = tags.get("distance", "").replace(",", ".")
+    elif waterway == "milestone" or seamark == "distance_mark":
+        distance = (tags.get("distance") or tags.get("seamark:distance_mark:distance", "")).replace(",", ".")
         try:
             km = float(distance)
         except ValueError:
