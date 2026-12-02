@@ -128,7 +128,9 @@ node|z16-[amenity=cafe],
 area|z16-[amenity=cafe],
 {icon-image: trek-cafe-m.svg; icon-min-distance: 0;}
 
-/* Huts: staffed mountain huts, self-catering huts, bivouac huts and shelters */
+/* Huts: staffed mountain huts, self-catering huts, bivouac huts and shelters. A type with a rule for a
+   runtime condition (boofe, bivouac, canoe_rest) is drawn only by rules of a matching condition, so the
+   general rules carry the negated conditions. */
 node|z11-[tourism=alpine_hut],
 area|z11-[tourism=alpine_hut],
 {icon-image: trek-alpine-hut-s.svg; icon-min-distance: 0;}
@@ -141,25 +143,32 @@ area|z11-[tourism=wilderness_hut],
 node|z15-[tourism=wilderness_hut],
 area|z15-[tourism=wilderness_hut],
 {icon-image: trek-wilderness-hut-m.svg; icon-min-distance: 0;}
-node|z11-[amenity=shelter],
-area|z11-[amenity=shelter],
+node|z11-[amenity=shelter][!boofe],
+area|z11-[amenity=shelter][!boofe],
 {icon-image: trek-shelter-s.svg; icon-min-distance: 0;}
-node|z15-[amenity=shelter],
-area|z15-[amenity=shelter],
+node|z15-[amenity=shelter][!boofe],
+area|z15-[amenity=shelter][!boofe],
 {icon-image: trek-shelter-m.svg; icon-min-distance: 0;}
-node|z11-[amenity=shelter][shelter_type=basic_hut],
-area|z11-[amenity=shelter][shelter_type=basic_hut],
+node|z11-[amenity=shelter][shelter_type=basic_hut][!boofe],
+area|z11-[amenity=shelter][shelter_type=basic_hut][!boofe],
 {icon-image: trek-bivouac-hut-s.svg; icon-min-distance: 0;}
-node|z15-[amenity=shelter][shelter_type=basic_hut],
-area|z15-[amenity=shelter][shelter_type=basic_hut],
+node|z15-[amenity=shelter][shelter_type=basic_hut][!boofe],
+area|z15-[amenity=shelter][shelter_type=basic_hut][!boofe],
 {icon-image: trek-bivouac-hut-m.svg; icon-min-distance: 0;}
+/* Boofen: rock overhangs for the night in Saxon Switzerland, told by their name */
+node|z11-[amenity=shelter][boofe],
+area|z11-[amenity=shelter][boofe],
+{icon-image: trek-boofe-s.svg; icon-min-distance: 0;}
+node|z15-[amenity=shelter][boofe],
+area|z15-[amenity=shelter][boofe],
+{icon-image: trek-boofe-m.svg; icon-min-distance: 0;}
 
 /* Camp sites */
-node|z11-[tourism=camp_site],
-area|z11-[tourism=camp_site],
+node|z11-[tourism=camp_site][!bivouac][!canoe_rest],
+area|z11-[tourism=camp_site][!bivouac][!canoe_rest],
 {icon-image: trek-camp-s.svg; icon-min-distance: 0;}
-node|z15-[tourism=camp_site],
-area|z15-[tourism=camp_site],
+node|z15-[tourism=camp_site][!bivouac][!canoe_rest],
+area|z15-[tourism=camp_site][!bivouac][!canoe_rest],
 {icon-image: trek-camp-m.svg; icon-min-distance: 0;}
 
 /* Bivouac places: camp sites with "Biwak", "Bivouac", "Bivacco" or "Bivak" in their name */
@@ -169,6 +178,12 @@ area|z11-[tourism=camp_site][bivouac],
 node|z15-[tourism=camp_site][bivouac],
 area|z15-[tourism=camp_site][bivouac],
 {icon-image: trek-bivouac-m.svg;}
+
+/* Picnic sites that are no canoe rest places keep the outdoors look; the rule only makes them a variant of
+   their own next to the canoe_rest one, because the map style is split by the runtime conditions. */
+node|z11-[tourism=picnic_site][!canoe_rest],
+area|z11-[tourism=picnic_site][!canoe_rest],
+{}
 
 /* Canoe rest places ("Wasserwanderrastplatz" in the name) and canoe access points */
 node|z11-[tourism=camp_site][canoe_rest],
@@ -200,6 +215,11 @@ node|z16-[amenity=toilets],
 area|z16-[amenity=toilets],
 {icon-image: trek-toilets-m.svg; icon-min-distance: 0;}
 
+/* Public showers; the maps have them only from zoom 17, so they come big right away */
+node|z11-[amenity=shower],
+area|z11-[amenity=shower],
+{icon-image: trek-shower-m.svg; icon-min-distance: 0;}
+
 /* Locks, weirs and dams; weirs and dams drawn as lines keep their line. Closures for canoes are not
    in the maps. */
 node|z11-[waterway=lock_gate],
@@ -222,14 +242,14 @@ area|z15-[waterway=dam],
    (protect_class 5), each with a clear border. */
 area|z8-17[leisure=nature_reserve],
 area|z8-17[boundary=protected_area][protect_class=4],
-{fill-color: #2E7D32; fill-opacity: 0.6;}
+{fill-color: #2E7D32; fill-opacity: 0.8;}
 area|z12-17[leisure=nature_reserve],
 area|z12-17[boundary=protected_area][protect_class=4],
-{fill-opacity: 0.45;}
+{fill-opacity: 0.65;}
 area|z8-17[boundary=protected_area][protect_class=5],
-{fill-color: #9E9D24; fill-opacity: 0.6;}
+{fill-color: #9E9D24; fill-opacity: 0.8;}
 area|z12-17[boundary=protected_area][protect_class=5],
-{fill-opacity: 0.45;}
+{fill-opacity: 0.65;}
 line|z10-[leisure=nature_reserve],
 line|z10-[boundary=protected_area][protect_class=4],
 {width: 1.6; color: #2E7D32; opacity: 0.9;}

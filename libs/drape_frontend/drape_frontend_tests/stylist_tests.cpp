@@ -93,7 +93,8 @@ UNIT_TEST(Stylist_IsHatching)
   TEST(!checker(cl.GetTypeByPath({"boundary", "protected_area", "2"})), ());
   // Maps&Fly: nature reserves and landscape protection areas, hatched in the trekking style.
   TEST(checker(cl.GetTypeByPath({"boundary", "protected_area", "4"})), ());
-  TEST(checker(cl.GetTypeByPath({"boundary", "protected_area", "5"})), ());
+  TEST_EQUAL(checker.GetHatch(cl.GetTypeByPath({"boundary", "protected_area", "4"})), dp::k45dHatching, ());
+  TEST_EQUAL(checker.GetHatch(cl.GetTypeByPath({"boundary", "protected_area", "5"})), dp::kDashHatching, ());
   TEST(!checker(cl.GetTypeByPath({"boundary", "protected_area", "6"})), ());
   TEST(!checker(cl.GetTypeByPath({"boundary", "protected_area"})), ());
 

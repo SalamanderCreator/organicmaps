@@ -42,6 +42,8 @@ public:
   void SetMatchedName(std::string const & name);
 
   void SetFromType(uint32_t type);
+  // The icon the current map style draws for the type when zoomed in; empty if it has none.
+  static std::string GetStyleSymbol(uint32_t type);
   void SetNotFoundType();
 
   void SetVisited(bool isVisited);
@@ -64,6 +66,8 @@ protected:
 
   FeatureID m_featureID;
   SearchMarkType m_type;
+  // Maps&Fly: the map style's own icon of a result without a search mark of its own, instead of a dot.
+  std::string m_styleSymbol;
 
   bool m_isVisited : 1;
 };

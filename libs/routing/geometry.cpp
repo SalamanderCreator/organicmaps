@@ -14,8 +14,9 @@
 #include "base/assert.hpp"
 #include "base/string_utils.hpp"
 
-#include <array>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace routing
 {
@@ -196,19 +197,24 @@ bool IsUsuallyPaved(HighwayType type)
   default: return true;
   }
 }
-bool IsTunnel(feature::TypesHolder const & types)
+// Maps&Fly: tunnels and bridges of the roads a vignette or a separate toll can apply to.
+RoadStructure GetStructure(feature::TypesHolder const & types)
 {
-  static std::array<uint32_t, 4> const kTunnels = []
+  static auto const kTypes = []
   {
     auto const & c = classif();
-    return std::array<uint32_t, 4>{
-        c.GetTypeByPath({"highway", "motorway", "tunnel"}), c.GetTypeByPath({"highway", "motorway_link", "tunnel"}),
-        c.GetTypeByPath({"highway", "trunk", "tunnel"}), c.GetTypeByPath({"highway", "trunk_link", "tunnel"})};
+    std::vector<std::pair<uint32_t, RoadStructure>> types;
+    for (char const * road : {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"})
+    {
+      types.emplace_back(c.GetTypeByPath({"highway", road, "tunnel"}), RoadStructure::Tunnel);
+      types.emplace_back(c.GetTypeByPath({"highway", road, "bridge"}), RoadStructure::Bridge);
+    }
+    return types;
   }();
-  for (uint32_t const type : kTunnels)
+  for (auto const & [type, structure] : kTypes)
     if (types.Has(type))
-      return true;
-  return false;
+      return structure;
+  return RoadStructure::None;
 }
 }  // namespace
 
@@ -291,7 +297,7 @@ void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType 
   m_distances.assign(count - 1, -1);
 
   if (m_highwayType && !restrictions.IsEmpty())
-    ApplyRestrictions(restrictions, IsTunnel(types));
+    ApplyRestrictions(restrictions, GetStructure(types));
 
   bool const isFerry = m_routingOptions.Has(RoutingOptions::Road::Ferry);
   /// @todo Add RouteShuttleTrain into RoutingOptions?
@@ -325,7 +331,7 @@ void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType 
     ASSERT(m_forwardS.IsValid() && m_backwardS.IsValid(), (feature.DebugString()));
 }
 
-void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, bool isTunnel)
+void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, RoadStructure structure)
 {
   using Road = RoutingOptions::Road;
   std::vector<ms::LatLon> polyline;
@@ -336,7 +342,7 @@ void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, bool
   if (restrictions.m_country)
   {
     auto const & country = *restrictions.m_country;
-    if (IsVignetteRoad(country, *m_highwayType, m_routingOptions.Has(Road::Toll), isTunnel, polyline))
+    if (IsVignetteRoad(country, *m_highwayType, m_routingOptions.Has(Road::Toll), structure, polyline))
     {
       m_routingOptions.Add(Road::Vignette);
       if (restrictions.m_hasVignette)
@@ -344,9 +350,9 @@ void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, bool
       else
         m_routingOptions.Add(Road::Toll);
     }
-    else if (FindSpecialToll(country, *m_highwayType, isTunnel, polyline))
+    else if (FindSpecialToll(country, *m_highwayType, structure, polyline))
     {
-      // Tunnels with a separate toll are not always mapped with it.
+      // Tunnels and bridges with a separate toll are not always mapped with it.
       m_routingOptions.Add(Road::Toll);
     }
   }

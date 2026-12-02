@@ -981,11 +981,7 @@
     <!-- Maps&Fly car routing options: header of the countries with a bought motorway vignette -->
     <string name="car_vignettes_title">Vignette vorhanden</string>
     <!-- Maps&Fly car routing options: what a vignette changes when tolls are avoided -->
-    <string name="car_vignettes_description">Autobahnen dieser Länder gelten als mautfrei. Strecken mit Sondermaut wie der Brenner bleiben Mautstraßen.</string>
-    <!-- Maps&Fly car routing options: vignette of Austria -->
-    <string name="car_vignette_at">Österreich</string>
-    <!-- Maps&Fly car routing options: vignette of Czechia -->
-    <string name="car_vignette_cz">Tschechien</string>
+    <string name="car_vignettes_description">Autobahnen dieser Länder gelten als mautfrei, in Rumänien und Bulgarien auch Nationalstraßen, in Moldau alle Straßen. Strecken mit Sondermaut wie der Brenner oder die Donaubrücken bleiben Mautstraßen.</string>
     <!-- Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none" -->
     <string name="car_max_speed">Höchstgeschwindigkeit: %s</string>
     <!-- Maps&Fly car routing options: the highest speed on winding roads other than motorways -->

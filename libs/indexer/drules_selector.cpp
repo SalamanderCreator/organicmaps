@@ -200,6 +200,13 @@ bool HasCanoeRestName(FeatureType & ft, int)
   return HasNamePart(ft, kParts);
 }
 
+// Rock overhangs used as shelters in Saxon Switzerland ("Boofe", "Boofen").
+bool HasBoofeName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 1> constexpr kParts = {"boofe"};
+  return HasNamePart(ft, kParts);
+}
+
 // Feature tag value evaluator for tag 'bbox_area' (bounding box area in sq.meters)
 bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 {
@@ -208,6 +215,18 @@ bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 
   // https://github.com/organicmaps/organicmaps/issues/2840
   sqM = mercator::AreaOnEarth(ft.GetLimitRect(zoom));
+  return true;
+}
+
+// Maps&Fly: feature tag value evaluator for tag 'bbox_size' (bounding box diagonal of a line in meters),
+// used to show only the longer cliffs when zoomed out.
+bool GetBoundingBoxSize(FeatureType & ft, int zoom, double & meters)
+{
+  if (feature::GeomType::Line != ft.GetGeomType())
+    return false;
+
+  auto const rect = ft.GetLimitRect(zoom);
+  meters = mercator::DistanceOnEarth(rect.LeftBottom(), rect.RightTop());
   return true;
 }
 }  // namespace
@@ -241,6 +260,10 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
   {
     return std::make_unique<HasSelector>(&HasBivouacName, e.m_operator);
   }
+  else if (e.m_tag == "boofe")
+  {
+    return std::make_unique<HasSelector>(&HasBoofeName, e.m_operator);
+  }
   else if (e.m_tag == "canoe_rest")
   {
     return std::make_unique<HasSelector>(&HasCanoeRestName, e.m_operator);
@@ -255,6 +278,17 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
       return {};
     }
     return std::make_unique<Selector<double>>(&GetBoundingBoxArea, e.m_operator, value);
+  }
+  else if (e.m_tag == "bbox_size")
+  {
+    double value = 0;
+    if (!e.m_value.empty() && (!strings::to_double(e.m_value, value) || value < 0))
+    {
+      // bad string format
+      LOG(LDEBUG, ("Invalid selector:", str));
+      return {};
+    }
+    return std::make_unique<Selector<double>>(&GetBoundingBoxSize, e.m_operator, value);
   }
   //  else if (e.m_tag == "extra_tag")
   //  {

@@ -519,9 +519,6 @@ final class RoutingBottomMenuController
     showWayStats();
   }
 
-  // Order of routing::GetVignetteCountries().
-  private static final int[] VIGNETTE_NAMES = {R.string.car_vignette_at, R.string.car_vignette_cz};
-
   // Maps&Fly: km on vignette motorways and other toll roads of a car route, and a warning for a low clearance.
   // Toll, low clearance length and height, clearance at start and at finish, then the vignettes.
   private static final int VIGNETTE_OFFSET = 5;
@@ -529,7 +526,8 @@ final class RoutingBottomMenuController
   private void showCarStats()
   {
     final double[] stats = RoutingController.get().isVehicleRouterType() ? Framework.nativeGetRouteCarStats() : null;
-    if (stats == null || stats.length != VIGNETTE_OFFSET + VIGNETTE_NAMES.length)
+    final String[] vignettes = RoutingOptions.getVignetteCountries();
+    if (stats == null || stats.length != VIGNETTE_OFFSET + vignettes.length)
     {
       UiUtils.hide(mCarTolls, mCarClearance);
       return;
@@ -538,9 +536,9 @@ final class RoutingBottomMenuController
     // Shorter parts are just junction snapping noise.
     final double minLengthM = 10;
     final List<String> parts = new ArrayList<>();
-    for (int i = 0; i < VIGNETTE_NAMES.length; ++i)
+    for (int i = 0; i < vignettes.length; ++i)
       if (stats[VIGNETTE_OFFSET + i] >= minLengthM)
-        parts.add(mContext.getString(R.string.route_car_vignette, mContext.getString(VIGNETTE_NAMES[i]),
+        parts.add(mContext.getString(R.string.route_car_vignette, RoutingOptions.getVignetteCountryName(vignettes[i]),
                                      StringUtils.nativeFormatDistance(stats[VIGNETTE_OFFSET + i]).toString(mContext)));
     if (stats[0] >= minLengthM)
       parts.add(

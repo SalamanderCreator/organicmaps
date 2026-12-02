@@ -42,6 +42,21 @@ UNIT_TEST(VignetteCountry_ByMwmName)
   TEST(!FindVignetteCountry("Germany_Free State of Bavaria_Upper Bavaria_Munich"), ());
   TEST(!FindVignetteCountry("Australia_Victoria"), ());
   TEST(!FindVignetteCountry("Czechia_Fake"), ());
+  TEST_EQUAL(FindVignetteCountry("Switzerland_Ticino")->m_code, "CH", ());
+  TEST_EQUAL(FindVignetteCountry("Slovenia_West")->m_code, "SI", ());
+  TEST_EQUAL(FindVignetteCountry("Slovakia_Region of Zilina")->m_code, "SK", ());
+  TEST_EQUAL(FindVignetteCountry("Hungary_Transdanubia")->m_code, "HU", ());
+  TEST_EQUAL(FindVignetteCountry("Romania_South")->m_code, "RO", ());
+  TEST_EQUAL(FindVignetteCountry("Bulgaria_East")->m_code, "BG", ());
+  TEST_EQUAL(FindVignetteCountry("Moldova")->m_code, "MD", ());
+  TEST(!FindVignetteCountry("France_Rhone-Alpes_Savoie"), ());
+  TEST(!FindVignetteCountry("Italy_Lombardy_Milan"), ());
+
+  // Codes are unique, as they are saved in the settings.
+  auto const countries = GetVignetteCountries();
+  for (size_t i = 0; i < countries.size(); ++i)
+    for (size_t j = i + 1; j < countries.size(); ++j)
+      TEST_NOT_EQUAL(countries[i].m_code, countries[j].m_code, ());
 }
 
 UNIT_TEST(VignetteRoad_MotorwaysAndSpecialToll)
@@ -55,30 +70,64 @@ UNIT_TEST(VignetteRoad_MotorwaysAndSpecialToll)
   // A9 at the Bosruck tunnel, where only the tunnel is tolled.
   Polyline const a9 = {{47.62, 14.35}, {47.63, 14.35}};
 
-  TEST(IsVignetteRoad(austria, HighwayMotorway, false /* isToll */, false /* isTunnel */, a12), ());
-  TEST(IsVignetteRoad(austria, HighwayMotorwayLink, true /* isToll */, false /* isTunnel */, a12), ());
-  TEST(!FindSpecialToll(austria, HighwayMotorway, false /* isTunnel */, a12), ());
+  TEST(IsVignetteRoad(austria, HighwayMotorway, false /* isToll */, RoadStructure::None, a12), ());
+  TEST(IsVignetteRoad(austria, HighwayMotorwayLink, true /* isToll */, RoadStructure::None, a12), ());
+  TEST(!FindSpecialToll(austria, HighwayMotorway, RoadStructure::None, a12), ());
 
-  TEST(!IsVignetteRoad(austria, HighwayMotorway, true /* isToll */, false /* isTunnel */, a13), ());
-  auto const * brenner = FindSpecialToll(austria, HighwayMotorway, false /* isTunnel */, a13);
+  TEST(!IsVignetteRoad(austria, HighwayMotorway, true /* isToll */, RoadStructure::None, a13), ());
+  auto const * brenner = FindSpecialToll(austria, HighwayMotorway, RoadStructure::None, a13);
   TEST(brenner && brenner->m_name.starts_with("A13"), ());
 
-  TEST(IsVignetteRoad(austria, HighwayMotorway, true /* isToll */, false /* isTunnel */, a9), ());
-  TEST(!IsVignetteRoad(austria, HighwayMotorway, true /* isToll */, true /* isTunnel */, a9), ());
-  auto const * bosruck = FindSpecialToll(austria, HighwayMotorway, true /* isTunnel */, a9);
+  TEST(IsVignetteRoad(austria, HighwayMotorway, true /* isToll */, RoadStructure::None, a9), ());
+  TEST(!IsVignetteRoad(austria, HighwayMotorway, true /* isToll */, RoadStructure::Tunnel, a9), ());
+  auto const * bosruck = FindSpecialToll(austria, HighwayMotorway, RoadStructure::Tunnel, a9);
   TEST(bosruck && bosruck->m_name.find("Bosruck") != std::string_view::npos, ());
   TEST_EQUAL(FindSpecialToll("Austria_Upper Austria_Linz", a9.front()), bosruck, ());
   TEST(!FindSpecialToll("Germany_Berlin", a9.front()), ());
 
   // Expressways mapped as trunk need the toll tag; other roads never take a vignette.
-  TEST(IsVignetteRoad(austria, HighwayTrunk, true /* isToll */, false /* isTunnel */, a12), ());
-  TEST(!IsVignetteRoad(austria, HighwayTrunk, false /* isToll */, false /* isTunnel */, a12), ());
-  TEST(!IsVignetteRoad(austria, HighwayPrimary, true /* isToll */, false /* isTunnel */, a12), ());
+  TEST(IsVignetteRoad(austria, HighwayTrunk, true /* isToll */, RoadStructure::None, a12), ());
+  TEST(!IsVignetteRoad(austria, HighwayTrunk, false /* isToll */, RoadStructure::None, a12), ());
+  TEST(!IsVignetteRoad(austria, HighwayPrimary, true /* isToll */, RoadStructure::None, a12), ());
   // A toll pass road in the box of a special toll section stays an ordinary toll road.
-  TEST(!FindSpecialToll(austria, HighwayPrimary, true /* isTunnel */, a13), ());
+  TEST(!FindSpecialToll(austria, HighwayPrimary, RoadStructure::Tunnel, a13), ());
 
   auto const & czech = *FindVignetteCountry("Czech_Praha");
-  TEST(IsVignetteRoad(czech, HighwayMotorway, false /* isToll */, false /* isTunnel */, a13), ());
+  TEST(IsVignetteRoad(czech, HighwayMotorway, false /* isToll */, RoadStructure::None, a13), ());
+}
+
+UNIT_TEST(VignetteRoad_NationalRoadsAndBridges)
+{
+  using enum HighwayType;
+  auto const & romania = *FindVignetteCountry("Romania_South_East");
+  // DN2 north of Bucharest and the A2 Danube bridge at Cernavoda.
+  Polyline const dn2 = {{44.60, 26.20}, {44.61, 26.21}};
+  Polyline const cernavoda = {{44.335, 28.02}, {44.335, 28.03}};
+
+  // The rovinieta covers national roads, mapped as trunk and primary, without a toll tag.
+  TEST(IsVignetteRoad(romania, HighwayPrimary, false /* isToll */, RoadStructure::None, dn2), ());
+  TEST(IsVignetteRoad(romania, HighwayTrunk, false /* isToll */, RoadStructure::None, dn2), ());
+  TEST(IsVignetteRoad(romania, HighwayMotorway, false /* isToll */, RoadStructure::None, dn2), ());
+  TEST(!IsVignetteRoad(romania, HighwaySecondary, false /* isToll */, RoadStructure::None, dn2), ());
+
+  // Only the bridge of the Danube crossing has its own toll, the motorway before it takes the vignette.
+  TEST(IsVignetteRoad(romania, HighwayMotorway, false /* isToll */, RoadStructure::None, cernavoda), ());
+  TEST(!IsVignetteRoad(romania, HighwayMotorway, false /* isToll */, RoadStructure::Bridge, cernavoda), ());
+  auto const * bridge = FindSpecialToll(romania, HighwayMotorway, RoadStructure::Bridge, cernavoda);
+  TEST(bridge && bridge->m_name.find("Cernavod") != std::string_view::npos, ());
+  TEST(!FindSpecialToll(romania, HighwayMotorway, RoadStructure::Tunnel, cernavoda), ());
+
+  // Moldova charges foreign cars on every road.
+  auto const & moldova = *FindVignetteCountry("Moldova");
+  TEST(IsVignetteRoad(moldova, HighwayTertiary, false /* isToll */, RoadStructure::None, dn2), ());
+
+  // In Switzerland the Great St Bernard tunnel stays a toll road, the motorways take the vignette.
+  auto const & switzerland = *FindVignetteCountry("Switzerland_Lake Geneva region");
+  Polyline const stBernard = {{45.87, 7.18}, {45.88, 7.18}};
+  TEST(!IsVignetteRoad(switzerland, HighwayTrunk, true /* isToll */, RoadStructure::Tunnel, stBernard), ());
+  TEST(FindSpecialToll(switzerland, HighwayTrunk, RoadStructure::Tunnel, stBernard), ());
+  TEST(IsVignetteRoad(switzerland, HighwayMotorway, false /* isToll */, RoadStructure::None, dn2), ());
+  TEST(!IsVignetteRoad(switzerland, HighwayPrimary, true /* isToll */, RoadStructure::None, dn2), ());
 }
 
 UNIT_TEST(CurvyRoad_Serpentines)

@@ -339,7 +339,10 @@ void Framework::OnUserPositionChanged(m2::PointD const & position, bool hasPosit
 
   m_routingManager.SetUserCurrentPosition(position);
   m_trafficManager.UpdateMyPosition(TrafficManager::MyPosition(position));
-  m_distanceOverlay.SetMyPosition(hasPosition ? std::optional(position) : std::nullopt);
+  // Maps&Fly: no distance rings around the own position while driving a car route.
+  bool const isCarRoute =
+      m_routingManager.IsRoutingActive() && m_routingManager.GetCurrentRouterType() == routing::RouterType::Vehicle;
+  m_distanceOverlay.SetMyPosition(hasPosition && !isCarRoute ? std::optional(position) : std::nullopt);
 }
 
 void Framework::OnViewportChanged(ScreenBase const & screen)
@@ -3045,7 +3048,9 @@ place_page::Info Framework::BuildPlacePageInfoImpl(place_page::BuildInfo const &
         }
       }
 
-      auto const bestFeature = tap.m_line.IsValid() ? tap.m_line : tap.m_area;
+      // Maps&Fly: a tap inside a background area (forest, nature reserve, ...) does not select it; its name
+      // label can still be tapped.
+      auto const & bestFeature = tap.m_line;
       if (bestFeature.IsValid())
       {
         sp.FillFeatureInfo(bestFeature, outInfo);
