@@ -128,7 +128,9 @@ node|z16-[amenity=cafe],
 area|z16-[amenity=cafe],
 {icon-image: trek-cafe-m.svg; icon-min-distance: 0;}
 
-/* Huts: staffed mountain huts, self-catering huts, bivouac huts and shelters */
+/* Huts: staffed mountain huts, self-catering huts, bivouac huts and shelters. A type with a rule for a
+   runtime condition (boofe, bivouac, canoe_rest) is drawn only by rules of a matching condition, so the
+   general rules carry the negated conditions. */
 node|z11-[tourism=alpine_hut],
 area|z11-[tourism=alpine_hut],
 {icon-image: trek-alpine-hut-s.svg; icon-min-distance: 0;}
@@ -141,17 +143,17 @@ area|z11-[tourism=wilderness_hut],
 node|z15-[tourism=wilderness_hut],
 area|z15-[tourism=wilderness_hut],
 {icon-image: trek-wilderness-hut-m.svg; icon-min-distance: 0;}
-node|z11-[amenity=shelter],
-area|z11-[amenity=shelter],
+node|z11-[amenity=shelter][!boofe],
+area|z11-[amenity=shelter][!boofe],
 {icon-image: trek-shelter-s.svg; icon-min-distance: 0;}
-node|z15-[amenity=shelter],
-area|z15-[amenity=shelter],
+node|z15-[amenity=shelter][!boofe],
+area|z15-[amenity=shelter][!boofe],
 {icon-image: trek-shelter-m.svg; icon-min-distance: 0;}
-node|z11-[amenity=shelter][shelter_type=basic_hut],
-area|z11-[amenity=shelter][shelter_type=basic_hut],
+node|z11-[amenity=shelter][shelter_type=basic_hut][!boofe],
+area|z11-[amenity=shelter][shelter_type=basic_hut][!boofe],
 {icon-image: trek-bivouac-hut-s.svg; icon-min-distance: 0;}
-node|z15-[amenity=shelter][shelter_type=basic_hut],
-area|z15-[amenity=shelter][shelter_type=basic_hut],
+node|z15-[amenity=shelter][shelter_type=basic_hut][!boofe],
+area|z15-[amenity=shelter][shelter_type=basic_hut][!boofe],
 {icon-image: trek-bivouac-hut-m.svg; icon-min-distance: 0;}
 /* Boofen: rock overhangs for the night in Saxon Switzerland, told by their name */
 node|z11-[amenity=shelter][boofe],
@@ -162,11 +164,11 @@ area|z15-[amenity=shelter][boofe],
 {icon-image: trek-boofe-m.svg; icon-min-distance: 0;}
 
 /* Camp sites */
-node|z11-[tourism=camp_site],
-area|z11-[tourism=camp_site],
+node|z11-[tourism=camp_site][!bivouac][!canoe_rest],
+area|z11-[tourism=camp_site][!bivouac][!canoe_rest],
 {icon-image: trek-camp-s.svg; icon-min-distance: 0;}
-node|z15-[tourism=camp_site],
-area|z15-[tourism=camp_site],
+node|z15-[tourism=camp_site][!bivouac][!canoe_rest],
+area|z15-[tourism=camp_site][!bivouac][!canoe_rest],
 {icon-image: trek-camp-m.svg; icon-min-distance: 0;}
 
 /* Bivouac places: camp sites with "Biwak", "Bivouac", "Bivacco" or "Bivak" in their name */

@@ -2669,111 +2669,218 @@ type amenity-school
     symbol name=school-m priority=1550
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8450
 type amenity-shelter
+  z11 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
   z11 if "boofe"
     symbol name=trek-boofe-s priority=6770
+  z12 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
   z12 if "boofe"
     symbol name=trek-boofe-s priority=6770
+  z13 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13 if "boofe"
     symbol name=trek-boofe-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z14 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14 if "boofe"
     symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z15 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z16 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16 if "boofe"
     symbol name=trek-boofe-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z17 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z18 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z19 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19 if "boofe"
     symbol name=trek-boofe-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z20 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-basic_hut
+  z11 if "!boofe"
+    symbol name=trek-bivouac-hut-s priority=6770
   z11 if "boofe"
     symbol name=trek-boofe-s priority=6770
+  z12 if "!boofe"
+    symbol name=trek-bivouac-hut-s priority=6770
   z12 if "boofe"
     symbol name=trek-boofe-s priority=6770
+  z13 if "!boofe"
+    symbol name=trek-bivouac-hut-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13 if "boofe"
     symbol name=trek-boofe-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z14 if "!boofe"
+    symbol name=trek-bivouac-hut-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14 if "boofe"
     symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z15 if "!boofe"
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z16 if "!boofe"
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16 if "boofe"
     symbol name=trek-boofe-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z17 if "!boofe"
+    symbol name=trek-bivouac-hut-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z18 if "!boofe"
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z19 if "!boofe"
+    symbol name=trek-bivouac-hut-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19 if "boofe"
     symbol name=trek-boofe-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z20 if "!boofe"
+    symbol name=trek-bivouac-hut-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-lean_to
+  z11 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
   z11 if "boofe"
     symbol name=trek-boofe-s priority=6770
+  z12 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
   z12 if "boofe"
     symbol name=trek-boofe-s priority=6770
+  z13 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z13 if "boofe"
     symbol name=trek-boofe-s priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z14 if "!boofe"
+    symbol name=trek-shelter-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z14 if "boofe"
     symbol name=trek-boofe-s priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z15 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z15 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z16 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z16 if "boofe"
     symbol name=trek-boofe-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z17 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z17 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z18 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z18 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z19 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z19 if "boofe"
     symbol name=trek-boofe-m priority=6770
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
+  z20 if "!boofe"
+    symbol name=trek-shelter-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
   z20 if "boofe"
     symbol name=trek-boofe-m priority=6770
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3230
 type amenity-shelter-public_transport
+  z11 if "!boofe"
+    symbol name=trek-shelter-s priority=1500
   z11 if "boofe"
     symbol name=trek-boofe-s priority=1500
+  z14 if "!boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z14 if "boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+  z15 if "!boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z15 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+  z16 if "!boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z16 if "boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+  z17 if "!boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z17 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+  z18 if "!boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z18 if "boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+  z19 if "!boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z19 if "boofe"
+    symbol name=shelter-public_transport-m priority=1500
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
+  z20 if "!boofe"
     symbol name=shelter-public_transport-m priority=1500
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-8500
   z20 if "boofe"
@@ -24290,37 +24397,57 @@ type tourism-camp_pitch
   z20
     caption primary[height=10 color=#0065655E/#008F8F8F] priority=3300
 type tourism-camp_site
+  z11 if "!bivouac" and "!canoe_rest"
+    symbol name=trek-camp-s priority=6780
   z11 if "bivouac"
     symbol name=trek-bivouac-s priority=6780
+  z12 if "!bivouac" and "!canoe_rest"
+    symbol name=trek-camp-s priority=6780
   z12 if "bivouac"
     symbol name=trek-bivouac-s priority=6780
   z13 if "canoe_rest" and "watersport"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-s priority=6780
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z13 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-s priority=6780
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z13 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-bivouac-s priority=6780
+    symbol name=trek-bivouac-s priority=6780 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z14 if "canoe_rest" and "watersport"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-s priority=6780
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z14 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-s priority=6780
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z14 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-bivouac-s priority=6780
+    symbol name=trek-bivouac-s priority=6780 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z15 if "canoe_rest" and "watersport"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-m priority=6780
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z15 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-m priority=6780
+    caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z15 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
-    symbol name=trek-bivouac-m priority=6780
+    symbol name=trek-bivouac-m priority=6780 min_distance=12
     caption primary[height=11 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z16 if "canoe_rest" and "watersport"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z16 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z16 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
@@ -24330,6 +24457,10 @@ type tourism-camp_site
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z17 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z17 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=trek-bivouac-m priority=6780
@@ -24337,6 +24468,10 @@ type tourism-camp_site
   z18 if "canoe_rest" and "watersport"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z18 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z18 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
@@ -24346,6 +24481,10 @@ type tourism-camp_site
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z19 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z19 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=trek-bivouac-m priority=6780
@@ -24353,6 +24492,10 @@ type tourism-camp_site
   z20 if "canoe_rest" and "watersport"
     area color=#00F0E2CE/#00262222 priority=-1830
     symbol name=ws-rest-m priority=6780
+    caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
+  z20 if "!bivouac" and "!canoe_rest"
+    area color=#00F0E2CE/#00262222 priority=-1830
+    symbol name=trek-camp-m priority=6780
     caption primary[height=12 color=#00444444/#00A6A6A6 dy=1 optional] priority=-3220
   z20 if "bivouac"
     area color=#00F0E2CE/#00262222 priority=-1830

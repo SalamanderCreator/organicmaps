@@ -45923,20 +45923,8 @@ de = Vignette vorhanden
 [car_vignettes_description]
 comment = Maps&Fly car routing options: what a vignette changes when tolls are avoided
 tags = android-app
-en = Motorways of these countries count as toll-free. Sections with a separate toll, like the Brenner, stay toll roads.
-de = Autobahnen dieser Länder gelten als mautfrei. Strecken mit Sondermaut wie der Brenner bleiben Mautstraßen.
-
-[car_vignette_at]
-comment = Maps&Fly car routing options: vignette of Austria
-tags = android-app
-en = Austria
-de = Österreich
-
-[car_vignette_cz]
-comment = Maps&Fly car routing options: vignette of Czechia
-tags = android-app
-en = Czechia
-de = Tschechien
+en = Motorways of these countries count as toll-free, in Romania and Bulgaria also national roads, in Moldova all roads. Sections with a separate toll, like the Brenner or the Danube bridges, stay toll roads.
+de = Autobahnen dieser Länder gelten als mautfrei, in Rumänien und Bulgarien auch Nationalstraßen, in Moldau alle Straßen. Strecken mit Sondermaut wie der Brenner oder die Donaubrücken bleiben Mautstraßen.
 
 [car_max_speed]
 comment = Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none"
