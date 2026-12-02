@@ -307,6 +307,14 @@ std::string GetTtsText::GetSpeedCameraNotification(int speedLimit) const
   return GetTextById("unknown_camera");
 }
 
+std::string GetTtsText::GetRoundaboutExitNotification(uint32_t exitNum) const
+{
+  uint32_t constexpr kMaxSoundedExit = 11;
+  if (exitNum == 0 || exitNum > kMaxSoundedExit)
+    return {};
+  return GetTextByIdTrimmed("take_the_" + strings::to_string(exitNum) + "_exit");
+}
+
 std::string GetTtsText::GetOffTrackNotification() const
 {
   return GetTextById("you_have_left_the_track");

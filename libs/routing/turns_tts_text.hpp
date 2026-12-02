@@ -28,6 +28,8 @@ public:
 
   /// Maps&Fly: with the camera's speed limit when |speedLimit| > 0 and the locale has a text for it.
   std::string GetSpeedCameraNotification(int speedLimit = 0) const;
+  /// Maps&Fly: "Take the second exit." for |exitNum| 1 to 11, empty otherwise.
+  std::string GetRoundaboutExitNotification(uint32_t exitNum) const;
 
   std::string GetOffTrackNotification() const;
 
