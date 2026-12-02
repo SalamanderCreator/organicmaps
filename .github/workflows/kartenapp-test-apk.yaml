@@ -169,9 +169,11 @@ jobs:
               --budget 1800; then
             cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
             echo "fresh=true" >> "$GITHUB_OUTPUT"
-          elif [ -f android/app/src/main/assets/watersport.bin ]; then
+          elif [ "$(head -c 4 android/app/src/main/assets/watersport.bin 2>/dev/null)" = WSP2 ]; then
             echo "::warning::Overpass did not answer, the APK keeps the watersport places of an earlier build."
           else
+            # A file of an older format would not load.
+            rm -f android/app/src/main/assets/watersport.bin
             echo "::warning::No watersport file, the overlay shows only what the maps have."
           fi
 

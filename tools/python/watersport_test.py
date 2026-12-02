@@ -100,6 +100,27 @@ class WatersportTest(unittest.TestCase):
         self.assertIn("seamark:notice:category=speed_limit", place[7])
         self.assertEqual(ws.classify(node({"seamark:type": "light_minor"}))[0][0][0], ws.LIGHT)
 
+    def test_notice_signs(self):
+        def sign(category):
+            return ws.SIGNS[ws.sign_of(ws.info({"seamark:notice:category": category}))]
+
+        self.assertEqual(sign("speed_limit"), "speed")
+        self.assertEqual(sign("no_motor_craft;no_waterskiing"), "no-motor")
+        self.assertEqual(sign("keep_to_starboard"), "move-right")
+        self.assertEqual(sign("main_waterway_ahead_right"), "junction")
+        self.assertEqual(sign("berthing_marked_pushing_2"), "berthing")
+        self.assertEqual(sign("something_new"), "")
+        self.assertEqual(ws.sign_of(""), 0)
+        # Every sign has its icon.
+        icons = os.path.join(os.path.dirname(__file__), "maps_fly")
+        sys.path.insert(0, icons)
+        try:
+            import watersport_icons
+        finally:
+            sys.path.remove(icons)
+        self.assertEqual(set(ws.SIGNS[1:]), set(watersport_icons.SIGN_ICONS))
+        self.assertTrue(set(ws.CATEGORY_SIGNS.values()) <= set(ws.SIGNS))
+
     def test_fairways_are_lines_only(self):
         places, lines = ws.classify(way({"seamark:type": "fairway"}, [(54, 10), (54, 10.1)]))
         self.assertEqual(places, [])
@@ -116,10 +137,10 @@ class WatersportTest(unittest.TestCase):
             ws.write_file(path, places, lines)
             with open(path, "rb") as f:
                 data = f.read()
-        self.assertEqual(data[:4], b"WSP1")
+        self.assertEqual(data[:4], b"WSP2")
         self.assertEqual(struct.unpack("<I", data[4:8])[0], 2)
-        ptype, min_zoom, until_zoom, lat, lon = struct.unpack("<BBBii", data[8:19])
-        self.assertEqual((ptype, min_zoom, until_zoom, lat, lon), (ws.ACCESS, 11, 16, 525000000, 134000000))
+        ptype, min_zoom, until_zoom, sign, lat, lon = struct.unpack("<BBBBii", data[8:20])
+        self.assertEqual((ptype, min_zoom, until_zoom, sign, lat, lon), (ws.ACCESS, 11, 16, 0, 525000000, 134000000))
 
     def test_timeout_remark_is_a_failure(self):
         with self.assertRaises(RuntimeError):

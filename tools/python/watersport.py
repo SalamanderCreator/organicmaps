@@ -5,8 +5,8 @@ The Organic Maps maps lack what canoeists need most: closures, portages, whitewa
 clearances under bridges, buoys and fairways. They also keep access points, slipways and boat rentals only
 from zoom 16. One Overpass query per country gets them all; see libs/map/watersport_layer.hpp for the reader.
 
-Format (little endian): "WSP1", uint32 count of places, per place uint8 type, uint8 min zoom, uint8 until zoom
-(0: always), int32 lat and lon in 1e-7 degrees, then the strings name, label, info and OSM id, each a uint16
+Format (little endian): "WSP2", uint32 count of places, per place uint8 type, uint8 min zoom, uint8 until zoom
+(0: always), uint8 sign (an index into SIGNS, 0 for other places and unknown notices), int32 lat and lon in 1e-7 degrees, then the strings name, label, info and OSM id, each a uint16
 byte length and UTF-8. Then uint32 count of lines, per line uint8 type, uint8 whitewater grade, uint32 count of
 points and the points.
 
@@ -67,6 +67,56 @@ INFO_KEYS = ["canoe", "canoe:conditional", "boat", "boat:conditional", "whitewat
              "seamark:bridge:clearance_height", "seamark:type", "seamark:notice:category", "seamark:notice:function",
              "seamark:notice:information", "seamark:light:colour", "seamark:light:character", "seamark:light:period",
              "opening_hours", "fee", "operator", "access", "description", "note", "website", "phone"]
+# The symbols of notice boards, as WatersportLayer::kSigns: "ws-sign-" + name. 0 is the plain notice board.
+SIGNS = ["", "no-entry", "no-overtaking", "no-berthing", "no-anchoring", "no-mooring", "no-turning", "no-wash",
+         "no-passage-left", "no-passage-right", "no-motor", "no-waterski", "no-sailing", "no-rowing", "no-sailboard",
+         "no-speed", "no-launching", "no-swimming", "move-left", "move-right", "stop", "speed", "horn", "lookout",
+         "give-way", "radio", "depth", "headroom", "width", "recommend", "entry", "cable", "weir", "ferry", "berthing",
+         "anchoring", "mooring", "turning", "junction", "prohibition-ends", "water", "phone", "motor", "waterski",
+         "sailing", "rowing", "sailboard", "speed-ok", "launching", "swimming", "radio-info"]
+# The CEVNI seamark:notice:category values (wiki.openstreetmap.org/wiki/Seamarks/CEVNI_Notice_Marks) and their
+# sign; values starting with a key of PREFIX_SIGNS take its sign.
+CATEGORY_SIGNS = {
+    "no_entry": "no-entry", "closed_area": "no-entry", "no_overtaking": "no-overtaking",
+    "no_convoy_overtaking": "no-overtaking", "no_passing": "no-overtaking", "no_convoy_passing": "no-overtaking",
+    "no_berthing": "no-berthing", "no_berthing_lateral_limit": "no-berthing", "no_anchoring": "no-anchoring",
+    "no_mooring": "no-mooring", "no_turning": "no-turning", "no_wash": "no-wash",
+    "no_passage_left": "no-passage-left", "no_passage_right": "no-passage-right", "no_motor_craft": "no-motor",
+    "no_sport_craft": "no-motor", "no_waterskiing": "no-waterski", "no_sailing_craft": "no-sailing",
+    "no_unpowered_craft": "no-rowing", "no_sailboards": "no-sailboard", "no_high_speeds": "no-speed",
+    "no_waterbikes": "no-speed", "no_launching_beaching": "no-launching", "no_swimming": "no-swimming",
+    "move_to_left": "move-left", "move_to_port": "move-left", "keep_to_port": "move-left",
+    "cross_to_port": "move-left", "move_to_right": "move-right", "move_to_starboard": "move-right",
+    "keep_to_starboard": "move-right", "cross_to_starboard": "move-right", "stop": "stop", "speed_limit": "speed",
+    "sound_horn": "horn", "keep_lookout": "lookout", "navigation_restrictions": "lookout",
+    "give_way_junction": "give-way", "give_way_crossing": "give-way", "make_radio_contact": "radio",
+    "limited_depth": "depth", "limited_headroom": "headroom", "limited_width": "width",
+    "entry_permitted": "entry", "overhead_cable": "cable", "weir": "weir", "ferry_non_independent": "ferry",
+    "ferry_independent": "ferry", "vehicle_loading_berth": "berthing", "anchoring_permitted": "anchoring",
+    "mooring_permitted": "mooring", "turning_area": "turning", "prohibition_ends": "prohibition-ends",
+    "drinking_water": "water", "telephone": "phone", "motor_craft_permitted": "motor",
+    "sport_craft_permitted": "motor", "waterskiing_permitted": "waterski", "sailing_craft_permitted": "sailing",
+    "unpowered_craft_permitted": "rowing", "sailboards_permitted": "sailboard", "kitesurfing_permitted": "sailboard",
+    "high_speeds_permitted": "speed-ok", "waterbikes_permitted": "speed-ok",
+    "launching_beaching_permitted": "launching", "swimming_information": "swimming",
+    "radio_information": "radio-info",
+}
+PREFIX_SIGNS = {"channel_": "recommend", "opening_to_": "recommend", "proceed_to_": "recommend",
+                "berthing_": "berthing", "berth_": "berthing", "secondary_waterway_": "junction",
+                "main_waterway_": "junction"}
+
+
+def sign_of(text):
+    """The SIGNS index of a notice board from its info lines, 0 if the category has no sign of its own."""
+    for line in text.split("\n"):
+        if line.startswith("seamark:notice:category="):
+            category = line.split("=", 1)[1].split(";")[0].strip()
+            name = CATEGORY_SIGNS.get(category) or next(
+                (v for k, v in PREFIX_SIGNS.items() if category.startswith(k)), "")
+            return SIGNS.index(name)
+    return 0
+
+
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI"}
 
 
@@ -393,10 +443,12 @@ def write_string(f, s):
 
 def write_file(path, places, lines):
     with open(path, "wb") as f:
-        f.write(b"WSP1")
+        f.write(b"WSP2")
         f.write(struct.pack("<I", len(places)))
         for ptype, min_zoom, until_zoom, lat, lon, name, label, text, osm_id in places:
-            f.write(struct.pack("<BBBii", ptype, min_zoom, until_zoom, round(lat * 1e7), round(lon * 1e7)))
+            # The sign comes from the info, so the cached places of earlier builds get it too.
+            sign = sign_of(text) if ptype == NOTICE else 0
+            f.write(struct.pack("<BBBBii", ptype, min_zoom, until_zoom, sign, round(lat * 1e7), round(lon * 1e7)))
             for s in (name, label, text, osm_id):
                 write_string(f, s)
         f.write(struct.pack("<I", len(lines)))

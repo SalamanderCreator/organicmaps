@@ -73,6 +73,8 @@ public:
     /// Shown from this zoom, and below |m_untilZoom| unless it is 0: there the maps show the place.
     uint8_t m_minZoom = 0;
     uint8_t m_untilZoom = 0;
+    /// The look of a notice board (CEVNI sign), 0 for the plain board and the other places.
+    uint8_t m_sign = 0;
     std::string m_name;
     /// Drawn next to the icon, e.g. "km 12", "3.2 m" or "III".
     std::string m_label;
@@ -107,7 +109,7 @@ public:
   static size_t constexpr kMaxMarks = 1500;
 
   /// The skin symbol of a place at |zoom|.
-  static std::string GetSymbolName(PointType type, int zoom);
+  static std::string GetSymbolName(PointType type, int zoom, uint8_t sign = 0);
   /// Indexes of the places shown in |rect| at |zoom|, at most |maxCount|, important types first.
   static std::vector<size_t> SelectPoints(Data const & data, m2::RectD const & rect, int zoom, size_t maxCount);
 
@@ -163,6 +165,7 @@ public:
 private:
   uint32_t m_index = 0;
   WatersportLayer::PointType m_type = WatersportLayer::PointType::Access;
+  uint8_t m_sign = 0;
   int m_minZoom = 1;
   int m_untilZoom = 0;
   std::string m_label;

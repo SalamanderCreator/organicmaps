@@ -22,7 +22,7 @@
 
 namespace watersport_layer
 {
-uint32_t constexpr kMagic = 0x31505357;  // "WSP1"
+uint32_t constexpr kMagic = 0x32505357;  // "WSP2"
 
 int GetZoom(ScreenBase const & screen)
 {
@@ -43,6 +43,61 @@ m2::PointD ReadPoint(ReaderSource<ReaderPtr<Reader>> & src)
   auto const lon = ReadPrimitiveFromSource<int32_t>(src);
   return mercator::FromLatLon(lat * 1e-7, lon * 1e-7);
 }
+
+// The symbols of notice boards by their sign in the file, as SIGNS in tools/python/watersport.py; 0 is none.
+std::array<std::string_view, 51> constexpr kSigns = {
+    "",
+    "ws-sign-no-entry",
+    "ws-sign-no-overtaking",
+    "ws-sign-no-berthing",
+    "ws-sign-no-anchoring",
+    "ws-sign-no-mooring",
+    "ws-sign-no-turning",
+    "ws-sign-no-wash",
+    "ws-sign-no-passage-left",
+    "ws-sign-no-passage-right",
+    "ws-sign-no-motor",
+    "ws-sign-no-waterski",
+    "ws-sign-no-sailing",
+    "ws-sign-no-rowing",
+    "ws-sign-no-sailboard",
+    "ws-sign-no-speed",
+    "ws-sign-no-launching",
+    "ws-sign-no-swimming",
+    "ws-sign-move-left",
+    "ws-sign-move-right",
+    "ws-sign-stop",
+    "ws-sign-speed",
+    "ws-sign-horn",
+    "ws-sign-lookout",
+    "ws-sign-give-way",
+    "ws-sign-radio",
+    "ws-sign-depth",
+    "ws-sign-headroom",
+    "ws-sign-width",
+    "ws-sign-recommend",
+    "ws-sign-entry",
+    "ws-sign-cable",
+    "ws-sign-weir",
+    "ws-sign-ferry",
+    "ws-sign-berthing",
+    "ws-sign-anchoring",
+    "ws-sign-mooring",
+    "ws-sign-turning",
+    "ws-sign-junction",
+    "ws-sign-prohibition-ends",
+    "ws-sign-water",
+    "ws-sign-phone",
+    "ws-sign-motor",
+    "ws-sign-waterski",
+    "ws-sign-sailing",
+    "ws-sign-rowing",
+    "ws-sign-sailboard",
+    "ws-sign-speed-ok",
+    "ws-sign-launching",
+    "ws-sign-swimming",
+    "ws-sign-radio-info",
+};
 
 // Place types in the order they keep their place on a crowded screen.
 std::array<WatersportLayer::PointType, 21> constexpr kImportance = {
@@ -121,6 +176,8 @@ WatersportLayer::Data WatersportLayer::Read(Reader const & reader)
     p.m_type = static_cast<PointType>(type);
     p.m_minZoom = ReadPrimitiveFromSource<uint8_t>(src);
     p.m_untilZoom = ReadPrimitiveFromSource<uint8_t>(src);
+    p.m_sign = ReadPrimitiveFromSource<uint8_t>(src);
+    CHECK_LESS(p.m_sign, kSigns.size(), ());
     p.m_point = ReadPoint(src);
     p.m_name = ReadString(src);
     p.m_label = ReadString(src);
@@ -150,7 +207,7 @@ WatersportLayer::Data WatersportLayer::Read(Reader const & reader)
 }
 
 // static
-std::string WatersportLayer::GetSymbolName(PointType type, int zoom)
+std::string WatersportLayer::GetSymbolName(PointType type, int zoom, uint8_t sign)
 {
   using enum PointType;
   bool const medium = zoom >= kMediumIconsZoom;
@@ -199,7 +256,7 @@ std::string WatersportLayer::GetSymbolName(PointType type, int zoom)
     small = true;
     break;
   case Notice:
-    name = "ws-notice";
+    name = sign != 0 ? kSigns[sign] : "ws-notice";
     small = true;
     break;
   case Light:
@@ -368,6 +425,7 @@ void WatersportMark::Set(uint32_t index, WatersportLayer::Point const & point)
   SetDirty();
   m_index = index;
   m_type = point.m_type;
+  m_sign = point.m_sign;
   m_minZoom = std::max<int>(1, point.m_minZoom);
   m_untilZoom = point.m_untilZoom;
   // Where the maps show the place later, they show its name too.
@@ -377,10 +435,10 @@ void WatersportMark::Set(uint32_t index, WatersportLayer::Point const & point)
 drape_ptr<df::UserPointMark::SymbolNameZoomInfo> WatersportMark::GetSymbolNames() const
 {
   auto symbols = make_unique_dp<SymbolNameZoomInfo>();
-  symbols->emplace(m_minZoom, WatersportLayer::GetSymbolName(m_type, m_minZoom));
+  symbols->emplace(m_minZoom, WatersportLayer::GetSymbolName(m_type, m_minZoom, m_sign));
   for (int zoom = m_minZoom + 1; zoom <= scales::UPPER_STYLE_SCALE; ++zoom)
   {
-    auto name = WatersportLayer::GetSymbolName(m_type, zoom);
+    auto name = WatersportLayer::GetSymbolName(m_type, zoom, m_sign);
     if (name != symbols->rbegin()->second)
       symbols->emplace(zoom, std::move(name));
   }
