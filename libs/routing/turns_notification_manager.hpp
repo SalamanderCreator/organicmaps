@@ -53,10 +53,11 @@ public:
   std::string GenerateRecalculatingText() const;
 
   /// \brief Generate text of speed camera notification.
-  std::string GenerateSpeedCameraText() const;
+  std::string GenerateSpeedCameraText(int speedLimit = 0) const;
 
   /// Generate text of the track departure notification.
   std::string GenerateOffTrackText() const;
+  std::string GenerateSlowdownText(SlowdownKind kind, int speedLimit) const;
 
   /// Generate text of the initial track approach notification.
   std::string GenerateTrackApproachText() const;

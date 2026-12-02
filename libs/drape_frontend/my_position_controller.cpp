@@ -466,7 +466,8 @@ void MyPositionController::SetNorthLocked(bool locked)
   }
 }
 
-void MyPositionController::OnLocationUpdate(location::GpsInfo const & info, bool isNavigable, ScreenBase const & screen)
+void MyPositionController::OnLocationUpdate(location::GpsInfo const & info, bool isNavigable, ScreenBase const & screen,
+                                            double autoZoomSpeedMps)
 {
   m2::PointD const oldPos = GetDrawablePosition();
   double const oldAzimut = GetDrawableAzimut();
@@ -481,8 +482,9 @@ void MyPositionController::OnLocationUpdate(location::GpsInfo const & info, bool
   if (info.m_speed > 0.0)
   {
     double const mercatorPerMeter = m_errorRadius / info.m_horizontalAccuracy;
-    m_autoScale2d = mercatorPerMeter * CalculateZoomBySpeed(info.m_speed, false /* isPerspectiveAllowed */);
-    m_autoScale3d = mercatorPerMeter * CalculateZoomBySpeed(info.m_speed, true /* isPerspectiveAllowed */);
+    double const zoomSpeed = autoZoomSpeedMps >= 0.0 ? autoZoomSpeedMps : info.m_speed;
+    m_autoScale2d = mercatorPerMeter * CalculateZoomBySpeed(zoomSpeed, false /* isPerspectiveAllowed */);
+    m_autoScale3d = mercatorPerMeter * CalculateZoomBySpeed(zoomSpeed, true /* isPerspectiveAllowed */);
   }
   else
   {

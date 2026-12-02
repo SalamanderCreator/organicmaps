@@ -563,9 +563,11 @@ void RoutingManager::SetRouterImpl(RouterType type)
     auto const getMwmRectByName = [this](std::string const & countryId)
     { return m_callbacks.m_countryInfoGetter().GetLimitRectForLeaf(countryId); };
 
-    router = std::make_unique<IndexRouter>(vehicleType, m_loadAltitudes, m_callbacks.m_countryParentNameGetterFn,
-                                           countryFileGetter, getMwmRectByName, m_numMwmIDs, m_numMwmTree,
-                                           m_routingSession, dataSource);
+    // Maps&Fly: the car route gets altitudes too, as the slowdown warning comes earlier downhill; the chart stays
+    // off for it (HasRouteAltitude).
+    router = std::make_unique<IndexRouter>(vehicleType, true /* loadAltitudes */,
+                                           m_callbacks.m_countryParentNameGetterFn, countryFileGetter, getMwmRectByName,
+                                           m_numMwmIDs, m_numMwmTree, m_routingSession, dataSource);
     absentFinder = std::make_unique<AbsentRegionsFinder>(countryFileGetter, localFileChecker, m_numMwmIDs, dataSource);
   }
 
@@ -582,6 +584,7 @@ void RoutingManager::RemoveRoute(bool deactivateFollowing)
       auto es = m_bmManager->GetEditSession();
       es.ClearGroup(UserMark::Type::TRANSIT);
       es.ClearGroup(UserMark::Type::SPEED_CAM);
+      es.ClearGroup(UserMark::Type::SPEED_LIMIT);
       es.ClearGroup(UserMark::Type::ROAD_WARNING);
       es.ClearGroup(UserMark::Type::ROUTE_ALT);
     }
@@ -906,6 +909,7 @@ void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, d
       {
         FillTrafficForRendering(segments, subroute->m_traffic);
         FillTurnsDistancesForRendering(segments, subroute->m_baseDistance, subroute->m_turns);
+        CreateSpeedLimitMarks(CollectSpeedLimitSigns(segments, time(nullptr)));
       }
       break;
     }
@@ -951,6 +955,19 @@ void RoutingManager::InsertSingleRoute(RouteBase const & route, bool isActive, d
   // Point warnings (barrier nodes) are precomputed on the routing thread (IndexRouter::RedressRoute)
   // and stored in the route; read them once (route-global, not per-subroute).
   CollectRoadPointWarnings(route, roadWarnings);
+}
+
+void RoutingManager::CreateSpeedLimitMarks(std::vector<routing::SpeedLimitSign> && signs)
+{
+  if (signs.empty())
+    return;
+  // After the marks of the previous route are cleared by RemoveRoute, which runs on the same thread.
+  GetPlatform().RunTask(Platform::Thread::Gui, [this, signs = std::move(signs)]()
+  {
+    auto es = m_bmManager->GetEditSession();
+    for (auto const & sign : signs)
+      es.CreateUserMark<SpeedLimitMark>(sign.m_point)->SetLimit(strings::to_string(sign.m_limit.GetSpeed()));
+  });
 }
 
 void RoutingManager::FollowRoute()
@@ -1641,10 +1658,14 @@ void RoutingManager::CheckLocationForRouting(location::GpsInfo const & info)
       (needRebuild || state == SessionState::OnRoute) && UpdateLiveTrackEntry(position, needRebuild);
   if (needRebuild || entryMoved)
   {
+    // Maps&Fly: adjusting only looks for a way back to the old route, so a car or a bike that took
+    // another turn was sent back. A full rebuild plans onward from the new road in the driving direction.
+    bool const plansOnward =
+        needRebuild && (m_currentRouterType == RouterType::Vehicle || m_currentRouterType == RouterType::Bicycle);
     m_routingSession.RebuildRoute(position, [this](RoutesResult const & result, RouterResultCode code)
     { OnRebuildRouteReady(result, code); }, nullptr /* needMoreMapsCallback */, nullptr /* removeRouteCallback */,
                                   RouterDelegate::kNoTimeout, SessionState::RouteRebuilding,
-                                  true /* adjustToPrevRoute */);
+                                  !plansOnward /* adjustToPrevRoute */);
   }
 }
 

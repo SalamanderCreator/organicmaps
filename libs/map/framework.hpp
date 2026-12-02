@@ -193,6 +193,9 @@ protected:
   FlightLayer m_flightLayer{m_drapeApi};
   std::function<void(std::string const & siteId)> m_flightSiteTapFn;
   WatersportLayer m_watersportLayer{m_drapeApi};
+  bool m_watersportWanted = false;
+  bool m_watersportHidden = false;
+  void ApplyWatersportLayer();
   std::function<void(WatersportLayer::Point const &)> m_watersportTapFn;
   PoiNotes m_poiNotes;
 
@@ -529,7 +532,9 @@ public:
 
   /// Maps&Fly: the Wassersport overlay, together with any map style.
   void SetWatersportLayerEnabled(bool enabled);
-  bool IsWatersportLayerEnabled() const { return m_watersportLayer.IsEnabled(); }
+  bool IsWatersportLayerEnabled() const { return m_watersportWanted; }
+  /// Hides the overlay without changing its setting, e.g. during the car navigation.
+  void SetWatersportLayerHidden(bool hidden);
   /// Called instead of opening the place page for a tap on a place of the Wassersport overlay.
   void SetWatersportTapFn(std::function<void(WatersportLayer::Point const &)> fn) { m_watersportTapFn = std::move(fn); }
   /// Maps&Fly: own notes and thumbs on map features and flight sites, see PoiNotes.

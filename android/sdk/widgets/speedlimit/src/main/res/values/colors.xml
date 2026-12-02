@@ -4,4 +4,8 @@
   <color name="om_widget_sign_black">#CC000000</color>
   <color name="om_widget_sign_red">#FFF54137</color>
   <color name="om_widget_sign_amber">#FFA86A00</color>
+  <!-- Panel behind the signs and the current speed; values-night has the dark ones. -->
+  <color name="om_widget_panel">#FFFFFFFF</color>
+  <color name="om_widget_panel_text">#CC000000</color>
+  <color name="om_widget_panel_warning">#FFA86A00</color>
 </resources>

@@ -550,6 +550,15 @@ UNIT_CLASS_TEST(TrackVoiceTest, OrdinaryRouteKeepsRecalculationSpeech)
   });
   Rebuild(200, 240);
   TEST_EQUAL(Notifications(), std::vector<std::string>({kRecalculating}), ());
+
+  // A recalculation within a minute stays silent, after a new route build it is spoken again.
+  Rebuild(200, 220);
+  for (auto const & text : Notifications())
+    TEST_NOT_EQUAL(text, kRecalculating, ());
+  Rebuild(0, 0, true /* manual */);
+  Start();
+  Rebuild(200, 240);
+  TEST_EQUAL(Notifications(), std::vector<std::string>({kRecalculating}), ());
 }
 
 UNIT_CLASS_TEST(TrackVoiceTest, GeometricTurnsUseLocalizedSpeech)

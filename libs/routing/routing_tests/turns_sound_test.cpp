@@ -295,7 +295,8 @@ UNIT_TEST(TurnsSound_FeetTest)
       "\
       {\
       \"in_2000_feet\":\"In 2000 feet.\",\
-      \"enter_the_roundabout\":\"Enter the roundabout.\"\
+      \"enter_the_roundabout\":\"Enter the roundabout.\",\
+      \"take_the_3_exit\":\"Take the third exit.\"\
       }";
   auto notificationManager = NotificationManager::CreateNotificationManagerForTesting(
       5 /* startBeforeSeconds */, 10 /* minStartBeforeMeters */, 100 /* maxStartBeforeMeters */,
@@ -323,7 +324,8 @@ UNIT_TEST(TurnsSound_FeetTest)
   // then 20 seconds * 30 meters per seconds + 100 meters = 700 meters.
   turns.front().m_distMeters = 699.;
   notificationManager.GenerateTurnNotifications(turns, turnNotifications);
-  vector<string> const expectedNotification1 = {{"In 2000 feet. Enter the roundabout."}};
+  // Maps&Fly: the first notification names the exit.
+  vector<string> const expectedNotification1 = {{"In 2000 feet. Enter the roundabout. Take the third exit."}};
   TEST_EQUAL(turnNotifications, expectedNotification1, ());
 
   // 650 meters till the turn. No sound notifications is required.
@@ -472,8 +474,8 @@ UNIT_TEST(TurnsSound_RoundaboutTurnTest)
   vector<TurnItemDist> const turns2 = {
       {{5 /* idx */, CarDirection::EnterRoundAbout, 2 /* m_exitNum */}, 620. /* m_distMeters */},
       {{10 /* idx */, CarDirection::LeaveRoundAbout, 2 /* m_exitNum */}, 1620. /* m_distMeters */}};
-  vector<string> const expectedNotification2 = {{"In 600 meters. Enter the roundabout."},
-                                                {"Then. In 1 kilometer. Take the second exit."}};
+  // Maps&Fly: the first notification names the exit, the second one near the roundabout says "Then".
+  vector<string> const expectedNotification2 = {{"In 600 meters. Enter the roundabout. Take the second exit."}};
   notificationManager.GenerateTurnNotifications(turns2, turnNotifications);
   TEST_EQUAL(turnNotifications, expectedNotification2, ());
   TEST_EQUAL(notificationManager.GetSecondTurnNotification(), CarDirection::None, ());
@@ -537,8 +539,7 @@ UNIT_TEST(TurnsSound_RoundaboutTurnTest)
   vector<TurnItemDist> const turns9 = {
       {{25 /* idx */, CarDirection::EnterRoundAbout, 4 /* m_exitNum */}, 620. /* m_distMeters */},
       {{30 /* idx */, CarDirection::LeaveRoundAbout, 4 /* m_exitNum */}, 1000. /* m_distMeters */}};
-  vector<string> const expectedNotification9 = {{"In 600 meters. Enter the roundabout."},
-                                                {"Then. Take the fourth exit."}};
+  vector<string> const expectedNotification9 = {{"In 600 meters. Enter the roundabout. Take the fourth exit."}};
   notificationManager.GenerateTurnNotifications(turns9, turnNotifications,
                                                 routing::RouteSegment::RoadNameInfo("Main street"));
   TEST_EQUAL(turnNotifications, expectedNotification9, ());

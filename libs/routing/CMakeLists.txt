@@ -158,6 +158,8 @@ set(SRC
   segmented_route.hpp
   single_vehicle_world_graph.cpp
   single_vehicle_world_graph.hpp
+  slowdown_warning.cpp
+  slowdown_warning.hpp
   speed_camera.cpp
   speed_camera.hpp
   speed_camera_manager.cpp
@@ -166,6 +168,8 @@ set(SRC
   speed_camera_prohibition.hpp
   speed_camera_ser_des.cpp
   speed_camera_ser_des.hpp
+  steady_auto_zoom.cpp
+  steady_auto_zoom.hpp
   track_matcher.cpp
   track_matcher.hpp
   track_router.cpp

@@ -476,9 +476,10 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
       break;
 #endif
     ref_ptr<GpsInfoMessage> msg = message;
-    m_myPositionController->OnLocationUpdate(msg->GetInfo(), msg->IsNavigable(), m_userEventStream.GetCurrentScreen());
-
     location::RouteMatchingInfo const & info = msg->GetRouteInfo();
+    m_myPositionController->OnLocationUpdate(msg->GetInfo(), msg->IsNavigable(), m_userEventStream.GetCurrentScreen(),
+                                             info.GetAutoZoomSpeedMps());
+
     if (info.HasDistanceFromBegin())
     {
       m_routeRenderer->UpdateDistanceFromBegin(info.GetDistanceFromBegin());

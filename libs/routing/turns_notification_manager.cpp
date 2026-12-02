@@ -105,14 +105,19 @@ std::string NotificationManager::GenerateRecalculatingText() const
   return m_getTtsText.GetRecalculatingNotification();
 }
 
-std::string NotificationManager::GenerateSpeedCameraText() const
+std::string NotificationManager::GenerateSpeedCameraText(int speedLimit) const
 {
-  return m_getTtsText.GetSpeedCameraNotification();
+  return m_getTtsText.GetSpeedCameraNotification(speedLimit);
 }
 
 std::string NotificationManager::GenerateOffTrackText() const
 {
   return m_getTtsText.GetOffTrackNotification();
+}
+
+std::string NotificationManager::GenerateSlowdownText(SlowdownKind kind, int speedLimit) const
+{
+  return m_getTtsText.GetSlowdownNotification(kind, speedLimit);
 }
 
 std::string NotificationManager::GenerateTrackApproachText() const
@@ -138,11 +143,26 @@ void NotificationManager::GenerateTurnNotifications(std::vector<TurnItemDist> co
 
   TurnItemDist const & firstTurn = turns.front();
 
+  bool const wasNothing = m_nextTurnIndex != firstTurn.m_turnItem.m_index ||
+                          m_nextTurnNotificationProgress == PronouncedNotification::Nothing;
   std::string firstNotification = GenerateFirstTurnSound(firstTurn.m_turnItem, firstTurn.m_distMeters, nextStreetInfo);
   if (m_nextTurnNotificationProgress == PronouncedNotification::Nothing)
     return;
   if (firstNotification.empty())
     return;
+
+  // Maps&Fly: the first notification of a roundabout names the exit already, the second one near it says "Then"
+  // as usual.
+  if (wasNothing && m_nextTurnNotificationProgress == PronouncedNotification::First &&
+      firstTurn.m_turnItem.m_turn == CarDirection::EnterRoundAbout)
+  {
+    if (auto const exitText = m_getTtsText.GetRoundaboutExitNotification(firstTurn.m_turnItem.m_exitNum);
+        !exitText.empty())
+    {
+      turnNotifications.emplace_back(std::move(firstNotification) + " " + exitText);
+      return;
+    }
+  }
   turnNotifications.emplace_back(std::move(firstNotification));
 
   // Generating notifications like "Then turn left" if necessary.

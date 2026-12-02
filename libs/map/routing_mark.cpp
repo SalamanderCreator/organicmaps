@@ -693,6 +693,65 @@ dp::Anchor SpeedCameraMark::GetAnchor() const
   return dp::Center;
 }
 
+// SpeedLimitMark -----------------------------------------------------------------------------------
+
+namespace
+{
+float constexpr kSpeedLimitMarkRadius = 13.0f;
+float constexpr kSpeedLimitMarkRing = 3.0f;
+float constexpr kSpeedLimitMarkTextSize = 11.0f;
+int constexpr kMinSpeedLimitZoom = 13;
+dp::Color const kSpeedLimitMarkRed{220, 30, 35, 255};
+dp::Color const kSpeedLimitMarkWhite{255, 255, 255, 255};
+dp::Color const kSpeedLimitMarkText{20, 20, 20, 255};
+}  // namespace
+
+SpeedLimitMark::SpeedLimitMark(m2::PointD const & ptOrg) : UserMark(ptOrg, Type::SPEED_LIMIT)
+{
+  auto const vs = static_cast<float>(df::VisualParams::Instance().GetVisualScale());
+
+  m_titleDecl.m_anchor = dp::Center;
+  m_titleDecl.m_primaryTextFont.m_color = kSpeedLimitMarkText;
+  m_titleDecl.m_primaryTextFont.m_size = kSpeedLimitMarkTextSize;
+
+  df::ColoredSymbolViewParams params;
+  params.m_shape = df::ColoredSymbolViewParams::Shape::Circle;
+  params.m_anchor = dp::Center;
+  params.m_color = kSpeedLimitMarkWhite;
+  params.m_outlineColor = kSpeedLimitMarkRed;
+  params.m_radiusInPixels = kSpeedLimitMarkRadius * vs;
+  params.m_outlineWidth = kSpeedLimitMarkRing * vs;
+  m_sign.m_zoomInfo[kMinSpeedLimitZoom] = params;
+}
+
+void SpeedLimitMark::SetLimit(std::string const & limit)
+{
+  SetDirty();
+  m_titleDecl.m_primaryText = limit;
+}
+
+drape_ptr<df::UserPointMark::TitlesInfo> SpeedLimitMark::GetTitleDecl() const
+{
+  auto titleInfo = make_unique_dp<TitlesInfo>();
+  titleInfo->push_back(m_titleDecl);
+  return titleInfo;
+}
+
+drape_ptr<df::UserPointMark::ColoredSymbolZoomInfo> SpeedLimitMark::GetColoredSymbols() const
+{
+  return make_unique_dp<ColoredSymbolZoomInfo>(m_sign);
+}
+
+int SpeedLimitMark::GetMinZoom() const
+{
+  return kMinSpeedLimitZoom;
+}
+
+int SpeedLimitMark::GetMinTitleZoom() const
+{
+  return kMinSpeedLimitZoom;
+}
+
 // RouteAltMark -------------------------------------------------------------------------------------
 
 RouteAltMark::RouteAltMark(m2::PointD const & ptOrg) : UserMark(ptOrg, Type::ROUTE_ALT)

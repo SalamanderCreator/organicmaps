@@ -275,6 +275,30 @@ RoadWarningMarkType ChooseRoadWarning(routing::RoutingOptions options, routing::
 // and Steps for cycling/walking. The caller decides whether to signal available routing options.
 bool IsAvoidableRoadWarning(RoadWarningMarkType type);
 
+/// Maps&Fly: a speed limit sign where a new limit of the car route starts, a red ring with the number.
+class SpeedLimitMark : public UserMark
+{
+public:
+  explicit SpeedLimitMark(m2::PointD const & ptOrg);
+
+  void SetLimit(std::string const & limit);
+
+  df::DepthLayer GetDepthLayer() const override { return df::DepthLayer::RoutingMarkLayer; }
+  bool HasTitlePriority() const override { return true; }
+  uint16_t GetPriority() const override { return static_cast<uint16_t>(Priority::SpeedCamera); }
+  df::SpecialDisplacement GetDisplacement() const override { return df::SpecialDisplacement::SpecialModeUserMark; }
+
+  drape_ptr<SymbolNameZoomInfo> GetSymbolNames() const override { return nullptr; }
+  drape_ptr<TitlesInfo> GetTitleDecl() const override;
+  drape_ptr<ColoredSymbolZoomInfo> GetColoredSymbols() const override;
+  int GetMinZoom() const override;
+  int GetMinTitleZoom() const override;
+
+private:
+  ColoredSymbolZoomInfo m_sign;
+  dp::TitleDecl m_titleDecl;
+};
+
 /// \brief ETA balloon attached to a route variant (active or alternative). Tappable so the user can
 /// swap the active route by tapping its balloon. The pivot (m_ptOrg) sits on the route polyline.
 class RouteAltMark : public UserMark

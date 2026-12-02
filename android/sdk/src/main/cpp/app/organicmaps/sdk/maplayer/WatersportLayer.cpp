@@ -18,6 +18,11 @@ JNIEXPORT jboolean Java_app_organicmaps_sdk_maplayer_WatersportLayer_nativeIsEna
   return static_cast<jboolean>(frm()->IsWatersportLayerEnabled());
 }
 
+JNIEXPORT void Java_app_organicmaps_sdk_maplayer_WatersportLayer_nativeSetHidden(JNIEnv *, jclass, jboolean hidden)
+{
+  frm()->SetWatersportLayerHidden(static_cast<bool>(hidden));
+}
+
 // void onPlaceTapped(int type, String name, String label, String info, String osmId, double lat, double lon);
 JNIEXPORT void Java_app_organicmaps_sdk_maplayer_WatersportLayer_nativeSetListener(JNIEnv *, jclass, jobject listener)
 {

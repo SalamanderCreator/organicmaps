@@ -256,6 +256,9 @@ jobject CreateRoutingInfo(JNIEnv * env, routing::FollowingInfo const & info, Rou
     "D"                                                        // speedLimitMps
     "Z"                                                        // speedLimitExceeded
     "Z"                                                        // shouldPlayWarningSignal
+    "D"                                                        // slowdownDistM
+    "I"                                                        // slowdownSpeedLimit
+    "I"                                                        // slowdownKind
     ")V"
   );
   // clang-format on
@@ -278,7 +281,10 @@ jobject CreateRoutingInfo(JNIEnv * env, routing::FollowingInfo const & info, Rou
     CreateLanesInfo(env, info.m_lanes),
     info.m_speedLimitMps,
     static_cast<jboolean>(rm.IsSpeedCamLimitExceeded()),
-    static_cast<jboolean>(rm.GetSpeedCamManager().ShouldPlayBeepSignal())
+    static_cast<jboolean>(rm.GetSpeedCamManager().ShouldPlayBeepSignal()),
+    info.m_slowdownDistM,
+    static_cast<jint>(info.m_slowdownSpeedLimit),
+    static_cast<jint>(info.m_slowdownKind)
   );
   // clang-format on
   ASSERT(result, (DescribeException()));
