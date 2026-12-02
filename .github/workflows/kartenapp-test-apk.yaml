@@ -180,6 +180,41 @@ jobs:
           path: android/app/src/main/assets/stop_signs.bin
           key: stop-signs-v1-${{ hashFiles('tools/python/stop_signs.py') }}-${{ steps.month.outputs.month }}
 
+      # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus.
+      # Each build asks Overpass for the countries without places of the last 30 days, as many as fit into
+      # half an hour, and packs all it has; the next builds fill the gaps.
+      - name: Restore the watersport files
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            android/app/src/main/assets/watersport.bin
+            watersport-countries
+          key: watersport-v2-${{ github.run_id }}
+          restore-keys: watersport-v2-
+
+      - name: Build the watersport file
+        id: watersport
+        shell: bash
+        run: |
+          if timeout 2400 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries \
+              --budget 1800; then
+            cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          elif [ -f android/app/src/main/assets/watersport.bin ]; then
+            echo "::warning::Overpass did not answer, the APK keeps the watersport places of an earlier build."
+          else
+            echo "::warning::No watersport file, the overlay shows only what the maps have."
+          fi
+
+      - name: Save the watersport files
+        if: steps.watersport.outputs.fresh == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            android/app/src/main/assets/watersport.bin
+            watersport-countries
+          key: watersport-v2-${{ github.run_id }}
+
       - name: Compile
         shell: bash
         working-directory: android

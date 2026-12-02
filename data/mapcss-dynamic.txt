@@ -4,5 +4,6 @@ bbox_area
 rating
 bivouac
 canoe_rest
+watersport
 boofe
 bbox_size

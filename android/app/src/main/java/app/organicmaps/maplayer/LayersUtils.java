@@ -20,6 +20,7 @@ public class LayersUtils
     overlays.add(Mode.ISOLINES);
     overlays.add(Mode.HIKING);
     overlays.add(Mode.CYCLING);
+    overlays.add(Mode.WATERSPORT);
     overlays.add(Mode.DISTANCE);
     overlays.add(Mode.RAIN_RADAR);
     // Maps&Fly hides the subway layer; traffic is not offered upstream either.

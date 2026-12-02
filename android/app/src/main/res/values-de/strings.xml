@@ -1066,6 +1066,50 @@
     <string name="button_layer_flight">Flugvorbereitung</string>
     <!-- Maps&Fly map layer: bigger colored icons for water, stations, food shops and sights on multi-day hikes -->
     <string name="button_layer_trekking">Mehrtagestour</string>
+    <!-- Maps&Fly map layer: canoe access points, rest places, locks, weirs, closures, whitewater and buoys -->
+    <string name="button_layer_watersport">Wassersport</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_access">Ein-/Ausstieg</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_rest">Wasserwanderrastplatz</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_slipway">Slipanlage</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_rental">Bootsverleih</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_club">Kanuverein / Bootshaus</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_lock">Schleuse</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_weir">Wehr</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_dam">Damm / Staumauer</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_rapids">Wildwasser / Stromschnelle</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_portage">Umtragestelle</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_closed">Befahrungsverbot für Kanus oder Boote</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_km">Flusskilometer</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_clearance">Durchfahrtshöhe unter einer Brücke</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_lateral">Fahrwassermarkierung (Tonne oder Bake)</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_special">Sonderzeichen</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_cardinal">Kardinalzeichen</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_danger">Einzelgefahrenzeichen</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_safe">Ansteuerungszeichen (sicheres Wasser)</string>
+    <!-- Maps&Fly water sports place type: a notice board in or at the water (prohibition, speed limit) -->
+    <string name="watersport_notice">Schifffahrtszeichen (Tafel)</string>
+    <!-- Maps&Fly water sports place type: a navigation light -->
+    <string name="watersport_light">Leuchtfeuer</string>
+    <!-- Maps&Fly water sports place: data source note -->
+    <string name="watersport_osm_note">Aus OpenStreetMap, kann unvollständig oder veraltet sein. Beschilderung vor Ort beachten.</string>
     <!-- Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water -->
     <string name="button_layer_camper">Wohnmobil</string>
     <!-- Maps&Fly flight layer: a paragliding takeoff site -->

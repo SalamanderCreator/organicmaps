@@ -86,6 +86,10 @@ public class LayerBottomSheetItem
       drawableResId = R.drawable.ic_layers_cycling;
       buttonTextResource = R.string.button_layer_cycling;
       break;
+    case WATERSPORT:
+      drawableResId = R.drawable.ic_layers_watersport;
+      buttonTextResource = R.string.button_layer_watersport;
+      break;
     case DISTANCE:
       drawableResId = R.drawable.ic_layers_distance_circles;
       buttonTextResource = R.string.button_layer_distance;

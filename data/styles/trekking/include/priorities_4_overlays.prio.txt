@@ -144,10 +144,10 @@ shop-deli                                           # icon z11- (also has captio
 shop-farm                                           # icon z11- (also has caption(optional) z16-)
 shop-greengrocer                                    # icon z11- (also has caption(optional) z16-)
 shop-supermarket                                    # icon z11- (also has caption(optional) z16-)
-waterway-access_point                               # icon z11-
-waterway-dam                                        # icon z11- and pathtext z15- (also has line z14-, area z14-)
-waterway-lock_gate                                  # icon z11-
-waterway-weir                                       # icon z11- and pathtext z15- (also has line z14-)
+waterway-access_point                               # icon z16-
+waterway-dam                                        # icon z14- and pathtext z15- (also has line z14-, area z14-)
+waterway-lock_gate                                  # icon z16-
+waterway-weir                                       # icon z14- and pathtext z15- (also has line z14-)
 === 6770
 
 highway-motorway                                    # pathtext z10- (also has shield::shield z10-, line z6-)
@@ -625,8 +625,8 @@ natural-water-river                                 # caption z10- (also has are
 railway-rail-tourism                                # pathtext z14- (also has line z10-, line::dash z15-)
 railway-rail-tourism-bridge                         # pathtext z14- (also has line z10-, line::bridgeblack z16-, line::bridgewhite z13-, line::dash z15-)
 railway-rail-tourism-tunnel                         # pathtext z14- (also has line z10-, line::dash z15-, line(casing) z14-)
-waterway-river                                      # pathtext z11- (also has line z10-)
-waterway-river-intermittent                         # pathtext z11- (also has line z10-)
+waterway-river                                      # pathtext z11- (also has line z10-, line::flow z12-)
+waterway-river-intermittent                         # pathtext z11- (also has line z10-, line::flow z12-)
 === 3150
 
 highway-unclassified                                # pathtext z13- (also has line z11-)
@@ -727,8 +727,8 @@ waterway-canal                                      # pathtext z13- (also has li
 waterway-canal-intermittent                         # pathtext z13- (also has line z12-)
 waterway-fish_pass                                  # pathtext z13- (also has line z13-)
 waterway-fish_pass-intermittent                     # pathtext z13- (also has line z13-)
-waterway-stream                                     # pathtext z13- (also has line z12-)
-waterway-stream-intermittent                        # pathtext z13- (also has line z13-)
+waterway-stream                                     # pathtext z13- (also has line z12-, line::flow z15-)
+waterway-stream-intermittent                        # pathtext z13- (also has line z13-, line::flow z15-)
 === 2900
 
 natural-water-intermittent                          # caption z10- (also has area z1-)
@@ -947,7 +947,7 @@ leisure-miniature_golf                              # icon z17- (also has captio
 natural-wetland                                     # caption z16- (also has area z11-)
 natural-wetland-bog                                 # caption z16- (also has area z11-)
 natural-wetland-marsh                               # caption z16- (also has area z11-)
-tourism-picnic_site                                 # icon z11- (also has caption(optional) z14-)
+tourism-picnic_site                                 # icon z14- (also has caption(optional) z14-)
 === 1800
 
 building-train_station                              # caption z16- (also has area z14-)
@@ -1982,7 +1982,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-sanitary_dump_station                     # caption(optional) z15- (also has icon z15-)
 # leisure-golf_course                               # caption(optional) z17- (also has icon z15-, area z12-)
 # leisure-miniature_golf                            # caption(optional) z17- (also has icon z17-, area z14-)
-# tourism-picnic_site                               # caption(optional) z14- (also has icon z11-)
+# tourism-picnic_site                               # caption(optional) z14- (also has icon z14-)
 # === -8200
 
 # sport-pilates                                     # caption(optional) z17- (also has icon z17-)
