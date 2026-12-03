@@ -157,7 +157,8 @@ def log(*args):
 
 
 def area_filter(unit):
-    """The Overpass area of a country ("DE") or of one of its parts ("DE-BY")."""
+    """The Overpass area of a country ("DE"), of one of its parts ("DE-BY") or of a tile's country ("FR~3")."""
+    unit = unit.split("~")[0]
     if "-" in unit:
         return f'area["ISO3166-2"="{unit}"]'
     return f'area["ISO3166-1"="{unit}"][admin_level=2]'
@@ -177,11 +178,46 @@ PART_BOUNDS = {
 }
 
 
+# The bounds of the countries asked tile by tile, (south, west, north, east): the busy servers give up on the
+# areas of big countries and of those with many seamarks. Overseas parts are left out.
+COUNTRY_BOUNDS = {
+    "AT": (46.3, 9.5, 49.1, 17.2), "CZ": (48.5, 12.0, 51.1, 18.9), "CH": (45.8, 5.9, 47.9, 10.5),
+    "PL": (49.0, 14.1, 54.9, 24.2), "SK": (47.7, 16.8, 49.7, 22.6), "HU": (45.7, 16.1, 48.6, 22.9),
+    "IT": (35.4, 6.6, 47.1, 18.6), "FR": (41.3, -5.2, 51.1, 9.6), "NL": (50.7, 3.3, 53.6, 7.3),
+    "BE": (49.5, 2.5, 51.6, 6.4), "DK": (54.5, 8.0, 57.8, 15.2), "SE": (55.3, 11.0, 69.1, 24.2),
+    "NO": (57.9, 4.5, 71.2, 31.2), "FI": (59.7, 20.5, 70.1, 31.6), "HR": (42.4, 13.4, 46.6, 19.5),
+    "BA": (42.5, 15.7, 45.3, 19.7), "RS": (42.2, 18.8, 46.2, 23.0), "GR": (34.8, 19.3, 41.8, 29.7),
+    "BG": (41.2, 22.3, 44.3, 28.7), "RO": (43.6, 20.2, 48.3, 29.8), "UA": (44.3, 22.1, 52.4, 40.3),
+    "LT": (53.9, 20.9, 56.5, 26.9), "LV": (55.6, 20.9, 58.1, 28.3), "EE": (57.5, 21.7, 59.7, 28.3),
+    "GB": (49.8, -8.7, 60.9, 1.8), "IE": (51.4, -10.7, 55.4, -5.9), "IS": (63.3, -24.6, 66.6, -13.4),
+    "ES": (35.9, -9.4, 43.8, 4.4), "PT": (36.9, -9.6, 42.2, -6.1),
+}
+TILE_DEGREES = 3.0
+
+
+def country_tiles(country):
+    """The tiles "FR~0", "FR~1", ... of a country of COUNTRY_BOUNDS; their bounds go into PART_BOUNDS."""
+    south, west, north, east = COUNTRY_BOUNDS[country]
+    rows = math.ceil((north - south) / TILE_DEGREES)
+    columns = math.ceil((east - west) / TILE_DEGREES)
+    tiles = []
+    for row in range(rows):
+        for column in range(columns):
+            name = f"{country}~{len(tiles)}"
+            s, w = south + row * TILE_DEGREES, west + column * TILE_DEGREES
+            PART_BOUNDS[name] = (round(s, 2), round(w, 2), round(min(s + TILE_DEGREES, north), 2),
+                                 round(min(w + TILE_DEGREES, east), 2))
+            tiles.append(name)
+    return tiles
+
+
 def overpass_query(unit):
     # Parts are asked by their bounds: the servers answer bounds quickly where areas time out or fail
     # (Brandenburg, Hamburg), and the places of neighbours are dropped as duplicates at the end.
     bounds = PART_BOUNDS.get(unit)
-    a = "" if bounds else "(area.c)"
+    # Tiles keep to their country, so that no places of Russia or Belarus come in.
+    tile = "~" in unit
+    a = "" if bounds and not tile else "(area.c)"
     parts = [
         f"nwr{a}[waterway~\"^(access_point|lock_gate|weir|dam|milestone|fairway)$\"];",
         f"nwr{a}[canoe~\"^(put_in|egress|portage)\"];",
@@ -201,7 +237,8 @@ def overpass_query(unit):
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
     if bounds:
-        return (f'[out:json][timeout:{QUERY_TIMEOUT_S}][bbox:{",".join(map(str, bounds))}];('
+        area = f"{area_filter(unit)}->.c;" if tile else ""
+        return (f'[out:json][timeout:{QUERY_TIMEOUT_S}][bbox:{",".join(map(str, bounds))}];{area}('
                 + "".join(parts) + ");out tags geom;")
     return (f'[out:json][timeout:{QUERY_TIMEOUT_S}];{area_filter(unit)}->.c;('
             + "".join(parts) + ");out tags geom;")
@@ -525,6 +562,8 @@ def main():
 
     # Big countries are asked state by state: the busy servers give up on them as a whole.
     def units(country):
+        if country in COUNTRY_BOUNDS and args.cache:
+            return country_tiles(country)
         if country not in BIG_COUNTRIES or not args.cache:
             return [country]
         path = os.path.join(args.cache, f"{country}.parts.json")
@@ -594,10 +633,14 @@ def main():
         if result is None and cached(country):
             with open(cached(country)) as f:
                 result = json.load(f)
-        if result is None and args.cache and os.path.exists(os.path.join(args.cache, f"{country}.parts.json")):
-            # The parts that are there already, until the country is complete.
-            with open(os.path.join(args.cache, f"{country}.parts.json")) as f:
-                done = [u for u in json.load(f) if cached(u)]
+        parts_path = os.path.join(args.cache or "", f"{country}.parts.json")
+        if result is None and args.cache and (country in COUNTRY_BOUNDS or os.path.exists(parts_path)):
+            # The parts or tiles that are there already, until the country is complete.
+            if country in COUNTRY_BOUNDS:
+                done = [u for u in country_tiles(country) if cached(u)]
+            else:
+                with open(parts_path) as f:
+                    done = [u for u in json.load(f) if cached(u)]
             if done:
                 result = [[], []]
                 for unit in done:

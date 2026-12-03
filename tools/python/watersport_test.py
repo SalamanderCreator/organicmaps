@@ -176,7 +176,7 @@ class WatersportTest(unittest.TestCase):
 
         def fetch(country, deadline):
             asked.append(country)
-            return None if country == "CZ" else ([(ws.ACCESS, 11, 0, 50.0, 14.0, "", "", "", f"n{country}")], [])
+            return None if country.startswith("CZ") else ([(ws.ACCESS, 11, 0, 50.0, 14.0, "", "", "", f"n{country}")], [])
 
         original = ws.fetch_country, ws.fetch_parts
         ws.fetch_country = fetch
@@ -191,15 +191,15 @@ class WatersportTest(unittest.TestCase):
                 with open(ws.cache_file(cache, "CZ", version=1), "w") as f:
                     json.dump([[[ws.WEIR, 11, 0, 49.0, 14.0, "", "", "", "nCZ"]], []], f)
                 out = os.path.join(tmp, "w.bin")
-                sys.argv = ["watersport.py", out, "--countries", "AT,CZ,FR", "--cache", cache]
+                sys.argv = ["watersport.py", out, "--countries", "AT,CZ,LU", "--cache", cache]
                 self.assertEqual(ws.main(), 0)
-                self.assertTrue(os.path.exists(ws.cache_file(cache, "FR")))
+                self.assertTrue(os.path.exists(ws.cache_file(cache, "LU")))
                 with open(out, "rb") as f:
                     self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 3)
         finally:
             ws.fetch_country, ws.fetch_parts = original
         # AT is recent and kept; CZ fails and is left for the next build.
-        self.assertEqual(sorted(asked), ["CZ", "FR"])
+        self.assertEqual(sorted(asked), ws.country_tiles("CZ") + ["LU"])
 
 
     def test_big_countries_by_parts(self):
@@ -207,34 +207,62 @@ class WatersportTest(unittest.TestCase):
 
         def fetch(unit, deadline):
             asked.append(unit)
-            if unit == "FR-B":
+            if unit == "XX-B":
                 return None
             return ([(ws.ACCESS, 11, 0, 50.0, 10.0, "", "", "", "n1"), (ws.KM, 13, 0, 50.0, 10.1, "", "", "",
                                                                          f"n{unit}")], [])
 
-        original = ws.fetch_country, ws.fetch_parts
+        original = ws.fetch_country, ws.fetch_parts, ws.BIG_COUNTRIES
+        ws.BIG_COUNTRIES = ws.BIG_COUNTRIES + ("XX",)
         ws.fetch_country = fetch
-        ws.fetch_parts = lambda country, deadline: ["FR-A", "FR-B"]
+        ws.fetch_parts = lambda country, deadline: ["XX-A", "XX-B"]
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 cache = os.path.join(tmp, "cache")
                 out = os.path.join(tmp, "w.bin")
-                sys.argv = ["watersport.py", out, "--countries", "FR", "--cache", cache]
+                sys.argv = ["watersport.py", out, "--countries", "XX", "--cache", cache]
                 self.assertEqual(ws.main(), 0)
-                # FR-A is there already, FR-B is missing: the file has the places of FR-A.
-                self.assertFalse(os.path.exists(ws.cache_file(cache, "FR")))
+                # XX-A is there already, XX-B is missing: the file has the places of FR-A.
+                self.assertFalse(os.path.exists(ws.cache_file(cache, "XX")))
                 with open(out, "rb") as f:
                     self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
-                # The next build asks only for FR-B and then has all of the country, the border place once.
+                # The next build asks only for XX-B and then has all of the country, the border place once.
                 ws.fetch_country = lambda unit, deadline: asked.append(unit) or ([
                     (ws.ACCESS, 11, 0, 50.0, 10.0, "", "", "", "n1")], [])
                 self.assertEqual(ws.main(), 0)
-                self.assertTrue(os.path.exists(ws.cache_file(cache, "FR")))
+                self.assertTrue(os.path.exists(ws.cache_file(cache, "XX")))
                 with open(out, "rb") as f:
                     self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 2)
         finally:
+            ws.fetch_country, ws.fetch_parts, ws.BIG_COUNTRIES = original
+        self.assertEqual(asked, ["XX-A", "XX-B", "XX-B"])
+
+    def test_countries_by_tiles(self):
+        tiles = ws.country_tiles("NL")
+        self.assertEqual(tiles, ["NL~0", "NL~1"])
+        self.assertEqual(ws.PART_BOUNDS["NL~1"], (50.7, 6.3, 53.6, 7.3))
+        query = ws.overpass_query("NL~0")
+        self.assertIn("[bbox:50.7,3.3,53.6,6.3]", query)
+        self.assertIn('area["ISO3166-1"="NL"][admin_level=2]->.c;', query)
+        self.assertIn("nwr(area.c)", query)
+        asked = []
+        original = ws.fetch_country, ws.fetch_parts
+        ws.fetch_country = lambda unit, deadline: asked.append(unit) or (
+            [(ws.ACCESS, 11, 0, 52.0, 5.0, "", "", "", f"n{unit}")] if unit == "NL~0" else [], [])
+        ws.fetch_parts = lambda country, deadline: self.fail("parts query")
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cache = os.path.join(tmp, "cache")
+                out = os.path.join(tmp, "w.bin")
+                sys.argv = ["watersport.py", out, "--countries", "NL", "--cache", cache]
+                self.assertEqual(ws.main(), 0)
+                # Tiles of sea only are done too: the country is complete.
+                self.assertTrue(os.path.exists(ws.cache_file(cache, "NL")))
+                with open(out, "rb") as f:
+                    self.assertEqual(struct.unpack("<I", f.read(8)[4:])[0], 1)
+        finally:
             ws.fetch_country, ws.fetch_parts = original
-        self.assertEqual(asked, ["FR-A", "FR-B", "FR-B"])
+        self.assertEqual(asked, tiles)
 
     def test_known_parts_need_no_parts_query(self):
         asked = []

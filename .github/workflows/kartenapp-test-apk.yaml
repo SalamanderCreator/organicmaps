@@ -3,6 +3,10 @@
 name: Kartenapp Test-APK
 on:
   workflow_dispatch: # Manual trigger
+    inputs:
+      watersport_minutes:
+        description: Minutes for asking Overpass for watersport places (up to 240 for all of Europe at once)
+        default: '30'
   pull_request:
   push:
     branches:
@@ -15,6 +19,7 @@ jobs:
   test-apk:
     name: Test-APK (F-Droid Beta, arm64)
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     concurrency:
       group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -173,13 +178,18 @@ jobs:
       - name: Build the watersport file
         id: watersport
         shell: bash
+        env:
+          WATERSPORT_MINUTES: ${{ inputs.watersport_minutes }}
         run: |
           if [ -d watersport-main ]; then
             mkdir -p watersport-countries
             cp -rup watersport-main/. watersport-countries/
           fi
-          if timeout 2400 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries \
-              --budget 1800; then
+          MINUTES="${WATERSPORT_MINUTES:-30}"
+          [[ "$MINUTES" =~ ^[0-9]+$ ]] && [ "$MINUTES" -le 240 ] || MINUTES=30
+          BUDGET=$(( MINUTES * 60 ))
+          if timeout $(( BUDGET + 600 )) python3 tools/python/watersport.py /tmp/watersport.bin \
+              --cache watersport-countries --budget "$BUDGET"; then
             cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
             echo "fresh=true" >> "$GITHUB_OUTPUT"
           elif [ "$(head -c 4 android/app/src/main/assets/watersport.bin 2>/dev/null)" = WSP2 ]; then
