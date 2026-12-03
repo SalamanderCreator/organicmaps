@@ -64,6 +64,11 @@ public class PlacePageButtonFactory
         titleId = R.string.p2p_to_here;
         yield R.drawable.ic_route_to;
       }
+      case TRACK_ADD_TO_ROUTE ->
+      {
+        titleId = R.string.track_add_to_route;
+        yield R.drawable.ic_route_via;
+      }
       case ROUTE_ADD ->
       {
         titleId = R.string.placepage_add_stop;

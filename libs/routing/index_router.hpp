@@ -306,6 +306,9 @@ private:
   // Strategy of the route variant the user follows, flipped by SwapAltRouteToActive and reset by
   // ClearState. Adjustments and full rebuilds use it, see issue #13205.
   EdgeEstimator::Strategy m_activeStrategy = EdgeEstimator::Strategy::Normal;
+  // Maps&Fly: walking and cycling get a natural and a fast variant instead, see UsesNaturalVariants(). True if the
+  // followed variant flips the "prefer natural ways" setting.
+  bool m_activeNaturalFlipped = false;
 
   // If a ckeckpoint is near to the guide track we need to build route through this track.
   GuidesConnections m_guides;
@@ -316,5 +319,10 @@ private:
 
   std::optional<RoutingOptions> m_requestRoutingOptions;
   RoutingOptions::RoadType m_previousRoutingOptions = 0;
+
+  bool UsesNaturalVariants() const
+  {
+    return m_vehicleType == VehicleType::Pedestrian || m_vehicleType == VehicleType::Bicycle;
+  }
 };
 }  // namespace routing

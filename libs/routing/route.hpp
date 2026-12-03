@@ -156,6 +156,8 @@ public:
   }
 
   void SetTurnExits(uint32_t exitNum) { m_turn.m_exitNum = exitNum; }
+  /// Maps&Fly: for joining routes, see TrackSectionRouter.
+  void SetTurnIndex(uint32_t index) { m_turn.m_index = index; }
 
   turns::lanes::LanesInfo & GetTurnLanes() { return m_turn.m_lanes; }
 
@@ -334,6 +336,10 @@ public:
   std::optional<m2::PointD> const & GetDiffMidpoint() const { return m_diffMidpoint; }
   void SetDiffMidpoint(m2::PointD const & pt) { m_diffMidpoint = pt; }
 
+  /// Maps&Fly: for walking and cycling, whether the route was built preferring natural ways.
+  std::optional<bool> const & PrefersNatural() const { return m_prefersNatural; }
+  void SetPrefersNatural(bool natural) { m_prefersNatural = natural; }
+
   double GetTotalTimeSec() const;
 
   m2::RectD GetLimitRect() const;
@@ -415,6 +421,8 @@ protected:
 
   // Pivot for the alternative-route ETA balloon — midpoint of the longest segment span.
   std::optional<m2::PointD> m_diffMidpoint;
+
+  std::optional<bool> m_prefersNatural;
 };
 
 /// \brief A RouteBase that the user is actively following: adds the matched position on the polyline,
