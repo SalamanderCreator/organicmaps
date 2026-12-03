@@ -288,6 +288,34 @@ class WatersportTest(unittest.TestCase):
         finally:
             del ws.PART_BOUNDS["XX-A"]
 
+    def test_geofabrik_export(self):
+        features = [
+            {"type": "Feature", "id": "n7", "geometry": {"type": "Point", "coordinates": [13.5, 52.4]},
+             "properties": {"seamark:type": "buoy_lateral", "seamark:buoy_lateral:colour": "green"}},
+            # Taken by the osmium filters, but not asked by the query: camp sites without canoes.
+            {"type": "Feature", "id": "n8", "geometry": {"type": "Point", "coordinates": [13.6, 52.4]},
+             "properties": {"tourism": "camp_site", "name": "Seeblick"}},
+            {"type": "Feature", "id": "w9", "geometry": {"type": "LineString", "coordinates": [[13, 52], [13.1, 52]]},
+             "properties": {"waterway": "river", "canoe": "no"}},
+            {"type": "Feature", "id": "w10", "geometry": {"type": "LineString", "coordinates": [[13, 52], [13.1, 52]]},
+             "properties": {"highway": "primary", "maxheight": "3.5"}},
+            # Closed way 11 and multipolygon relation 12 as areas.
+            {"type": "Feature", "id": "a22", "geometry": {"type": "Polygon", "coordinates": [
+                [[13, 52], [13.01, 52], [13.01, 52.01], [13, 52]]]}, "properties": {"leisure": "slipway"}},
+            {"type": "Feature", "id": "a25", "geometry": {"type": "MultiPolygon", "coordinates": [
+                [[[14, 52], [14.01, 52], [14.01, 52.01], [14, 52]]]]},
+             "properties": {"tourism": "camp_site", "name": "Wasserwanderrastplatz"}},
+        ]
+        lines = ["\x1e" + json.dumps(f) for f in features]
+        places, polylines = ws.parse_geojsonseq(lines)
+        by_id = {p[8]: p for p in places}
+        self.assertEqual(sorted(by_id), ["n7", "r12", "w11", "w9"])
+        self.assertEqual(by_id["n7"][0], ws.BUOY_GREEN)
+        self.assertAlmostEqual(by_id["n7"][3], 52.4)
+        self.assertEqual(by_id["w11"][0], ws.SLIPWAY)
+        self.assertEqual(by_id["r12"][0], ws.REST)
+        self.assertEqual([line[0] for line in polylines], [ws.LINE_CLOSED])
+
 
 if __name__ == "__main__":
     unittest.main()

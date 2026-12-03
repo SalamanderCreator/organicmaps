@@ -24,6 +24,7 @@ import os
 import re
 import socket
 import struct
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -499,6 +500,129 @@ def fetch_country(country, deadline):
     return None
 
 
+# The country extracts of Geofabrik, for --source geofabrik: no busy servers, but a download of each country.
+GEOFABRIK_URL = "https://download.geofabrik.de/europe/{}-latest.osm.pbf"
+GEOFABRIK = {
+    "SI": "slovenia", "DE": "germany", "AT": "austria", "CZ": "czech-republic", "CH": "switzerland",
+    "PL": "poland", "SK": "slovakia", "HU": "hungary", "IT": "italy", "FR": "france", "NL": "netherlands",
+    "BE": "belgium", "LU": "luxembourg", "DK": "denmark", "SE": "sweden", "NO": "norway", "FI": "finland",
+    "HR": "croatia", "BA": "bosnia-herzegovina", "RS": "serbia", "ME": "montenegro", "AL": "albania",
+    "MK": "macedonia", "GR": "greece", "BG": "bulgaria", "RO": "romania", "MD": "moldova", "UA": "ukraine",
+    "LT": "lithuania", "LV": "latvia", "EE": "estonia", "GB": "great-britain", "IE": "ireland-and-northern-ireland",
+    "IS": "iceland", "ES": "spain", "PT": "portugal", "AD": "andorra", "MC": "monaco", "LI": "liechtenstein",
+    "MT": "malta", "CY": "cyprus", "XK": "kosovo",
+}
+# The objects of overpass_query for osmium tags-filter; classify() sorts out the rest.
+OSMIUM_FILTERS = [
+    "nwr/waterway=access_point,lock_gate,weir,dam,milestone,fairway", "nwr/canoe", "nwr/whitewater", "nwr/portage",
+    "nwr/leisure=slipway", "nwr/amenity=boat_rental", "nwr/sport", "nwr/tourism=camp_site,picnic_site", "w/lock=yes",
+    "w/boat", "w/canoe:conditional", "w/boat:conditional", "w/maxheight", "nwr/seamark:type",
+    "w/seamark:bridge:clearance_height",
+]
+
+
+def query_match(tags, kind):
+    """Whether overpass_query asks for an object; the osmium filters take some more."""
+    def any_value(key, pattern):
+        return re.search(pattern, tags.get(key, "")) is not None
+
+    waterway = tags.get("waterway", "")
+    if re.match(r"^(access_point|lock_gate|weir|dam|milestone|fairway)$", waterway):
+        return True
+    if any_value("canoe", r"^(put_in|egress|portage)") or "whitewater" in tags:
+        return True
+    if tags.get("portage") in ("yes", "designated") or tags.get("leisure") == "slipway":
+        return True
+    if tags.get("amenity") == "boat_rental" or any_value("sport", r"(^|;)(canoe|kayak)(;|$)"):
+        return True
+    if tags.get("tourism") in ("camp_site", "picnic_site") and \
+            ("wasserwander" in tags.get("name", "").lower() or tags.get("canoe") == "yes"):
+        return True
+    if any_value("seamark:type", f"{BUOYS}|^(bridge|fairway|notice|light|light_minor|light_major|distance_mark)$"):
+        return True
+    if kind == "node":
+        return False
+    if waterway and (tags.get("lock") == "yes" or "maxheight" in tags):
+        return True
+    if re.match(r"^(river|canal|stream|tidal_channel)$", waterway) and \
+            any(re.match(r"^(canoe|boat)(:conditional)?$", k) and v.startswith("no") for k, v in tags.items()):
+        return True
+    return "bridge" in tags and "seamark:bridge:clearance_height" in tags
+
+
+def geojson_element(feature):
+    """The Overpass element of an osmium export feature, with id "n1", "w1", "r1" or an area id "a2"."""
+    kind, number = feature["id"][0], int(feature["id"][1:])
+    if kind == "a":
+        kind, number = ("w", number // 2) if number % 2 == 0 else ("r", number // 2)
+    geometry = feature["geometry"]
+    tags = feature.get("properties") or {}
+    if not query_match(tags, "node" if geometry["type"] == "Point" else "way"):
+        return None
+
+    def points(coordinates):
+        return [{"lat": lat, "lon": lon} for lon, lat in coordinates]
+
+    if geometry["type"] == "Point":
+        lon, lat = geometry["coordinates"]
+        return {"type": "node", "id": number, "lat": lat, "lon": lon, "tags": tags}
+    if geometry["type"] == "LineString":
+        rings = [geometry["coordinates"]]
+    elif geometry["type"] == "Polygon":
+        rings = geometry["coordinates"][:1]
+    elif geometry["type"] == "MultiPolygon":
+        rings = [polygon[0] for polygon in geometry["coordinates"]]
+    else:
+        return None
+    if kind == "w":
+        return {"type": "way", "id": number, "geometry": points(rings[0]), "tags": tags}
+    return {"type": "relation", "id": number, "tags": tags,
+            "members": [{"type": "way", "role": "outer", "geometry": points(ring)} for ring in rings]}
+
+
+def parse_geojsonseq(lines):
+    elements = []
+    for line in lines:
+        line = line.strip().lstrip("\x1e")
+        if line:
+            element = geojson_element(json.loads(line))
+            if element:
+                elements.append(element)
+    return parse_overpass(json.dumps({"elements": elements}))
+
+
+def fetch_country_extract(country, deadline, workdir):
+    """The places and lines of a country from its Geofabrik extract, or None."""
+    if country not in GEOFABRIK or deadline - time.time() < 300:
+        return None
+    pbf = os.path.join(workdir, f"{country}.osm.pbf")
+    filtered = os.path.join(workdir, f"{country}.filtered.osm.pbf")
+    exported = os.path.join(workdir, f"{country}.geojsonseq")
+    try:
+        request = urllib.request.Request(GEOFABRIK_URL.format(GEOFABRIK[country]), headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=120) as answer, open(pbf, "wb") as f:
+            while chunk := answer.read(1 << 22):
+                if time.time() > deadline - 120:
+                    raise TimeoutError("out of time")
+                f.write(chunk)
+        subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", filtered, pbf] + OSMIUM_FILTERS, check=True)
+        os.remove(pbf)
+        subprocess.run(["osmium", "export", "--overwrite", "-f", "geojsonseq", "-u", "type_id", "-o", exported,
+                        "--geometry-types", "point,linestring,polygon", filtered], check=True,
+                       stderr=subprocess.DEVNULL)
+        with open(exported) as f:
+            places, lines = parse_geojsonseq(f)
+        log(country, "from Geofabrik", len(places), "places", len(lines), "lines")
+        return places, lines
+    except Exception as e:  # A failed download or tool: the country stays for the next build.
+        log(country, "failed at Geofabrik", e)
+        return None
+    finally:
+        for path in (pbf, filtered, exported):
+            if os.path.exists(path):
+                os.remove(path)
+
+
 def write_string(f, s):
     data = s.encode("utf-8")[:65535]
     f.write(struct.pack("<H", len(data)))
@@ -532,6 +656,9 @@ def main():
     parser.add_argument("--countries", default=",".join(DEFAULT_COUNTRIES))
     parser.add_argument("--cache", help="folder with the places of each country of earlier builds")
     parser.add_argument("--budget", type=int, default=0, help="seconds for queries, then the file is written")
+    parser.add_argument("--source", choices=["overpass", "geofabrik"], default="overpass",
+                        help="geofabrik: whole countries from their extracts, needs osmium-tool")
+    parser.add_argument("--workdir", default="/tmp", help="room for one country extract with --source geofabrik")
     args = parser.parse_args()
 
     ipv4_only()
@@ -598,6 +725,15 @@ def main():
         if time.time() > deadline - 120:
             log("out of time, left for the next build:", ",".join(c for c in queue if c not in results))
             break
+        if args.source == "geofabrik" and country in GEOFABRIK:
+            result = fetch_country_extract(country, deadline, args.workdir)
+            if result is not None:
+                results[country] = result
+                if args.cache:
+                    os.makedirs(args.cache, exist_ok=True)
+                    with open(cache_path(country), "w") as f:
+                        json.dump(result, f)
+            continue
         country_units = units(country)
         for unit in country_units:
             if unit != country and age(unit) <= CACHE_MAX_AGE_S:
