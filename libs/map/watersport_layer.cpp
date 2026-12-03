@@ -22,7 +22,7 @@
 
 namespace watersport_layer
 {
-uint32_t constexpr kMagic = 0x31505357;  // "WSP1"
+uint32_t constexpr kMagic = 0x32505357;  // "WSP2"
 
 int GetZoom(ScreenBase const & screen)
 {
@@ -43,6 +43,92 @@ m2::PointD ReadPoint(ReaderSource<ReaderPtr<Reader>> & src)
   auto const lon = ReadPrimitiveFromSource<int32_t>(src);
   return mercator::FromLatLon(lat * 1e-7, lon * 1e-7);
 }
+
+// The notice boards by their sign in the file, as SIGNS in tools/python/watersport.py; 0 is none. Boards with
+// a value (a limit, the speed or the radio channel) have it written on them, moved down below "VHF" and away
+// from the triangles of the limits.
+struct Sign
+{
+  enum class Text : uint8_t
+  {
+    None,
+    Black,
+    White
+  };
+  std::string_view m_symbol;
+  Text m_text;
+  float m_textOffsetY;
+};
+std::array<Sign, 68> constexpr kSigns = {{
+    {"", Sign::Text::None, 0},
+    {"ws-sign-no-entry", Sign::Text::None, 0},
+    {"ws-sign-no-overtaking", Sign::Text::None, 0},
+    {"ws-sign-no-meeting", Sign::Text::None, 0},
+    {"ws-sign-no-berthing", Sign::Text::None, 0},
+    {"ws-sign-no-berthing-limit", Sign::Text::Black, 0},
+    {"ws-sign-no-anchoring", Sign::Text::None, 0},
+    {"ws-sign-no-mooring", Sign::Text::None, 0},
+    {"ws-sign-no-turning", Sign::Text::None, 0},
+    {"ws-sign-no-wash", Sign::Text::None, 0},
+    {"ws-sign-no-passage-left", Sign::Text::None, 0},
+    {"ws-sign-no-passage-right", Sign::Text::None, 0},
+    {"ws-sign-no-motor", Sign::Text::None, 0},
+    {"ws-sign-no-sport", Sign::Text::None, 0},
+    {"ws-sign-no-waterski", Sign::Text::None, 0},
+    {"ws-sign-no-sailing", Sign::Text::None, 0},
+    {"ws-sign-no-rowing", Sign::Text::None, 0},
+    {"ws-sign-no-sailboard", Sign::Text::None, 0},
+    {"ws-sign-no-speed", Sign::Text::None, 0},
+    {"ws-sign-no-launching", Sign::Text::None, 0},
+    {"ws-sign-no-waterbike", Sign::Text::None, 0},
+    {"ws-sign-no-swimming", Sign::Text::None, 0},
+    {"ws-sign-move-left", Sign::Text::None, 0},
+    {"ws-sign-move-right", Sign::Text::None, 0},
+    {"ws-sign-bend-left", Sign::Text::None, 0},
+    {"ws-sign-bend-right", Sign::Text::None, 0},
+    {"ws-sign-keep-left", Sign::Text::None, 0},
+    {"ws-sign-keep-right", Sign::Text::None, 0},
+    {"ws-sign-cross-left", Sign::Text::None, 0},
+    {"ws-sign-cross-right", Sign::Text::None, 0},
+    {"ws-sign-stop", Sign::Text::None, 0},
+    {"ws-sign-speed", Sign::Text::Black, 0},
+    {"ws-sign-horn", Sign::Text::None, 0},
+    {"ws-sign-lookout", Sign::Text::None, 0},
+    {"ws-sign-give-way", Sign::Text::None, 0},
+    {"ws-sign-radio", Sign::Text::Black, 4},
+    {"ws-sign-depth", Sign::Text::Black, -3},
+    {"ws-sign-headroom", Sign::Text::Black, 3},
+    {"ws-sign-width", Sign::Text::Black, 0},
+    {"ws-sign-restrictions", Sign::Text::None, 0},
+    {"ws-sign-distance", Sign::Text::Black, 0},
+    {"ws-sign-recommend", Sign::Text::None, 0},
+    {"ws-sign-entry", Sign::Text::None, 0},
+    {"ws-sign-cable", Sign::Text::None, 0},
+    {"ws-sign-weir", Sign::Text::None, 0},
+    {"ws-sign-ferry", Sign::Text::None, 0},
+    {"ws-sign-berthing", Sign::Text::None, 0},
+    {"ws-sign-berthing-limit", Sign::Text::White, 0},
+    {"ws-sign-berthing-limits", Sign::Text::White, 0},
+    {"ws-sign-rafting", Sign::Text::White, 0},
+    {"ws-sign-anchoring", Sign::Text::None, 0},
+    {"ws-sign-mooring", Sign::Text::None, 0},
+    {"ws-sign-turning", Sign::Text::None, 0},
+    {"ws-sign-junction", Sign::Text::None, 0},
+    {"ws-sign-prohibition-ends", Sign::Text::None, 0},
+    {"ws-sign-water", Sign::Text::None, 0},
+    {"ws-sign-phone", Sign::Text::None, 0},
+    {"ws-sign-motor", Sign::Text::None, 0},
+    {"ws-sign-sport", Sign::Text::None, 0},
+    {"ws-sign-waterski", Sign::Text::None, 0},
+    {"ws-sign-sailing", Sign::Text::None, 0},
+    {"ws-sign-rowing", Sign::Text::None, 0},
+    {"ws-sign-sailboard", Sign::Text::None, 0},
+    {"ws-sign-speed-ok", Sign::Text::None, 0},
+    {"ws-sign-launching", Sign::Text::None, 0},
+    {"ws-sign-waterbike", Sign::Text::None, 0},
+    {"ws-sign-swimming", Sign::Text::None, 0},
+    {"ws-sign-radio-info", Sign::Text::White, 4},
+}};
 
 // Place types in the order they keep their place on a crowded screen.
 std::array<WatersportLayer::PointType, 21> constexpr kImportance = {
@@ -121,6 +207,8 @@ WatersportLayer::Data WatersportLayer::Read(Reader const & reader)
     p.m_type = static_cast<PointType>(type);
     p.m_minZoom = ReadPrimitiveFromSource<uint8_t>(src);
     p.m_untilZoom = ReadPrimitiveFromSource<uint8_t>(src);
+    p.m_sign = ReadPrimitiveFromSource<uint8_t>(src);
+    CHECK_LESS(p.m_sign, kSigns.size(), ());
     p.m_point = ReadPoint(src);
     p.m_name = ReadString(src);
     p.m_label = ReadString(src);
@@ -150,7 +238,7 @@ WatersportLayer::Data WatersportLayer::Read(Reader const & reader)
 }
 
 // static
-std::string WatersportLayer::GetSymbolName(PointType type, int zoom)
+std::string WatersportLayer::GetSymbolName(PointType type, int zoom, uint8_t sign)
 {
   using enum PointType;
   bool const medium = zoom >= kMediumIconsZoom;
@@ -199,7 +287,7 @@ std::string WatersportLayer::GetSymbolName(PointType type, int zoom)
     small = true;
     break;
   case Notice:
-    name = "ws-notice";
+    name = sign != 0 ? kSigns[sign].m_symbol : "ws-notice";
     small = true;
     break;
   case Light:
@@ -368,6 +456,7 @@ void WatersportMark::Set(uint32_t index, WatersportLayer::Point const & point)
   SetDirty();
   m_index = index;
   m_type = point.m_type;
+  m_sign = point.m_sign;
   m_minZoom = std::max<int>(1, point.m_minZoom);
   m_untilZoom = point.m_untilZoom;
   // Where the maps show the place later, they show its name too.
@@ -377,10 +466,10 @@ void WatersportMark::Set(uint32_t index, WatersportLayer::Point const & point)
 drape_ptr<df::UserPointMark::SymbolNameZoomInfo> WatersportMark::GetSymbolNames() const
 {
   auto symbols = make_unique_dp<SymbolNameZoomInfo>();
-  symbols->emplace(m_minZoom, WatersportLayer::GetSymbolName(m_type, m_minZoom));
+  symbols->emplace(m_minZoom, WatersportLayer::GetSymbolName(m_type, m_minZoom, m_sign));
   for (int zoom = m_minZoom + 1; zoom <= scales::UPPER_STYLE_SCALE; ++zoom)
   {
-    auto name = WatersportLayer::GetSymbolName(m_type, zoom);
+    auto name = WatersportLayer::GetSymbolName(m_type, zoom, m_sign);
     if (name != symbols->rbegin()->second)
       symbols->emplace(zoom, std::move(name));
   }
@@ -397,12 +486,29 @@ drape_ptr<df::UserPointMark::TitlesInfo> WatersportMark::GetTitleDecl() const
   if (m_label.empty())
     return nullptr;
   dp::TitleDecl title;
-  title.m_anchor = dp::Left;
   title.m_primaryText = m_label;
-  title.m_primaryTextFont.m_color = dp::Color(13, 71, 161, 255);
-  title.m_primaryTextFont.m_outlineColor = dp::Color::White();
-  title.m_primaryTextFont.m_size = 10;
-  title.m_primaryOffset.x = 2;
+  title.m_forceNoWrap = true;
+  // Not bound to the board: a mark is drawn on several tiles, and an unbound title of one does not take away the
+  // board of the other.
+  title.m_primaryOptional = true;
+  auto const & sign = watersport_layer::kSigns[m_sign];
+  if (m_type == WatersportLayer::PointType::Notice && sign.m_text != watersport_layer::Sign::Text::None)
+  {
+    // On the board, as the real sign has it.
+    bool const white = sign.m_text == watersport_layer::Sign::Text::White;
+    title.m_anchor = dp::Center;
+    title.m_primaryTextFont.m_color = white ? dp::Color::White() : dp::Color::Black();
+    title.m_primaryTextFont.m_size = 8;
+    title.m_primaryOffset.y = sign.m_textOffsetY;
+  }
+  else
+  {
+    title.m_anchor = dp::Left;
+    title.m_primaryTextFont.m_color = dp::Color(13, 71, 161, 255);
+    title.m_primaryTextFont.m_outlineColor = dp::Color::White();
+    title.m_primaryTextFont.m_size = 10;
+    title.m_primaryOffset.x = 2;
+  }
   auto titles = make_unique_dp<TitlesInfo>();
   titles->push_back(std::move(title));
   return titles;

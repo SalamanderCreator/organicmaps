@@ -161,17 +161,32 @@ jobs:
           key: watersport-v2-${{ github.run_id }}
           restore-keys: watersport-v2-
 
+      # The places master has fetched: a pull request finds its own cache first and so would miss them, and a new
+      # pull request would start from nothing.
+      - name: Restore the watersport places of master
+        uses: actions/cache/restore@v4
+        with:
+          path: watersport-main
+          key: watersport-main-${{ github.run_id }}
+          restore-keys: watersport-main-
+
       - name: Build the watersport file
         id: watersport
         shell: bash
         run: |
+          if [ -d watersport-main ]; then
+            mkdir -p watersport-countries
+            cp -rup watersport-main/. watersport-countries/
+          fi
           if timeout 2400 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries \
               --budget 1800; then
             cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
             echo "fresh=true" >> "$GITHUB_OUTPUT"
-          elif [ -f android/app/src/main/assets/watersport.bin ]; then
+          elif [ "$(head -c 4 android/app/src/main/assets/watersport.bin 2>/dev/null)" = WSP2 ]; then
             echo "::warning::Overpass did not answer, the APK keeps the watersport places of an earlier build."
           else
+            # A file of an older format would not load.
+            rm -f android/app/src/main/assets/watersport.bin
             echo "::warning::No watersport file, the overlay shows only what the maps have."
           fi
 
@@ -183,6 +198,20 @@ jobs:
             android/app/src/main/assets/watersport.bin
             watersport-countries
           key: watersport-v2-${{ github.run_id }}
+
+      - name: Copy the watersport places for the pull requests
+        if: steps.watersport.outputs.fresh == 'true' && github.ref == 'refs/heads/master'
+        shell: bash
+        run: |
+          mkdir -p watersport-main
+          cp -rup watersport-countries/. watersport-main/
+
+      - name: Save the watersport places of master
+        if: steps.watersport.outputs.fresh == 'true' && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v4
+        with:
+          path: watersport-main
+          key: watersport-main-${{ github.run_id }}
 
       # Maps&Fly: the SPIR-V of the Vulkan renderer from the current GLSL sources, with the glslc of the runner's
       # NDK. Without it a shader change made where no glslc is at hand would only reach OpenGL phones.

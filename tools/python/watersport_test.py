@@ -96,9 +96,51 @@ class WatersportTest(unittest.TestCase):
         notice = node({"seamark:type": "notice", "seamark:notice:category": "speed_limit",
                        "seamark:notice:information": "12 km/h"})
         place = ws.classify(notice)[0][0]
-        self.assertEqual((place[0], place[1], place[6]), (ws.NOTICE, 13, "12 km/h"))
+        self.assertEqual((place[0], place[1]), (ws.NOTICE, 13))
         self.assertIn("seamark:notice:category=speed_limit", place[7])
         self.assertEqual(ws.classify(node({"seamark:type": "light_minor"}))[0][0][0], ws.LIGHT)
+
+    def test_notice_boards(self):
+        def board(tags):
+            found = ws.board_of(ws.info(tags))
+            return found and (ws.SIGNS[found[0]], found[1])
+
+        self.assertEqual(board({"seamark:notice:category": "speed_limit", "seamark:notice:information": "12 km/h"}),
+                         ("speed", "12"))
+        self.assertEqual(board({"seamark:notice:category": "no_motor_craft;no_waterskiing"}), ("no-motor", ""))
+        self.assertEqual(board({"seamark:notice:category": "keep_to_starboard"}), ("keep-right", ""))
+        self.assertEqual(board({"seamark:notice:category": "main_waterway_ahead_right"}), ("junction", ""))
+        self.assertEqual(board({"seamark:notice:category": "berthing_marked_pushing_2"}), ("berthing", ""))
+        self.assertEqual(board({"seamark:notice:category": "berthing_lateral_limits",
+                                "seamark:notice:information": "30 - 60 m"}), ("berthing-limits", "30-60"))
+        self.assertEqual(board({"seamark:notice:category": "berth_rafting_limit",
+                                "seamark:notice:information": "IV"}), ("rafting", "IV"))
+        self.assertEqual(board({"seamark:notice:category": "something_new"}), ("", ""))
+        # Several boards on one post, as on node 4152246690: the first one, its value with a comma.
+        self.assertEqual(board({"seamark:type": "notice", "seamark:notice:1:category": "limited_depth",
+                                "seamark:notice:1:information": "limited depth: 0.9 m",
+                                "seamark:notice:2:category": "no_anchoring"}), ("depth", "0,9"))
+        # A board without a kind says nothing and is left out of the file.
+        self.assertIsNone(ws.board_of(ws.info({"seamark:type": "notice"})))
+        empty = ws.classify(node({"seamark:type": "notice"}))[0]
+        speed = ws.classify(node({"seamark:type": "notice", "seamark:notice:category": "speed_limit"}))[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "w.bin")
+            ws.write_file(path, empty + speed, [])
+            with open(path, "rb") as f:
+                data = f.read()
+        self.assertEqual(struct.unpack("<I", data[4:8])[0], 1)
+        self.assertEqual(data[11], ws.SIGNS.index("speed"))
+        # Every sign has its icon.
+        icons = os.path.join(os.path.dirname(os.path.abspath(__file__)), "maps_fly")
+        sys.path.insert(0, icons)
+        try:
+            import watersport_icons
+        finally:
+            sys.path.remove(icons)
+        self.assertEqual(set(ws.SIGNS[1:]), set(watersport_icons.SIGN_ICONS))
+        self.assertTrue(set(ws.CATEGORY_SIGNS.values()) <= set(ws.SIGNS))
+        self.assertTrue(set(ws.VALUE_SIGNS) <= set(ws.SIGNS))
 
     def test_fairways_are_lines_only(self):
         places, lines = ws.classify(way({"seamark:type": "fairway"}, [(54, 10), (54, 10.1)]))
@@ -116,10 +158,10 @@ class WatersportTest(unittest.TestCase):
             ws.write_file(path, places, lines)
             with open(path, "rb") as f:
                 data = f.read()
-        self.assertEqual(data[:4], b"WSP1")
+        self.assertEqual(data[:4], b"WSP2")
         self.assertEqual(struct.unpack("<I", data[4:8])[0], 2)
-        ptype, min_zoom, until_zoom, lat, lon = struct.unpack("<BBBii", data[8:19])
-        self.assertEqual((ptype, min_zoom, until_zoom, lat, lon), (ws.ACCESS, 11, 16, 525000000, 134000000))
+        ptype, min_zoom, until_zoom, sign, lat, lon = struct.unpack("<BBBBii", data[8:20])
+        self.assertEqual((ptype, min_zoom, until_zoom, sign, lat, lon), (ws.ACCESS, 11, 16, 0, 525000000, 134000000))
 
     def test_timeout_remark_is_a_failure(self):
         with self.assertRaises(RuntimeError):
