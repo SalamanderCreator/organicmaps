@@ -157,6 +157,8 @@ public:
   drape_ptr<SymbolNameZoomInfo> GetSymbolNames() const override;
   drape_ptr<TitlesInfo> GetTitleDecl() const override;
   bool SymbolIsPOI() const override { return true; }
+  // The value on a board ranks below the board, so the board is not displaced by its own value.
+  bool HasTitlePriority() const override { return true; }
   bool IsSymbolSelectable() const override { return true; }
   // In the overlay layer, which takes part in the displacement: the overlay handles of a selectable POI mark in
   // the user mark layer are never placed and so never drawn.

@@ -77,10 +77,10 @@ std::string MakeFile()
   w.Put(static_cast<uint8_t>(Layer::PointType::Notice));
   w.Put(uint8_t{13});
   w.Put(uint8_t{0});
-  w.Put(uint8_t{21});
+  w.Put(uint8_t{31});
   w.PutLatLon(52.5, 13.45);
   w.PutString("");
-  w.PutString("12 km/h");
+  w.PutString("12");
   w.PutString("");
   w.PutString("n3");
 
@@ -104,8 +104,8 @@ UNIT_TEST(WatersportLayer_ReadsTheFileSortedByX)
   auto const data = Layer::Read(MemReader(file.data(), file.size()));
   TEST_EQUAL(data.m_points.size(), 3, ());
   TEST_EQUAL(data.m_points[0].m_name, "Einstieg", ());
-  TEST_EQUAL(data.m_points[1].m_label, "12 km/h", ());
-  TEST_EQUAL(data.m_points[1].m_sign, 21, ());
+  TEST_EQUAL(data.m_points[1].m_label, "12", ());
+  TEST_EQUAL(data.m_points[1].m_sign, 31, ());
   TEST_EQUAL(data.m_points[2].m_info, "waterway=weir", ());
   TEST_EQUAL(data.m_points[0].m_untilZoom, 16, ());
   TEST_EQUAL(data.m_lines.size(), 1, ());
@@ -154,7 +154,7 @@ UNIT_TEST(WatersportLayer_SymbolNames)
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::BuoyRed, 15), "ws-buoy-red-s", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::BuoyRed, 16), "ws-buoy-red-m", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Notice, 13), "ws-notice-s", ());
-  TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Notice, 16, 21), "ws-sign-speed-m", ());
+  TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Notice, 16, 31), "ws-sign-speed-m", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Light, 16), "ws-light-m", ());
 }
 
