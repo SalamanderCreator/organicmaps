@@ -316,6 +316,15 @@ class WatersportTest(unittest.TestCase):
         self.assertEqual(by_id["r12"][0], ws.REST)
         self.assertEqual([line[0] for line in polylines], [ws.LINE_CLOSED])
 
+    def test_extract_mirrors(self):
+        ws._osmfr_files = {"czech_republic", "germany", "bosnia-herzegovina"}
+        try:
+            self.assertEqual(ws.extract_urls("CZ")[1], ws.OSMFR_INDEX + "czech_republic-latest.osm.pbf")
+            self.assertEqual(ws.extract_urls("DE")[0], ws.GEOFABRIK_URL.format("germany"))
+            self.assertEqual(len(ws.extract_urls("PL")), 1)
+        finally:
+            ws._osmfr_files = None
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -502,6 +502,10 @@ def fetch_country(country, deadline):
 
 # The country extracts of Geofabrik, for --source geofabrik: no busy servers, but a download of each country.
 GEOFABRIK_URL = "https://download.geofabrik.de/europe/{}-latest.osm.pbf"
+# Geofabrik refuses cloud runners; the extracts of openstreetmap.fr name some countries differently.
+OSMFR_INDEX = "https://download.openstreetmap.fr/extracts/europe/"
+OSMFR_NAMES = {"GB": ["united_kingdom", "great_britain"], "IE": ["ireland"], "CZ": ["czech_republic", "czechia"],
+               "BA": ["bosnia_herzegovina", "bosnia-herzegovina"], "MK": ["macedonia", "north_macedonia"]}
 GEOFABRIK = {
     "SI": "slovenia", "DE": "germany", "AT": "austria", "CZ": "czech-republic", "CH": "switzerland",
     "PL": "poland", "SK": "slovakia", "HU": "hungary", "IT": "italy", "FR": "france", "NL": "netherlands",
@@ -591,6 +595,45 @@ def parse_geojsonseq(lines):
     return parse_overpass(json.dumps({"elements": elements}))
 
 
+_osmfr_files = None
+
+
+def extract_urls(country):
+    """The download links of the extract of |country|, best first."""
+    global _osmfr_files
+    urls = [GEOFABRIK_URL.format(GEOFABRIK[country])]
+    if _osmfr_files is None:
+        try:
+            _osmfr_files = set(re.findall(r'href="([\w-]+)-latest\.osm\.pbf"', download(OSMFR_INDEX, None, 60)))
+            log("openstreetmap.fr has", len(_osmfr_files), "extracts")
+        except Exception as e:  # Then only Geofabrik.
+            log("no extract list of openstreetmap.fr", e)
+            _osmfr_files = set()
+    name = GEOFABRIK[country]
+    for candidate in OSMFR_NAMES.get(country, []) + [name, name.replace("-", "_")]:
+        if candidate in _osmfr_files:
+            urls.append(f"{OSMFR_INDEX}{candidate}-latest.osm.pbf")
+            break
+    return urls
+
+
+def download_extract(country, deadline, path):
+    for url in extract_urls(country):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(request, timeout=120) as answer, open(path, "wb") as f:
+                while chunk := answer.read(1 << 22):
+                    if time.time() > deadline - 120:
+                        raise TimeoutError("out of time")
+                    f.write(chunk)
+            return url
+        except TimeoutError:
+            raise
+        except Exception as e:  # The next mirror.
+            log(country, "failed at", url, e)
+    raise RuntimeError("no mirror")
+
+
 def fetch_country_extract(country, deadline, workdir):
     """The places and lines of a country from its Geofabrik extract, or None."""
     if country not in GEOFABRIK or deadline - time.time() < 300:
@@ -599,12 +642,7 @@ def fetch_country_extract(country, deadline, workdir):
     filtered = os.path.join(workdir, f"{country}.filtered.osm.pbf")
     exported = os.path.join(workdir, f"{country}.geojsonseq")
     try:
-        request = urllib.request.Request(GEOFABRIK_URL.format(GEOFABRIK[country]), headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=120) as answer, open(pbf, "wb") as f:
-            while chunk := answer.read(1 << 22):
-                if time.time() > deadline - 120:
-                    raise TimeoutError("out of time")
-                f.write(chunk)
+        url = download_extract(country, deadline, pbf)
         subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", filtered, pbf] + OSMIUM_FILTERS, check=True)
         os.remove(pbf)
         subprocess.run(["osmium", "export", "--overwrite", "-f", "geojsonseq", "-u", "type_id", "-o", exported,
@@ -612,10 +650,10 @@ def fetch_country_extract(country, deadline, workdir):
                        stderr=subprocess.DEVNULL)
         with open(exported) as f:
             places, lines = parse_geojsonseq(f)
-        log(country, "from Geofabrik", len(places), "places", len(lines), "lines")
+        log(country, "from", url, len(places), "places", len(lines), "lines")
         return places, lines
     except Exception as e:  # A failed download or tool: the country stays for the next build.
-        log(country, "failed at Geofabrik", e)
+        log(country, "no extract", e)
         return None
     finally:
         for path in (pbf, filtered, exported):
