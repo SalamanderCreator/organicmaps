@@ -977,11 +977,7 @@
     <!-- Maps&Fly car routing options: header of the countries with a bought motorway vignette -->
     <string name="car_vignettes_title">Vignette bought</string>
     <!-- Maps&Fly car routing options: what a vignette changes when tolls are avoided -->
-    <string name="car_vignettes_description">Motorways of these countries count as toll-free. Sections with a separate toll, like the Brenner, stay toll roads.</string>
-    <!-- Maps&Fly car routing options: vignette of Austria -->
-    <string name="car_vignette_at">Austria</string>
-    <!-- Maps&Fly car routing options: vignette of Czechia -->
-    <string name="car_vignette_cz">Czechia</string>
+    <string name="car_vignettes_description">Motorways of these countries count as toll-free, in Romania and Bulgaria also national roads, in Moldova all roads. Sections with a separate toll, like the Brenner or the Danube bridges, stay toll roads.</string>
     <!-- Maps&Fly car routing options: the highest speed the car is driven at, e.g. "Top speed: 100 km/h" or "Top speed: none" -->
     <string name="car_max_speed">Top speed: %s</string>
     <!-- Maps&Fly car routing options: the highest speed on winding roads other than motorways -->
@@ -1056,10 +1052,68 @@
     <string name="route_share_gpx">Share as GPX</string>
     <!-- Maps&Fly map layer: paragliding takeoffs and landings with weather and obstacles -->
     <string name="button_layer_flight">Flight prep</string>
+    <!-- Maps&Fly map layer: bigger colored icons for water, stations, food shops and sights on multi-day hikes -->
+    <string name="button_layer_trekking">Multi-day hike</string>
+    <!-- Maps&Fly map layer: canoe access points, rest places, locks, weirs, closures, whitewater and buoys -->
+    <string name="button_layer_watersport">Water sports</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_access">Canoe access point</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_rest">Canoe rest place</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_slipway">Slipway</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_rental">Boat rental</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_club">Canoe club</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_lock">Lock</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_weir">Weir</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_dam">Dam</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_rapids">Whitewater / rapids</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_portage">Portage</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_closed">Closed for canoes or boats</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_km">River kilometer</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_clearance">Clearance under a bridge</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_lateral">Lateral mark (buoy or beacon)</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_special">Special mark</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_cardinal">Cardinal mark</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_danger">Isolated danger mark</string>
+    <!-- Maps&Fly water sports place type -->
+    <string name="watersport_buoy_safe">Safe water mark</string>
+    <!-- Maps&Fly water sports place type: a notice board in or at the water (prohibition, speed limit) -->
+    <string name="watersport_notice">Waterway sign</string>
+    <!-- Maps&Fly water sports place type: a navigation light -->
+    <string name="watersport_light">Navigation light</string>
+    <!-- Maps&Fly water sports place: data source note -->
+    <string name="watersport_osm_note">From OpenStreetMap, may be incomplete or outdated. Check local signs.</string>
+    <!-- Maps&Fly map layer: colored icons for camper sites, parking, toilets, fuel, dump stations and water -->
+    <string name="button_layer_camper">Camper van</string>
     <!-- Maps&Fly flight layer: a paragliding takeoff site -->
     <string name="flight_site_takeoff">Takeoff</string>
     <!-- Maps&Fly flight layer: a paragliding landing site -->
     <string name="flight_site_landing">Landing</string>
+    <!-- Maps&Fly: the own note and thumb of a map point or paragliding site, kept on the phone -->
+    <string name="poi_note_title">My note</string>
+    <!-- Maps&Fly: shown instead of the own note of a map point when there is none yet -->
+    <string name="poi_note_add">Add a note…</string>
+    <!-- Maps&Fly: hint in the text field of the own note of a map point -->
+    <string name="poi_note_hint">Only on this phone, the place does not become a bookmark</string>
+    <!-- Maps&Fly: accessibility label of the thumb up button of a map point -->
+    <string name="poi_thumb_up">Thumb up</string>
+    <!-- Maps&Fly: accessibility label of the thumb down button of a map point -->
+    <string name="poi_thumb_down">Thumb down</string>
     <!-- Maps&Fly flight layer: where the site comes from, e.g. ParaglidingEarth, OpenStreetMap -->
     <string name="flight_site_source">Source: %s</string>
     <!-- Maps&Fly flight layer: height of the site above sea level -->
@@ -1212,6 +1266,10 @@
     <string name="layer_opacity">Opacity</string>
     <!-- Terrain layer settings: switch for the contour lines (the relief shading stays) -->
     <string name="contour_lines_title">Contour lines</string>
+    <!-- Map layers menu: heading of the layers that switch the whole map style (Outdoors, multi-day hike, camper, flight) -->
+    <string name="layers_group_modes">Map modes</string>
+    <!-- Map layers menu: heading of the layers shown on top of the map (terrain, routes, distance, radar, satellite) -->
+    <string name="layers_group_overlays">Overlays</string>
     <!-- Map layers menu: hint below the layer buttons -->
     <string name="layers_long_press_hint">Long press Terrain, Distance, Satellite or Rain radar for more options</string>
     <!-- Rain radar panel: button that plays the radar frames as an animation -->

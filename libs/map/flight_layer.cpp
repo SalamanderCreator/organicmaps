@@ -1,5 +1,7 @@
 #include "map/flight_layer.hpp"
 
+#include "map/poi_notes.hpp"
+
 #include "drape_frontend/drape_api.hpp"
 #include "drape_frontend/visual_params.hpp"
 
@@ -57,6 +59,10 @@ dp::Color const kUnconfirmedCircle(108, 111, 116, 255);
 // Ring colors of the ratings: red, yellow, light green, green.
 dp::Color const kRatingColors[] = {{212, 0, 0, 255}, {255, 200, 0, 255}, {140, 215, 90, 255}, {30, 150, 40, 255}};
 dp::Color const kStar(255, 200, 0, 255);
+// Own notes: the yellow rim and the thumbs, like the map icons with notes.
+dp::Color const kNoteRim(255, 204, 0, 255);
+dp::Color const kThumbUp(46, 158, 62, 255);
+dp::Color const kThumbDown(211, 47, 47, 255);
 dp::Color const kStarOutline(150, 100, 0, 255);
 
 int Shade(FlightLayer::Site const & site)
@@ -93,6 +99,10 @@ double constexpr kBadgeOffset = 11.5;
 double constexpr kBadgeRadius = 6.5;
 // The star of an especially good day, at the top left of the disc.
 double constexpr kStarRadius = 6.5;
+// Own notes: the yellow rim around a map icon, the thumb badge at its top right, the rim around a windsock.
+double constexpr kNoteRimExtra = 0.5;
+double constexpr kMapThumbRadius = 4.5;
+double constexpr kLandingNoteRimRadius = 12.5;
 
 // A closed five-pointed star with the tip up.
 std::vector<m2::PointD> MakeStar(m2::PointD const & center, double radius)
@@ -108,6 +118,48 @@ std::vector<m2::PointD> MakeStar(m2::PointD const & center, double radius)
 }
 
 using Rings = std::vector<std::vector<m2::PointD>>;
+
+// A thumb up badge (or down) of |radius| at |center|: a colored disc, its white rim and the white hand.
+struct ThumbBadges
+{
+  Rings m_up, m_down, m_rims, m_hands;
+
+  void Add(m2::PointD const & center, double radius, bool up)
+  {
+    auto & discs = up ? m_up : m_down;
+    discs.push_back(MakeDisc(center, radius));
+    m_rims.push_back(discs.back());
+    // The hand in units of the radius, y up: the cuff and the fist with the thumb.
+    static double constexpr kCuff[][2] = {{-0.62, -0.58}, {-0.38, -0.58}, {-0.38, 0.12}, {-0.62, 0.12}};
+    static double constexpr kFist[][2] = {{-0.3, -0.58}, {0.42, -0.58}, {0.58, -0.4}, {0.62, 0.02}, {0.5, 0.14},
+                                          {0.14, 0.14},  {0.18, 0.5},   {0.06, 0.66}, {-0.06, 0.6}, {-0.3, 0.12}};
+    double const k = 0.95 * radius;
+    double const flip = up ? 1 : -1;
+    auto const add = [&](auto const & shape)
+    {
+      Ring ring;
+      for (auto const & p : shape)
+        ring.emplace_back(center.x + p[0] * k, center.y + flip * p[1] * k);
+      ring.push_back(ring.front());
+      m_hands.push_back(std::move(ring));
+    };
+    add(kCuff);
+    add(kFist);
+  }
+
+private:
+  using Ring = std::vector<m2::PointD>;
+  static Ring MakeDisc(m2::PointD const & center, double radius)
+  {
+    Ring ring;
+    for (int i = 0; i <= 16; ++i)
+    {
+      double const a = 2 * math::pi * i / 16;
+      ring.emplace_back(center.x + radius * std::sin(a), center.y + radius * std::cos(a));
+    }
+    return ring;
+  }
+};
 
 int GetZoom(ScreenBase const & screen)
 {
@@ -153,8 +205,25 @@ void FlightLayer::SetEnabled(bool enabled)
 void FlightLayer::SetSites(std::vector<Site> && sites)
 {
   m_sites = std::move(sites);
+  ApplyNoteFlags();
   m_drawnClusters.clear();
   Redraw();
+}
+
+void FlightLayer::SetNoteFlags(std::map<std::string, uint8_t> && flags)
+{
+  m_noteFlags = std::move(flags);
+  ApplyNoteFlags();
+  Redraw();
+}
+
+void FlightLayer::ApplyNoteFlags()
+{
+  for (auto & site : m_sites)
+  {
+    auto const it = m_noteFlags.find(site.m_id);
+    site.m_noteFlags = it == m_noteFlags.end() ? 0 : it->second;
+  }
 }
 
 void FlightLayer::SetRatings(std::vector<std::tuple<std::string, uint8_t, bool>> const & ratings)
@@ -335,6 +404,8 @@ std::vector<FlightLayer::Cluster> FlightLayer::MakeTakeoffClusters(m2::RectD con
     cluster.m_shade = std::min(cluster.m_shade, Shade(site));
     cluster.m_rating = std::max(cluster.m_rating, site.m_rating);
     cluster.m_star = cluster.m_star || site.m_star;
+    cluster.m_noteFlags =
+        cluster.m_count == 1 ? site.m_noteFlags : ((cluster.m_noteFlags | site.m_noteFlags) & PoiNotes::kHasText);
     sums[*target] += site.m_point;
   }
   for (size_t c = 0; c < clusters.size(); ++c)
@@ -479,11 +550,20 @@ private:
   std::function<void(std::string const &, df::DrapeApiLineData const &)> m_add;
   double m_vs;
 };
+
+void DrawThumbs(Entries & e, std::string const & prefix, ThumbBadges && thumbs)
+{
+  e.Fills(prefix + "thumbs_up", std::move(thumbs.m_up), kThumbUp);
+  e.Fills(prefix + "thumbs_down", std::move(thumbs.m_down), kThumbDown);
+  e.Lines(prefix + "thumb_rims", std::move(thumbs.m_rims), kWhite, 1.0);
+  e.Fills(prefix + "thumb_hands", std::move(thumbs.m_hands), kWhite);
+}
 }  // namespace
 
 void FlightLayer::DrawMapIcons(m2::RectD const & rect, int zoom, double unit)
 {
-  Rings halos, takeoffCircles, landingCircles, restrictedCircles, unconfirmedCircles;
+  Rings halos, noteRims, takeoffCircles, landingCircles, restrictedCircles, unconfirmedCircles;
+  ThumbBadges thumbs;
   // Glyph lines of small and medium icons have different widths.
   Rings canopies[2], risers[2], pilots, poles[2], socks;
   size_t count = 0;
@@ -495,7 +575,17 @@ void FlightLayer::DrawMapIcons(m2::RectD const & rect, int zoom, double unit)
     bool const medium = zoom >= (takeoff ? kMediumTakeoffsZoom : kMediumLandingsZoom);
     double const radius = medium ? kMediumIconRadius : kSmallIconRadius;
     double const k = (radius - kIconHalo) / kGlyphRadius;
-    halos.push_back(MakeCircle(site.m_point, radius * unit));
+    // A site with an own note has a yellow rim instead of the light halo.
+    if (site.m_noteFlags & PoiNotes::kHasText)
+      noteRims.push_back(MakeCircle(site.m_point, (radius + kNoteRimExtra) * unit));
+    else
+      halos.push_back(MakeCircle(site.m_point, radius * unit));
+    if (site.m_noteFlags & (PoiNotes::kThumbUp | PoiNotes::kThumbDown))
+    {
+      double const offset = radius * 0.75;
+      thumbs.Add(site.m_point + m2::PointD(offset, offset) * unit, kMapThumbRadius * unit,
+                 (site.m_noteFlags & PoiNotes::kThumbUp) != 0);
+    }
     Symbol const s(site.m_point, unit * k);
     if (takeoff)
     {
@@ -518,6 +608,7 @@ void FlightLayer::DrawMapIcons(m2::RectD const & rect, int zoom, double unit)
 
   Entries e([this](std::string const & id, df::DrapeApiLineData const & d) { Add(id, d); }, m_visualScale);
   e.Fills("icon_halos", std::move(halos), kIconHaloColor);
+  e.Fills("icon_note_rims", std::move(noteRims), kNoteRim);
   e.Fills("icon_takeoffs", std::move(takeoffCircles), kTakeoffCircle);
   e.Fills("icon_landings", std::move(landingCircles), kLandingCircle);
   e.Fills("icon_restricted", std::move(restrictedCircles), kRestrictedCircle);
@@ -532,6 +623,7 @@ void FlightLayer::DrawMapIcons(m2::RectD const & rect, int zoom, double unit)
   }
   e.Fills("icon_pilots", std::move(pilots), kWhite);
   e.Fills("icon_socks", std::move(socks), kWhite);
+  DrawThumbs(e, "icon_", std::move(thumbs));
 }
 
 void FlightLayer::DrawLayerSymbols(m2::RectD const & rect, int zoom, double unit)
@@ -544,7 +636,8 @@ void FlightLayer::DrawLayerSymbols(m2::RectD const & rect, int zoom, double unit
     Rings wingOuter, wingMiddle, wingCenter, gliderLines, torsos, heads;
     Rings poles, sockRed, sockWhite, sockOutlines;
   } parts[3];
-  Rings badges, stars, ratingRings[4];
+  Rings badges, stars, ratingRings[4], noteRims;
+  ThumbBadges thumbs;
   std::vector<std::pair<m2::PointD, size_t>> counts;
   m_drawnClusters = MakeTakeoffClusters(rect, zoom, m_drawnScale);
   size_t count = 0;
@@ -563,6 +656,10 @@ void FlightLayer::DrawLayerSymbols(m2::RectD const & rect, int zoom, double unit
       p.rings.push_back(p.discs.back());
     if (cluster.m_star)
       stars.push_back(MakeStar(s.P(-kBadgeOffset, kBadgeOffset), kStarRadius * unit));
+    if (cluster.m_noteFlags & PoiNotes::kHasText)
+      noteRims.push_back(MakeCircle(center, (kDiscRadius + 1.6) * unit, 32));
+    if (cluster.m_count == 1 && (cluster.m_noteFlags & (PoiNotes::kThumbUp | PoiNotes::kThumbDown)))
+      thumbs.Add(s.P(kBadgeOffset, kBadgeOffset), kBadgeRadius * unit, (cluster.m_noteFlags & PoiNotes::kThumbUp) != 0);
     for (auto & sector : MakeSectors(center, cluster.m_directions, kSectorRadius * unit, kDiscRadius * unit))
     {
       p.sectorOutlines.push_back(sector);
@@ -594,6 +691,10 @@ void FlightLayer::DrawLayerSymbols(m2::RectD const & rect, int zoom, double unit
     }
     auto & p = parts[site.m_restricted ? 1 : 0];
     Symbol const s(site.m_point, unit);
+    if (site.m_noteFlags & PoiNotes::kHasText)
+      noteRims.push_back(MakeCircle(site.m_point, kLandingNoteRimRadius * unit, 32));
+    if (site.m_noteFlags & (PoiNotes::kThumbUp | PoiNotes::kThumbDown))
+      thumbs.Add(s.P(kBadgeOffset, kBadgeOffset), kBadgeRadius * unit, (site.m_noteFlags & PoiNotes::kThumbUp) != 0);
     // A red and white windsock, wide at the pole, in four stripes.
     double constexpr kPoleX = -8.0, kTipX = 10.0, kTopWide = 8.5, kBottomWide = 2.5, kTopTip = 6.8, kBottomTip = 4.2;
     p.poles.push_back({s.P(kPoleX, -4.5), s.P(kPoleX, kTopWide + 0.5)});
@@ -635,6 +736,8 @@ void FlightLayer::DrawLayerSymbols(m2::RectD const & rect, int zoom, double unit
   }
   for (int r = 0; r < 4; ++r)
     e.Lines("rating_rings_" + std::to_string(r), std::move(ratingRings[r]), kRatingColors[r], 3.5);
+  e.Lines("note_rims", std::move(noteRims), kNoteRim, 2.0);
+  DrawThumbs(e, "", std::move(thumbs));
   Rings starOutlines = stars;
   e.Fills("stars", std::move(stars), kStar);
   e.Lines("star_outlines", std::move(starOutlines), kStarOutline, 1.0);

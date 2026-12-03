@@ -23,6 +23,7 @@
 #include "drape_frontend/clip_splines_builder.hpp"
 #include "drape_frontend/color_constants.hpp"
 #include "drape_frontend/gps_track_point.hpp"
+#include "drape_frontend/poi_decorations.hpp"
 #include "drape_frontend/relations_draw_info.hpp"
 #include "drape_frontend/tile_key.hpp"
 #include "drape_frontend/visual_params.hpp"
@@ -37,6 +38,7 @@
 #include "indexer/classificator.hpp"
 #include "indexer/classificator_loader.hpp"
 #include "indexer/drawing_rules.hpp"
+#include "indexer/drules_selector.hpp"
 #include "indexer/editable_map_object.hpp"
 #include "indexer/feature.hpp"
 #include "indexer/feature_algo.hpp"
@@ -220,6 +222,7 @@ namespace
 std::string_view constexpr kDistanceCirclesKey = "DistanceCircles";
 std::string_view constexpr kDistanceLineKey = "DistanceLine";
 std::string_view constexpr kFlightLayerKey = "FlightLayer";
+std::string_view constexpr kWatersportLayerKey = "WatersportLayer";
 }  // namespace
 
 void Framework::OnLocationError(TLocationError /*error*/)
@@ -338,7 +341,10 @@ void Framework::OnUserPositionChanged(m2::PointD const & position, bool hasPosit
 
   m_routingManager.SetUserCurrentPosition(position);
   m_trafficManager.UpdateMyPosition(TrafficManager::MyPosition(position));
-  m_distanceOverlay.SetMyPosition(hasPosition ? std::optional(position) : std::nullopt);
+  // Maps&Fly: no distance rings around the own position while driving a car route.
+  bool const isCarRoute =
+      m_routingManager.IsRoutingActive() && m_routingManager.GetCurrentRouterType() == routing::RouterType::Vehicle;
+  m_distanceOverlay.SetMyPosition(hasPosition && !isCarRoute ? std::optional(position) : std::nullopt);
 }
 
 void Framework::OnViewportChanged(ScreenBase const & screen)
@@ -363,6 +369,7 @@ void Framework::OnViewportChanged(ScreenBase const & screen)
   UpdateIsolinesAvailability();
   m_distanceOverlay.SetViewport(m_currentModelView);
   m_flightLayer.SetViewport(m_currentModelView);
+  m_watersportLayer.SetViewport(m_currentModelView);
 
   if (m_viewportChangedFn != nullptr)
     m_viewportChangedFn(screen);
@@ -440,6 +447,7 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
 
   m_routingManager.SetBookmarkManager(m_bmManager.get());
   m_searchMarks.SetBookmarkManager(m_bmManager.get());
+  m_watersportLayer.SetBookmarkManager(m_bmManager.get());
 
   m_routingManager.SetTransitManager(&m_transitManager);
 
@@ -492,6 +500,9 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
   // m_trafficManager.SetEnabled(LoadTrafficEnabled());
 
   SetIsolinesEnabled(LoadIsolinesEnabled());
+  m_poiNotes = PoiNotes(GetPlatform().SettingsPathForFile("poi_notes.json"));
+  m_poiNotes.Load();
+  m_flightLayer.SetNoteFlags(m_poiNotes.GetSiteFlags());
   {
     bool enabled = false;
     settings::TryGet(kDistanceCirclesKey, enabled);
@@ -502,6 +513,10 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
     enabled = false;
     settings::TryGet(kFlightLayerKey, enabled);
     m_flightLayer.SetEnabled(enabled);
+    enabled = false;
+    settings::TryGet(kWatersportLayerKey, enabled);
+    drule::SetWatersportEnabled(enabled);
+    m_watersportLayer.SetEnabled(enabled);
   }
 
   InitTransliteration();
@@ -565,6 +580,8 @@ void Framework::OnCountryFileDownloaded(storage::CountryId const &, storage::Loc
   m_trafficManager.Invalidate();
   m_transitManager.Invalidate();
   InvalidateIsolines();
+  // Notes on features of the replaced map version move to the new one.
+  ResolvePoiNotes();
 
   InvalidateRect(rect);
 
@@ -793,7 +810,52 @@ void Framework::RegisterAllMaps()
     m_terrainProvider.RegisterBlock(file);
   m_terrainRegistered = true;
   // RegisterAllMaps can run on the map-loading thread.
-  GetPlatform().RunTask(Platform::Thread::Gui, [this] { OnTerrainChanged(mercator::Bounds::FullRect()); });
+  GetPlatform().RunTask(Platform::Thread::Gui, [this]
+  {
+    OnTerrainChanged(mercator::Bounds::FullRect());
+    ResolvePoiNotes();
+  });
+}
+
+void Framework::ResolvePoiNotes()
+{
+  m_poiNotes.Resolve(m_featuresFetcher.GetDataSource());
+  df::PoiDecorations::Instance().Set(m_poiNotes.GetFeatureFlags());
+  InvalidateRect(mercator::Bounds::FullRect());
+}
+
+std::optional<PoiNotes::Note> Framework::GetSelectedPoiNote() const
+{
+  if (!HasPlacePageInfo())
+    return {};
+  auto const & info = GetCurrentPlacePageInfo();
+  if (!info.IsFeature() || info.IsBookmark() || info.IsTrack())
+    return {};
+  return m_poiNotes.GetFeatureNote(info.GetID());
+}
+
+void Framework::SetSelectedPoiNote(PoiNotes::Note const & note)
+{
+  CHECK(GetSelectedPoiNote(), ("No map feature is selected"));
+  auto const & info = GetCurrentPlacePageInfo();
+  FeatureID const & id = info.GetID();
+  std::pair<std::string, std::string> description;
+  {
+    FeaturesLoaderGuard const guard(m_featuresFetcher.GetDataSource(), id.m_mwmId);
+    auto ft = guard.GetFeatureByIndex(id.m_index);
+    CHECK(ft, (id));
+    description = PoiNotes::Describe(*ft);
+  }
+  m_poiNotes.SetFeatureNote(id, mercator::ToLatLon(info.GetMercator()), description.first, description.second, note);
+  df::PoiDecorations::Instance().Set(m_poiNotes.GetFeatureFlags());
+  InvalidateRect(mercator::RectByCenterXYAndSizeInMeters(info.GetMercator(), 2000));
+}
+
+void Framework::SetFlightSiteNote(std::string const & siteId, ms::LatLon const & latLon, std::string const & name,
+                                  PoiNotes::Note const & note)
+{
+  m_poiNotes.SetSiteNote(siteId, latLon, name, note);
+  m_flightLayer.SetNoteFlags(m_poiNotes.GetSiteFlags());
 }
 
 void Framework::DeregisterAllMaps()
@@ -2341,6 +2403,17 @@ void Framework::SetDistanceLineEnabled(bool enabled)
   m_distanceOverlay.SetLineEnabled(enabled);
 }
 
+void Framework::SetWatersportLayerEnabled(bool enabled)
+{
+  settings::Set(kWatersportLayerKey, enabled);
+  drule::SetWatersportEnabled(enabled);
+  m_watersportLayer.SetEnabled(enabled);
+  // The style rules of the overlay need the tiles read again. Not by UpdateMapStyle: that drops the
+  // overlay's marks and lines still on their way to the renderer.
+  if (m_drapeEngine)
+    InvalidateRect(mercator::Bounds::FullRect());
+}
+
 void Framework::SetFlightLayerEnabled(bool enabled)
 {
   settings::Set(kFlightLayerKey, enabled);
@@ -2571,8 +2644,12 @@ void Framework::ActivateMapSelection()
   if (m_drapeEngine)
   {
     auto const & bi = m_currentPlacePageInfo->GetBuildInfo();
+    // Maps&Fly: a selected area (e.g. a nature reserve) shows its border; buildings keep the usual marker.
+    bool const isArea = selObj == df::SelectionShape::OBJECT_POI &&
+                        m_currentPlacePageInfo->GetGeomType() == feature::GeomType::Area &&
+                        !m_currentPlacePageInfo->IsBuilding();
     m_drapeEngine->SelectObject(selObj, m_currentPlacePageInfo->GetMercator(), featureId, bi.m_needAnimationOnSelection,
-                                bi.m_isGeometrySelectionAllowed, true);
+                                bi.m_isGeometrySelectionAllowed || isArea, true);
   }
 
   // Maps&Fly: distances are shown for places, not for tracks or the own position.
@@ -2683,6 +2760,18 @@ void Framework::OnTapEvent(place_page::BuildInfo const & buildInfo)
       }
       return;
     }
+  }
+
+  if (buildInfo.m_userMarkId != kml::kInvalidMarkId &&
+      UserMark::GetMarkType(buildInfo.m_userMarkId) == UserMark::Type::WATERSPORT)
+  {
+    // FillUserMarkInfo has no WATERSPORT handler, the app shows the place itself.
+    auto const * mark = static_cast<WatersportMark const *>(GetBookmarkManager().GetUserMark(buildInfo.m_userMarkId));
+    auto const * point = mark ? m_watersportLayer.GetPoint(mark->GetPlaceIndex()) : nullptr;
+    DeactivateMapSelection();
+    if (point && m_watersportTapFn)
+      m_watersportTapFn(*point);
+    return;
   }
 
   // Taps on an alternative route's ETA balloon (ROUTE_ALT mark) or on its polyline,
@@ -2990,7 +3079,9 @@ place_page::Info Framework::BuildPlacePageInfoImpl(place_page::BuildInfo const &
         }
       }
 
-      auto const bestFeature = tap.m_line.IsValid() ? tap.m_line : tap.m_area;
+      // Maps&Fly: a tap inside a background area (forest, nature reserve, ...) does not select it; its name
+      // label can still be tapped.
+      auto const & bestFeature = tap.m_line;
       if (bestFeature.IsValid())
       {
         sp.FillFeatureInfo(bestFeature, outInfo);
@@ -3611,6 +3702,14 @@ bool Framework::ParseDrapeDebugCommand(std::string const & query)
     desiredStyle = MapStyleFlightLight;
   else if (query == "?fdark" || query == "mapstyle:flight_dark")
     desiredStyle = MapStyleFlightDark;
+  else if (query == "?trek" || query == "mapstyle:trekking_light")
+    desiredStyle = MapStyleTrekkingLight;
+  else if (query == "?tdark" || query == "mapstyle:trekking_dark")
+    desiredStyle = MapStyleTrekkingDark;
+  else if (query == "?camper" || query == "mapstyle:camper_light")
+    desiredStyle = MapStyleCamperLight;
+  else if (query == "?cdark" || query == "mapstyle:camper_dark")
+    desiredStyle = MapStyleCamperDark;
 
   if (desiredStyle != MapStyleCount)
   {

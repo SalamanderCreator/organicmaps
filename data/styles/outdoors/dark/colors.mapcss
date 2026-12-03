@@ -28,3 +28,6 @@
 */
 
 @railway_dark: #434343;
+
+/* Maps&Fly: cliffs neutral grey instead of brown, so paths stand out in rocky areas. */
+@cliff: #7A7A7A;

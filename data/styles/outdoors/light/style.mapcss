@@ -5,6 +5,7 @@
 @import("../include/Roads.mapcss");
 @import("../include/Roads_label.mapcss");
 @import("../include/Icons.mapcss");
+@import("../../default/include/Watersport.mapcss");
 @import("../include/Subways.mapcss");
 
 /* TODO: move to a separete base file */

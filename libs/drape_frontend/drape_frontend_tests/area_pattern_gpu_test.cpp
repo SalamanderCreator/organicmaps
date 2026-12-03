@@ -62,7 +62,8 @@ void RenderAndCheck(char const * title, std::string_view hatching)
     for (int x = 0; x < img.width(); ++x)
     {
       QColor const c = img.pixelColor(x, y);
-      if (c.green() > c.red() + 20 && c.blue() > c.red() + 20)  // teal fill on the pattern
+      // Maps&Fly: hatches have a light fill between the lines, so count only the strongly covered pixels.
+      if (c.green() > c.red() + 20 && c.blue() > c.red() + 20 && c.red() < 128)  // teal line of the pattern
         ++teal;
       if (c.green() + 3 < 255 - 95 * (255 - c.red()) / 255)
         ++tooDark;

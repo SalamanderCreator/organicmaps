@@ -7,21 +7,27 @@ import java.util.List;
 
 public class LayersUtils
 {
-  public static List<Mode> getAvailableLayers()
+  // Maps&Fly: layers that switch the whole map style, shown as the first group.
+  public static List<Mode> getAvailableModes()
   {
-    List<Mode> availableLayers = new ArrayList<>();
-    availableLayers.add(Mode.OUTDOORS);
-    availableLayers.add(Mode.ISOLINES);
-    availableLayers.add(Mode.HIKING);
-    availableLayers.add(Mode.CYCLING);
-    availableLayers.add(Mode.DISTANCE);
-    availableLayers.add(Mode.FLIGHT);
+    return List.of(Mode.OUTDOORS, Mode.TREKKING, Mode.CAMPER, Mode.FLIGHT);
+  }
+
+  // Maps&Fly: layers drawn on top of the map style, shown as the second group.
+  public static List<Mode> getAvailableOverlays()
+  {
+    List<Mode> overlays = new ArrayList<>();
+    overlays.add(Mode.ISOLINES);
+    overlays.add(Mode.HIKING);
+    overlays.add(Mode.CYCLING);
+    overlays.add(Mode.WATERSPORT);
+    overlays.add(Mode.DISTANCE);
+    overlays.add(Mode.RAIN_RADAR);
     // Maps&Fly hides the subway layer; traffic is not offered upstream either.
     // The Satellite toggle is a quick on/off for an already-configured source; configuration lives in
     // Settings, so only offer the button once a server URL is set.
     if (!Framework.nativeGetBackgroundTilesUrl().isEmpty())
-      availableLayers.add(Mode.SATELLITE);
-    availableLayers.add(Mode.RAIN_RADAR);
-    return availableLayers;
+      overlays.add(Mode.SATELLITE);
+    return overlays;
   }
 }

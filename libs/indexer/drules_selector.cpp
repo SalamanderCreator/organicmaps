@@ -5,7 +5,13 @@
 #include "geometry/mercator.hpp"
 
 #include "base/assert.hpp"
+#include "base/control_flow.hpp"
 #include "base/logging.hpp"
+#include "base/string_utils.hpp"
+
+#include <array>
+#include <atomic>
+#include <string_view>
 
 namespace drule
 {
@@ -159,6 +165,57 @@ bool HasName(FeatureType & ft, int)
   return ft.HasName();
 }
 
+// Maps&Fly: whether a name of the feature contains one of the lower case parts.
+template <size_t N>
+bool HasNamePart(FeatureType & ft, std::array<std::string_view, N> const & parts)
+{
+  bool found = false;
+  ft.GetNames().ForEach([&](int8_t, std::string_view name)
+  {
+    std::string const lower = strings::MakeLowerCase(std::string(name));
+    for (auto const part : parts)
+    {
+      if (lower.find(part) != std::string::npos)
+      {
+        found = true;
+        return base::ControlFlow::Break;
+      }
+    }
+    return base::ControlFlow::Continue;
+  });
+  return found;
+}
+
+// The maps don't tell bivouac places from camp sites, but their names usually do
+// ("Biwakplatz", "Bivouac", "Bivacco", "Bivak").
+bool HasBivouacName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 3> constexpr kParts = {"biwak", "bivouac", "biva"};
+  return HasNamePart(ft, kParts);
+}
+
+// Rest places for canoeists ("Wasserwanderrastplatz", "Wasserwander-Rastplatz").
+bool HasCanoeRestName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 1> constexpr kParts = {"wasserwander"};
+  return HasNamePart(ft, kParts);
+}
+
+std::atomic<bool> g_watersportEnabled = false;
+
+// The style rules of the "Wassersport" overlay, for any feature while the overlay is on.
+bool IsWatersportOn(FeatureType &, int)
+{
+  return g_watersportEnabled.load(std::memory_order_relaxed);
+}
+
+// Rock overhangs used as shelters in Saxon Switzerland ("Boofe", "Boofen").
+bool HasBoofeName(FeatureType & ft, int)
+{
+  static std::array<std::string_view, 1> constexpr kParts = {"boofe"};
+  return HasNamePart(ft, kParts);
+}
+
 // Feature tag value evaluator for tag 'bbox_area' (bounding box area in sq.meters)
 bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 {
@@ -167,6 +224,18 @@ bool GetBoundingBoxArea(FeatureType & ft, int zoom, double & sqM)
 
   // https://github.com/organicmaps/organicmaps/issues/2840
   sqM = mercator::AreaOnEarth(ft.GetLimitRect(zoom));
+  return true;
+}
+
+// Maps&Fly: feature tag value evaluator for tag 'bbox_size' (bounding box diagonal of a line in meters),
+// used to show only the longer cliffs when zoomed out.
+bool GetBoundingBoxSize(FeatureType & ft, int zoom, double & meters)
+{
+  if (feature::GeomType::Line != ft.GetGeomType())
+    return false;
+
+  auto const rect = ft.GetLimitRect(zoom);
+  meters = mercator::DistanceOnEarth(rect.LeftBottom(), rect.RightTop());
   return true;
 }
 }  // namespace
@@ -196,6 +265,22 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
   {
     return std::make_unique<HasSelector>(&HasName, e.m_operator);
   }
+  else if (e.m_tag == "bivouac")
+  {
+    return std::make_unique<HasSelector>(&HasBivouacName, e.m_operator);
+  }
+  else if (e.m_tag == "watersport")
+  {
+    return std::make_unique<HasSelector>(&IsWatersportOn, e.m_operator);
+  }
+  else if (e.m_tag == "boofe")
+  {
+    return std::make_unique<HasSelector>(&HasBoofeName, e.m_operator);
+  }
+  else if (e.m_tag == "canoe_rest")
+  {
+    return std::make_unique<HasSelector>(&HasCanoeRestName, e.m_operator);
+  }
   else if (e.m_tag == "bbox_area")
   {
     double value = 0;
@@ -206,6 +291,17 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str)
       return {};
     }
     return std::make_unique<Selector<double>>(&GetBoundingBoxArea, e.m_operator, value);
+  }
+  else if (e.m_tag == "bbox_size")
+  {
+    double value = 0;
+    if (!e.m_value.empty() && (!strings::to_double(e.m_value, value) || value < 0))
+    {
+      // bad string format
+      LOG(LDEBUG, ("Invalid selector:", str));
+      return {};
+    }
+    return std::make_unique<Selector<double>>(&GetBoundingBoxSize, e.m_operator, value);
   }
   //  else if (e.m_tag == "extra_tag")
   //  {
@@ -240,6 +336,16 @@ std::unique_ptr<ISelector> ParseSelector(std::vector<std::string> const & strs)
   }
 
   return std::unique_ptr<ISelector>(cs.release());
+}
+
+void SetWatersportEnabled(bool enabled)
+{
+  g_watersportEnabled.store(enabled, std::memory_order_relaxed);
+}
+
+bool IsWatersportEnabled()
+{
+  return g_watersportEnabled.load(std::memory_order_relaxed);
 }
 
 }  // namespace drule

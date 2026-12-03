@@ -25,6 +25,7 @@ import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -224,13 +225,27 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
           updateSpeeds(maxSpeed, curvyMaxSpeed);
         }));
 
-    bindVignette(root, R.id.vignette_at_btn, "AT");
-    bindVignette(root, R.id.vignette_cz_btn, "CZ");
+    bindVignettes(root.findViewById(R.id.vignettes));
   }
 
-  private void bindVignette(@NonNull View root, @IdRes int buttonId, @NonNull String code)
+  // Maps&Fly: the countries sorted by their name in the language of the phone.
+  private void bindVignettes(@NonNull ViewGroup container)
   {
-    SwitchCompat button = root.findViewById(buttonId);
+    container.removeAllViews();
+    final List<String> codes = new ArrayList<>(List.of(RoutingOptions.getVignetteCountries()));
+    codes.sort(Comparator.comparing(RoutingOptions::getVignetteCountryName));
+    final LayoutInflater inflater = LayoutInflater.from(container.getContext());
+    for (String code : codes)
+    {
+      SwitchCompat button = (SwitchCompat) inflater.inflate(R.layout.item_vignette_country, container, false);
+      button.setText(RoutingOptions.getVignetteCountryName(code));
+      bindVignette(button, code);
+      container.addView(button);
+    }
+  }
+
+  private void bindVignette(@NonNull SwitchCompat button, @NonNull String code)
+  {
     button.setOnCheckedChangeListener(null);
     button.setChecked(RoutingOptions.getVignettes().contains(code));
     button.setOnCheckedChangeListener((unused, isChecked) -> {

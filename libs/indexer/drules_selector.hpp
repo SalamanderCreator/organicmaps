@@ -26,4 +26,9 @@ std::unique_ptr<ISelector> ParseSelector(std::string const & str);
 // Factory method which builds composite ISelector from a set of string.
 std::unique_ptr<ISelector> ParseSelector(std::vector<std::string> const & strs);
 
+/// Maps&Fly: the "Wassersport" overlay, the [watersport] selector of every map style. The map must be
+/// redrawn after a change.
+void SetWatersportEnabled(bool enabled);
+bool IsWatersportEnabled();
+
 }  // namespace drule

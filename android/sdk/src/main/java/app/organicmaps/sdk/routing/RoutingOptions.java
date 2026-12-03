@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import app.organicmaps.sdk.Router;
 import app.organicmaps.sdk.settings.RoadType;
 import java.util.EnumSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -72,6 +73,20 @@ public final class RoutingOptions
     nativeSetVehicleHeightCm(heightCm);
   }
 
+  // Maps&Fly: ISO codes of all countries with a vignette, in the order of the car route stats.
+  @NonNull
+  public static String[] getVignetteCountries()
+  {
+    return nativeGetVignetteCountries().split(",");
+  }
+
+  // Maps&Fly: name of a vignette country in the language of the phone, e.g. "Österreich".
+  @NonNull
+  public static String getVignetteCountryName(@NonNull String code)
+  {
+    return new Locale("", code).getDisplayCountry();
+  }
+
   // Maps&Fly: ISO codes of the countries with a bought vignette, e.g. "AT".
   @NonNull
   public static Set<String> getVignettes()
@@ -135,6 +150,9 @@ public final class RoutingOptions
   private static native int nativeGetVehicleHeightCm();
 
   private static native void nativeSetVehicleHeightCm(int heightCm);
+
+  @NonNull
+  private static native String nativeGetVignetteCountries();
 
   @NonNull
   private static native String nativeGetVignettes();

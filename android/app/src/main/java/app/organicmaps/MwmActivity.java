@@ -70,15 +70,16 @@ import app.organicmaps.intent.IntentProcessor;
 import app.organicmaps.location.OffTrackService;
 import app.organicmaps.location.TrackRecordingDebugLog;
 import app.organicmaps.location.TrackRecordingService;
-import app.organicmaps.maplayer.FlightImport;
-import app.organicmaps.maplayer.FlightRater;
-import app.organicmaps.maplayer.FlightSiteSheet;
-import app.organicmaps.maplayer.FlightWeatherSheet;
 import app.organicmaps.maplayer.LayerSettingsPanel;
 import app.organicmaps.maplayer.MapButtonsController;
 import app.organicmaps.maplayer.MapButtonsViewModel;
+import app.organicmaps.maplayer.FlightImport;
+import app.organicmaps.maplayer.FlightSiteSheet;
+import app.organicmaps.maplayer.FlightRater;
+import app.organicmaps.maplayer.FlightWeatherSheet;
 import app.organicmaps.maplayer.RainRadarPanel;
 import app.organicmaps.maplayer.ToggleMapLayerFragment;
+import app.organicmaps.maplayer.WatersportSheet;
 import app.organicmaps.routing.NavigationController;
 import app.organicmaps.routing.NavigationService;
 import app.organicmaps.routing.RoutePointLabels;
@@ -110,8 +111,9 @@ import app.organicmaps.sdk.location.LocationState;
 import app.organicmaps.sdk.location.LocationUtils;
 import app.organicmaps.sdk.location.SensorListener;
 import app.organicmaps.sdk.location.TrackRecorder;
-import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.maplayer.isolines.IsolinesState;
+import app.organicmaps.sdk.maplayer.WatersportLayer;
+import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.maplayer.radar.RainRadar;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingOptions;
@@ -1121,6 +1123,12 @@ public class MwmActivity extends BaseMwmFragmentActivity
     super.onPause();
   }
 
+  private void showWatersportPlace(@NonNull WatersportLayer.Place place)
+  {
+    WatersportSheet.show(this, place, () -> startLocationToPoint(MapObject.createMapObject(
+                                          MapObject.API_POINT, place.mName, "", place.mLat, place.mLon)));
+  }
+
   @Override
   protected void onStart()
   {
@@ -1134,11 +1142,11 @@ public class MwmActivity extends BaseMwmFragmentActivity
       if (site.mLanding)
         FlightSiteSheet.show(this, site);
       else
-        FlightWeatherSheet.show(this, site,
-                                ()
-                                    -> startLocationToPoint(MapObject.createMapObject(MapObject.API_POINT, site.mName,
-                                                                                      "", site.mLat, site.mLon)));
+        FlightWeatherSheet.show(this, site, () -> startLocationToPoint(MapObject.createMapObject(
+                                                  MapObject.API_POINT, site.mName, "", site.mLat, site.mLon)));
     });
+    // Maps&Fly: a tapped place of the Wassersport overlay shows its details.
+    WatersportLayer.setTapListener(this::showWatersportPlace);
     // The flight layer colors the takeoffs around by today's weather.
     mFlightRater = new FlightRater(this);
     FlightLayer.setViewportListener(mFlightRater::onViewport);

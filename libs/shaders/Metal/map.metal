@@ -218,14 +218,15 @@ static float GLMod(float x, float y)
 // vsHatchingArea; in.maskTexCoords is the world-anchored lattice coordinate (1.0 == one 16px tile).
 fragment half4 fsHatchingArea(const HatchingAreaFragment_T in [[stage_in]])
 {
-  constexpr float kPeriodPx = 8.0;
-  constexpr float kHalfWidthPx = 0.7;
+  constexpr float kPeriodPx = 16.0;
+  constexpr float kHalfWidthPx = 1.0;
+  constexpr float kFill = 0.2;
   float2 px = in.maskTexCoords * 16.0;
   float diag = px.x + px.y;
   float m = GLMod(diag, kPeriodPx);
   float dist = min(m, kPeriodPx - m);
   float aa = fwidth(diag);
-  float coverage = 1.0 - smoothstep(kHalfWidthPx - aa, kHalfWidthPx + aa, dist);
+  float coverage = max(kFill, 1.0 - smoothstep(kHalfWidthPx - aa, kHalfWidthPx + aa, dist));
   // coverage is the line's alpha, rgb stays the surface colour: blending is straight
   // (SourceAlpha, OneMinusSourceAlpha), so scaling rgb would apply coverage a second time.
   return half4(in.color.rgb, in.color.a * half(coverage));
@@ -234,9 +235,10 @@ fragment half4 fsHatchingArea(const HatchingAreaFragment_T in [[stage_in]])
 // Analytic dashed hatch (see GL/hatching_area_dash.fsh.glsl).
 fragment half4 fsHatchingAreaDash(const HatchingAreaFragment_T in [[stage_in]])
 {
-  constexpr float kRowPeriodPx = 8.0;
+  constexpr float kRowPeriodPx = 16.0;
   constexpr float kRowCenterPx = 3.5;
-  constexpr float kHalfThickPx = 0.5;
+  constexpr float kHalfThickPx = 0.9;
+  constexpr float kFill = 0.2;
   constexpr float kDashPeriodPx = 16.0;
   constexpr float kDashHalfPx = 4.0;
   float2 px = in.maskTexCoords * 16.0;
@@ -246,14 +248,12 @@ fragment half4 fsHatchingAreaDash(const HatchingAreaFragment_T in [[stage_in]])
   float aaY = fwidth(px.y);
   float onRow = 1.0 - smoothstep(kHalfThickPx - aaY, kHalfThickPx + aaY, yDist);
 
-  float rowIdx = floor((px.y - kRowCenterPx) / kRowPeriodPx + 0.5);
-  float xPhase = px.x + GLMod(rowIdx, 2.0) * (kDashPeriodPx * 0.5);
-  float xDist = fabs(GLMod(xPhase, kDashPeriodPx) - kDashHalfPx);
+  float xDist = fabs(GLMod(px.x, kDashPeriodPx) - kDashHalfPx);
   float aaX = fwidth(px.x);
   float onDash = 1.0 - smoothstep(kDashHalfPx - aaX, kDashHalfPx + aaX, xDist);
 
   // Alpha only - see the note in fsHatchingArea.
-  return half4(in.color.rgb, in.color.a * half(onRow * onDash));
+  return half4(in.color.rgb, in.color.a * half(max(kFill, onRow * onDash)));
 }
 
 // AreaPattern hash for jittered solid-fill patterns (stipple/speckle).

@@ -16,6 +16,8 @@ set(SRC
   distance_overlay.hpp
   flight_layer.cpp
   flight_layer.hpp
+  poi_notes.cpp
+  poi_notes.hpp
   elevation_info.cpp
   elevation_info.hpp
   everywhere_search_params.hpp
@@ -88,6 +90,8 @@ set(SRC
   viewport_search_params.hpp
   viewport_search_callback.cpp
   viewport_search_callback.hpp
+  watersport_layer.cpp
+  watersport_layer.hpp
 )
 
 if (PLATFORM_DESKTOP)

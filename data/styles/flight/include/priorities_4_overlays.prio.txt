@@ -601,9 +601,9 @@ natural-water-river                                 # caption z10- (also has are
 railway-rail-tourism                                # pathtext z14- (also has line z10-, line::dash z15-)
 railway-rail-tourism-bridge                         # pathtext z14- (also has line z10-, line::bridgeblack z16-, line::bridgewhite z13-, line::dash z15-)
 railway-rail-tourism-tunnel                         # pathtext z14- (also has line z10-, line::dash z15-, line(casing) z14-)
-waterway-dam                                        # WARNING: no drule defined for the priority (also has line z14-, area z14-)
-waterway-river                                      # WARNING: no drule defined for the priority (also has line z10-)
-waterway-river-intermittent                         # WARNING: no drule defined for the priority (also has line z10-)
+waterway-dam                                        # icon z14- (also has line z14-, area z14-)
+waterway-river                                      # WARNING: no drule defined for the priority (also has line z10-, line::flow z12-)
+waterway-river-intermittent                         # WARNING: no drule defined for the priority (also has line z10-, line::flow z12-)
 === 3150
 
 highway-unclassified                                # pathtext z13- (also has line z11-)
@@ -709,9 +709,9 @@ waterway-canal                                      # WARNING: no drule defined 
 waterway-canal-intermittent                         # WARNING: no drule defined for the priority (also has line z12-)
 waterway-fish_pass                                  # WARNING: no drule defined for the priority (also has line z13-)
 waterway-fish_pass-intermittent                     # WARNING: no drule defined for the priority (also has line z13-)
-waterway-stream                                     # WARNING: no drule defined for the priority (also has line z12-)
-waterway-stream-intermittent                        # WARNING: no drule defined for the priority (also has line z13-)
-waterway-weir                                       # WARNING: no drule defined for the priority (also has line z14-)
+waterway-stream                                     # WARNING: no drule defined for the priority (also has line z12-, line::flow z15-)
+waterway-stream-intermittent                        # WARNING: no drule defined for the priority (also has line z13-, line::flow z15-)
+waterway-weir                                       # icon z14- (also has line z14-)
 === 2900
 
 natural-water-intermittent                          # caption z10- (also has area z1-)
@@ -786,7 +786,7 @@ shop-health_food                                    # WARNING: no style defined 
 
 amenity-bicycle_rental                              # WARNING: no style defined (the type will be not included into map data)
 amenity-bicycle_rental-shop                         # WARNING: no style defined (the type will be not included into map data)
-amenity-boat_rental                                 # WARNING: no style defined (the type will be not included into map data)
+amenity-boat_rental                                 # icon z16-
 amenity-car_sharing                                 # WARNING: no style defined (the type will be not included into map data)
 amenity-taxi                                        # WARNING: no style defined (the type will be not included into map data)
 === 2600
@@ -937,7 +937,7 @@ leisure-miniature_golf                              # WARNING: no drule defined 
 natural-wetland                                     # caption z16- (also has area z11-)
 natural-wetland-bog                                 # caption z16- (also has area z11-)
 natural-wetland-marsh                               # caption z16- (also has area z11-)
-tourism-picnic_site                                 # WARNING: no style defined (the type will be not included into map data)
+tourism-picnic_site                                 # icon z14-
 === 1800
 
 building-train_station                              # WARNING: no drule defined for the priority (also has area z14-)
@@ -1169,7 +1169,7 @@ man_made-pier                                       # caption z17- (also has lin
 man_made-water_works                                # WARNING: no style defined (the type will be not included into map data)
 man_made-works                                      # WARNING: no style defined (the type will be not included into map data)
 public_transport-platform                           # caption z17- (also has line z16-, area z16-)
-waterway-lock_gate                                  # WARNING: no style defined (the type will be not included into map data)
+waterway-lock_gate                                  # icon z16-
 === 700
 
 amenity-brothel                                     # WARNING: no style defined (the type will be not included into map data)
@@ -1332,7 +1332,7 @@ landuse-quarry                                      # caption z15- (also has are
 landuse-railway                                     # caption z15- (also has area z13-)
 landuse-residential                                 # caption z17-
 leisure-common                                      # WARNING: no style defined (the type will be not included into map data)
-leisure-slipway                                     # WARNING: no style defined (the type will be not included into map data)
+leisure-slipway                                     # icon z16-
 leisure-track                                       # WARNING: no drule defined for the priority (also has line z15-)
 leisure-track-area                                  # WARNING: no drule defined for the priority (also has area z15-)
 man_made-petroleum_well                             # WARNING: no style defined (the type will be not included into map data)
@@ -1340,7 +1340,7 @@ power-generator                                     # icon z17-
 power-generator-gas                                 # icon z17-
 power-generator-hydro                               # icon z17-
 power-generator-wind                                # icon z13- (also has caption(optional) z16-)
-waterway-access_point                               # WARNING: no style defined (the type will be not included into map data)
+waterway-access_point                               # icon z16-
 === 120
 
 amenity-parking-lane-private                        # WARNING: no drule defined for the priority (also has area z17-)

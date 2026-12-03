@@ -153,4 +153,7 @@
   <color name="route_grade_normal">#FF9CB37A</color>
   <color name="route_grade_difficult">#FFD9534F</color>
   <color name="route_grade_expert">#FF3F6FB5</color>
+  <!-- Maps&Fly: the thumbs of own notes, like their badges on the map. -->
+  <color name="poi_thumb_up">#FF2E9E3E</color>
+  <color name="poi_thumb_down">#FFD32F2F</color>
 </resources>

@@ -74,9 +74,21 @@ public class LayerBottomSheetItem
       drawableResId = R.drawable.ic_layers_hiking;
       buttonTextResource = R.string.button_layer_hiking;
       break;
+    case TREKKING:
+      drawableResId = R.drawable.ic_layers_trekking;
+      buttonTextResource = R.string.button_layer_trekking;
+      break;
+    case CAMPER:
+      drawableResId = R.drawable.ic_layers_camper;
+      buttonTextResource = R.string.button_layer_camper;
+      break;
     case CYCLING:
       drawableResId = R.drawable.ic_layers_cycling;
       buttonTextResource = R.string.button_layer_cycling;
+      break;
+    case WATERSPORT:
+      drawableResId = R.drawable.ic_layers_watersport;
+      buttonTextResource = R.string.button_layer_watersport;
       break;
     case DISTANCE:
       drawableResId = R.drawable.ic_layers_distance_circles;
