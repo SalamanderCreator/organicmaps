@@ -51,11 +51,12 @@ public:
 std::string MakeFile()
 {
   Writer w;
-  w.Put(uint32_t{0x31505357});
+  w.Put(uint32_t{0x32505357});
   w.Put(uint32_t{3});
   // A weir, always shown from z11.
   w.Put(static_cast<uint8_t>(Layer::PointType::Weir));
   w.Put(uint8_t{11});
+  w.Put(uint8_t{0});
   w.Put(uint8_t{0});
   w.PutLatLon(52.5, 13.5);
   w.PutString("Wehr");
@@ -66,18 +67,20 @@ std::string MakeFile()
   w.Put(static_cast<uint8_t>(Layer::PointType::Access));
   w.Put(uint8_t{11});
   w.Put(uint8_t{16});
+  w.Put(uint8_t{0});
   w.PutLatLon(52.5, 13.4);
   w.PutString("Einstieg");
   w.PutString("");
   w.PutString("");
   w.PutString("n2");
-  // A river kilometer from z13.
-  w.Put(static_cast<uint8_t>(Layer::PointType::Km));
+  // A speed limit board from z13.
+  w.Put(static_cast<uint8_t>(Layer::PointType::Notice));
   w.Put(uint8_t{13});
   w.Put(uint8_t{0});
+  w.Put(uint8_t{31});
   w.PutLatLon(52.5, 13.45);
   w.PutString("");
-  w.PutString("km 12");
+  w.PutString("12");
   w.PutString("");
   w.PutString("n3");
 
@@ -101,7 +104,8 @@ UNIT_TEST(WatersportLayer_ReadsTheFileSortedByX)
   auto const data = Layer::Read(MemReader(file.data(), file.size()));
   TEST_EQUAL(data.m_points.size(), 3, ());
   TEST_EQUAL(data.m_points[0].m_name, "Einstieg", ());
-  TEST_EQUAL(data.m_points[1].m_label, "km 12", ());
+  TEST_EQUAL(data.m_points[1].m_label, "12", ());
+  TEST_EQUAL(data.m_points[1].m_sign, 31, ());
   TEST_EQUAL(data.m_points[2].m_info, "waterway=weir", ());
   TEST_EQUAL(data.m_points[0].m_untilZoom, 16, ());
   TEST_EQUAL(data.m_lines.size(), 1, ());
@@ -138,9 +142,9 @@ UNIT_TEST(WatersportLayer_KeepsTheImportantPlaces)
   auto const data = Layer::Read(MemReader(file.data(), file.size()));
   auto const selected = Layer::SelectPoints(data, Around(52.5, 13.45, 20000), 13, 2);
   TEST_EQUAL(selected.size(), 2, ());
-  // The weir and the access point stay, the kilometer goes.
+  // The weir and the access point stay, the board goes.
   for (auto const i : selected)
-    TEST_NOT_EQUAL(data.m_points[i].m_type, Layer::PointType::Km, ());
+    TEST_NOT_EQUAL(data.m_points[i].m_type, Layer::PointType::Notice, ());
 }
 
 UNIT_TEST(WatersportLayer_SymbolNames)
@@ -150,6 +154,7 @@ UNIT_TEST(WatersportLayer_SymbolNames)
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::BuoyRed, 15), "ws-buoy-red-s", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::BuoyRed, 16), "ws-buoy-red-m", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Notice, 13), "ws-notice-s", ());
+  TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Notice, 16, 31), "ws-sign-speed-m", ());
   TEST_EQUAL(Layer::GetSymbolName(Layer::PointType::Light, 16), "ws-light-m", ());
 }
 

@@ -87,9 +87,22 @@ double constexpr kMaxAltEtaRatio = 1.5;
 double constexpr kTransitAltWalkFactor = 3.0;
 double constexpr kTransitAltBoardingPenaltyS = 5 * 60.0;
 
+// Maps&Fly: the natural walking or cycling variant may take longer, it avoids paved ways with a factor of 2.
+double constexpr kMaxNaturalAltEtaRatio = 2.0;
+
 bool IsAlternativeEtaAcceptable(VehicleType vehicleType, double activeEtaSec, double alternativeEtaSec)
 {
+  if (vehicleType == VehicleType::Pedestrian || vehicleType == VehicleType::Bicycle)
+    return alternativeEtaSec <= kMaxNaturalAltEtaRatio * activeEtaSec;
   return vehicleType == VehicleType::Transit || alternativeEtaSec <= kMaxAltEtaRatio * activeEtaSec;
+}
+
+void FlipNatural(RoutingOptions & options)
+{
+  if (options.Has(RoutingOptions::Road::Paved))
+    options.Remove(RoutingOptions::Road::Paved);
+  else
+    options.Add(RoutingOptions::Road::Paved);
 }
 
 // The route to follow is built with one strategy and its alternative with the other one. More
@@ -393,6 +406,7 @@ void IndexRouter::ClearState()
   m_lastAltFakeEdges.reset();
   // A new route starts from the default variant again.
   m_activeStrategy = EdgeEstimator::Strategy::Normal;
+  m_activeNaturalFlipped = false;
 }
 
 void IndexRouter::SwapAltRouteToActive()
@@ -402,7 +416,9 @@ void IndexRouter::SwapAltRouteToActive()
   // Keep rebuilding the variant the user follows instead of the fastest one (issue #13205). Transit
   // keeps the default weights: its alternative also scales the walking weights that
   // TransitWorldGraph::CheckLength budgets, so a rebuild with them could find no route at all.
-  if (m_vehicleType != VehicleType::Transit)
+  if (UsesNaturalVariants())
+    m_activeNaturalFlipped = !m_activeNaturalFlipped;
+  else if (m_vehicleType != VehicleType::Transit)
     m_activeStrategy = OtherStrategy(m_activeStrategy);
 }
 
@@ -460,12 +476,16 @@ RouterResultCode IndexRouter::CalculateRoute(Checkpoints const & checkpoints, m2
   Route altRoute;
   RouterResultCode code;
   RouterResultCode altCode = RouterResultCode::RouteNotFound;
+  bool activeNatural = false;
 
   try
   {
     m_requestRoutingOptions = delegate.GetRoutingOptions();
     if (!m_requestRoutingOptions)
       m_requestRoutingOptions = RoutingOptions::LoadFromSettings(m_vehicleType);
+    if (UsesNaturalVariants() && m_activeNaturalFlipped)
+      FlipNatural(*m_requestRoutingOptions);
+    activeNatural = m_requestRoutingOptions->Has(RoutingOptions::Road::Paved);
     if (m_previousRoutingOptions != m_requestRoutingOptions->GetOptions())
     {
       m_lastRoute.reset();
@@ -525,6 +545,8 @@ RouterResultCode IndexRouter::CalculateRoute(Checkpoints const & checkpoints, m2
         auto savedLastFakeEdges = std::move(m_lastFakeEdges);
         SCOPE_GUARD(restoreActive, [&]
         {
+          if (UsesNaturalVariants())
+            FlipNatural(*m_requestRoutingOptions);
           m_estimator->SetStrategy(EdgeEstimator::Strategy::Normal);
           m_estimator->SetTransitAltFactors(1.0, 0.0);
           // Save the alternative route's adjust-cache.
@@ -539,6 +561,11 @@ RouterResultCode IndexRouter::CalculateRoute(Checkpoints const & checkpoints, m2
         {
           // Rewrite walking weights and add a boarding penalty for the alternative route.
           m_estimator->SetTransitAltFactors(kTransitAltWalkFactor, kTransitAltBoardingPenaltyS);
+        }
+        else if (UsesNaturalVariants())
+        {
+          // Maps&Fly: the other variant of "prefer natural ways", with the strategy of the active route.
+          FlipNatural(*m_requestRoutingOptions);
         }
         else
         {
@@ -571,6 +598,11 @@ RouterResultCode IndexRouter::CalculateRoute(Checkpoints const & checkpoints, m2
                        : altRoute.FindMaxDiffMidpoint(route.GetRouteSegments());
     }
 
+    if (UsesNaturalVariants())
+    {
+      route.SetPrefersNatural(activeNatural);
+      altRoute.SetPrefersNatural(!activeNatural);
+    }
     result.MakeFrom(GetName(), std::move(route));
     if (diffMidpoint)
     {

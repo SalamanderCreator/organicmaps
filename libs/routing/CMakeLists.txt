@@ -174,6 +174,8 @@ set(SRC
   track_matcher.hpp
   track_router.cpp
   track_router.hpp
+  track_section_router.cpp
+  track_section_router.hpp
   traffic_stash.cpp
   traffic_stash.hpp
   transit_graph.cpp

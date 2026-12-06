@@ -71,6 +71,19 @@ JNIEXPORT jboolean Java_app_organicmaps_sdk_routing_RoutePreview_nativeAddDetour
                                                    static_cast<RoutingManager::RouteInsertKind>(kind));
 }
 
+JNIEXPORT jboolean Java_app_organicmaps_sdk_routing_RoutePreview_nativeRebuildFollowedRoute(JNIEnv *, jclass)
+{
+  return frm()->GetRoutingManager().RebuildFollowedRoute();
+}
+
+JNIEXPORT jboolean Java_app_organicmaps_sdk_routing_RoutePreview_nativeInsertTrackSection(
+    JNIEnv * env, jclass, jlong trackId, jboolean reverse, jstring entryTitle, jstring exitTitle)
+{
+  return frm()->GetRoutingManager().InsertTrackSection(static_cast<kml::TrackId>(trackId), reverse,
+                                                       jni::ToNativeString(env, entryTitle),
+                                                       jni::ToNativeString(env, exitTitle));
+}
+
 JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutePreview_nativeCancel(JNIEnv *, jclass)
 {
   frm()->GetRoutingManager().CancelRoutePreview();

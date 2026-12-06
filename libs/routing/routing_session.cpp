@@ -114,6 +114,18 @@ void RoutingSession::RebuildRoute(m2::PointD const & startPoint, ReadyCallback c
   }, needMoreMapsCallback, removeRouteCallback, m_progressCallback, timeoutSec, options);
 }
 
+void RoutingSession::RebuildRouteWithCheckpoints(Checkpoints const & checkpoints, m2::PointD const & startPoint)
+{
+  CHECK_THREAD_CHECKER(m_threadChecker, ());
+  CHECK(m_router, ());
+  CHECK(m_isFollowing, ());
+  m_checkpoints = checkpoints;
+  // No ClearState(): the router keeps the variant the user follows, and the full rebuild below ignores its old route.
+  RebuildRoute(startPoint, m_rebuildReadyCallback, nullptr /* needMoreMapsCallback */,
+               nullptr /* removeRouteCallback */, RouterDelegate::kNoTimeout, SessionState::RouteRebuilding,
+               false /* adjustToPrevRoute */);
+}
+
 m2::PointD RoutingSession::GetEndPoint() const
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());

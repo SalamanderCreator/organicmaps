@@ -607,6 +607,40 @@ public class RoutingController
   }
 
   /**
+   * Maps&amp;Fly: inserts the whole track, forwards or backwards, as a section of the planned route where it lengthens
+   * the route the least, and plans the route. Without a route it leads from the position to the track and ends at its
+   * end.
+   * @return {@code false} if the track is gone or too short, or the route has no room for two more points
+   */
+  public boolean insertTrack(long trackId, boolean reverse, @NonNull String entryTitle, @NonNull String exitTitle)
+  {
+    checkMapsReady();
+    // Following a track (C3) is a route of its own.
+    if (TrackFollowing.isActive() || TrackFollowing.hasPending())
+      cancel();
+    final boolean wasPlanning = isPlanning() || isNavigating();
+    if (!wasPlanning)
+      Framework.nativeRemoveRoutePoints();
+    if (!RoutePreview.nativeInsertTrackSection(trackId, reverse, entryTitle, exitTitle))
+    {
+      if (mContainer != null && wasPlanning)
+        mContainer.onStopPointLimitReached();
+      return false;
+    }
+    if (wasPlanning)
+    {
+      finalizeStopChange();
+      return true;
+    }
+    setState(State.PREPARE);
+    showRoutePlan();
+    build();
+    if (mContainer != null)
+      mContainer.onPlanningStarted();
+    return true;
+  }
+
+  /**
    * Starts following a successfully built planned route; otherwise does nothing.
    * The host supplies location updates and any foreground-service lifecycle required for navigation.
    */
@@ -715,10 +749,13 @@ public class RoutingController
 
   private void finalizeStopChange()
   {
-    build();
+    // Maps&Fly: a changed stop during navigation keeps navigating along the rebuilt route.
+    final boolean keepNavigating = isNavigating() && RoutePreview.nativeRebuildFollowedRoute();
+    if (!keepNavigating)
+      build();
     if (mContainer != null)
       mContainer.onAddedStop();
-    if (isNavigating())
+    if (isNavigating() && !keepNavigating)
       transitionToPlanning();
     resetPoiPickState();
   }

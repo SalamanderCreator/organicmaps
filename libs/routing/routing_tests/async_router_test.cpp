@@ -409,4 +409,41 @@ UNIT_CLASS_TEST(AsyncGuiThreadTestWithRoutingSession, RoadProjectionAfterReturni
     TEST_EQUAL(raw->m_projections, 1, ("Road projection resumes after the worker finishes."));
   });
 }
+// Maps&Fly: a stop added during navigation rebuilds the followed route with the new checkpoints.
+UNIT_CLASS_TEST(AsyncGuiThreadTestWithRoutingSession, RebuildWithCheckpointsKeepsFollowing)
+{
+  auto built = make_shared<promise<void>>();
+  auto builtFuture = built->get_future();
+  auto rebuilt = make_shared<promise<void>>();
+  auto rebuiltFuture = rebuilt->get_future();
+  RunOnGui([this, built, rebuilt]
+  {
+    InitRoutingSession();
+    m_session->SetRouter(make_unique<TestRouter>(vector{Outcome::Success, Outcome::Success}), nullptr);
+    m_session->SetRoutingCallbacks([built](RoutesResult const &, RouterResultCode) {
+      built->set_value();
+    }, [rebuilt](RoutesResult const &, RouterResultCode) { rebuilt->set_value(); }, nullptr, nullptr);
+    m_session->BuildRoute(Checkpoints({1, 2}, {5, 6}), RouterDelegate::kNoTimeout);
+  });
+  TEST(builtFuture.wait_for(30s) == future_status::ready, ());
+
+  RunOnGui([this]
+  {
+    TEST(m_session->EnableFollowMode(), ());
+    m_session->RebuildRouteWithCheckpoints(Checkpoints(CheckpointsGeometry{{1, 2}, {3, 3}, {5, 6}}), {1, 2.5});
+    TEST(m_session->IsRebuildingOnly(), ());
+  });
+  TEST(rebuiltFuture.wait_for(30s) == future_status::ready, ());
+
+  RunOnGui([this]
+  {
+    TEST(m_session->IsFollowing(), ());
+    auto const * route = m_session->GetRoute();
+    TEST(route != nullptr, ());
+    // The test router leads straight through the checkpoints.
+    TEST_EQUAL(route->GetRouteSegments().size(), 2, ("The new stop is a checkpoint of the rebuilt route."));
+    TEST(route->GetPoly().Front().EqualDxDy({1, 2.5}, 1e-9), ("The route goes on from the given start."));
+  });
+}
+
 }  // namespace async_router_test

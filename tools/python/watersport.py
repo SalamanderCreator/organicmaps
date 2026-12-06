@@ -5,8 +5,9 @@ The Organic Maps maps lack what canoeists need most: closures, portages, whitewa
 clearances under bridges, buoys and fairways. They also keep access points, slipways and boat rentals only
 from zoom 16. One Overpass query per country gets them all; see libs/map/watersport_layer.hpp for the reader.
 
-Format (little endian): "WSP1", uint32 count of places, per place uint8 type, uint8 min zoom, uint8 until zoom
-(0: always), int32 lat and lon in 1e-7 degrees, then the strings name, label, info and OSM id, each a uint16
+Format (little endian): "WSP2", uint32 count of places, per place uint8 type, uint8 min zoom, uint8 until zoom
+(0: always), uint8 sign (an index into SIGNS, 0 for other places and unknown notices), int32 lat and lon in
+1e-7 degrees, then the strings name, label (the value written on a notice board), info and OSM id, each a uint16
 byte length and UTF-8. Then uint32 count of lines, per line uint8 type, uint8 whitewater grade, uint32 count of
 points and the points.
 
@@ -23,6 +24,7 @@ import os
 import re
 import socket
 import struct
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -41,9 +43,9 @@ OVERPASS_URLS = [
 QUERY_TIMEOUT_S = 600
 # Countries fetched less than this ago keep their places, so each build asks only for the missing or old ones.
 CACHE_MAX_AGE_S = 30 * 24 * 3600
-# Raised when the query changes (2: notices and lights, 3: distance marks): older places are asked again
-# and kept until then.
-CACHE_VERSION = 3
+# Raised when the query or the kept tags change (2: notices and lights, 3: distance marks, 4: numbered notice
+# boards): older places are asked again and kept until then.
+CACHE_VERSION = 4
 
 
 def cache_file(cache, unit, version=CACHE_VERSION):
@@ -67,6 +69,77 @@ INFO_KEYS = ["canoe", "canoe:conditional", "boat", "boat:conditional", "whitewat
              "seamark:bridge:clearance_height", "seamark:type", "seamark:notice:category", "seamark:notice:function",
              "seamark:notice:information", "seamark:light:colour", "seamark:light:character", "seamark:light:period",
              "opening_hours", "fee", "operator", "access", "description", "note", "website", "phone"]
+# The symbols of notice boards, as WatersportLayer::kSigns: "ws-sign-" + name. 0 is the plain notice board.
+SIGNS = ["", "no-entry", "no-overtaking", "no-meeting", "no-berthing", "no-berthing-limit", "no-anchoring",
+         "no-mooring", "no-turning", "no-wash", "no-passage-left", "no-passage-right", "no-motor", "no-sport",
+         "no-waterski", "no-sailing", "no-rowing", "no-sailboard", "no-speed", "no-launching", "no-waterbike",
+         "no-swimming", "move-left", "move-right", "bend-left", "bend-right", "keep-left", "keep-right", "cross-left",
+         "cross-right", "stop", "speed", "horn", "lookout", "give-way", "radio", "depth", "headroom", "width",
+         "restrictions", "distance", "recommend", "entry", "cable", "weir", "ferry", "berthing", "berthing-limit",
+         "berthing-limits", "rafting", "anchoring", "mooring", "turning", "junction", "prohibition-ends", "water",
+         "phone", "motor", "sport", "waterski", "sailing", "rowing", "sailboard", "speed-ok", "launching", "waterbike",
+         "swimming", "radio-info"]
+# The CEVNI seamark:notice:category values (wiki.openstreetmap.org/wiki/Seamarks/CEVNI_Notice_Marks) and their
+# sign; values starting with a key of PREFIX_SIGNS take its sign.
+CATEGORY_SIGNS = {
+    "no_entry": "no-entry", "closed_area": "no-entry", "no_overtaking": "no-overtaking",
+    "no_convoy_overtaking": "no-overtaking", "no_passing": "no-meeting", "no_convoy_passing": "no-meeting",
+    "no_berthing": "no-berthing", "no_berthing_lateral_limit": "no-berthing-limit", "no_anchoring": "no-anchoring",
+    "no_mooring": "no-mooring", "no_turning": "no-turning", "no_wash": "no-wash",
+    "no_passage_left": "no-passage-left", "no_passage_right": "no-passage-right", "no_motor_craft": "no-motor",
+    "no_sport_craft": "no-sport", "no_waterskiing": "no-waterski", "no_sailing_craft": "no-sailing",
+    "no_unpowered_craft": "no-rowing", "no_sailboards": "no-sailboard", "no_high_speeds": "no-speed",
+    "no_waterbikes": "no-waterbike", "no_launching_beaching": "no-launching", "no_swimming": "no-swimming",
+    "move_to_left": "move-left", "move_to_right": "move-right", "move_to_port": "bend-left",
+    "move_to_starboard": "bend-right", "keep_to_port": "keep-left", "keep_to_starboard": "keep-right",
+    "cross_to_port": "cross-left", "cross_to_starboard": "cross-right", "stop": "stop", "speed_limit": "speed",
+    "sound_horn": "horn", "keep_lookout": "lookout", "give_way_junction": "give-way",
+    "give_way_crossing": "give-way", "make_radio_contact": "radio", "limited_depth": "depth",
+    "limited_headroom": "headroom", "limited_width": "width", "navigation_restrictions": "restrictions",
+    "channel_distance_left": "distance", "channel_distance_right": "distance", "entry_permitted": "entry",
+    "overhead_cable": "cable", "weir": "weir", "ferry_non_independent": "ferry", "ferry_independent": "ferry",
+    "berthing_permitted": "berthing", "berthing_lateral_limit": "berthing-limit",
+    "berthing_lateral_limits": "berthing-limits", "berth_rafting_limit": "rafting",
+    "vehicle_loading_berth": "berthing", "anchoring_permitted": "anchoring", "mooring_permitted": "mooring",
+    "turning_area": "turning", "prohibition_ends": "prohibition-ends", "drinking_water": "water",
+    "telephone": "phone", "motor_craft_permitted": "motor", "sport_craft_permitted": "sport",
+    "waterskiing_permitted": "waterski", "sailing_craft_permitted": "sailing",
+    "unpowered_craft_permitted": "rowing", "sailboards_permitted": "sailboard", "kitesurfing_permitted": "sailboard",
+    "high_speeds_permitted": "speed-ok", "waterbikes_permitted": "waterbike",
+    "launching_beaching_permitted": "launching", "swimming_information": "swimming",
+    "radio_information": "radio-info",
+}
+PREFIX_SIGNS = {"channel_": "recommend", "opening_to_": "recommend", "proceed_to_": "recommend",
+                "berthing_": "berthing", "berth_": "berthing", "secondary_waterway_": "junction",
+                "main_waterway_": "junction"}
+
+
+# Signs with a value written on them, as on the real board: limits in meters, km/h or the radio channel.
+VALUE_SIGNS = ("no-berthing-limit", "speed", "radio", "radio-info", "depth", "headroom", "width", "distance",
+               "berthing-limit", "berthing-limits", "rafting")
+
+
+def board_of(text):
+    """(SIGNS index, value) of the first board of a notice mark from its info lines; None without any board."""
+    lines = dict(line.split("=", 1) for line in text.split("\n") if "=" in line)
+    for prefix in ["seamark:notice:"] + [f"seamark:notice:{n}:" for n in range(1, 10)]:
+        category = lines.get(prefix + "category", "").split(";")[0].strip()
+        if not category:
+            continue
+        name = CATEGORY_SIGNS.get(category) or next(
+            (v for k, v in PREFIX_SIGNS.items() if category.startswith(k)), "")
+        value = ""
+        if name in VALUE_SIGNS:
+            information = lines.get(prefix + "information", "")
+            if name == "rafting":
+                found = re.search(r"\b[IVX]+\b", information)
+            else:
+                found = re.search(r"\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?", information)
+            value = found.group(0).replace(".", ",").replace(" ", "") if found else ""
+        return SIGNS.index(name), value
+    return None
+
+
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI"}
 
 
@@ -85,7 +158,8 @@ def log(*args):
 
 
 def area_filter(unit):
-    """The Overpass area of a country ("DE") or of one of its parts ("DE-BY")."""
+    """The Overpass area of a country ("DE"), of one of its parts ("DE-BY") or of a tile's country ("FR~3")."""
+    unit = unit.split("~")[0]
     if "-" in unit:
         return f'area["ISO3166-2"="{unit}"]'
     return f'area["ISO3166-1"="{unit}"][admin_level=2]'
@@ -105,11 +179,46 @@ PART_BOUNDS = {
 }
 
 
+# The bounds of the countries asked tile by tile, (south, west, north, east): the busy servers give up on the
+# areas of big countries and of those with many seamarks. Overseas parts are left out.
+COUNTRY_BOUNDS = {
+    "AT": (46.3, 9.5, 49.1, 17.2), "CZ": (48.5, 12.0, 51.1, 18.9), "CH": (45.8, 5.9, 47.9, 10.5),
+    "PL": (49.0, 14.1, 54.9, 24.2), "SK": (47.7, 16.8, 49.7, 22.6), "HU": (45.7, 16.1, 48.6, 22.9),
+    "IT": (35.4, 6.6, 47.1, 18.6), "FR": (41.3, -5.2, 51.1, 9.6), "NL": (50.7, 3.3, 53.6, 7.3),
+    "BE": (49.5, 2.5, 51.6, 6.4), "DK": (54.5, 8.0, 57.8, 15.2), "SE": (55.3, 11.0, 69.1, 24.2),
+    "NO": (57.9, 4.5, 71.2, 31.2), "FI": (59.7, 20.5, 70.1, 31.6), "HR": (42.4, 13.4, 46.6, 19.5),
+    "BA": (42.5, 15.7, 45.3, 19.7), "RS": (42.2, 18.8, 46.2, 23.0), "GR": (34.8, 19.3, 41.8, 29.7),
+    "BG": (41.2, 22.3, 44.3, 28.7), "RO": (43.6, 20.2, 48.3, 29.8), "UA": (44.3, 22.1, 52.4, 40.3),
+    "LT": (53.9, 20.9, 56.5, 26.9), "LV": (55.6, 20.9, 58.1, 28.3), "EE": (57.5, 21.7, 59.7, 28.3),
+    "GB": (49.8, -8.7, 60.9, 1.8), "IE": (51.4, -10.7, 55.4, -5.9), "IS": (63.3, -24.6, 66.6, -13.4),
+    "ES": (35.9, -9.4, 43.8, 4.4), "PT": (36.9, -9.6, 42.2, -6.1),
+}
+TILE_DEGREES = 3.0
+
+
+def country_tiles(country):
+    """The tiles "FR~0", "FR~1", ... of a country of COUNTRY_BOUNDS; their bounds go into PART_BOUNDS."""
+    south, west, north, east = COUNTRY_BOUNDS[country]
+    rows = math.ceil((north - south) / TILE_DEGREES)
+    columns = math.ceil((east - west) / TILE_DEGREES)
+    tiles = []
+    for row in range(rows):
+        for column in range(columns):
+            name = f"{country}~{len(tiles)}"
+            s, w = south + row * TILE_DEGREES, west + column * TILE_DEGREES
+            PART_BOUNDS[name] = (round(s, 2), round(w, 2), round(min(s + TILE_DEGREES, north), 2),
+                                 round(min(w + TILE_DEGREES, east), 2))
+            tiles.append(name)
+    return tiles
+
+
 def overpass_query(unit):
     # Parts are asked by their bounds: the servers answer bounds quickly where areas time out or fail
     # (Brandenburg, Hamburg), and the places of neighbours are dropped as duplicates at the end.
     bounds = PART_BOUNDS.get(unit)
-    a = "" if bounds else "(area.c)"
+    # Tiles keep to their country, so that no places of Russia or Belarus come in.
+    tile = "~" in unit
+    a = "" if bounds and not tile else "(area.c)"
     parts = [
         f"nwr{a}[waterway~\"^(access_point|lock_gate|weir|dam|milestone|fairway)$\"];",
         f"nwr{a}[canoe~\"^(put_in|egress|portage)\"];",
@@ -129,7 +238,8 @@ def overpass_query(unit):
         f"way{a}[bridge][\"seamark:bridge:clearance_height\"];",
     ]
     if bounds:
-        return (f'[out:json][timeout:{QUERY_TIMEOUT_S}][bbox:{",".join(map(str, bounds))}];('
+        area = f"{area_filter(unit)}->.c;" if tile else ""
+        return (f'[out:json][timeout:{QUERY_TIMEOUT_S}][bbox:{",".join(map(str, bounds))}];{area}('
                 + "".join(parts) + ");out tags geom;")
     return (f'[out:json][timeout:{QUERY_TIMEOUT_S}];{area_filter(unit)}->.c;('
             + "".join(parts) + ");out tags geom;")
@@ -241,8 +351,13 @@ def is_closed_for_canoes(tags):
     return False
 
 
+# The boards of a notice mark: "seamark:notice:category" or, for several on one post, "seamark:notice:1:category".
+NOTICE_KEY = re.compile(r"^seamark:notice:(\d+:)?(category|function|information)$")
+
+
 def info(tags):
-    return "\n".join(f"{k}={tags[k]}" for k in INFO_KEYS if tags.get(k))
+    boards = sorted(k for k in tags if NOTICE_KEY.match(k) and k not in INFO_KEYS)
+    return "\n".join(f"{k}={tags[k]}" for k in INFO_KEYS + boards if tags.get(k))
 
 
 def classify(element):
@@ -326,8 +441,8 @@ def classify(element):
                      "special_purpose": BUOY_YELLOW}[category]
         place(ptype, 13)
     elif seamark == "notice":
-        board = tags.get("seamark:notice:information", "")
-        place(NOTICE, 13, label=board if len(board) <= 12 else "")
+        # The sign and the value on it come from the info when the file is written.
+        place(NOTICE, 13)
     elif seamark in ("light", "light_minor", "light_major"):
         place(LIGHT, 13)
     elif seamark == "bridge" or tags.get("seamark:bridge:clearance_height") or (waterway and tags.get("maxheight")):
@@ -385,6 +500,167 @@ def fetch_country(country, deadline):
     return None
 
 
+# The country extracts of Geofabrik, for --source geofabrik: no busy servers, but a download of each country.
+GEOFABRIK_URL = "https://download.geofabrik.de/europe/{}-latest.osm.pbf"
+# Geofabrik refuses cloud runners; the extracts of openstreetmap.fr name some countries differently.
+OSMFR_INDEX = "https://download.openstreetmap.fr/extracts/europe/"
+OSMFR_NAMES = {"GB": ["united_kingdom", "great_britain"], "IE": ["ireland"], "CZ": ["czech_republic", "czechia"],
+               "BA": ["bosnia_herzegovina", "bosnia-herzegovina"], "MK": ["macedonia", "north_macedonia"]}
+GEOFABRIK = {
+    "SI": "slovenia", "DE": "germany", "AT": "austria", "CZ": "czech-republic", "CH": "switzerland",
+    "PL": "poland", "SK": "slovakia", "HU": "hungary", "IT": "italy", "FR": "france", "NL": "netherlands",
+    "BE": "belgium", "LU": "luxembourg", "DK": "denmark", "SE": "sweden", "NO": "norway", "FI": "finland",
+    "HR": "croatia", "BA": "bosnia-herzegovina", "RS": "serbia", "ME": "montenegro", "AL": "albania",
+    "MK": "macedonia", "GR": "greece", "BG": "bulgaria", "RO": "romania", "MD": "moldova", "UA": "ukraine",
+    "LT": "lithuania", "LV": "latvia", "EE": "estonia", "GB": "great-britain", "IE": "ireland-and-northern-ireland",
+    "IS": "iceland", "ES": "spain", "PT": "portugal", "AD": "andorra", "MC": "monaco", "LI": "liechtenstein",
+    "MT": "malta", "CY": "cyprus", "XK": "kosovo",
+}
+# The objects of overpass_query for osmium tags-filter; classify() sorts out the rest.
+OSMIUM_FILTERS = [
+    "nwr/waterway=access_point,lock_gate,weir,dam,milestone,fairway", "nwr/canoe", "nwr/whitewater", "nwr/portage",
+    "nwr/leisure=slipway", "nwr/amenity=boat_rental", "nwr/sport", "nwr/tourism=camp_site,picnic_site", "w/lock=yes",
+    "w/boat", "w/canoe:conditional", "w/boat:conditional", "w/maxheight", "nwr/seamark:type",
+    "w/seamark:bridge:clearance_height",
+]
+
+
+def query_match(tags, kind):
+    """Whether overpass_query asks for an object; the osmium filters take some more."""
+    def any_value(key, pattern):
+        return re.search(pattern, tags.get(key, "")) is not None
+
+    waterway = tags.get("waterway", "")
+    if re.match(r"^(access_point|lock_gate|weir|dam|milestone|fairway)$", waterway):
+        return True
+    if any_value("canoe", r"^(put_in|egress|portage)") or "whitewater" in tags:
+        return True
+    if tags.get("portage") in ("yes", "designated") or tags.get("leisure") == "slipway":
+        return True
+    if tags.get("amenity") == "boat_rental" or any_value("sport", r"(^|;)(canoe|kayak)(;|$)"):
+        return True
+    if tags.get("tourism") in ("camp_site", "picnic_site") and \
+            ("wasserwander" in tags.get("name", "").lower() or tags.get("canoe") == "yes"):
+        return True
+    if any_value("seamark:type", f"{BUOYS}|^(bridge|fairway|notice|light|light_minor|light_major|distance_mark)$"):
+        return True
+    if kind == "node":
+        return False
+    if waterway and (tags.get("lock") == "yes" or "maxheight" in tags):
+        return True
+    if re.match(r"^(river|canal|stream|tidal_channel)$", waterway) and \
+            any(re.match(r"^(canoe|boat)(:conditional)?$", k) and v.startswith("no") for k, v in tags.items()):
+        return True
+    return "bridge" in tags and "seamark:bridge:clearance_height" in tags
+
+
+def geojson_element(feature):
+    """The Overpass element of an osmium export feature, with id "n1", "w1", "r1" or an area id "a2"."""
+    kind, number = feature["id"][0], int(feature["id"][1:])
+    if kind == "a":
+        kind, number = ("w", number // 2) if number % 2 == 0 else ("r", number // 2)
+    geometry = feature["geometry"]
+    tags = feature.get("properties") or {}
+    if not query_match(tags, "node" if geometry["type"] == "Point" else "way"):
+        return None
+
+    def points(coordinates):
+        return [{"lat": lat, "lon": lon} for lon, lat in coordinates]
+
+    if geometry["type"] == "Point":
+        lon, lat = geometry["coordinates"]
+        return {"type": "node", "id": number, "lat": lat, "lon": lon, "tags": tags}
+    if geometry["type"] == "LineString":
+        rings = [geometry["coordinates"]]
+    elif geometry["type"] == "Polygon":
+        rings = geometry["coordinates"][:1]
+    elif geometry["type"] == "MultiPolygon":
+        rings = [polygon[0] for polygon in geometry["coordinates"]]
+    else:
+        return None
+    if kind == "w":
+        return {"type": "way", "id": number, "geometry": points(rings[0]), "tags": tags}
+    return {"type": "relation", "id": number, "tags": tags,
+            "members": [{"type": "way", "role": "outer", "geometry": points(ring)} for ring in rings]}
+
+
+def parse_geojsonseq(lines):
+    elements = []
+    for line in lines:
+        line = line.strip().lstrip("\x1e")
+        if line:
+            element = geojson_element(json.loads(line))
+            if element:
+                elements.append(element)
+    return parse_overpass(json.dumps({"elements": elements}))
+
+
+_osmfr_files = None
+
+
+def extract_urls(country):
+    """The download links of the extract of |country|, best first."""
+    global _osmfr_files
+    urls = [GEOFABRIK_URL.format(GEOFABRIK[country])]
+    if _osmfr_files is None:
+        try:
+            _osmfr_files = set(re.findall(r'href="([\w-]+)-latest\.osm\.pbf"', download(OSMFR_INDEX, None, 60)))
+            log("openstreetmap.fr has", len(_osmfr_files), "extracts")
+        except Exception as e:  # Then only Geofabrik.
+            log("no extract list of openstreetmap.fr", e)
+            _osmfr_files = set()
+    name = GEOFABRIK[country]
+    for candidate in OSMFR_NAMES.get(country, []) + [name, name.replace("-", "_")]:
+        if candidate in _osmfr_files:
+            urls.append(f"{OSMFR_INDEX}{candidate}-latest.osm.pbf")
+            break
+    return urls
+
+
+def download_extract(country, deadline, path):
+    for url in extract_urls(country):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(request, timeout=120) as answer, open(path, "wb") as f:
+                while chunk := answer.read(1 << 22):
+                    if time.time() > deadline - 120:
+                        raise TimeoutError("out of time")
+                    f.write(chunk)
+            return url
+        except TimeoutError:
+            raise
+        except Exception as e:  # The next mirror.
+            log(country, "failed at", url, e)
+    raise RuntimeError("no mirror")
+
+
+def fetch_country_extract(country, deadline, workdir):
+    """The places and lines of a country from its Geofabrik extract, or None."""
+    if country not in GEOFABRIK or deadline - time.time() < 300:
+        return None
+    pbf = os.path.join(workdir, f"{country}.osm.pbf")
+    filtered = os.path.join(workdir, f"{country}.filtered.osm.pbf")
+    exported = os.path.join(workdir, f"{country}.geojsonseq")
+    try:
+        url = download_extract(country, deadline, pbf)
+        subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", filtered, pbf] + OSMIUM_FILTERS, check=True)
+        os.remove(pbf)
+        subprocess.run(["osmium", "export", "--overwrite", "-f", "geojsonseq", "-u", "type_id", "-o", exported,
+                        "--geometry-types", "point,linestring,polygon", filtered], check=True,
+                       stderr=subprocess.DEVNULL)
+        with open(exported) as f:
+            places, lines = parse_geojsonseq(f)
+        log(country, "from", url, len(places), "places", len(lines), "lines")
+        return places, lines
+    except Exception as e:  # A failed download or tool: the country stays for the next build.
+        log(country, "no extract", e)
+        return None
+    finally:
+        for path in (pbf, filtered, exported):
+            if os.path.exists(path):
+                os.remove(path)
+
+
 def write_string(f, s):
     data = s.encode("utf-8")[:65535]
     f.write(struct.pack("<H", len(data)))
@@ -392,11 +668,17 @@ def write_string(f, s):
 
 
 def write_file(path, places, lines):
+    # Notice marks without a board say nothing (Marisa, 2026-12-03).
+    places = [p for p in places if p[0] != NOTICE or board_of(p[7])]
     with open(path, "wb") as f:
-        f.write(b"WSP1")
+        f.write(b"WSP2")
         f.write(struct.pack("<I", len(places)))
         for ptype, min_zoom, until_zoom, lat, lon, name, label, text, osm_id in places:
-            f.write(struct.pack("<BBBii", ptype, min_zoom, until_zoom, round(lat * 1e7), round(lon * 1e7)))
+            sign = 0
+            if ptype == NOTICE:
+                # The board comes from the info, so the cached places of earlier builds get it too.
+                sign, label = board_of(text)
+            f.write(struct.pack("<BBBBii", ptype, min_zoom, until_zoom, sign, round(lat * 1e7), round(lon * 1e7)))
             for s in (name, label, text, osm_id):
                 write_string(f, s)
         f.write(struct.pack("<I", len(lines)))
@@ -412,6 +694,9 @@ def main():
     parser.add_argument("--countries", default=",".join(DEFAULT_COUNTRIES))
     parser.add_argument("--cache", help="folder with the places of each country of earlier builds")
     parser.add_argument("--budget", type=int, default=0, help="seconds for queries, then the file is written")
+    parser.add_argument("--source", choices=["overpass", "geofabrik"], default="overpass",
+                        help="geofabrik: whole countries from their extracts, needs osmium-tool")
+    parser.add_argument("--workdir", default="/tmp", help="room for one country extract with --source geofabrik")
     args = parser.parse_args()
 
     ipv4_only()
@@ -442,6 +727,8 @@ def main():
 
     # Big countries are asked state by state: the busy servers give up on them as a whole.
     def units(country):
+        if country in COUNTRY_BOUNDS and args.cache:
+            return country_tiles(country)
         if country not in BIG_COUNTRIES or not args.cache:
             return [country]
         path = os.path.join(args.cache, f"{country}.parts.json")
@@ -476,6 +763,15 @@ def main():
         if time.time() > deadline - 120:
             log("out of time, left for the next build:", ",".join(c for c in queue if c not in results))
             break
+        if args.source == "geofabrik" and country in GEOFABRIK:
+            result = fetch_country_extract(country, deadline, args.workdir)
+            if result is not None:
+                results[country] = result
+                if args.cache:
+                    os.makedirs(args.cache, exist_ok=True)
+                    with open(cache_path(country), "w") as f:
+                        json.dump(result, f)
+            continue
         country_units = units(country)
         for unit in country_units:
             if unit != country and age(unit) <= CACHE_MAX_AGE_S:
@@ -511,10 +807,14 @@ def main():
         if result is None and cached(country):
             with open(cached(country)) as f:
                 result = json.load(f)
-        if result is None and args.cache and os.path.exists(os.path.join(args.cache, f"{country}.parts.json")):
-            # The parts that are there already, until the country is complete.
-            with open(os.path.join(args.cache, f"{country}.parts.json")) as f:
-                done = [u for u in json.load(f) if cached(u)]
+        parts_path = os.path.join(args.cache or "", f"{country}.parts.json")
+        if result is None and args.cache and (country in COUNTRY_BOUNDS or os.path.exists(parts_path)):
+            # The parts or tiles that are there already, until the country is complete.
+            if country in COUNTRY_BOUNDS:
+                done = [u for u in country_tiles(country) if cached(u)]
+            else:
+                with open(parts_path) as f:
+                    done = [u for u in json.load(f) if cached(u)]
             if done:
                 result = [[], []]
                 for unit in done:

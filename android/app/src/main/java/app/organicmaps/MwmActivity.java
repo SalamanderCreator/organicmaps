@@ -2375,6 +2375,30 @@ public class MwmActivity extends BaseMwmFragmentActivity
     showTrackFollowDialog(track, myPosition, closest, onTrack);
   }
 
+  @Override
+  public void onTrackAddToRoute(@NonNull Track track)
+  {
+    final String[] items = {getString(R.string.track_add_forward), getString(R.string.track_add_backward)};
+    new MaterialAlertDialogBuilder(this, R.style.MwmTheme_AlertDialog)
+        .setTitle(R.string.track_add_to_route)
+        .setItems(items, (d, which) -> addTrackToRoute(track, which == 1))
+        .setNegativeButton(R.string.cancel, null)
+        .show();
+  }
+
+  /** Maps&Fly: inserts the track as a section of the planned route, or plans a route with it. */
+  private void addTrackToRoute(@NonNull Track track, boolean reverse)
+  {
+    final String title = track.getTitle();
+    if (!RoutingController.get().insertTrack(track.getTrackId(), reverse, getString(R.string.route_track_entry, title),
+                                             getString(R.string.route_track_exit, title)))
+    {
+      Toast.makeText(this, R.string.track_add_to_route_failed, Toast.LENGTH_SHORT).show();
+      return;
+    }
+    closePlacePage();
+  }
+
   /** Maps&Fly: asks how to get to the track, and in which direction to follow it. */
   private void showTrackFollowDialog(@NonNull Track track, @NonNull MapObject myPosition,
                                      @NonNull TrackFollowing.TrackPoint closest, boolean onTrack)

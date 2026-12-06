@@ -47246,6 +47246,48 @@ tags = android-app
 en = Track backwards
 de = Track rückwärts
 
+[track_add_to_route]
+comment = Maps&Fly place page button of a track and title of its dialog: insert the track as a section of the route
+tags = android-app
+en = Add to route
+de = In Route einfügen
+ru = Добавить в маршрут
+
+[track_add_forward]
+comment = Maps&Fly add track to route dialog: follow the track from its start to its end
+tags = android-app
+en = Forwards (start to end)
+de = Vorwärts (Anfang bis Ende)
+ru = Вперёд (от начала до конца)
+
+[track_add_backward]
+comment = Maps&Fly add track to route dialog: follow the track from its end to its start
+tags = android-app
+en = Backwards (end to start)
+de = Rückwärts (Ende bis Anfang)
+ru = Назад (от конца до начала)
+
+[route_track_entry]
+comment = Maps&Fly route point where the route joins an inserted track, e.g. "Join Hike to the lake"
+tags = android-app
+en = Join %@
+de = Einstieg %@
+ru = Начало трека %@
+
+[route_track_exit]
+comment = Maps&Fly route point where the route leaves an inserted track, e.g. "Leave Hike to the lake"
+tags = android-app
+en = Leave %@
+de = Ausstieg %@
+ru = Конец трека %@
+
+[track_add_to_route_failed]
+comment = Maps&Fly toast: the track could not be inserted into the route (too short, or too many route points)
+tags = android-app
+en = The track cannot be added to the route
+de = Der Track kann nicht in die Route eingefügt werden
+ru = Этот трек нельзя добавить в маршрут
+
 [track_follow_direct]
 comment = Dialog option: follow the track at once from its closest point, with a straight line to it instead of a route on the roads
 tags = android-app

@@ -77,5 +77,16 @@ public final class RoutePreview
   static native boolean nativeAddDetour(@NonNull String title, @NonNull String subtitle, double lat, double lon,
                                         @NonNull String junctionTitle, int kind);
 
+  /**
+   * Maps&amp;Fly: rebuilds the followed route from the current position to the changed route points; navigation goes
+   * on with it.
+   * @return {@code false} if nothing is followed (or a track), then nothing is done
+   */
+  static native boolean nativeRebuildFollowedRoute();
+
+  /** Maps&amp;Fly: see RoutingManager::InsertTrackSection(). */
+  static native boolean nativeInsertTrackSection(long trackId, boolean reverse, @NonNull String entryTitle,
+                                                 @NonNull String exitTitle);
+
   private static native void nativeCancel();
 }

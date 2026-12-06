@@ -1344,6 +1344,18 @@
     <string name="track_follow_navigate_end">Navigate to the track end</string>
     <!-- Checkbox in the follow track dialog: follow the track backwards, from its end to its start -->
     <string name="track_follow_reverse">Track backwards</string>
+    <!-- Maps&Fly place page button of a track and title of its dialog: insert the track as a section of the route -->
+    <string name="track_add_to_route">Add to route</string>
+    <!-- Maps&Fly add track to route dialog: follow the track from its start to its end -->
+    <string name="track_add_forward">Forwards (start to end)</string>
+    <!-- Maps&Fly add track to route dialog: follow the track from its end to its start -->
+    <string name="track_add_backward">Backwards (end to start)</string>
+    <!-- Maps&Fly route point where the route joins an inserted track, e.g. "Join Hike to the lake" -->
+    <string name="route_track_entry">Join %s</string>
+    <!-- Maps&Fly route point where the route leaves an inserted track, e.g. "Leave Hike to the lake" -->
+    <string name="route_track_exit">Leave %s</string>
+    <!-- Maps&Fly toast: the track could not be inserted into the route (too short, or too many route points) -->
+    <string name="track_add_to_route_failed">The track cannot be added to the route</string>
     <!-- Dialog option: follow the track at once from its closest point, with a straight line to it instead of a route on the roads -->
     <string name="track_follow_direct">Follow directly (straight line to the closest track point)</string>
     <!-- Navigation panel: ascent (first %s) and descent (second %s) left from the current position to the destination, e.g. 230 m -->

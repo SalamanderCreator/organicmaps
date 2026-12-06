@@ -3,6 +3,15 @@
 name: Kartenapp Test-APK
 on:
   workflow_dispatch: # Manual trigger
+    inputs:
+      watersport_minutes:
+        description: Minutes for asking Overpass for watersport places (up to 240 for all of Europe at once)
+        default: '30'
+      watersport_source:
+        description: Where the watersport places come from (geofabrik downloads whole country extracts)
+        type: choice
+        options: [overpass, geofabrik]
+        default: overpass
   pull_request:
   push:
     branches:
@@ -15,6 +24,7 @@ jobs:
   test-apk:
     name: Test-APK (F-Droid Beta, arm64)
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     concurrency:
       group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -192,17 +202,45 @@ jobs:
           key: watersport-v2-${{ github.run_id }}
           restore-keys: watersport-v2-
 
+      # The places master has fetched: a pull request finds its own cache first and so would miss them, and a new
+      # pull request would start from nothing.
+      - name: Restore the watersport places of master
+        uses: actions/cache/restore@v4
+        with:
+          path: watersport-main
+          key: watersport-main-${{ github.run_id }}
+          restore-keys: watersport-main-
+
       - name: Build the watersport file
         id: watersport
         shell: bash
+        env:
+          WATERSPORT_MINUTES: ${{ inputs.watersport_minutes }}
+          WATERSPORT_SOURCE: ${{ inputs.watersport_source }}
         run: |
-          if timeout 2400 python3 tools/python/watersport.py /tmp/watersport.bin --cache watersport-countries \
-              --budget 1800; then
+          if [ -d watersport-main ]; then
+            mkdir -p watersport-countries
+            cp -rup watersport-main/. watersport-countries/
+          fi
+          MINUTES="${WATERSPORT_MINUTES:-30}"
+          [[ "$MINUTES" =~ ^[0-9]+$ ]] && [ "$MINUTES" -le 240 ] || MINUTES=30
+          BUDGET=$(( MINUTES * 60 ))
+          SOURCE=(--source overpass)
+          if [ "$WATERSPORT_SOURCE" = geofabrik ]; then
+            # Country extracts need osmium and room: /mnt has more than the build disk.
+            sudo apt-get install -y osmium-tool
+            sudo mkdir -p /mnt/watersport && sudo chown "$USER" /mnt/watersport
+            SOURCE=(--source geofabrik --workdir /mnt/watersport)
+          fi
+          if timeout $(( BUDGET + 600 )) python3 tools/python/watersport.py /tmp/watersport.bin \
+              --cache watersport-countries --budget "$BUDGET" "${SOURCE[@]}"; then
             cp /tmp/watersport.bin android/app/src/main/assets/watersport.bin
             echo "fresh=true" >> "$GITHUB_OUTPUT"
-          elif [ -f android/app/src/main/assets/watersport.bin ]; then
+          elif [ "$(head -c 4 android/app/src/main/assets/watersport.bin 2>/dev/null)" = WSP2 ]; then
             echo "::warning::Overpass did not answer, the APK keeps the watersport places of an earlier build."
           else
+            # A file of an older format would not load.
+            rm -f android/app/src/main/assets/watersport.bin
             echo "::warning::No watersport file, the overlay shows only what the maps have."
           fi
 
@@ -214,6 +252,20 @@ jobs:
             android/app/src/main/assets/watersport.bin
             watersport-countries
           key: watersport-v2-${{ github.run_id }}
+
+      - name: Copy the watersport places for the pull requests
+        if: steps.watersport.outputs.fresh == 'true' && github.ref == 'refs/heads/master'
+        shell: bash
+        run: |
+          mkdir -p watersport-main
+          cp -rup watersport-countries/. watersport-main/
+
+      - name: Save the watersport places of master
+        if: steps.watersport.outputs.fresh == 'true' && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v4
+        with:
+          path: watersport-main
+          key: watersport-main-${{ github.run_id }}
 
       - name: Compile
         shell: bash
