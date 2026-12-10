@@ -33,6 +33,7 @@ import app.organicmaps.bookmarks.BookmarksSharingHelper;
 import app.organicmaps.bookmarks.ChooseBookmarkCategoryFragment;
 import app.organicmaps.intent.Factory;
 import app.organicmaps.location.OffTrackService;
+import app.organicmaps.panorama.PanoramaActivity;
 import app.organicmaps.sdk.ChoosePositionMode;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.bookmarks.data.Bookmark;
@@ -531,6 +532,7 @@ public class PlacePageController
     case TRACK_RECORDING_SAVE -> mPlacePageListener.onTrackRecordingSaved();
     case TRACK_RECORDING_DELETE -> mPlacePageListener.onTrackRecordingCancelled();
     case TRACK_SHARE_GPX -> onTrackShareGpxClicked();
+    case PANORAMA -> onPanoramaClicked();
     case BACK -> onBackBtnClicked();
     case ROUTE_FROM -> onRouteFromBtnClicked();
     case ROUTE_TO -> onRouteToBtnClicked();
@@ -555,6 +557,15 @@ public class PlacePageController
       Framework.nativeDeleteBookmarkFromMapObject();
     else
       BookmarkManager.INSTANCE.addNewBookmark(mMapObject.getLat(), mMapObject.getLon());
+  }
+
+  // Maps&Fly: the mountain panorama of the place, at the own position turning with the compass.
+  private void onPanoramaClicked()
+  {
+    if (mMapObject == null)
+      return;
+    PanoramaActivity.start(requireContext(), mMapObject.getLat(), mMapObject.getLon(),
+                           mMapObject.isMyPosition() ? "" : mMapObject.getTitle(), mMapObject.isMyPosition());
   }
 
   // Maps&Fly: exports the track as a GPX file to the share sheet, e.g. to save it in Files.
@@ -790,6 +801,9 @@ public class PlacePageController
           buttons.add(PlacePageButtons.ButtonType.TRACK_SHARE_GPX);
       }
     }
+    // Maps&Fly: the mountain panorama of a place, last, so it lands in the "More" menu of a full place page.
+    if (!mapObject.isTrack() && !mapObject.isTrackRecording())
+      buttons.add(PlacePageButtons.ButtonType.PANORAMA);
     mViewModel.setCurrentButtons(buttons);
   }
 

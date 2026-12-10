@@ -114,6 +114,11 @@ public class PlacePageButtonFactory
         titleId = R.string.route_share_gpx;
         yield R.drawable.ic_file_gpx;
       }
+      case PANORAMA ->
+      {
+        titleId = R.string.panorama;
+        yield R.drawable.ic_panorama_peaks;
+      }
       case MORE ->
       {
         titleId = R.string.placepage_more_button;

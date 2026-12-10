@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/panorama_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent">
+
+  <app.organicmaps.panorama.PanoramaView
+    android:id="@+id/panorama_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+
+  <LinearLayout
+    android:id="@+id/panorama_progress"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ProgressBar
+      android:id="@+id/panorama_spinner"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content" />
+
+    <TextView
+      android:id="@+id/panorama_status"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:gravity="center"
+      android:text="@string/panorama_computing"
+      android:textAppearance="?android:attr/textAppearanceMedium"
+      android:textColor="#1B1B1B" />
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/panorama_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:layout_marginEnd="72dp"
+    android:background="#CCFFFFFF"
+    android:padding="12dp"
+    android:textColor="#1B1B1B"
+    android:textSize="15sp"
+    android:visibility="gone" />
+
+  <ImageButton
+    android:id="@+id/panorama_compass"
+    android:layout_width="56dp"
+    android:layout_height="56dp"
+    android:layout_gravity="bottom|end"
+    android:layout_margin="8dp"
+    android:background="@drawable/panorama_button_background"
+    android:contentDescription="@string/panorama_compass"
+    android:src="@drawable/ic_compass_heading" />
+</FrameLayout>
