@@ -113,5 +113,6 @@ android/app/src/main/assets/flight_sites.json
 android/app/src/main/assets/maxheights.bin
 android/app/src/main/assets/stop_signs.bin
 android/app/src/main/assets/watersport.bin
+android/app/src/main/assets/camper_sites.bin
 watersport-countries/
 stop-signs-cache/
