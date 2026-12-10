@@ -1,6 +1,7 @@
 #include "routing/index_graph_loader.hpp"
 
 #include "routing/data_source.hpp"
+#include "routing/drive_learning.hpp"
 #include "routing/index_graph_serialization.hpp"
 #include "routing/restriction_loader.hpp"
 #include "routing/road_access.hpp"
@@ -171,6 +172,9 @@ IndexGraphLoaderImpl::GeometryPtrT IndexGraphLoaderImpl::CreateGeometry(MwmSet::
       restrictions.m_maxHeights = &MaxHeights::Instance();
     restrictions.m_maxSpeedKmh = m_carRestrictions.m_maxSpeedKmh;
     restrictions.m_curvyMaxSpeedKmh = m_carRestrictions.m_curvyMaxSpeedKmh;
+    auto const factors = DriveTimeStats::LoadFromSettings().GetFactors();
+    if (std::any_of(factors.begin(), factors.end(), [](double f) { return f != 1.0; }))
+      restrictions.m_driveFactors.assign(factors.begin(), factors.end());
   }
   return std::make_shared<Geometry>(
       GeometryLoader::Create(handle, m_vehicleType, vehicleModel, m_loadAltitudes, restrictions));

@@ -6,6 +6,7 @@
 #include "map/place_page_info.hpp"
 
 #include "routing/car_restrictions.hpp"
+#include "routing/drive_learning.hpp"
 #include "routing/lanes/lane_info.hpp"
 #include "routing/routing_options.hpp"
 #include "routing/turns.hpp"
@@ -17,6 +18,7 @@
 #include "base/assert.hpp"
 
 #include <string>
+#include <vector>
 
 namespace routing_jni
 {
@@ -469,6 +471,26 @@ JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeSetCurvyMax
                                                                                          jint speedKmh)
 {
   routing::CarRestrictions::SaveCurvyMaxSpeedKmh(static_cast<uint16_t>(speedKmh));
+}
+
+// Maps&Fly: factor and driven seconds per learned road class, without DriveClass::Unknown.
+JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_routing_RoutingOptions_nativeGetLearnedDriveTimes(JNIEnv * env, jclass)
+{
+  auto const stats = routing::DriveTimeStats::LoadFromSettings();
+  std::vector<jdouble> values;
+  for (size_t i = 1; i < routing::DriveTimeStats::kCount; ++i)
+  {
+    values.push_back(stats.GetFactor(static_cast<routing::DriveClass>(i)));
+    values.push_back(stats.m_realS[i]);
+  }
+  jdoubleArray result = env->NewDoubleArray(static_cast<jsize>(values.size()));
+  env->SetDoubleArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
+  return result;
+}
+
+JNIEXPORT void Java_app_organicmaps_sdk_routing_RoutingOptions_nativeResetLearnedDriveTimes(JNIEnv *, jclass)
+{
+  routing::DriveTimeStats::ResetSettings();
 }
 
 // Maps&Fly: comma separated ISO codes of all vignette countries, in the order of routing::GetVignetteCountries().

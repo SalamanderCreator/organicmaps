@@ -11,6 +11,7 @@ set(SRC
   editor_notes_tests.cpp
   extrapolator_tests.cpp
   feature_getters_tests.cpp
+  camper_layer_tests.cpp
   flight_layer_tests.cpp
   watersport_layer_tests.cpp
   poi_notes_tests.cpp

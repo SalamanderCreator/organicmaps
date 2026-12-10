@@ -10,6 +10,7 @@ set(SRC
   async_router_test.cpp
   bfs_tests.cpp
   car_restrictions_tests.cpp
+  drive_learning_tests.cpp
   checkpoint_predictor_test.cpp
   coding_test.cpp
   cross_border_graph_tests.cpp

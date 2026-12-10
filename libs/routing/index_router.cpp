@@ -2064,6 +2064,8 @@ RouterResultCode IndexRouter::RedressRoute(std::vector<Segment> const & segments
 
         routeSegment.SetSpeedLimit(worldGraph.GetSpeedLimit(segment));
       }
+      if (!m_guides.IsActive())
+        routeSegment.SetDriveClass(starter.GetDriveClass(segment));
     }
 
     /// @todo By VNG: I suspect that we should convert the |segment| to a real one first, and fetch

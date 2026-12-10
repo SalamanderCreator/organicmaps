@@ -18,6 +18,8 @@ set(SRC
   base/small_list.cpp
   car_restrictions.cpp
   car_restrictions.hpp
+  drive_learning.cpp
+  drive_learning.hpp
   lanes/lane_info.cpp
   lanes/lane_info.hpp
   lanes/lane_way.cpp

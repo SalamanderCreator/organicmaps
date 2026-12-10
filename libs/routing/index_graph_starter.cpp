@@ -139,6 +139,18 @@ RoutingOptions IndexGraphStarter::GetRoutingOptions(Segment const & segment) con
   return m_graph.GetRoutingOptions(real);
 }
 
+DriveClass IndexGraphStarter::GetDriveClass(Segment const & segment) const
+{
+  if (segment.IsRealSegment())
+    return m_graph.GetDriveClass(segment);
+
+  Segment real;
+  if (!m_fake.FindReal(segment, real))
+    return DriveClass::Unknown;
+
+  return m_graph.GetDriveClass(real);
+}
+
 std::set<NumMwmId> IndexGraphStarter::GetMwms() const
 {
   std::set<NumMwmId> mwms;

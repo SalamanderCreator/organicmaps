@@ -90,6 +90,7 @@ public:
 
   virtual bool IsRoutingOptionsGood(Segment const & /* segment */);
   virtual RoutingOptions GetRoutingOptions(Segment const & /* segment */);
+  virtual DriveClass GetDriveClass(Segment const & /* segment */) { return DriveClass::Unknown; }
   virtual void SetRoutingOptions(RoutingOptions /* routingOptions */);
 
   virtual void SetAStarParents(bool forward, Parents<Segment> & parents);

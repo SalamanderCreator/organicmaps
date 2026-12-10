@@ -125,7 +125,23 @@ public final class RoutingOptions
     nativeSetCurvyMaxSpeedKmh(speedKmh);
   }
 
+  // Maps&Fly: per learned road class (motorway, rural, urban, curvy) the time factor and the driven seconds.
+  @NonNull
+  public static double[] getLearnedDriveTimes()
+  {
+    return nativeGetLearnedDriveTimes();
+  }
+
+  public static void resetLearnedDriveTimes()
+  {
+    nativeResetLearnedDriveTimes();
+  }
+
   private RoutingOptions() {}
+
+  @NonNull
+  private static native double[] nativeGetLearnedDriveTimes();
+  private static native void nativeResetLearnedDriveTimes();
 
   private static native int nativeGetOptions(int routerType);
 

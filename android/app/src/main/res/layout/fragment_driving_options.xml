@@ -315,6 +315,19 @@
           android:paddingStart="@dimen/margin_base"
           android:paddingEnd="@dimen/margin_base"
           android:textColor="?android:attr/textColorPrimary"/>
+        <TextView
+          android:id="@+id/car_learned_drive_times"
+          android:background="?selectableItemBackground"
+          android:minHeight="@dimen/height_block_base"
+          android:gravity="center_vertical"
+          android:textAppearance="?android:attr/textAppearanceSmall"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="@dimen/margin_base"
+          android:paddingEnd="@dimen/margin_base"
+          android:paddingTop="@dimen/margin_half"
+          android:paddingBottom="@dimen/margin_half"
+          android:textColor="?android:attr/textColorPrimary"/>
         <LinearLayout
           android:orientation="horizontal"
           android:minHeight="@dimen/height_block_base"

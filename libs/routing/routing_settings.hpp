@@ -57,6 +57,8 @@ struct RoutingSettings
   bool m_slowdownWarnings = false;
   /// Maps&Fly: zoom in steady steps by road and before turns instead of by every speed change (car only).
   bool m_steadyAutoZoom = false;
+  /// Maps&Fly: learn the own driving times per road class from followed routes (car only).
+  bool m_learnDriveTimes = false;
 };
 
 RoutingSettings GetRoutingSettings(VehicleType vehicleType);

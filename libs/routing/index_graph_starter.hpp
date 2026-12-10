@@ -87,6 +87,7 @@ public:
 
   bool IsRoutingOptionsGood(Segment const & segment) const;
   RoutingOptions GetRoutingOptions(Segment const & segment) const;
+  DriveClass GetDriveClass(Segment const & segment) const;
 
   uint32_t GetNumFakeSegments() const { return base::checked_cast<uint32_t>(m_fake.GetSize()); }
 

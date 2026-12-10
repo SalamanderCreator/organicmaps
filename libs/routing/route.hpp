@@ -1,5 +1,6 @@
 #pragma once
 
+#include "routing/drive_learning.hpp"
 #include "routing/lanes/lane_info.hpp"
 #include "routing/routing_options.hpp"
 #include "routing/routing_settings.hpp"
@@ -189,6 +190,8 @@ public:
   std::vector<SpeedCamera> const & GetSpeedCams() const { return m_speedCameras; }
 
   RoutingOptions GetRoadTypes() const { return m_roadTypes; }
+  DriveClass GetDriveClass() const { return m_driveClass; }
+  void SetDriveClass(DriveClass c) { m_driveClass = c; }
   void SetRoadTypes(RoutingOptions types) { m_roadTypes = types; }
 
   traffic::SpeedGroup GetTraffic() const { return m_traffic; }
@@ -244,6 +247,7 @@ private:
   std::vector<SpeedCamera> m_speedCameras;
 
   RoutingOptions m_roadTypes;
+  DriveClass m_driveClass = DriveClass::Unknown;
 };
 
 /// \brief Holds route geometry, segments, and metadata needed to display a route on the map.
