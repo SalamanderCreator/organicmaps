@@ -1,5 +1,7 @@
 #pragma once
 
+#include "routing/slowdown_warning.hpp"
+
 #include "platform/get_text_by_id.hpp"
 
 #include "base/string_utils.hpp"
@@ -24,11 +26,17 @@ public:
 
   std::string GetRecalculatingNotification() const;
 
-  std::string GetSpeedCameraNotification() const;
+  /// Maps&Fly: with the camera's speed limit when |speedLimit| > 0 and the locale has a text for it.
+  std::string GetSpeedCameraNotification(int speedLimit = 0) const;
+  /// Maps&Fly: "Take the second exit." for |exitNum| 1 to 11, empty otherwise.
+  std::string GetRoundaboutExitNotification(uint32_t exitNum) const;
 
   std::string GetOffTrackNotification() const;
 
   std::string GetTrackApproachNotification() const;
+
+  /// Maps&Fly: asks to roll out before a lower speed limit (in the sign's units), a roundabout or a sign.
+  std::string GetSlowdownNotification(SlowdownKind kind, int speedLimit) const;
 
   /// \brief Sets a locale.
   /// @param locale is a string representation of locale. For example "en", "ru", "zh-Hant" and so on.

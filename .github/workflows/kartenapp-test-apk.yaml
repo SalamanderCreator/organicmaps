@@ -159,6 +159,37 @@ jobs:
             echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
           fi
 
+      # Maps&Fly: the OpenStreetMap stop and give way signs and level crossings of the car navigation. Like the
+      # clearances each country is asked again after a month and the cache folder keeps the answers.
+      - name: Restore the stop signs cache
+        uses: actions/cache/restore@v4
+        with:
+          path: stop-signs-cache
+          key: stop-signs-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: stop-signs-v2-
+
+      - name: Build the stop signs file
+        id: stop_signs
+        shell: bash
+        run: |
+          rc=0
+          timeout 2400 python3 tools/python/stop_signs.py android/app/src/main/assets/stop_signs.bin \
+            --cache-dir stop-signs-cache --minutes 20 || rc=$?
+          # 0: countries fetched, 3: all from the cache.
+          if [ "$rc" != 0 ] && [ "$rc" != 3 ]; then
+            echo "::warning::No stop signs file, the navigation warns of no stop or give way signs."
+          fi
+          if [ "$rc" = 0 ] || [ "$rc" = 124 ]; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the stop signs cache
+        if: steps.stop_signs.outputs.fresh == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: stop-signs-cache
+          key: stop-signs-v2-${{ github.run_id }}-${{ github.run_attempt }}
+
       # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus.
       # Each build asks Overpass for the countries without places of the last 30 days, as many as fit into
       # half an hour, and packs all it has; the next builds fill the gaps.
@@ -235,20 +266,6 @@ jobs:
         with:
           path: watersport-main
           key: watersport-main-${{ github.run_id }}
-
-      # Maps&Fly: the SPIR-V of the Vulkan renderer from the current GLSL sources, with the glslc of the runner's
-      # NDK. Without it a shader change made where no glslc is at hand would only reach OpenGL phones.
-      - name: Regenerate the Vulkan shaders
-        shell: bash
-        run: |
-          GLSLC="$(ls -1 "$ANDROID_HOME"/ndk/*/shader-tools/linux-x86_64/glslc 2>/dev/null | sort -V | tail -1)"
-          if [ -n "$GLSLC" ] && PYTHONDONTWRITEBYTECODE=1 python3 libs/shaders/vulkan_shaders_preprocessor.py \
-              libs/shaders/GL shader_index.txt shaders_lib.glsl data/vulkan_shaders "$GLSLC" empty; then
-            git status --short data/vulkan_shaders
-          else
-            git checkout -- data/vulkan_shaders
-            echo "::warning::No glslc in the NDK, the APK keeps the committed Vulkan shaders."
-          fi
 
       - name: Compile
         shell: bash

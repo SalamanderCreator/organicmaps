@@ -1,5 +1,7 @@
 #include "routing/routing_session.hpp"
 
+#include "routing/road_access.hpp"
+
 #include "platform/distance.hpp"
 #include "platform/location.hpp"
 #include "platform/measurement_utils.hpp"
@@ -70,6 +72,7 @@ void RoutingSession::BuildRoute(Checkpoints const & checkpoints, uint32_t timeou
   m_isFollowing = false;
   m_routingRebuildCount = -1;  // -1 for the first rebuild.
   m_routingRebuildAnnounceCount = 0;
+  m_lastRecalculatingAnnounce.reset();
   ResetTrackGuidance();
 
   RebuildRoute(checkpoints.GetStart(), m_buildReadyCallback, m_needMoreMapsCallback, m_removeRouteCallback, timeoutSec,
@@ -139,6 +142,7 @@ void RoutingSession::RemoveRoute()
 
   m_route.reset();
   m_lastResult.reset();
+  m_slowdown.reset();
   m_speedCameraManager.Reset();
   m_speedCameraManager.SetRoute(m_route);
 }
@@ -255,6 +259,7 @@ void RoutingSession::Reset()
   // reset announcement counters
   m_routingRebuildCount = -1;
   m_routingRebuildAnnounceCount = 0;
+  m_lastRecalculatingAnnounce.reset();
   ResetTrackGuidance();
 }
 
@@ -329,6 +334,7 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
     {
       SetState(SessionState::OnRoute);
       m_speedCameraManager.OnLocationPositionChanged(info);
+      UpdateSlowdown(info);
     }
 
     if (m_userCurrentPositionValid)
@@ -376,6 +382,17 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
   }
 
   return m_state;
+}
+
+void RoutingSession::UpdateSlowdown(location::GpsInfo const & info)
+{
+  m_slowdown.reset();
+  if (!m_routingSettings.m_slowdownWarnings || !m_isFollowing || !info.HasSpeed() || IsTrackRoute())
+    return;
+
+  m_slowdown = FindSlowdownToAnnounce({m_route->GetPoly(), m_route->GetRouteSegments(), m_signsOnRoute},
+                                      m_route->GetCurrentIter().m_ind, m_route->GetCurrentDistanceFromBeginMeters(),
+                                      info.m_speed, GetCurrentTimestamp(), m_announcedSlowdowns);
 }
 
 void GetRoadShieldsInfo(RouteSegment::RoadNameInfo const & road, FollowingInfo::RoadShieldInfo & info)
@@ -489,6 +506,14 @@ void RoutingSession::GetRouteFollowingInfo(FollowingInfo & info) const
   else
     info.m_speedLimitMps = -1.0;
 
+  if (m_slowdown)
+  {
+    info.m_slowdownDistM = m_slowdown->m_distM;
+    info.m_slowdownKind = static_cast<uint8_t>(m_slowdown->m_kind);
+    if (m_slowdown->m_kind == SlowdownKind::SpeedLimit)
+      info.m_slowdownSpeedLimit = m_slowdown->m_speedLimit.GetSpeed();
+  }
+
   // The turn after the next one.
   if (m_routingSettings.m_showTurnAfterNext)
     info.m_nextTurn = m_turnNotificationsMgr.GetSecondTurnNotification();
@@ -575,9 +600,14 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   // Geometric rebuilds keep following the track rather than calculating a new road route.
   if (!IsTrackRoute() && m_routingRebuildCount > m_routingRebuildAnnounceCount)
   {
+    auto const now = std::chrono::steady_clock::now();
     m_routingRebuildAnnounceCount = m_routingRebuildCount;
-    notifications.emplace_back(m_turnNotificationsMgr.GenerateRecalculatingText());
-    return;
+    if (!m_lastRecalculatingAnnounce || now - *m_lastRecalculatingAnnounce >= kRecalculatingAnnouncePeriod)
+    {
+      m_lastRecalculatingAnnounce = now;
+      notifications.emplace_back(m_turnNotificationsMgr.GenerateRecalculatingText());
+      return;
+    }
   }
 
   // Off-track metrics remain available, but turn guidance waits for a rejoin.
@@ -598,6 +628,20 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   }
 
   m_speedCameraManager.GenerateNotifications(notifications);
+
+  if (m_slowdown && std::none_of(m_announcedSlowdowns.cbegin(), m_announcedSlowdowns.cend(),
+                                 [this](m2::PointD const & p) { return p.EqualDxDy(m_slowdown->m_point, 1e-6); }))
+  {
+    // Places stay announced across rebuilds, which change the distances; only the recent ones matter.
+    m_announcedSlowdowns.insert(m_announcedSlowdowns.end(), m_slowdown->m_covered.cbegin(),
+                                m_slowdown->m_covered.cend());
+    size_t constexpr kMaxAnnounced = 64;
+    if (m_announcedSlowdowns.size() > kMaxAnnounced)
+      m_announcedSlowdowns.erase(m_announcedSlowdowns.begin(),
+                                 m_announcedSlowdowns.end() - static_cast<std::ptrdiff_t>(kMaxAnnounced));
+    notifications.emplace_back(m_turnNotificationsMgr.GenerateSlowdownText(
+        m_slowdown->m_kind, m_slowdown->m_kind == SlowdownKind::SpeedLimit ? m_slowdown->m_speedLimit.GetSpeed() : 0));
+  }
 
   // Log turn notifications TTS
   for (auto const & n : notifications)
@@ -632,6 +676,9 @@ void RoutingSession::AssignRoute(std::shared_ptr<RoutesResult> const & result, R
   m_checkpoints.SetPointFrom(route->GetPoly().Front());
   route->SetRoutingSettings(m_routingSettings);
   m_route = route;
+  m_signsOnRoute.clear();
+  if (m_routingSettings.m_slowdownWarnings && !IsTrackRoute())
+    m_signsOnRoute = StopSigns::Instance().FindOnRoute(m_route->GetPoly(), m_route->GetRouteSegments());
   // Navigation may have matched a rejoin on the retained route during calculation.
   m_reachedFollowedTrack = m_reachedFollowedTrack && IsTrackRoute();
 
@@ -752,6 +799,15 @@ bool RoutingSession::MatchLocationToRoute(location::GpsInfo & location, location
   bool const matchedToRoute = m_route->MatchLocationToRoute(location, routeMatchingInfo);
   if (matchedToRoute)
     m_projectedToRoadGraph = false;
+
+  if (matchedToRoute && m_routingSettings.m_steadyAutoZoom && m_isFollowing && location.HasSpeed())
+  {
+    m_autoZoomStage = GetAutoZoomStage(m_autoZoomStage, m_route->GetCurrentSpeedLimit(), location.m_speed);
+    double distToTurnM = -1.0;
+    turns::TurnItem turn;
+    m_route->GetNearestTurn(distToTurnM, turn);
+    routeMatchingInfo.SetAutoZoomSpeedMps(GetAutoZoomSpeedMps(m_autoZoomStage, distToTurnM, location.m_speed));
+  }
 
   return matchedToRoute;
 }

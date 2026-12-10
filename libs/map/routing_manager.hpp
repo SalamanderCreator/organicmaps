@@ -12,6 +12,7 @@
 #include "routing/router.hpp"
 #include "routing/routing_callbacks.hpp"
 #include "routing/routing_session.hpp"
+#include "routing/slowdown_warning.hpp"
 #include "routing/speed_camera_manager.hpp"
 #include "routing/track_router.hpp"
 
@@ -475,6 +476,7 @@ private:
   // the route (see routing::RouteBase::GetWarnings); here we just map them to mark types.
   void CollectRoadPointWarnings(routing::RouteBase const & route, RoadWarningsCollection & roadWarnings);
   void CreateRoadWarningMarks(RoadWarningsCollection && roadWarnings);
+  void CreateSpeedLimitMarks(std::vector<routing::SpeedLimitSign> && signs);
 
   // Creates an ETA balloon (RouteAltMark) at the midpoint of each route variant in |result|.
   // Active variant uses the route palette; alternatives use a dimmer palette.

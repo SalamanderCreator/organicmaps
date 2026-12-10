@@ -885,6 +885,36 @@ zh-Hans = 您已偏离轨迹。
 zh-Hant = 您已偏離軌跡。
 yue = 你已經偏離咗軌跡。
 
+[slowdown_speed_limit]
+comment = Maps&Fly: spoken early before a lower speed limit, so the driver can roll out to save fuel. %d is the new limit as on the sign, keep it.
+en = Speed limit %d ahead. Ease off the gas.
+de = Bald Tempo %d. Gas wegnehmen.
+
+[slowdown_stop]
+comment = Maps&Fly: spoken early before a stop sign, so the driver can roll out to save fuel.
+en = Stop sign ahead. Ease off the gas.
+de = Stoppschild voraus. Gas wegnehmen.
+
+[slowdown_give_way]
+comment = Maps&Fly: spoken early before a give way sign, so the driver can roll out to save fuel.
+en = Give way ahead. Ease off the gas.
+de = Vorfahrt gewähren voraus. Gas wegnehmen.
+
+[slowdown_roundabout]
+comment = Maps&Fly: spoken early before a roundabout, so the driver can roll out to save fuel.
+en = Roundabout ahead. Ease off the gas.
+de = Kreisverkehr voraus. Gas wegnehmen.
+
+[camera_ahead_speed]
+comment = Maps&Fly: spoken before every speed camera on the route. %d is the camera's speed limit.
+en = Speed camera ahead, limit %d.
+de = Blitzer voraus, Tempo %d.
+
+[slowdown_level_crossing]
+comment = Maps&Fly: spoken early before a railway level crossing, so the driver can roll out to save fuel.
+en = Railway crossing ahead. Ease off the gas.
+de = Bahnübergang voraus. Gas wegnehmen.
+
 [destination]
 en = You’ll arrive.
 ar = سوف تصل.

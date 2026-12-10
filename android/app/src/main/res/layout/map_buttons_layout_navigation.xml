@@ -41,6 +41,18 @@
       app:layout_constraintBottom_toBottomOf="@+id/btn_search"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="@+id/btn_search" />
+    <!-- Maps&Fly: the camper icons can be switched during the car navigation. -->
+    <app.organicmaps.maplayer.LayersButton
+      android:id="@+id/btn_camper"
+      style="@style/MwmWidget.MapButton"
+      android:layout_marginBottom="@dimen/margin_half"
+      android:contentDescription="@string/button_layer_camper"
+      android:tint="?accentColorSelector"
+      android:visibility="gone"
+      app:layout_constraintBottom_toTopOf="@+id/btn_search"
+      app:layout_constraintStart_toStartOf="parent"
+      app:srcCompat="@drawable/ic_layers_camper"
+      tools:visibility="visible" />
     <include
       layout="@layout/map_buttons_search"
       android:layout_width="wrap_content"

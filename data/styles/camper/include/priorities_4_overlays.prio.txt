@@ -112,9 +112,14 @@ amenity-parking-street_side-private                 # caption z17- (also has are
 amenity-parking-underground                         # caption z16-
 amenity-parking-underground-fee                     # caption z16-
 amenity-parking-underground-private                 # caption z17-
+amenity-recycling                                   # icon z10-
+amenity-recycling-centre                            # icon z10-
+amenity-recycling-container                         # icon z10-
 amenity-sanitary_dump_station                       # icon z10- (also has caption(optional) z15-)
 amenity-shower                                      # icon z10-
 amenity-toilets                                     # icon z10- (also has caption(optional) z17-)
+amenity-waste_basket                                # icon z10-
+amenity-waste_disposal                              # icon z10-
 amenity-water_point                                 # icon z10-
 amenity-water_point-drinking_water_no               # WARNING: no style defined (the type will be not included into map data)
 highway-rest_area                                   # icon z10- (also has caption(optional) z14-, area z14-)

@@ -191,13 +191,35 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     mNavMenu.update(info);
   }
 
+  // Maps&Fly: while the car should roll out for a lower limit, roundabout or sign, say so instead of the street.
+  @Nullable
+  private String getSlowdownText(@NonNull RoutingInfo info)
+  {
+    if (info.slowdownDistM < 0)
+      return null;
+    final String dist = Math.round(info.slowdownDistM / 50.0) * 50 + " m";
+    return switch (info.slowdownKind)
+    {
+      case RoutingInfo.SLOWDOWN_ROUNDABOUT -> mFrame.getContext().getString(R.string.nav_slowdown_roundabout, dist);
+      case RoutingInfo.SLOWDOWN_STOP -> mFrame.getContext().getString(R.string.nav_slowdown_stop, dist);
+      case RoutingInfo.SLOWDOWN_GIVE_WAY -> mFrame.getContext().getString(R.string.nav_slowdown_give_way, dist);
+      case RoutingInfo.SLOWDOWN_LEVEL_CROSSING ->
+        mFrame.getContext().getString(R.string.nav_slowdown_level_crossing, dist);
+      default ->
+        mFrame.getContext().getString(R.string.nav_slowdown_speed_limit, String.valueOf(info.slowdownSpeedLimit), dist);
+    };
+  }
+
   private void updateStreetView(@NonNull RoutingInfo info)
   {
-    boolean hasStreet = !TextUtils.isEmpty(info.nextStreet);
+    final String slowdown = getSlowdownText(info);
+    boolean hasStreet = slowdown != null || !TextUtils.isEmpty(info.nextStreet);
     // Sic: don't use UiUtils.showIf() here because View.GONE breaks layout
     // https://github.com/organicmaps/organicmaps/issues/3732
     UiUtils.visibleIf(hasStreet, mStreetFrame);
-    if (!TextUtils.isEmpty(info.nextStreet))
+    if (slowdown != null)
+      mNextStreet.setText(slowdown);
+    else if (!TextUtils.isEmpty(info.nextStreet))
       mNextStreet.setText(RoadShieldUtils.createStreetTextWithShields(info.nextStreet, info.nextStreetRoadShields,
                                                                       mNextStreet.getTextSize()));
     int margin = dimen(mFrame.getContext(), R.dimen.nav_frame_padding);

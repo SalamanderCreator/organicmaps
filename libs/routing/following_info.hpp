@@ -82,5 +82,12 @@ public:
   // Current speed limit in meters per second.
   // If no info about speed limit then m_speedLimitMps < 0.
   double m_speedLimitMps = -1.0;
+
+  // Maps&Fly: a lower speed limit, roundabout or sign to roll out for, m_slowdownDistM < 0 if none.
+  double m_slowdownDistM = -1.0;
+  // routing::SlowdownKind.
+  uint8_t m_slowdownKind = 0;
+  // The new limit in the sign's units, for a speed limit only.
+  int m_slowdownSpeedLimit = 0;
 };
 }  // namespace routing

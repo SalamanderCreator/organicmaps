@@ -106,6 +106,22 @@ void FixupCarTurns(std::vector<RouteSegment> & routeSegments)
   turns::lanes::SelectRecommendedLanes(routeSegments);
 }
 
+bool FollowsSameRoad(LoadedPathSegment const & ingoing, LoadedPathSegment const & outgoing,
+                     std::vector<TurnCandidate> const & candidates, Segment const & firstOutgoingSeg)
+{
+  auto const & in = ingoing.m_roadNameInfo;
+  auto const & out = outgoing.m_roadNameInfo;
+  if (ingoing.m_isLink || outgoing.m_isLink || ingoing.m_highwayClass != outgoing.m_highwayClass ||
+      (in.m_name.empty() && in.m_ref.empty()) || in.m_name != out.m_name || in.m_ref != out.m_ref)
+  {
+    return false;
+  }
+  for (auto const & c : candidates)
+    if (c.m_segment != firstOutgoingSeg && CalcDiffRoadClasses(outgoing.m_highwayClass, c.m_highwayClass) >= 0)
+      return false;
+  return true;
+}
+
 void GetTurnDirectionBasic(IRoutingResult const & result, size_t const outgoingSegmentIndex,
                            NumMwmIds const & numMwmIds, RoutingSettings const & vehicleSettings, TurnItem & turn);
 
@@ -520,6 +536,9 @@ void GetTurnDirectionBasic(IRoutingResult const & result, size_t const outgoingS
   // Checking for exits from highways.
   turn.m_turn = TryToGetExitDirection(nodes, turnInfo, firstOutgoingSeg, intermediateDirection);
   if (turn.m_turn != CarDirection::None)
+    return;
+
+  if (FollowsSameRoad(*turnInfo.m_ingoing, *turnInfo.m_outgoing, turnCandidates, firstOutgoingSeg))
     return;
 
   if (turnCandidates.size() == 1)

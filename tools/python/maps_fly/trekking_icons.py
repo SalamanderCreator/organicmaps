@@ -175,6 +175,8 @@ CAMPER_ICONS = {
     'camper-rest-area': badge('#558B2F') + om_embed('picnic-m', 2.5, 19),
     'camper-shower': badge('#0277BD') + om_embed('shower-m', 2.5, 19),
     'camper-laundry': badge('#7B1FA2') + om_embed('laundry-m', 3, 18, inner='#7B1FA2'),
+    'camper-waste': badge('#546E7A') + om_embed('waste-basket-m', 1, 22),
+    'camper-recycling': badge('#2E7D32') + om_embed('recycling-m', 2.5, 19),
 }
 ICONS.update(CAMPER_ICONS)
 ICONS['trek-toilets'] = CAMPER_ICONS['camper-toilets']

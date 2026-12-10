@@ -293,9 +293,26 @@ std::string GetTtsText::GetRecalculatingNotification() const
   return GetTextById("route_recalculating");
 }
 
-std::string GetTtsText::GetSpeedCameraNotification() const
+std::string GetTtsText::GetSpeedCameraNotification(int speedLimit) const
 {
+  if (speedLimit > 0)
+  {
+    auto text = GetTextById("camera_ahead_speed");
+    if (auto const pos = text.find("%d"); pos != std::string::npos)
+    {
+      text.replace(pos, 2, std::to_string(speedLimit));
+      return text;
+    }
+  }
   return GetTextById("unknown_camera");
+}
+
+std::string GetTtsText::GetRoundaboutExitNotification(uint32_t exitNum) const
+{
+  uint32_t constexpr kMaxSoundedExit = 11;
+  if (exitNum == 0 || exitNum > kMaxSoundedExit)
+    return {};
+  return GetTextByIdTrimmed("take_the_" + strings::to_string(exitNum) + "_exit");
 }
 
 std::string GetTtsText::GetOffTrackNotification() const
@@ -306,6 +323,25 @@ std::string GetTtsText::GetOffTrackNotification() const
 std::string GetTtsText::GetTrackApproachNotification() const
 {
   return GetTextById("proceed_to_the_track");
+}
+
+std::string GetTtsText::GetSlowdownNotification(SlowdownKind kind, int speedLimit) const
+{
+  switch (kind)
+  {
+  case SlowdownKind::Roundabout: return GetTextById("slowdown_roundabout");
+  case SlowdownKind::Stop: return GetTextById("slowdown_stop");
+  case SlowdownKind::GiveWay: return GetTextById("slowdown_give_way");
+  case SlowdownKind::LevelCrossing: return GetTextById("slowdown_level_crossing");
+  case SlowdownKind::SpeedLimit:
+  {
+    auto text = GetTextById("slowdown_speed_limit");
+    if (auto const pos = text.find("%d"); pos != std::string::npos)
+      text.replace(pos, 2, std::to_string(speedLimit));
+    return text;
+  }
+  }
+  UNREACHABLE();
 }
 
 std::string GetTtsText::GetLocale() const

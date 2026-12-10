@@ -44,9 +44,25 @@ area|z17-[amenity=shower],
 node|z10-[shop=laundry],
 area|z10-[shop=laundry],
 {icon-image: camper-laundry-s.svg; icon-min-distance: 0;}
-node|z17-[shop=laundry],
-area|z17-[shop=laundry],
+node|z16-[shop=laundry],
+area|z16-[shop=laundry],
 {icon-image: camper-laundry-m.svg; icon-min-distance: 0;}
+
+/* Waste baskets and containers, recycling containers (glass, paper) */
+node|z10-[amenity=waste_basket],
+node|z10-[amenity=waste_disposal],
+area|z10-[amenity=waste_disposal],
+{icon-image: camper-waste-s.svg; icon-min-distance: 0;}
+node|z17-[amenity=waste_basket],
+node|z17-[amenity=waste_disposal],
+area|z17-[amenity=waste_disposal],
+{icon-image: camper-waste-m.svg; icon-min-distance: 0;}
+node|z10-[amenity=recycling],
+area|z10-[amenity=recycling],
+{icon-image: camper-recycling-s.svg; icon-min-distance: 0;}
+node|z16-[amenity=recycling],
+area|z16-[amenity=recycling],
+{icon-image: camper-recycling-m.svg; icon-min-distance: 0;}
 
 /* Fuel */
 node|z10-[amenity=fuel],

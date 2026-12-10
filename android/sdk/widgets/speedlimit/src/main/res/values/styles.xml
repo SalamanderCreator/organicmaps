@@ -3,7 +3,7 @@
   <!-- ============ Speed limit color sets: one per shape + mode ============ -->
   <style name="OmWidget.SpeedLimit.Combined.Colors" parent="">
     <item name="om_widget_background_color">@color/om_widget_sign_white</item>
-    <item name="om_widget_frame_color">@color/om_widget_sign_white</item>
+    <item name="om_widget_frame_color">@color/om_widget_panel</item>
     <item name="om_widget_outline_color">@color/om_widget_sign_red</item>
     <item name="om_widget_text_color">@color/om_widget_sign_black</item>
   </style>
@@ -49,16 +49,16 @@
   <!-- ============ Current speed color sets ============ -->
   <!-- The current speed is drawn on the common background of the combined view. -->
   <style name="OmWidget.CurrentSpeed.Combined.Colors" parent="">
-    <item name="om_widget_background_color">@color/om_widget_sign_white</item>
-    <item name="om_widget_frame_color">@color/om_widget_sign_white</item>
-    <item name="om_widget_outline_color">@color/om_widget_sign_white</item>
-    <item name="om_widget_text_color">@color/om_widget_sign_black</item>
+    <item name="om_widget_background_color">@color/om_widget_panel</item>
+    <item name="om_widget_frame_color">@color/om_widget_panel</item>
+    <item name="om_widget_outline_color">@color/om_widget_panel</item>
+    <item name="om_widget_text_color">@color/om_widget_panel_text</item>
   </style>
 
   <style name="OmWidget.CurrentSpeed.Combined.Colors.Normal" />
 
   <style name="OmWidget.CurrentSpeed.Combined.Colors.Warning">
-    <item name="om_widget_text_color">@color/om_widget_sign_amber</item>
+    <item name="om_widget_text_color">@color/om_widget_panel_warning</item>
   </style>
 
   <style name="OmWidget.CurrentSpeed.Combined.Colors.Alert">
@@ -76,7 +76,7 @@
 
   <!-- ============ Combined background color sets and palette ============ -->
   <style name="OmWidget.CombinedSpeed.Colors" parent="">
-    <item name="om_widget_background_color">@color/om_widget_sign_white</item>
+    <item name="om_widget_background_color">@color/om_widget_panel</item>
   </style>
 
   <style name="OmWidget.CombinedSpeed.Colors.Normal" />

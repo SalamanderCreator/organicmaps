@@ -1,6 +1,8 @@
 #include "routing/speed_camera_manager.hpp"
 #include "routing/speed_camera.hpp"
 
+#include "platform/measurement_utils.hpp"
+
 #include "geometry/mercator.hpp"
 
 #include <cmath>
@@ -94,7 +96,15 @@ void SpeedCameraManager::GenerateNotifications(std::vector<std::string> & notifi
 
   if (VoiceSignalAvailable())
   {
-    notifications.emplace_back(m_notificationManager.GenerateSpeedCameraText());
+    int speedLimit = 0;
+    if (!m_closestCamera.NoSpeed())
+    {
+      // In the units of the signs: km/h or mph.
+      speedLimit = m_notificationManager.GetLengthUnits() == measurement_utils::Units::Imperial
+                     ? static_cast<int>(std::lround(measurement_utils::KmphToMiph(m_closestCamera.m_maxSpeedKmH)))
+                     : m_closestCamera.m_maxSpeedKmH;
+    }
+    notifications.emplace_back(m_notificationManager.GenerateSpeedCameraText(speedLimit));
     ++m_voiceSignalCounter;
   }
 
@@ -256,68 +266,27 @@ bool SpeedCameraManager::SetNotificationFlags(double passedDistanceMeters, doubl
   m_makeBeepSignal = false;
   m_makeVoiceSignal = false;
 
-  Interval interval = SpeedCameraManager::GetIntervalByDistToCam(distToCameraMeters, speedMpS);
-  switch (interval)
-  {
-  case Interval::ImpactZone:
-  {
+  Interval const interval = SpeedCameraManager::GetIntervalByDistToCam(distToCameraMeters, speedMpS);
+  if (interval == Interval::ImpactZone)
     SendEnterZoneStat(distToCameraMeters, speedMpS, camera);
 
-    if (IsSpeedHigh(distToCameraMeters, speedMpS, camera))
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
-    // If we did voice notification, and didn't beep signal in |BeepSignalZone|, let's do it now.
-    // Only for Auto mode.
-    if (m_voiceSignalCounter > 0 && m_beepSignalCounter == 0 && m_mode == SpeedCameraManagerMode::Auto)
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
-    if (m_mode == SpeedCameraManagerMode::Always)
-    {
-      m_makeVoiceSignal = true;
-      return true;
-    }
-
-    return false;
-  }
-  case Interval::BeepSignalZone:
+  bool const speedHigh = IsSpeedHigh(distToCameraMeters, speedMpS, camera);
+  // Maps&Fly: the camera is announced ahead in any case, early when the car is too fast for it.
+  if (m_voiceSignalCounter == 0 && distToCameraMeters > 0 &&
+      (distToCameraMeters <= kAnnounceM + kAnnounceSec * speedMpS ||
+       (speedHigh && interval == Interval::VoiceNotificationZone)))
   {
-    // If we exceeding speed limit, in |BeepSignalZone|, we should make "beep" signal.
-    if (IsSpeedHigh(distToCameraMeters, speedMpS, camera))
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
-    // If we did voice notification, we should do "beep" signal before |ImpactZone|.
-    if (m_voiceSignalCounter > 0)
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
-    return false;
+    m_makeVoiceSignal = true;
+    return true;
   }
-  case Interval::VoiceNotificationZone:
+
+  // The beep warns of a car too fast near the camera.
+  if (speedHigh && interval != Interval::VoiceNotificationZone)
   {
-    // If we exceeding speed limit, in |VoiceNotificationZone|, we should make "voice"
-    // notification.
-    if (IsSpeedHigh(distToCameraMeters, speedMpS, camera))
-    {
-      m_makeVoiceSignal = true;
-      return true;
-    }
-
-    return false;
+    m_makeBeepSignal = true;
+    return true;
   }
-  }
-
-  UNREACHABLE();
+  return false;
 }
 
 bool SpeedCameraManager::NeedToUpdateClosestCamera(double passedDistanceMeters, double speedMpS,

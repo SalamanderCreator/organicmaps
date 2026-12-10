@@ -6,7 +6,9 @@
 #include "routing/route.hpp"
 #include "routing/router.hpp"
 #include "routing/routing_callbacks.hpp"
+#include "routing/slowdown_warning.hpp"
 #include "routing/speed_camera_manager.hpp"
+#include "routing/steady_auto_zoom.hpp"
 #include "routing/turns_notification_manager.hpp"
 
 #include "traffic/speed_groups.hpp"
@@ -21,6 +23,7 @@
 
 #include "base/thread_checker.hpp"
 
+#include <chrono>
 #include <memory>
 #include <optional>
 #include <string>
@@ -186,6 +189,7 @@ private:
   void ResetTrackGuidance();
 
   void PassCheckpoints();
+  void UpdateSlowdown(location::GpsInfo const & info);
 
 private:
   std::unique_ptr<AsyncRouter> m_router;
@@ -227,6 +231,12 @@ private:
   SpeedCameraManager m_speedCameraManager;
   RoutingSettings m_routingSettings;
 
+  // Maps&Fly: the slowdown to roll out for now, and where the last announced one is (said once each).
+  std::optional<Slowdown> m_slowdown;
+  std::vector<m2::PointD> m_announcedSlowdowns;
+  std::vector<SignOnRoute> m_signsOnRoute;
+  AutoZoomStage m_autoZoomStage = AutoZoomStage::Rural;
+
   PositionAccumulator m_positionAccumulator;
 
   ReadyCallback m_buildReadyCallback;
@@ -244,6 +254,9 @@ private:
   // Rerouting count
   int m_routingRebuildCount = -1;         // -1 for the first rebuild called in BuildRoute().
   int m_routingRebuildAnnounceCount = 0;  // track TTS announcement state (ignore the first build)
+  // Maps&Fly: a rebuild is spoken at most once a minute, after several missed turns in a row it is still announced.
+  static auto constexpr kRecalculatingAnnouncePeriod = std::chrono::minutes(1);
+  std::optional<std::chrono::steady_clock::time_point> m_lastRecalculatingAnnounce;
   mutable double m_lastCompletionPercent = 0.0;
 
   DECLARE_THREAD_CHECKER(m_threadChecker);

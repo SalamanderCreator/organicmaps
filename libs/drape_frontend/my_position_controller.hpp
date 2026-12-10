@@ -122,7 +122,9 @@ public:
   void OnEnterBackground();
 
   void OnCompassTapped();
-  void OnLocationUpdate(location::GpsInfo const & info, bool isNavigable, ScreenBase const & screen);
+  /// |autoZoomSpeedMps| >= 0 replaces the GPS speed for the zoom in routing.
+  void OnLocationUpdate(location::GpsInfo const & info, bool isNavigable, ScreenBase const & screen,
+                        double autoZoomSpeedMps = -1.0);
   void OnCompassUpdate(location::CompassInfo const & info, ScreenBase const & screen);
 
   void Render(ref_ptr<dp::GraphicsContext> context, ref_ptr<gpu::ProgramManager> mng, ScreenBase const & screen,

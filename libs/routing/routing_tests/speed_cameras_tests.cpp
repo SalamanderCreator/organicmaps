@@ -239,12 +239,16 @@ UNIT_TEST(SpeedCamera_DeliversUnconsumedSignals)
           voice ? SpeedCameraManager::Interval::VoiceNotificationZone : SpeedCameraManager::Interval::BeepSignalZone,
           (mode, voice));
 
+      // Maps&Fly: every camera is announced first, the beep follows near it when the car is too fast.
       std::vector<std::string> texts;
       manager.GenerateNotifications(texts);
-      TEST_EQUAL(texts, (voice ? std::vector<std::string>{"camera"} : std::vector<std::string>{}), (mode, voice));
-      bool const beep = manager.ShouldPlayBeepSignal();
-      TEST_EQUAL(beep, !voice, (mode, voice));
+      TEST_EQUAL(texts, std::vector<std::string>{"camera"}, (mode, voice));
+      TEST(!manager.ShouldPlayBeepSignal(), (mode, voice));
       texts.clear();
+      manager.OnLocationPositionChanged(gps);
+      manager.GenerateNotifications(texts);
+      TEST(texts.empty(), (mode, voice));
+      TEST_EQUAL(manager.ShouldPlayBeepSignal(), !voice, (mode, voice));
       manager.OnLocationPositionChanged(gps);
       manager.GenerateNotifications(texts);
       TEST(texts.empty(), (mode, voice));
@@ -327,6 +331,7 @@ UNIT_TEST(SpeedCamera_UpdatesSpeedLimitAndRearmsBeepOnPromotion)
   for (auto const mode : {SpeedCameraManagerMode::Auto, SpeedCameraManagerMode::Always})
   {
     turns::sound::NotificationManager notifications;
+    notifications.SetLocaleWithJsonForTesting(R"({"unknown_camera":"camera"})", "en");
     SpeedCameraManager manager(notifications);
     manager.SetMode(mode);
     auto route = MakeCameraStateRoute({{0.1, 50}, {0.3, 30}});
@@ -335,6 +340,12 @@ UNIT_TEST(SpeedCamera_UpdatesSpeedLimitAndRearmsBeepOnPromotion)
     gps.m_speed = measurement_utils::KmphToMps(90);
     manager.OnLocationPositionChanged(gps);
     TEST_EQUAL(manager.GetClosestCamForTests().m_maxSpeedKmH, 50, ());
+    // Maps&Fly: the announcement comes before the beep.
+    std::vector<std::string> texts;
+    manager.GenerateNotifications(texts);
+    TEST_EQUAL(texts.size(), 1, (mode));
+    TEST(!manager.ShouldPlayBeepSignal(), (mode));
+    manager.OnLocationPositionChanged(gps);
     TEST(manager.ShouldPlayBeepSignal(), (mode));
 
     // Slow below the first camera's limit, but remain above the next camera's limit.

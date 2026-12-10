@@ -1,5 +1,9 @@
 #include "routing/single_vehicle_world_graph.hpp"
 
+#include "routing_common/vehicle_model.hpp"
+
+#include "platform/measurement_utils.hpp"
+
 #include "base/assert.hpp"
 
 #include <algorithm>
@@ -178,10 +182,38 @@ std::vector<RouteSegment::SpeedCamera> SingleVehicleWorldGraph::GetSpeedCamInfo(
   return m_loader->GetSpeedCameraInfo(segment);
 }
 
+namespace
+{
+MaxspeedType constexpr kTownMaxspeedKmph = 50;
+}  // namespace
+
 Maxspeed SingleVehicleWorldGraph::GetSpeedLimit(Segment const & segment)
 {
   ASSERT(segment.IsRealSegment(), ());
-  return GetIndexGraph(segment.GetMwmId()).GetGeometry().GetSavedMaxspeed(segment.GetFeatureId());
+  auto & geometry = GetIndexGraph(segment.GetMwmId()).GetGeometry();
+  auto speed = geometry.GetSavedMaxspeed(segment.GetFeatureId());
+  if (speed.IsValid())
+    return speed;
+
+  // Maps&Fly: most town roads have no maxspeed tag, the town limit of 50 km/h holds there (all of Europe but a
+  // few mph countries, which have about the same).
+  auto const & road = geometry.GetRoad(segment.GetFeatureId());
+  auto const type = road.GetHighwayType();
+  if (!road.IsInCity() || !type)
+    return speed;
+  switch (*type)
+  {
+  case HighwayType::HighwayPrimary:
+  case HighwayType::HighwayPrimaryLink:
+  case HighwayType::HighwaySecondary:
+  case HighwayType::HighwaySecondaryLink:
+  case HighwayType::HighwayTertiary:
+  case HighwayType::HighwayTertiaryLink:
+  case HighwayType::HighwayUnclassified:
+  case HighwayType::HighwayResidential:
+    return Maxspeed(measurement_utils::Units::Metric, kTownMaxspeedKmph, kInvalidSpeed);
+  default: return speed;
+  }
 }
 
 RoadGeometry const & SingleVehicleWorldGraph::GetRoadGeometry(NumMwmId mwmId, uint32_t featureId)

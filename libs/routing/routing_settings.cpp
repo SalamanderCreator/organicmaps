@@ -38,7 +38,8 @@ RoutingSettings GetRoutingSettings(VehicleType vehicleType)
             .m_maxIngoingPointsCount = 2,
             .m_minIngoingDistMeters = 4.0};
   case VehicleType::Bicycle:
-    return {.m_useDirectionForRouteBuilding = false,
+    // Maps&Fly: like the car, a rebuild after another turn plans onward instead of turning around.
+    return {.m_useDirectionForRouteBuilding = true,
             .m_matchRoute = true,
             .m_soundDirection = true,
             .m_matchingThresholdM = 30.0,
@@ -63,7 +64,9 @@ RoutingSettings GetRoutingSettings(VehicleType vehicleType)
             .m_maxOutgoingPointsCount = 9,
             .m_minOutgoingDistMeters = 120.0,
             .m_maxIngoingPointsCount = 2,
-            .m_minIngoingDistMeters = 100.0};
+            .m_minIngoingDistMeters = 100.0,
+            .m_slowdownWarnings = true,
+            .m_steadyAutoZoom = true};
   case VehicleType::Count: CHECK(false, ("Can't create GetRoutingSettings for", vehicleType));
   }
   UNREACHABLE();

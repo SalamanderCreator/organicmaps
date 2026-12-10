@@ -96,6 +96,12 @@ public final class WatersportLayer
     nativeSetEnabled(enabled);
   }
 
+  /** Hides the overlay without changing its setting, e.g. during the car navigation. */
+  public static void setHidden(boolean hidden)
+  {
+    nativeSetHidden(hidden);
+  }
+
   /** Called instead of the place page for a tapped place of the overlay. */
   @MainThread
   public static void setTapListener(@Nullable Consumer<Place> listener)
@@ -122,5 +128,6 @@ public final class WatersportLayer
 
   private static native void nativeSetEnabled(boolean enabled);
   private static native boolean nativeIsEnabled();
+  private static native void nativeSetHidden(boolean hidden);
   private static native void nativeSetListener(@NonNull Object listener);
 }
