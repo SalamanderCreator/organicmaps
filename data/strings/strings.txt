@@ -47360,6 +47360,48 @@ en = The track cannot be added to the route
 de = Der Track kann nicht in die Route eingefügt werden
 ru = Этот трек нельзя добавить в маршрут
 
+[panorama]
+comment = Maps&Fly: the mountain panorama of a place with the names of the visible peaks, button and screen title
+tags = android-app
+en = Panorama
+de = Panorama
+
+[panorama_of]
+comment = Maps&Fly: title of the mountain panorama of a named place
+tags = android-app
+en = Panorama from %1$@
+de = Panorama von %1$@
+
+[panorama_computing]
+comment = Maps&Fly: shown while the mountain panorama is computed from the terrain
+tags = android-app
+en = Computing the panorama…
+de = Panorama wird berechnet…
+
+[panorama_no_terrain]
+comment = Maps&Fly: the mountain panorama needs the downloaded map (with terrain) of the place
+tags = android-app
+en = No terrain data here. Download the map of this region first.
+de = Hier gibt es keine Höhendaten. Lade zuerst die Karte dieser Region herunter.
+
+[panorama_summary]
+comment = Maps&Fly: below the mountain panorama, e.g. "34 peaks visible · eye height 1250 m"
+tags = android-app
+en = %1$d peaks visible · eye height %2$d m · tap a name
+de = %1$d Gipfel sichtbar · Augenhöhe %2$d m · Name antippen
+
+[panorama_peak_info]
+comment = Maps&Fly: the tapped peak in the panorama: name, altitude, distance and direction, e.g. "Zugspitze · 2962 m · 34 km · 245°"
+tags = android-app
+en = %1$@ · %2$d m · %3$@ · %4$d°
+de = %1$@ · %2$d m · %3$@ · %4$d°
+
+[panorama_compass]
+comment = Maps&Fly: button that makes the mountain panorama turn with the compass of the phone
+tags = android-app
+en = Turn with the compass
+de = Mit dem Kompass drehen
+
 [track_follow_direct]
 comment = Dialog option: follow the track at once from its closest point, with a straight line to it instead of a route on the roads
 tags = android-app

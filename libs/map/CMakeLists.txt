@@ -16,6 +16,8 @@ set(SRC
   distance_overlay.hpp
   flight_layer.cpp
   flight_layer.hpp
+  panorama_builder.cpp
+  panorama_builder.hpp
   poi_notes.cpp
   poi_notes.hpp
   elevation_info.cpp

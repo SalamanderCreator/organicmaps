@@ -157,6 +157,13 @@ android {
   }
 }
 
+// Maps&Fly: -PkartenappTestApp builds a beta that installs next to the normal one, with its own app id,
+// the name "Maps&Fly Test" and an orange icon background. The signing key stays the same.
+if (project.hasProperty('kartenappTestApp')) {
+  android.buildTypes.beta.applicationIdSuffix = '.beta.test'
+  android.sourceSets.beta.res.srcDir('src/testapp/res')
+}
+
 dependencies {
   implementation project(':libs:api')
   implementation project(':libs:branding')
@@ -241,8 +248,8 @@ def allowedPermissions = [
     // app.organicmaps.(debug|beta|profileable)
     // app.organicmaps.web
     // app.organicmaps.web.(debug|beta|profileable)
-    // and the same for the Kartenapp fork's io.github.salamandercreator.kartenapp
-    ~/name='(app\.organicmaps|io\.github\.salamandercreator\.kartenapp)(\.web)?(\.debug|\.beta|\.profileable)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'/
+    // and the same for the Kartenapp fork's io.github.salamandercreator.kartenapp, also .beta.test
+    ~/name='(app\.organicmaps|io\.github\.salamandercreator\.kartenapp)(\.web)?(\.debug|\.beta|\.beta\.test|\.profileable)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'/
 ]
 registerCheckApkPermissionsTasks(project, allowedPermissions)
 

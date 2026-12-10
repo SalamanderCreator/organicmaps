@@ -527,6 +527,7 @@ public:
   {
     return m_terrainProvider.GetElevation(point);
   }
+  terrain::TerrainProvider const & GetTerrainProvider() const { return m_terrainProvider; }
   /// Called instead of opening the place page for a tap on a flight site.
   void SetFlightSiteTapFn(std::function<void(std::string const & siteId)> fn) { m_flightSiteTapFn = std::move(fn); }
 

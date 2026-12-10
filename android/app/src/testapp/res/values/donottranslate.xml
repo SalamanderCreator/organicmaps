@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly: the test app next to the normal one, see kartenappTestApp in build.gradle. -->
+<resources>
+  <string name="app_name" translatable="false">Maps&amp;Fly Test</string>
+  <color name="ic_launcher_background">#FFB74D</color>
+</resources>

@@ -522,6 +522,9 @@
       android:name="app.organicmaps.widget.placepage.WikiArticleActivity"
       android:label="@string/place_description_title"/>
     <activity
+      android:name="app.organicmaps.panorama.PanoramaActivity"
+      android:label="@string/panorama"/>
+    <activity
       android:name="app.organicmaps.settings.DrivingOptionsActivity"
       android:label="@string/driving_options_title"/>
     <activity

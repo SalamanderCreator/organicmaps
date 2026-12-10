@@ -177,6 +177,7 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     TRACK_RECORDING_SAVE,
     TRACK_RECORDING_DELETE,
     TRACK_SHARE_GPX,
+    PANORAMA,
     MORE
   }
 

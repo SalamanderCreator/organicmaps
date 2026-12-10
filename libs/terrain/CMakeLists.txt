@@ -3,6 +3,8 @@ project(terrain)
 set(SRC
   isolines_tracer.cpp
   isolines_tracer.hpp
+  panorama.cpp
+  panorama.hpp
   raster_patch.cpp
   raster_patch.hpp
   sperr_decoder.cpp

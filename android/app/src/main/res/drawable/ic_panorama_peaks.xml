@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly: the mountain panorama button, two peaks. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M8.5,5L1,19h22l-5.5,-9.5L13.5,16z"
+      android:fillColor="#fff"/>
+</vector>

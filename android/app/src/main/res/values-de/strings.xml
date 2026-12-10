@@ -1384,6 +1384,20 @@
     <string name="route_track_exit">Ausstieg %s</string>
     <!-- Maps&Fly toast: the track could not be inserted into the route (too short, or too many route points) -->
     <string name="track_add_to_route_failed">Der Track kann nicht in die Route eingefügt werden</string>
+    <!-- Maps&Fly: the mountain panorama of a place with the names of the visible peaks, button and screen title -->
+    <string name="panorama">Panorama</string>
+    <!-- Maps&Fly: title of the mountain panorama of a named place -->
+    <string name="panorama_of">Panorama von %1$s</string>
+    <!-- Maps&Fly: shown while the mountain panorama is computed from the terrain -->
+    <string name="panorama_computing">Panorama wird berechnet…</string>
+    <!-- Maps&Fly: the mountain panorama needs the downloaded map (with terrain) of the place -->
+    <string name="panorama_no_terrain">Hier gibt es keine Höhendaten. Lade zuerst die Karte dieser Region herunter.</string>
+    <!-- Maps&Fly: below the mountain panorama, e.g. "34 peaks visible · eye height 1250 m" -->
+    <string name="panorama_summary">%1$d Gipfel sichtbar · Augenhöhe %2$d m · Name antippen</string>
+    <!-- Maps&Fly: the tapped peak in the panorama: name, altitude, distance and direction, e.g. "Zugspitze · 2962 m · 34 km · 245°" -->
+    <string name="panorama_peak_info">%1$s · %2$d m · %3$s · %4$d°</string>
+    <!-- Maps&Fly: button that makes the mountain panorama turn with the compass of the phone -->
+    <string name="panorama_compass">Mit dem Kompass drehen</string>
     <!-- Dialog option: follow the track at once from its closest point, with a straight line to it instead of a route on the roads -->
     <string name="track_follow_direct">Direkt folgen (Luftlinie zum nächstgelegenen Trackpunkt)</string>
     <!-- Navigation panel: ascent (first %s) and descent (second %s) left from the current position to the destination, e.g. 230 m -->
