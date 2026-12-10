@@ -225,7 +225,42 @@ public class DrivingOptionsFragment extends BaseMwmToolbarFragment
           updateSpeeds(maxSpeed, curvyMaxSpeed);
         }));
 
+    TextView learned = root.findViewById(R.id.car_learned_drive_times);
+    updateLearnedDriveTimes(learned);
+    learned.setOnClickListener(
+        v
+        -> new MaterialAlertDialogBuilder(requireContext())
+               .setTitle("Gelernte Fahrzeiten zurücksetzen?")
+               .setMessage("Die Routen rechnen danach wieder mit den normalen Geschwindigkeiten.")
+               .setPositiveButton("Zurücksetzen",
+                                  (dlg, which) -> {
+                                    RoutingOptions.resetLearnedDriveTimes();
+                                    updateLearnedDriveTimes(learned);
+                                  })
+               .setNegativeButton(android.R.string.cancel, null)
+               .show());
+
     bindVignettes(root.findViewById(R.id.vignettes));
+  }
+
+  // Maps&Fly: own driving times per road class, learned from followed car routes.
+  private void updateLearnedDriveTimes(@NonNull TextView view)
+  {
+    final String[] names = {"Autobahn", "Land", "Stadt", "Kurvig"};
+    final double[] data = RoutingOptions.getLearnedDriveTimes();
+    final StringBuilder text = new StringBuilder("Gelernte Fahrzeiten (aus geführten Fahrten):");
+    for (int i = 0; i < names.length && 2 * i + 1 < data.length; ++i)
+    {
+      final double factor = data[2 * i];
+      final double minutes = data[2 * i + 1] / 60.0;
+      text.append('\n').append(names[i]).append(": ");
+      if (minutes < 1)
+        text.append("noch keine Daten");
+      else
+        text.append(String.format(Locale.GERMANY, "%+d %% Zeit (%.0f min gefahren)", Math.round((factor - 1.0) * 100),
+                                  minutes));
+    }
+    view.setText(text);
   }
 
   // Maps&Fly: the countries sorted by their name in the language of the phone.

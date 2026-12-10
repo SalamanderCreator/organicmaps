@@ -130,8 +130,13 @@ struct RoadRestrictions
   MaxHeights const * m_maxHeights = nullptr;
   uint16_t m_maxSpeedKmh = 0;
   uint16_t m_curvyMaxSpeedKmh = 0;
+  /// Learned driving time factors per DriveClass, empty when not learned.
+  std::vector<double> m_driveFactors;
 
-  bool IsEmpty() const { return !m_country && !m_maxHeights && m_maxSpeedKmh == 0 && m_curvyMaxSpeedKmh == 0; }
+  bool IsEmpty() const
+  {
+    return !m_country && !m_maxHeights && m_maxSpeedKmh == 0 && m_curvyMaxSpeedKmh == 0 && m_driveFactors.empty();
+  }
 };
 
 /// Maps&Fly: total heading change of the polyline in degrees per 100 m.

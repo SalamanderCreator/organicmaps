@@ -1,6 +1,7 @@
 #pragma once
 
 #include "routing/car_restrictions.hpp"
+#include "routing/drive_learning.hpp"
 #include "routing/latlon_with_altitude.hpp"
 #include "routing/road_point.hpp"
 #include "routing/routing_options.hpp"
@@ -32,7 +33,7 @@ class RoadAttrsGetter;
 class RoadGeometry final
 {
 public:
-  RoadGeometry() : m_isOneWay(false), m_valid(false), m_inCity(false) {}
+  RoadGeometry() : m_isOneWay(false), m_valid(false), m_inCity(false), m_isCurvy(false) {}
 
   /// Used in tests.
   using Points = std::vector<m2::PointD>;
@@ -47,6 +48,11 @@ public:
   std::optional<HighwayType> GetHighwayType() const { return m_highwayType; }
   bool IsOneWay() const { return m_isOneWay; }
   bool IsInCity() const { return m_inCity; }
+  /// Maps&Fly: road class of the learned driving times.
+  DriveClass GetDriveClass() const
+  {
+    return m_highwayType ? routing::GetDriveClass(*m_highwayType, m_inCity, m_isCurvy) : DriveClass::Unknown;
+  }
 
   LatLonWithAltitude const & GetJunction(uint32_t junctionId) const
   {
@@ -99,6 +105,7 @@ private:
   bool m_isOneWay : 1;
   bool m_valid : 1;
   bool m_inCity : 1;
+  bool m_isCurvy : 1;
 };
 
 class GeometryLoader

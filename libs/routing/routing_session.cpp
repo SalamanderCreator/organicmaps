@@ -140,6 +140,8 @@ void RoutingSession::RemoveRoute()
   m_moveAwayCounter = 0;
   m_turnNotificationsMgr.Reset();
 
+  m_driveRecorder.Flush();
+  m_driveRecorder.Reset();
   m_route.reset();
   m_lastResult.reset();
   m_slowdown.reset();
@@ -328,6 +330,7 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
     if (m_checkpoints.IsFinished())
     {
       m_passedDistanceOnRouteMeters += m_route->GetTotalDistanceMeters();
+      m_driveRecorder.Flush();
       SetState(SessionState::RouteFinished);
     }
     else
@@ -335,6 +338,7 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
       SetState(SessionState::OnRoute);
       m_speedCameraManager.OnLocationPositionChanged(info);
       UpdateSlowdown(info);
+      RecordDriveTime(info);
     }
 
     if (m_userCurrentPositionValid)
@@ -382,6 +386,20 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
   }
 
   return m_state;
+}
+
+void RoutingSession::RecordDriveTime(location::GpsInfo const & info)
+{
+  if (!m_routingSettings.m_learnDriveTimes || !m_isFollowing || IsTrackRoute())
+    return;
+
+  auto const idx = m_route->GetCurrentIter().m_ind;
+  auto const & segments = m_route->GetRouteSegments();
+  if (idx >= segments.size())
+    return;
+  auto const cls = segments[idx].GetDriveClass();
+  double const plannedS = m_route->GetTotalTimeSec() - m_route->GetCurrentTimeToEndSec();
+  m_driveRecorder.OnPosition(info.m_timestamp, plannedS, cls, m_driveFactors[static_cast<size_t>(cls)]);
 }
 
 void RoutingSession::UpdateSlowdown(location::GpsInfo const & info)
@@ -676,6 +694,8 @@ void RoutingSession::AssignRoute(std::shared_ptr<RoutesResult> const & result, R
   m_checkpoints.SetPointFrom(route->GetPoly().Front());
   route->SetRoutingSettings(m_routingSettings);
   m_route = route;
+  if (m_routingSettings.m_learnDriveTimes)
+    m_driveFactors = DriveTimeStats::LoadFromSettings().GetFactors();
   m_signsOnRoute.clear();
   if (m_routingSettings.m_slowdownWarnings && !IsTrackRoute())
     m_signsOnRoute = StopSigns::Instance().FindOnRoute(m_route->GetPoly(), m_route->GetRouteSegments());
@@ -711,6 +731,7 @@ bool RoutingSession::SwapActiveAlternative(size_t idx)
   m_moveAwayCounter = 0;
   m_lastCompletionPercent = 0;
   m_passedDistanceOnRouteMeters = 0.0;
+  m_driveRecorder.Reset();
   m_turnNotificationsMgr.Reset();
   ResetTrackGuidance();
   m_checkpoints.SetPointFrom(m_route->GetPoly().Front());

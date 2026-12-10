@@ -245,6 +245,12 @@ RoutingOptions SingleVehicleWorldGraph::GetRoutingOptions(Segment const & segmen
   return geometry.GetRoutingOptions();
 }
 
+DriveClass SingleVehicleWorldGraph::GetDriveClass(Segment const & segment)
+{
+  ASSERT(segment.IsRealSegment(), ());
+  return GetRoadGeometry(segment.GetMwmId(), segment.GetFeatureId()).GetDriveClass();
+}
+
 void SingleVehicleWorldGraph::SetAStarParents(bool forward, Parents<Segment> & parents)
 {
   if (forward)

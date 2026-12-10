@@ -64,6 +64,7 @@ public:
   /// \returns true if feature, associated with segment satisfies users conditions.
   bool IsRoutingOptionsGood(Segment const & segment) override;
   RoutingOptions GetRoutingOptions(Segment const & segment) override;
+  DriveClass GetDriveClass(Segment const & segment) override;
 
   std::vector<RouteSegment::SpeedCamera> GetSpeedCamInfo(Segment const & segment) override;
   Maxspeed GetSpeedLimit(Segment const & segment) override;

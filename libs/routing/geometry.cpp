@@ -155,6 +155,7 @@ RoadGeometry::RoadGeometry(bool oneWay, Maxspeed const & maxspeed, Points const 
   : m_isOneWay(oneWay)
   , m_valid(true)
   , m_inCity(false)
+  , m_isCurvy(false)
 {
   {
     ASSERT(maxspeed.IsValid(), ());
@@ -234,6 +235,7 @@ void RoadGeometry::Load(VehicleModelInterface const & vehicleModel, FeatureType 
 
   uint32_t const fID = feature.GetID().m_index;
   m_inCity = attrs.m_cityRoads.IsCityRoad(fID);
+  m_isCurvy = false;
 
   {
     Maxspeed maxspeed = attrs.m_maxSpeeds.GetMaxspeed(fID);
@@ -365,8 +367,9 @@ void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, Road
   }
 
   // The car is driven slower than the road allows, which also prefers shorter roads to faster detours.
+  m_isCurvy = IsCurvyRoad(*m_highwayType, polyline);
   double maxSpeed = restrictions.m_maxSpeedKmh > 0 ? restrictions.m_maxSpeedKmh : 0;
-  if (restrictions.m_curvyMaxSpeedKmh > 0 && IsCurvyRoad(*m_highwayType, polyline))
+  if (restrictions.m_curvyMaxSpeedKmh > 0 && m_isCurvy)
     maxSpeed =
         maxSpeed > 0 ? std::min<double>(maxSpeed, restrictions.m_curvyMaxSpeedKmh) : restrictions.m_curvyMaxSpeedKmh;
   if (maxSpeed > 0)
@@ -380,6 +383,22 @@ void RoadGeometry::ApplyRestrictions(RoadRestrictions const & restrictions, Road
     cap(m_backwardS);
     if (m_condS.IsValid())
       cap(m_condS);
+  }
+
+  // Own driving times: a factor of 1.2 means this road class takes 20 % longer than planned.
+  auto const cls = static_cast<size_t>(GetDriveClass());
+  if (cls < restrictions.m_driveFactors.size() && restrictions.m_driveFactors[cls] != 1.0)
+  {
+    double const factor = restrictions.m_driveFactors[cls];
+    auto const scale = [factor](SpeedKMpH & speed)
+    {
+      speed.m_weight /= factor;
+      speed.m_eta /= factor;
+    };
+    scale(m_forwardS);
+    scale(m_backwardS);
+    if (m_condS.IsValid())
+      scale(m_condS);
   }
 }
 

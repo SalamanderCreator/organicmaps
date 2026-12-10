@@ -1,6 +1,7 @@
 #pragma once
 
 #include "routing/async_router.hpp"
+#include "routing/drive_learning.hpp"
 #include "routing/following_info.hpp"
 #include "routing/position_accumulator.hpp"
 #include "routing/route.hpp"
@@ -190,6 +191,7 @@ private:
 
   void PassCheckpoints();
   void UpdateSlowdown(location::GpsInfo const & info);
+  void RecordDriveTime(location::GpsInfo const & info);
 
 private:
   std::unique_ptr<AsyncRouter> m_router;
@@ -230,6 +232,8 @@ private:
 
   SpeedCameraManager m_speedCameraManager;
   RoutingSettings m_routingSettings;
+  DriveRecorder m_driveRecorder;
+  std::array<double, DriveTimeStats::kCount> m_driveFactors{};
 
   // Maps&Fly: the slowdown to roll out for now, and where the last announced one is (said once each).
   std::optional<Slowdown> m_slowdown;
