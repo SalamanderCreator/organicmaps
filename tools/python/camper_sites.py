@@ -15,6 +15,7 @@ Usage: camper_sites.py OUTPUT.bin [--countries AT,CZ,DE] [--cache-dir DIR] [--mi
 """
 
 import argparse
+import json
 import struct
 import sys
 import threading
@@ -30,22 +31,29 @@ def log(*args):
 
 
 def overpass_query(country):
-    # Areas by their center; a site mapped as a node and an area is rare and shows as one symbol anyway.
-    return (f'[out:csv(::lat,::lon;false)][timeout:600];'
-            f'area["ISO3166-1"="{country}"][admin_level=2]->.c;'
+    # Areas by their center; a site mapped as a node and an area is rare and shows as one symbol anyway. The area
+    # itself is in the answer too: some servers have no areas and answer an empty country.
+    return (f'[out:json][timeout:600];'
+            f'area["ISO3166-1"="{country}"][admin_level=2]->.c;.c out ids;'
             f'nwr(area.c)[tourism=caravan_site];out center qt;')
 
 
 def parse_overpass(text):
+    """The (lat, lon) of the sites; raises if the server did not know the country or broke off."""
+    answer = json.loads(text)
+    if answer.get("remark"):
+        raise ValueError(answer["remark"])
     entries = []
-    for line in text.splitlines():
-        parts = line.split("\t")
-        if len(parts) < 2:
+    has_area = False
+    for element in answer.get("elements", []):
+        if element.get("type") == "area":
+            has_area = True
             continue
-        try:
-            entries.append((float(parts[0]), float(parts[1])))
-        except ValueError:
-            continue
+        point = element.get("center", element)
+        if "lat" in point and "lon" in point:
+            entries.append((float(point["lat"]), float(point["lon"])))
+    if not has_area:
+        raise ValueError("no country area")
     return entries
 
 
