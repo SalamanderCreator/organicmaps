@@ -136,6 +136,8 @@ struct RoadRestrictions
 
 /// Maps&Fly: total heading change of the polyline in degrees per 100 m.
 double GetCurvatureDegPer100m(std::vector<ms::LatLon> const & polyline);
+/// True for a polyline that winds so much that a car drives it slower, whatever the road class.
+bool IsCurvyPolyline(std::vector<ms::LatLon> const & polyline);
 /// True for a road other than a motorway or trunk that winds so much that a car drives it slower.
 bool IsCurvyRoad(HighwayType type, std::vector<ms::LatLon> const & polyline);
 

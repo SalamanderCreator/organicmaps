@@ -46058,6 +46058,78 @@ tags = android-app
 en = Clearance
 de = Durchfahrtshöhe
 
+[route_car_motorway]
+comment = Maps&Fly car route panel road class: motorways
+tags = android-app
+en = Motorway
+de = Autobahn
+
+[route_car_main_road]
+comment = Maps&Fly car route panel road class: trunk and primary roads (German Bundesstraße)
+tags = android-app
+en = Main road
+de = Bundesstraße
+
+[route_car_rural_road]
+comment = Maps&Fly car route panel road class: secondary and tertiary roads (German Landstraße)
+tags = android-app
+en = Country road
+de = Landstraße
+
+[route_car_minor_road]
+comment = Maps&Fly car route panel road class: residential, service and unclassified roads
+tags = android-app
+en = Minor road
+de = Nebenstraße
+
+[route_car_unpaved]
+comment = Maps&Fly car route panel road class: tracks and roads with an unpaved surface
+tags = android-app
+en = Unpaved
+de = Unbefestigt
+
+[route_car_curvy]
+comment = Maps&Fly car route panel: length and share on curvy roads, e.g. "Curvy: 12 km (6 %)"
+tags = android-app
+en = Curvy: %@
+de = Kurvig: %@
+
+[route_car_toll_share]
+comment = Maps&Fly car route panel: length and share on toll and vignette roads, e.g. "Toll/vignette: 120 km (58 %)"
+tags = android-app
+en = Toll/vignette: %@
+de = Maut/Vignette: %@
+
+[route_car_limit_height]
+comment = Maps&Fly car route planning: vehicle height the route respects, e.g. "Height 3.00 m"
+tags = android-app
+en = Height %@
+de = Höhe %@
+
+[route_car_limit_speed]
+comment = Maps&Fly car route planning: highest speed the route assumes, number in km/h
+tags = android-app
+en = max. %@ km/h
+de = max. %@ km/h
+
+[route_car_limit_curvy]
+comment = Maps&Fly car route planning: highest speed on curvy roads, number in km/h
+tags = android-app
+en = curvy %@ km/h
+de = kurvig %@ km/h
+
+[route_car_limit_vignettes]
+comment = Maps&Fly car route planning: countries with a bought vignette, e.g. "Vignette AT, CZ"
+tags = android-app
+en = Vignette %@
+de = Vignette %@
+
+[route_car_limit_none]
+comment = Maps&Fly car route planning: no vehicle height, speed or vignette set; tapping opens the settings
+tags = android-app
+en = No vehicle settings
+de = Keine Fahrzeugdaten eingestellt
+
 [route_way_types]
 comment = Maps&Fly route panel: heading of the route length per way type
 tags = android-app

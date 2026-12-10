@@ -304,7 +304,8 @@ public class Framework
   /**
    * Maps&Fly: route length in meters per way type (road, minor road, track, cycleway, footway, path,
    * steps, ferry, other), then per surface (paved good/bad, unpaved good/bad, unknown), then the
-   * natural part (unpaved, or untagged track/path).
+   * natural part (unpaved, or untagged track/path), then per car road class (motorway, main road, rural road,
+   * minor road, unpaved, ferry, other), then the curvy part and the part on toll or vignette roads.
    * @return null without a route.
    */
   @Nullable

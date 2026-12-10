@@ -2,6 +2,7 @@ package app.organicmaps.routing;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,6 +32,10 @@ import app.organicmaps.settings.DrivingOptionsActivity;
 import app.organicmaps.util.UiUtils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public class RoutingPlanFragment extends Fragment implements View.OnLayoutChangeListener, RoutingBottomMenuListener
 {
@@ -396,6 +401,11 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
   // Maps&Fly: SAC limit and way preference of walking and cycling, shown before the first point is set.
   private void updateSacLimit(@NonNull Router router)
   {
+    if (router == Router.Vehicle)
+    {
+      updateCarLimits();
+      return;
+    }
     if (router != Router.Pedestrian && router != Router.Bicycle)
     {
       UiUtils.hide(mSacLimit);
@@ -413,6 +423,27 @@ public class RoutingPlanFragment extends Fragment implements View.OnLayoutChange
     final String preference = getString(roadTypes.contains(RoadType.Paved) ? R.string.route_preference_natural
                                                                            : R.string.route_preference_fast);
     mSacLimit.setText(getString(R.string.route_sac_limit, getString(limit)) + " · " + preference);
+    UiUtils.show(mSacLimit);
+  }
+
+  // Maps&Fly: the vehicle height, speed limits and vignettes the car route uses, in place of the SAC line.
+  private void updateCarLimits()
+  {
+    final List<String> parts = new ArrayList<>();
+    final int heightCm = RoutingOptions.getVehicleHeightCm();
+    if (heightCm > 0)
+      parts.add(
+          getString(R.string.route_car_limit_height, String.format(Locale.getDefault(), "%.2f m", heightCm / 100.0)));
+    final int maxSpeed = RoutingOptions.getMaxSpeedKmh();
+    if (maxSpeed > 0)
+      parts.add(getString(R.string.route_car_limit_speed, String.valueOf(maxSpeed)));
+    final int curvySpeed = RoutingOptions.getCurvyMaxSpeedKmh();
+    if (curvySpeed > 0)
+      parts.add(getString(R.string.route_car_limit_curvy, String.valueOf(curvySpeed)));
+    final Set<String> vignettes = RoutingOptions.getVignettes();
+    if (!vignettes.isEmpty())
+      parts.add(getString(R.string.route_car_limit_vignettes, TextUtils.join(", ", vignettes)));
+    mSacLimit.setText(parts.isEmpty() ? getString(R.string.route_car_limit_none) : TextUtils.join(" · ", parts));
     UiUtils.show(mSacLimit);
   }
 

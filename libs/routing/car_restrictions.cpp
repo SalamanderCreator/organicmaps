@@ -261,6 +261,11 @@ bool IsCurvyRoad(HighwayType type, std::vector<ms::LatLon> const & polyline)
 {
   if (IsMotorway(type) || IsTrunk(type))
     return false;
+  return IsCurvyPolyline(polyline);
+}
+
+bool IsCurvyPolyline(std::vector<ms::LatLon> const & polyline)
+{
   return LengthM(polyline) >= kCurvyMinLengthM && GetCurvatureDegPer100m(polyline) >= kCurvyDegPer100m;
 }
 

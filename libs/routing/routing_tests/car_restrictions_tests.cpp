@@ -144,6 +144,9 @@ UNIT_TEST(CurvyRoad_Serpentines)
   TEST_GREATER(GetCurvatureDegPer100m(zigzag), 50.0, ());
   TEST(IsCurvyRoad(HighwayType::HighwaySecondary, zigzag), ());
   TEST(!IsCurvyRoad(HighwayType::HighwayMotorway, zigzag), ());
+  // The route statistics ask about the polyline alone.
+  TEST(IsCurvyPolyline(zigzag), ());
+  TEST(!IsCurvyPolyline(straight), ());
   // A single bend at a junction is no winding road.
   Polyline const bend = {{48.0, 11.0}, {48.0, 11.0005}, {48.0005, 11.0005}};
   TEST(!IsCurvyRoad(HighwayType::HighwaySecondary, bend), ());

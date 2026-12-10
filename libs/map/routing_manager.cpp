@@ -1936,39 +1936,53 @@ class RouteWayClassifier
 {
 public:
   using WayType = RoutingManager::RouteWayType;
+  using CarRoad = RoutingManager::RouteCarRoad;
   using Surface = RoutingManager::RouteSurface;
+
+  struct WayClass
+  {
+    WayType m_wayType = WayType::Other;
+    CarRoad m_carRoad = CarRoad::Other;
+    // Motorways and trunks are built for speed, see routing::IsCurvyRoad.
+    bool m_canBeCurvy = false;
+  };
 
   RouteWayClassifier()
   {
     auto const & c = classif();
-    std::pair<std::vector<std::string>, WayType> const ways[] = {{{"highway", "motorway"}, WayType::Road},
-                                                                 {{"highway", "motorway_link"}, WayType::Road},
-                                                                 {{"highway", "trunk"}, WayType::Road},
-                                                                 {{"highway", "trunk_link"}, WayType::Road},
-                                                                 {{"highway", "primary"}, WayType::Road},
-                                                                 {{"highway", "primary_link"}, WayType::Road},
-                                                                 {{"highway", "secondary"}, WayType::Road},
-                                                                 {{"highway", "secondary_link"}, WayType::Road},
-                                                                 {{"highway", "tertiary"}, WayType::Road},
-                                                                 {{"highway", "tertiary_link"}, WayType::Road},
-                                                                 {{"highway", "unclassified"}, WayType::MinorRoad},
-                                                                 {{"highway", "residential"}, WayType::MinorRoad},
-                                                                 {{"highway", "living_street"}, WayType::MinorRoad},
-                                                                 {{"highway", "service"}, WayType::MinorRoad},
-                                                                 {{"highway", "road"}, WayType::MinorRoad},
-                                                                 {{"highway", "track"}, WayType::Track},
-                                                                 {{"highway", "cycleway"}, WayType::Cycleway},
-                                                                 {{"highway", "footway"}, WayType::Footway},
-                                                                 {{"highway", "pedestrian"}, WayType::Footway},
-                                                                 {{"highway", "platform"}, WayType::Footway},
-                                                                 {{"man_made", "pier"}, WayType::Footway},
-                                                                 {{"highway", "path"}, WayType::Path},
-                                                                 {{"highway", "bridleway"}, WayType::Path},
-                                                                 {{"highway", "steps"}, WayType::Steps},
-                                                                 {{"highway", "ladder"}, WayType::Steps},
-                                                                 {{"route", "ferry"}, WayType::Ferry}};
-    for (auto const & [path, type] : ways)
-      m_ways.emplace_back(c.GetTypeByPath(path), type);
+    struct Entry
+    {
+      std::vector<std::string> m_path;
+      WayClass m_class;
+    };
+    Entry const ways[] = {{{"highway", "motorway"}, {WayType::Road, CarRoad::Motorway, false}},
+                          {{"highway", "motorway_link"}, {WayType::Road, CarRoad::Motorway, false}},
+                          {{"highway", "trunk"}, {WayType::Road, CarRoad::MainRoad, false}},
+                          {{"highway", "trunk_link"}, {WayType::Road, CarRoad::MainRoad, false}},
+                          {{"highway", "primary"}, {WayType::Road, CarRoad::MainRoad, true}},
+                          {{"highway", "primary_link"}, {WayType::Road, CarRoad::MainRoad, true}},
+                          {{"highway", "secondary"}, {WayType::Road, CarRoad::RuralRoad, true}},
+                          {{"highway", "secondary_link"}, {WayType::Road, CarRoad::RuralRoad, true}},
+                          {{"highway", "tertiary"}, {WayType::Road, CarRoad::RuralRoad, true}},
+                          {{"highway", "tertiary_link"}, {WayType::Road, CarRoad::RuralRoad, true}},
+                          {{"highway", "unclassified"}, {WayType::MinorRoad, CarRoad::MinorRoad, true}},
+                          {{"highway", "residential"}, {WayType::MinorRoad, CarRoad::MinorRoad, true}},
+                          {{"highway", "living_street"}, {WayType::MinorRoad, CarRoad::MinorRoad, true}},
+                          {{"highway", "service"}, {WayType::MinorRoad, CarRoad::MinorRoad, true}},
+                          {{"highway", "road"}, {WayType::MinorRoad, CarRoad::MinorRoad, true}},
+                          {{"highway", "track"}, {WayType::Track, CarRoad::Unpaved, true}},
+                          {{"highway", "cycleway"}, {WayType::Cycleway, CarRoad::Other, false}},
+                          {{"highway", "footway"}, {WayType::Footway, CarRoad::Other, false}},
+                          {{"highway", "pedestrian"}, {WayType::Footway, CarRoad::Other, false}},
+                          {{"highway", "platform"}, {WayType::Footway, CarRoad::Other, false}},
+                          {{"man_made", "pier"}, {WayType::Footway, CarRoad::Other, false}},
+                          {{"highway", "path"}, {WayType::Path, CarRoad::Other, false}},
+                          {{"highway", "bridleway"}, {WayType::Path, CarRoad::Other, false}},
+                          {{"highway", "steps"}, {WayType::Steps, CarRoad::Other, false}},
+                          {{"highway", "ladder"}, {WayType::Steps, CarRoad::Other, false}},
+                          {{"route", "ferry"}, {WayType::Ferry, CarRoad::Ferry, false}}};
+    for (auto const & [path, wayClass] : ways)
+      m_ways.emplace_back(c.GetTypeByPath(path), wayClass);
 
     std::pair<std::vector<std::string>, Surface> const surfaces[] = {
         {{"psurface", "paved_good"}, Surface::PavedGood},
@@ -1980,12 +1994,12 @@ public:
   }
 
   // The way type listed first wins, e.g. a cycleway that is also a footway counts as cycleway.
-  WayType GetWayType(feature::TypesHolder const & types) const
+  WayClass GetWayClass(feature::TypesHolder const & types) const
   {
-    for (auto const & [type, wayType] : m_ways)
+    for (auto const & [type, wayClass] : m_ways)
       if (types.HasWithSubclass(type))
-        return wayType;
-    return WayType::Other;
+        return wayClass;
+    return {};
   }
 
   Surface GetSurface(feature::TypesHolder const & types) const
@@ -1997,7 +2011,7 @@ public:
   }
 
 private:
-  std::vector<std::pair<uint32_t, WayType>> m_ways;
+  std::vector<std::pair<uint32_t, WayClass>> m_ways;
   std::vector<std::pair<uint32_t, Surface>> m_surfaces;
 };
 }  // namespace
@@ -2031,18 +2045,26 @@ RoutingManager::RouteWayStats RoutingManager::GetRouteWayStats(routing::RouteBas
   RouteWayStats stats;
   std::unique_ptr<FeaturesLoaderGuard> guard;
   routing::NumMwmId guardMwm = routing::kFakeNumMwmId;
+  struct Kind
+  {
+    RouteWayType m_wayType = RouteWayType::Other;
+    RouteSurface m_surface = RouteSurface::Unknown;
+    RouteCarRoad m_carRoad = RouteCarRoad::Other;
+    bool m_curvy = false;
+  };
   // Consecutive segments mostly belong to the same feature.
-  std::optional<std::pair<RouteWayType, RouteSurface>> last;
+  std::optional<Kind> last;
   routing::NumMwmId lastMwm = routing::kFakeNumMwmId;
   uint32_t lastFeature = 0;
   double prevDistance = 0;
+  std::vector<ms::LatLon> polyline;
   for (auto const & routeSegment : route.GetRouteSegments())
   {
     double const length = routeSegment.GetDistFromBeginningMeters() - prevDistance;
     prevDistance = routeSegment.GetDistFromBeginningMeters();
 
     auto const & segment = routeSegment.GetSegment();
-    std::pair<RouteWayType, RouteSurface> kind = {RouteWayType::Other, RouteSurface::Unknown};
+    Kind kind;
     if (!segment.IsRealSegment())
     {
       if (last)
@@ -2062,16 +2084,40 @@ RoutingManager::RouteWayStats RoutingManager::GetRouteWayStats(routing::RouteBas
       if (auto const feature = guard->GetFeatureByIndex(segment.GetFeatureId()))
       {
         feature::TypesHolder const types(*feature);
-        kind = {classifier.GetWayType(types), classifier.GetSurface(types)};
+        auto const wayClass = classifier.GetWayClass(types);
+        kind.m_wayType = wayClass.m_wayType;
+        kind.m_surface = classifier.GetSurface(types);
+        kind.m_carRoad = wayClass.m_carRoad;
+        bool const unpaved = kind.m_surface == RouteSurface::UnpavedGood || kind.m_surface == RouteSurface::UnpavedBad;
+        if (unpaved && kind.m_carRoad != RouteCarRoad::Ferry && kind.m_carRoad != RouteCarRoad::Other)
+          kind.m_carRoad = RouteCarRoad::Unpaved;
+        // A track tagged as paved, e.g. an asphalt farm road.
+        else if (kind.m_carRoad == RouteCarRoad::Unpaved && !unpaved && kind.m_surface != RouteSurface::Unknown)
+          kind.m_carRoad = RouteCarRoad::MinorRoad;
+        if (wayClass.m_canBeCurvy)
+        {
+          // The whole road counts, like the car router decides it, see routing::RoadGeometry.
+          feature->ParseGeometry(FeatureType::BEST_GEOMETRY);
+          polyline.clear();
+          for (size_t i = 0; i < feature->GetPointsCount(); ++i)
+            polyline.push_back(mercator::ToLatLon(feature->GetPoint(i)));
+          kind.m_curvy = routing::IsCurvyPolyline(polyline);
+        }
       }
       last = kind;
       lastMwm = segment.GetMwmId();
       lastFeature = segment.GetFeatureId();
     }
-    stats.m_wayTypeM[static_cast<size_t>(kind.first)] += length;
-    stats.m_surfaceM[static_cast<size_t>(kind.second)] += length;
-    if (IsNatural(kind.first, kind.second))
+    stats.m_wayTypeM[static_cast<size_t>(kind.m_wayType)] += length;
+    stats.m_surfaceM[static_cast<size_t>(kind.m_surface)] += length;
+    stats.m_carRoadM[static_cast<size_t>(kind.m_carRoad)] += length;
+    if (IsNatural(kind.m_wayType, kind.m_surface))
       stats.m_naturalM += length;
+    if (kind.m_curvy)
+      stats.m_curvyM += length;
+    auto const roads = routeSegment.GetRoadTypes();
+    if (roads.Has(routing::RoutingOptions::Road::Toll) || roads.Has(routing::RoutingOptions::Road::Vignette))
+      stats.m_tollM += length;
   }
   return stats;
 }
