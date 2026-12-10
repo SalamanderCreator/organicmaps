@@ -34,6 +34,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
@@ -47,6 +48,9 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
   @NonNull
   @SuppressWarnings("NotNullFieldNotInitialized")
   private SeekBarPreference mTtsVolume;
+  @NonNull
+  @SuppressWarnings("NotNullFieldNotInitialized")
+  private ListPreference mTtsBluetoothLead;
   @NonNull
   @SuppressWarnings("NotNullFieldNotInitialized")
   private TwoStatePreference mTtsPrefStreetNames;
@@ -85,6 +89,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
       mTtsPrefLanguages.setVisible(false);
       mTtsPrefStreetNames.setVisible(false);
       mTtsVolume.setVisible(false);
+      mTtsBluetoothLead.setVisible(false);
       updateGoogleTtsInfoSummary(R.string.prefs_languages_information_off);
       mTtsVoiceTest.setVisible(false);
       return true;
@@ -94,6 +99,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
     mTtsPrefLanguages.setVisible(true);
     mTtsPrefStreetNames.setVisible(true);
     mTtsVolume.setVisible(true);
+    mTtsBluetoothLead.setVisible(true);
     mTtsVoiceTest.setVisible(true);
 
     if (mCurrentLanguage != null && mCurrentLanguage.downloaded)
@@ -185,6 +191,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
     };
 
     initVolume();
+    initBluetoothLead();
     initTtsLangInfoLink();
     initSpeedCamerasPrefs();
     updateTts();
@@ -248,6 +255,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
       mTtsPrefLanguages.setVisible(false);
       mTtsPrefLanguages.setSummary(null);
       mTtsVolume.setVisible(false);
+      mTtsBluetoothLead.setVisible(false);
       mTtsVoiceTest.setVisible(false);
       updateGoogleTtsInfoSummary(R.string.prefs_languages_information_off);
 
@@ -284,6 +292,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
     mTtsPrefLanguages.setValue(available ? mCurrentLanguage.internalCode : null);
     mTtsPrefStreetNames.setVisible(enabled && available && TtsPlayer.isEnabled());
     mTtsVolume.setVisible(enabled && available && TtsPlayer.isEnabled());
+    mTtsBluetoothLead.setVisible(enabled && available && TtsPlayer.isEnabled());
     mTtsVoiceTest.setVisible(enabled && available && TtsPlayer.isEnabled());
 
     if (available)
@@ -316,6 +325,43 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
       return true;
     });
     setTtsVolume(TtsPlayer.INSTANCE.getVolume());
+  }
+
+  private void initBluetoothLead()
+  {
+    mTtsBluetoothLead = getPreference(getString(R.string.pref_tts_bluetooth_lead));
+    final int[] valuesMs = {0, 500, 1000, 1500, 2000, 3000};
+    final CharSequence[] entries = new CharSequence[valuesMs.length];
+    final CharSequence[] values = new CharSequence[valuesMs.length];
+    for (int i = 0; i < valuesMs.length; i++)
+    {
+      if (valuesMs[i] == 0)
+        entries[i] = getString(R.string.off);
+      else if (valuesMs[i] % 1000 == 0)
+        entries[i] = (valuesMs[i] / 1000) + " s";
+      else
+        entries[i] = String.format(Locale.getDefault(), "%.1f s", valuesMs[i] / 1000.0);
+      values[i] = Integer.toString(valuesMs[i]);
+    }
+    mTtsBluetoothLead.setEntries(entries);
+    mTtsBluetoothLead.setEntryValues(values);
+    mTtsBluetoothLead.setValue(Integer.toString(Config.TTS.getBluetoothLeadMs()));
+    updateBluetoothLeadSummary();
+    mTtsBluetoothLead.setOnPreferenceChangeListener((preference, newValue) -> {
+      Config.TTS.setBluetoothLeadMs(Integer.parseInt((String) newValue));
+      mTtsBluetoothLead.setValue((String) newValue);
+      updateBluetoothLeadSummary();
+      return false;
+    });
+  }
+
+  private void updateBluetoothLeadSummary()
+  {
+    final CharSequence entry = mTtsBluetoothLead.getEntry();
+    if (entry == null || Config.TTS.getBluetoothLeadMs() <= 0)
+      mTtsBluetoothLead.setSummary(getString(R.string.off));
+    else
+      mTtsBluetoothLead.setSummary(getString(R.string.pref_tts_bluetooth_lead_summary, entry));
   }
 
   private void setTtsVolume(final float volume)

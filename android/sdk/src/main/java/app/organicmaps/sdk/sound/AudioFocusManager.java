@@ -83,6 +83,21 @@ final class AudioFocusManager
     return mAudioManager.isMusicActive();
   }
 
+  // Bluetooth output that a car radio has to switch to before it plays anything.
+  public boolean isBluetoothOutputConnected()
+  {
+    if (android.os.Build.VERSION.SDK_INT < 23)
+      return mAudioManager.isBluetoothA2dpOn() || mAudioManager.isBluetoothScoOn();
+    for (AudioDeviceInfo device : mAudioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS))
+    {
+      final int type = device.getType();
+      if (type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+          || type == 26 /* TYPE_BLE_HEADSET */ || type == 27 /* TYPE_BLE_SPEAKER */)
+        return true;
+    }
+    return false;
+  }
+
   public boolean isBluetoothScoDeviceUsed()
   {
     if (!mAudioManager.isBluetoothScoAvailableOffCall())
