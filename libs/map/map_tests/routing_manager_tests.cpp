@@ -307,8 +307,10 @@ UNIT_TEST(RoutingManager_RoutePathGradesAndWayStats)
 
   using Road = routing::RoutingOptions::Road;
   // Segment lengths 100, 50, 30 and 20 m with these road types.
-  std::pair<double, routing::RoutingOptions::RoadType> const parts[] = {
-      {100, 0}, {50, Road::PathDifficult}, {30, Road::PathExpert | Road::PathDifficult}, {20, Road::Paved}};
+  std::pair<double, routing::RoutingOptions::RoadType> const parts[] = {{100, 0},
+                                                                        {50, Road::PathDifficult | Road::Vignette},
+                                                                        {30, Road::PathExpert | Road::PathDifficult},
+                                                                        {20, Road::Paved | Road::Toll}};
   routing::Segment const fake(routing::kFakeNumMwmId, 0, 0, false);
   std::vector<routing::RouteSegment> segments;
   double distance = 0;
@@ -346,6 +348,10 @@ UNIT_TEST(RoutingManager_RoutePathGradesAndWayStats)
   TEST_ALMOST_EQUAL_ABS(stats->m_surfaceM[static_cast<size_t>(RoutingManager::RouteSurface::Unknown)], 200.0, 1e-6, ());
   // Fake segments of unknown ways are not counted as natural.
   TEST_ALMOST_EQUAL_ABS(stats->m_naturalM, 0.0, 1e-6, ());
+  TEST_ALMOST_EQUAL_ABS(stats->m_carRoadM[static_cast<size_t>(RoutingManager::RouteCarRoad::Other)], 200.0, 1e-6, ());
+  TEST_ALMOST_EQUAL_ABS(stats->m_curvyM, 0.0, 1e-6, ());
+  // Vignette and toll roads together.
+  TEST_ALMOST_EQUAL_ABS(stats->m_tollM, 70.0, 1e-6, ());
 }
 
 UNIT_TEST(RoutingManager_ReverseRoutePointsRequiresBothEndpoints)

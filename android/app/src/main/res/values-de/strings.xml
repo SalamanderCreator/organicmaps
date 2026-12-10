@@ -1026,6 +1026,30 @@
     <string name="road_warning_low_clearance">Durchfahrt niedriger als das Fahrzeug</string>
     <!-- Maps&Fly: title of a low clearance on the route, followed by its height, e.g. "Clearance 2.80 m" -->
     <string name="road_warning_clearance_height">Durchfahrtshöhe</string>
+    <!-- Maps&Fly car route panel road class: motorways -->
+    <string name="route_car_motorway">Autobahn</string>
+    <!-- Maps&Fly car route panel road class: trunk and primary roads (German Bundesstraße) -->
+    <string name="route_car_main_road">Bundesstraße</string>
+    <!-- Maps&Fly car route panel road class: secondary and tertiary roads (German Landstraße) -->
+    <string name="route_car_rural_road">Landstraße</string>
+    <!-- Maps&Fly car route panel road class: residential, service and unclassified roads -->
+    <string name="route_car_minor_road">Nebenstraße</string>
+    <!-- Maps&Fly car route panel road class: tracks and roads with an unpaved surface -->
+    <string name="route_car_unpaved">Unbefestigt</string>
+    <!-- Maps&Fly car route panel: length and share on curvy roads, e.g. "Curvy: 12 km (6 %)" -->
+    <string name="route_car_curvy">Kurvig: %s</string>
+    <!-- Maps&Fly car route panel: length and share on toll and vignette roads, e.g. "Toll/vignette: 120 km (58 %)" -->
+    <string name="route_car_toll_share">Maut/Vignette: %s</string>
+    <!-- Maps&Fly car route planning: vehicle height the route respects, e.g. "Height 3.00 m" -->
+    <string name="route_car_limit_height">Höhe %s</string>
+    <!-- Maps&Fly car route planning: highest speed the route assumes, number in km/h -->
+    <string name="route_car_limit_speed">max. %s km/h</string>
+    <!-- Maps&Fly car route planning: highest speed on curvy roads, number in km/h -->
+    <string name="route_car_limit_curvy">kurvig %s km/h</string>
+    <!-- Maps&Fly car route planning: countries with a bought vignette, e.g. "Vignette AT, CZ" -->
+    <string name="route_car_limit_vignettes">Vignette %s</string>
+    <!-- Maps&Fly car route planning: no vehicle height, speed or vignette set; tapping opens the settings -->
+    <string name="route_car_limit_none">Keine Fahrzeugdaten eingestellt</string>
     <!-- Maps&Fly route panel: heading of the route length per way type -->
     <string name="route_way_types">Wegtypen</string>
     <!-- Maps&Fly route panel: heading of the route length per surface -->

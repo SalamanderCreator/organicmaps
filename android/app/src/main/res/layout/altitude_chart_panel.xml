@@ -59,6 +59,40 @@
         tools:text="Achtung: Die Route führt durch eine Durchfahrt niedriger als 3,00 m!"
         tools:visibility="visible" />
 
+      <!-- Maps&Fly: road classes of a car route as a bar with km and share, then curvy and toll parts. -->
+      <LinearLayout
+        android:id="@+id/route_car_roads"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_half"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <app.organicmaps.routing.StackedBarView
+          android:id="@+id/route_car_roads_bar"
+          android:layout_width="match_parent"
+          android:layout_height="10dp" />
+
+        <TextView
+          android:id="@+id/route_car_roads_list"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_quarter"
+          android:textAppearance="@style/MwmTextAppearance.Body3"
+          tools:text="■ Autobahn 120 km (58 %)   ■ Bundesstraße 40 km (19 %)" />
+
+        <TextView
+          android:id="@+id/route_car_roads_extras"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_quarter"
+          android:textAppearance="@style/MwmTextAppearance.Body3"
+          android:visibility="gone"
+          tools:text="Kurvig: 12 km (6 %) · Maut/Vignette: 120 km (58 %)"
+          tools:visibility="visible" />
+      </LinearLayout>
+
       <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/time_elevation_line"
         android:layout_width="match_parent"

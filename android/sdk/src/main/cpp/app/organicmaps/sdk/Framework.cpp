@@ -1364,7 +1364,8 @@ JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRouteCarStats
   return result;
 }
 
-// Maps&Fly: route length in meters per RouteWayType followed by RouteSurface, or null without a route.
+// Maps&Fly: route length in meters per RouteWayType, per RouteSurface, natural, per RouteCarRoad, curvy and toll,
+// or null without a route.
 JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRouteWayStats(JNIEnv * env, jclass)
 {
   auto const stats = frm()->GetRoutingManager().GetRouteWayStats();
@@ -1373,6 +1374,9 @@ JNIEXPORT jdoubleArray Java_app_organicmaps_sdk_Framework_nativeGetRouteWayStats
   std::vector<jdouble> values(stats->m_wayTypeM.begin(), stats->m_wayTypeM.end());
   values.insert(values.end(), stats->m_surfaceM.begin(), stats->m_surfaceM.end());
   values.push_back(stats->m_naturalM);
+  values.insert(values.end(), stats->m_carRoadM.begin(), stats->m_carRoadM.end());
+  values.push_back(stats->m_curvyM);
+  values.push_back(stats->m_tollM);
   jdoubleArray result = env->NewDoubleArray(static_cast<jsize>(values.size()));
   env->SetDoubleArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
   return result;
