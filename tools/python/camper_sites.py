@@ -26,6 +26,9 @@ from maxheights import (DEFAULT_COUNTRIES, MAX_AGE_S, OVERPASS_URLS, download, i
                         write_cache)
 
 
+FIRST_COUNTRIES = ("DE", "AT", "CH", "CZ", "IT", "FR", "NL", "DK", "SI", "PL")
+
+
 def log(*args):
     print("camper_sites:", *args, file=sys.stderr)
 
@@ -96,9 +99,10 @@ def main():
     deadline = time.time() + args.minutes * 60
     countries = [c.strip() for c in args.countries.split(",")]
     cache = {c: read_cache(args.cache_dir, c) for c in countries}
-    # Countries without sites first, then the oldest answers.
+    # Countries without sites first, then the oldest answers; Overpass rarely answers all in one build, so the
+    # countries Marisa travels most come first.
     queue = sorted((c for c in countries if not cache[c] or time.time() - cache[c][0] > MAX_AGE_S),
-                   key=lambda c: cache[c][0] if cache[c] else 0)
+                   key=lambda c: (cache[c][0] if cache[c] else 0, c not in FIRST_COUNTRIES))
     lock = threading.Lock()
     fetched = []
 
