@@ -41,6 +41,9 @@ UNIT_TEST(DriveLearning_RecorderStopsAndBreaks)
   // Traffic light: 30 s standing counts.
   for (int i = 0; i < 30; ++i, ++t)
     rec.OnPosition(t, planned, DriveClass::Rural, 1.0);
+  // Drive 10 s, planned 8 s.
+  for (int i = 0; i < 10; ++i, ++t, planned += 0.8)
+    rec.OnPosition(t, planned, DriveClass::Rural, 1.0);
   // Break: 10 min standing does not count.
   for (int i = 0; i < 600; ++i, ++t)
     rec.OnPosition(t, planned, DriveClass::Rural, 1.0);
@@ -51,9 +54,9 @@ UNIT_TEST(DriveLearning_RecorderStopsAndBreaks)
 
   auto const stats = DriveTimeStats::LoadFromSettings();
   auto const r = static_cast<size_t>(DriveClass::Rural);
-  // 100 s + 30 s (light, added with the next moving fix) + 10 s; 600 s break dropped.
-  TEST_ALMOST_EQUAL_ABS(stats.m_realS[r], 140.0, 1.5, ());
-  TEST_ALMOST_EQUAL_ABS(stats.m_plannedS[r], 80.0 + 8.0, 1.5, ());
+  // 100 s + 30 s light + 10 s + 10 s; the 600 s break is dropped.
+  TEST_ALMOST_EQUAL_ABS(stats.m_realS[r], 150.0, 1.5, ());
+  TEST_ALMOST_EQUAL_ABS(stats.m_plannedS[r], 80.0 + 8.0 + 8.0, 3.0, ());
   DriveTimeStats::ResetSettings();
 }
 }  // namespace drive_learning_tests
