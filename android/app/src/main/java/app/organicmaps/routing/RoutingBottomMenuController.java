@@ -109,6 +109,8 @@ final class RoutingBottomMenuController
   @NonNull
   private final TextView mCarClearance;
   @NonNull
+  private final View mCarRoads;
+  @NonNull
   private final View mGradeSummary;
   @NonNull
   private final TextView mGradeDetails;
@@ -200,6 +202,7 @@ final class RoutingBottomMenuController
     mPathGrades = altitudeChartFrame.findViewById(R.id.route_path_grades);
     mCarTolls = altitudeChartFrame.findViewById(R.id.route_car_tolls);
     mCarClearance = altitudeChartFrame.findViewById(R.id.route_car_clearance);
+    mCarRoads = altitudeChartFrame.findViewById(R.id.route_car_roads);
     mGradeSummary = altitudeChartFrame.findViewById(R.id.route_grade_summary);
     mGradeDetails = altitudeChartFrame.findViewById(R.id.route_grade_details);
     mGradeSummary.setOnClickListener(v -> toggleStatsDetails());
@@ -283,6 +286,7 @@ final class RoutingBottomMenuController
     showRoutingDetails();
     showPathGrades();
     showCarStats();
+    showCarRoads();
     UiUtils.show(mAltitudeChartFrame);
     notifyVisibilityChanged();
     refreshManageRoute();
@@ -309,7 +313,8 @@ final class RoutingBottomMenuController
   void hideAltitudeChartAndRoutingDetails()
   {
     UiUtils.hide(mAltitudeChart, mTimeVehicle, mTimeElevationLine, mTransitTime, mTimeRuler, mTransitRecyclerView,
-                 mPathGrades, mGradeSummary, mGradeDetails, mSurfaceSummary, mSurfaceDetails, mCarTolls, mCarClearance);
+                 mPathGrades, mGradeSummary, mGradeDetails, mSurfaceSummary, mSurfaceDetails, mCarTolls, mCarClearance,
+                 mCarRoads);
     notifyVisibilityChanged();
   }
 
@@ -566,6 +571,82 @@ final class RoutingBottomMenuController
     {
       UiUtils.hide(mCarClearance);
     }
+  }
+
+  // Order of RoutingManager::RouteCarRoad; the way type and surface stats come first.
+  private static final int[] CAR_ROAD_NAMES = {R.string.route_car_motorway,   R.string.route_car_main_road,
+                                               R.string.route_car_rural_road, R.string.route_car_minor_road,
+                                               R.string.route_car_unpaved,    R.string.route_way_ferry,
+                                               R.string.route_way_other};
+  private static final int[] CAR_ROAD_COLORS = {R.color.route_car_motorway,   R.color.route_car_main_road,
+                                                R.color.route_car_rural_road, R.color.route_way_minor_road,
+                                                R.color.route_natural,        R.color.route_way_ferry,
+                                                R.color.route_stats_unknown};
+
+  // Maps&Fly: road classes of a car route with km and share, then the curvy and the toll part.
+  private void showCarRoads()
+  {
+    final double[] stats = RoutingController.get().isVehicleRouterType() ? Framework.nativeGetRouteWayStats() : null;
+    final int offset = WAY_TYPE_NAMES.length + SURFACE_NAMES.length + 1;
+    if (stats == null || stats.length != offset + CAR_ROAD_NAMES.length + 2)
+    {
+      UiUtils.hide(mCarRoads);
+      return;
+    }
+    final double[] parts = new double[CAR_ROAD_NAMES.length];
+    final int[] colors = new int[CAR_ROAD_NAMES.length];
+    double total = 0;
+    for (int i = 0; i < parts.length; ++i)
+    {
+      // Shorter parts are just junction snapping noise.
+      parts[i] = stats[offset + i] >= 10 ? stats[offset + i] : 0;
+      colors[i] = ContextCompat.getColor(mContext, CAR_ROAD_COLORS[i]);
+      total += parts[i];
+    }
+    if (total < 1)
+    {
+      UiUtils.hide(mCarRoads);
+      return;
+    }
+
+    final NumberFormat percent = NumberFormat.getPercentInstance();
+    final SpannableStringBuilder legend = new SpannableStringBuilder();
+    for (int i = 0; i < parts.length; ++i)
+    {
+      if (parts[i] <= 0)
+        continue;
+      if (legend.length() > 0)
+        legend.append("   ");
+      final int start = legend.length();
+      legend.append("■");
+      legend.setSpan(new ForegroundColorSpan(colors[i]), start, legend.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+      legend.append("\u00A0")
+          .append(mContext.getString(CAR_ROAD_NAMES[i]))
+          .append("\u00A0")
+          .append(formatLengthAndShare(parts[i], total, percent));
+    }
+    ((StackedBarView) mCarRoads.findViewById(R.id.route_car_roads_bar)).setParts(parts, colors);
+    ((TextView) mCarRoads.findViewById(R.id.route_car_roads_list)).setText(legend);
+
+    final double curvy = stats[offset + CAR_ROAD_NAMES.length];
+    final double toll = stats[offset + CAR_ROAD_NAMES.length + 1];
+    final List<String> extras = new ArrayList<>();
+    if (curvy >= 10)
+      extras.add(mContext.getString(R.string.route_car_curvy, formatLengthAndShare(curvy, total, percent)));
+    if (toll >= 10)
+      extras.add(mContext.getString(R.string.route_car_toll_share, formatLengthAndShare(toll, total, percent)));
+    final TextView extrasView = mCarRoads.findViewById(R.id.route_car_roads_extras);
+    extrasView.setText(TextUtils.join(" · ", extras));
+    UiUtils.showIf(!extras.isEmpty(), extrasView);
+    UiUtils.show(mCarRoads);
+  }
+
+  // "120 km (58 %)"
+  @NonNull
+  private String formatLengthAndShare(double meters, double total, @NonNull NumberFormat percent)
+  {
+    return StringUtils.nativeFormatDistance(meters).toString(mContext) + "\u00A0("
+  + percent.format(Math.min(1.0, meters / total)) + ")";
   }
 
   private void toggleStatsDetails()

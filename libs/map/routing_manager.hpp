@@ -357,12 +357,29 @@ public:
     Unknown,
     Count
   };
+  /// Maps&Fly: road classes of a car route.
+  enum class RouteCarRoad : uint8_t
+  {
+    Motorway,   // motorway
+    MainRoad,   // trunk, primary
+    RuralRoad,  // secondary, tertiary
+    MinorRoad,  // unclassified, residential, service, living street
+    Unpaved,    // track, or any road with an unpaved surface
+    Ferry,
+    Other,
+    Count
+  };
   struct RouteWayStats
   {
     std::array<double, static_cast<size_t>(RouteWayType::Count)> m_wayTypeM{};
     std::array<double, static_cast<size_t>(RouteSurface::Count)> m_surfaceM{};
     // Unpaved, or untagged on a track or path: the "nature" share of the route.
     double m_naturalM = 0;
+    std::array<double, static_cast<size_t>(RouteCarRoad::Count)> m_carRoadM{};
+    // On roads that wind like routing::IsCurvyRoad.
+    double m_curvyM = 0;
+    // On toll or vignette roads.
+    double m_tollM = 0;
   };
   /// Reads the features of the route; returns nullopt without a valid route.
   std::optional<RouteWayStats> GetRouteWayStats() const;
