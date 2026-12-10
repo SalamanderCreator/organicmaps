@@ -41,8 +41,8 @@ void DistanceOverlay::SetCirclesEnabled(bool enabled)
   if (m_circlesEnabled == enabled)
     return;
   m_circlesEnabled = enabled;
-  UpdateCircles(std::string(kMyPositionPrefix), m_myPosition, false /* isSelection */);
-  UpdateCircles(std::string(kSelectionPrefix), m_selection, true /* isSelection */);
+  UpdateMyPositionCircles(true /* force */);
+  UpdateSelectionCircles(true /* force */);
 }
 
 void DistanceOverlay::SetLineEnabled(bool enabled)
@@ -61,7 +61,7 @@ void DistanceOverlay::SetMyPosition(std::optional<m2::PointD> const & position)
     return;
 
   m_myPosition = position;
-  UpdateCircles(std::string(kMyPositionPrefix), m_myPosition, false /* isSelection */);
+  UpdateMyPositionCircles(true /* force */);
   UpdateLine();
 }
 
@@ -70,13 +70,15 @@ void DistanceOverlay::SetSelection(std::optional<m2::PointD> const & point)
   if (point == m_selection)
     return;
   m_selection = point;
-  UpdateCircles(std::string(kSelectionPrefix), m_selection, true /* isSelection */);
+  UpdateSelectionCircles(true /* force */);
   UpdateLine();
 }
 
 void DistanceOverlay::SetViewport(ScreenBase const & screen)
 {
   m_screen = screen;
+  UpdateMyPositionCircles(false /* force */);
+  UpdateSelectionCircles(false /* force */);
   if (!m_hasLine)
     return;
   // Rebuild the line when the screen leaves the clipped area or the dashes changed too much in size.
@@ -101,20 +103,45 @@ std::vector<m2::PointD> DistanceOverlay::MakeCircle(m2::PointD const & center, d
   return points;
 }
 
+// static
+bool DistanceOverlay::IsCircleLargeEnough(ScreenBase const & screen, m2::PointD const & center, double radiusM)
+{
+  double const diameter = mercator::RectByCenterXYAndSizeInMeters(center, radiusM).SizeX();
+  return diameter / screen.GetScale() >= screen.PixelRect().SizeX() / 3;
+}
+
+void DistanceOverlay::UpdateMyPositionCircles(bool force)
+{
+  UpdateCircles(std::string(kMyPositionPrefix), m_myPosition, false /* isSelection */, m_myPositionCircles, force);
+}
+
+void DistanceOverlay::UpdateSelectionCircles(bool force)
+{
+  UpdateCircles(std::string(kSelectionPrefix), m_selection, true /* isSelection */, m_selectionCircles, force);
+}
+
 void DistanceOverlay::UpdateCircles(std::string const & prefix, std::optional<m2::PointD> const & center,
-                                    bool isSelection)
+                                    bool isSelection, CirclesMask & drawn, bool force)
 {
   for (size_t i = 0; i < std::size(kCircleRadiiM); ++i)
   {
+    CirclesMask const bit = 1 << i;
+    bool const show =
+        m_circlesEnabled && center && (!m_screen || IsCircleLargeEnough(*m_screen, *center, kCircleRadiiM[i]));
+    if (!force && show == ((drawn & bit) != 0))
+      continue;
+
     auto const id = MakeId(prefix, i);
-    if (!m_circlesEnabled || !center)
+    if (!show)
     {
       m_drapeApi.RemoveLine(id);
+      drawn &= ~bit;
       continue;
     }
     df::DrapeApiLineData data(MakeCircle(*center, kCircleRadiiM[i]), isSelection ? kSelectionColor : kMyPositionColor);
     data.Width(2.0f).Label(platform::Distance::CreateFormatted(kCircleRadiiM[i]).ToString());
     m_drapeApi.AddLine(id, data);
+    drawn |= bit;
   }
 }
 
