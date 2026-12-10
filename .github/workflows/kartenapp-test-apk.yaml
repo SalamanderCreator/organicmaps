@@ -190,6 +190,37 @@ jobs:
           path: stop-signs-cache
           key: stop-signs-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # Maps&Fly: the OpenStreetMap camper sites of the Wohnmobil layer, which the maps keep only from zoom 13 on.
+      # Like the stop signs each country is asked again after a month and the cache folder keeps the answers.
+      - name: Restore the camper sites cache
+        uses: actions/cache/restore@v4
+        with:
+          path: camper-sites-cache
+          key: camper-sites-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: camper-sites-v1-
+
+      - name: Build the camper sites file
+        id: camper_sites
+        shell: bash
+        run: |
+          rc=0
+          timeout 1800 python3 tools/python/camper_sites.py android/app/src/main/assets/camper_sites.bin \
+            --cache-dir camper-sites-cache --minutes 15 || rc=$?
+          # 0: countries fetched, 3: all from the cache.
+          if [ "$rc" != 0 ] && [ "$rc" != 3 ]; then
+            echo "::warning::No camper sites file, the Wohnmobil layer shows the sites only from zoom 13."
+          fi
+          if [ "$rc" = 0 ] || [ "$rc" = 124 ]; then
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the camper sites cache
+        if: steps.camper_sites.outputs.fresh == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: camper-sites-cache
+          key: camper-sites-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
       # Maps&Fly: the OpenStreetMap places and lines of the Wassersport overlay, Europe without Russia and Belarus.
       # Each build asks Overpass for the countries without places of the last 30 days, as many as fit into
       # half an hour, and packs all it has; the next builds fill the gaps.
