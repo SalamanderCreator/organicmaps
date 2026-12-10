@@ -24,4 +24,23 @@ UNIT_TEST(DistanceOverlay_CircleHasTheRadiusInMeters)
     }
   }
 }
+
+UNIT_TEST(DistanceOverlay_SmallCirclesAreHidden)
+{
+  auto const center = mercator::FromLatLon(47.0, 11.0);
+  // 900 px wide screen showing 3 km from west to east: 1 km on the screen is 300 px.
+  ScreenBase screen;
+  screen.OnSize(0, 0, 900, 1600);
+  screen.SetFromRect(m2::AnyRectD(mercator::RectByCenterXYAndSizeInMeters(center, 1500.0)));
+  TEST_ALMOST_EQUAL_ABS(screen.PixelRect().SizeX(), 900.0, 1e-6, ());
+
+  TEST(!DistanceOverlay::IsCircleLargeEnough(screen, center, 400.0), ());
+  TEST(DistanceOverlay::IsCircleLargeEnough(screen, center, 600.0), ());
+  TEST(DistanceOverlay::IsCircleLargeEnough(screen, center, 2000.0), ());
+
+  // Zoomed out to 30 km, only circles with more than 10 km diameter would be drawn.
+  screen.SetFromRect(m2::AnyRectD(mercator::RectByCenterXYAndSizeInMeters(center, 15000.0)));
+  for (double const radius : DistanceOverlay::kCircleRadiiM)
+    TEST(!DistanceOverlay::IsCircleLargeEnough(screen, center, radius), (radius));
+}
 }  // namespace distance_overlay_tests

@@ -4,6 +4,7 @@
 #include "geometry/rect2d.hpp"
 #include "geometry/screenbase.hpp"
 
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
@@ -35,9 +36,19 @@ public:
 
   /// A closed polygon starting in the north of |center|.
   static std::vector<m2::PointD> MakeCircle(m2::PointD const & center, double radiusM);
+  /// A circle is hidden while its diameter is smaller than a third of the screen width,
+  /// so the labels of the circles do not overlap when zoomed out.
+  static bool IsCircleLargeEnough(ScreenBase const & screen, m2::PointD const & center, double radiusM);
 
 private:
-  void UpdateCircles(std::string const & prefix, std::optional<m2::PointD> const & center, bool isSelection);
+  // Bit i is set when the circle with kCircleRadiiM[i] is drawn.
+  using CirclesMask = uint8_t;
+
+  /// |force| redraws all circles, otherwise only those that appear or disappear.
+  void UpdateCircles(std::string const & prefix, std::optional<m2::PointD> const & center, bool isSelection,
+                     CirclesMask & drawn, bool force);
+  void UpdateMyPositionCircles(bool force);
+  void UpdateSelectionCircles(bool force);
   void UpdateLine();
   void ClearLine();
 
@@ -47,6 +58,8 @@ private:
   std::optional<m2::PointD> m_myPosition;
   std::optional<m2::PointD> m_selection;
   std::optional<ScreenBase> m_screen;
+  CirclesMask m_myPositionCircles = 0;
+  CirclesMask m_selectionCircles = 0;
   // The area and scale the dashed line was clipped and dashed for.
   m2::RectD m_lineRect;
   double m_lineScale = 0;
