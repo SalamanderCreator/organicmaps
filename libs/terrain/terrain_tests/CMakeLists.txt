@@ -2,6 +2,7 @@ project(terrain_tests)
 
 set(SRC
   isolines_tracer_tests.cpp
+  panorama_tests.cpp
   sz3_decoder_tests.cpp
   terrain_reader_tests.cpp
   terrain_utils_tests.cpp
