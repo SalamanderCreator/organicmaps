@@ -124,21 +124,25 @@ void DriveRecorder::OnPosition(double timestampS, double plannedFromStartS, Driv
 {
   double const dt = timestampS - m_lastTimeS;
   double const dPlanned = plannedFromStartS - m_lastPlannedS;
-  bool const valid = m_lastTimeS >= 0 && dt > 0 && dt <= kMaxFixGapS && dPlanned >= 0 && dPlanned < 4 * kMaxFixGapS &&
-                     m_lastClass == c && c != DriveClass::Unknown;
+  bool const known = m_lastTimeS >= 0 && dt > 0 && dPlanned >= 0 && m_lastClass == c && c != DriveClass::Unknown;
   m_lastTimeS = timestampS;
   m_lastPlannedS = plannedFromStartS;
   m_lastClass = c;
-  if (!valid)
+  if (!known)
   {
     m_stopS = 0.0;
     return;
   }
 
-  // Standing (traffic lights, jams) counts, a break does not.
+  // Standing (traffic lights, jams) counts, a break does not. Standing phones may send fixes rarely.
   if (dPlanned < 0.2 * dt)
   {
     m_stopS += dt;
+    return;
+  }
+  if (dt > kMaxFixGapS || dPlanned > 4 * kMaxFixGapS)
+  {
+    m_stopS = 0.0;
     return;
   }
   double const stopS = m_stopS <= kMaxStopS ? m_stopS : 0.0;
