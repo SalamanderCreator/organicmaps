@@ -47246,6 +47246,144 @@ tags = android-app
 en = no image from the server
 de = kein Bild vom Server
 
+[button_layer_thermal]
+comment = Map layers menu: toggle button for the thermal forecast maps
+tags = android-app
+en = Thermals
+de = Thermik
+
+[thermal_download_day]
+comment = Thermal forecast panel: button that downloads the whole selected day for offline use
+tags = android-app
+en = Load day for offline use
+de = Tag für offline laden
+
+[thermal_var_velocity]
+comment = Thermal forecast panel: map of the thermal climb rate
+tags = android-app
+en = Climb
+de = Steigen
+
+[thermal_var_depth]
+comment = Thermal forecast panel: map of the usable thermal height above ground (soaring layer depth)
+tags = android-app
+en = Thermal height
+de = Thermikhöhe
+
+[thermal_var_xc]
+comment = Thermal forecast panel: map of the cross-country flying potential
+tags = android-app
+en = XC potential
+de = XC-Potenzial
+
+[thermal_var_cumulus]
+comment = Thermal forecast panel: map of the depth of cumulus clouds
+tags = android-app
+en = Cumulus
+de = Cumulus
+
+[thermal_var_clouds]
+comment = Thermal forecast panel: map of the cloud cover and rain
+tags = android-app
+en = Clouds/rain
+de = Wolken/Regen
+
+[thermal_edl_level]
+comment = Thermal forecast panel: pressure level of EDL, %1$d is hPa, %2$d the approximate height in metres
+tags = android-app
+en = %1$d hPa (~%2$d m)
+de = %1$d hPa (~%2$d m)
+
+[thermal_credit_soaringmeteo]
+comment = Thermal forecast panel: data source and model
+tags = android-app
+en = soaringmeteo.org · WRF 2 km Alps (private use)
+de = soaringmeteo.org · WRF 2 km Alpen (private Nutzung)
+
+[thermal_credit_edl]
+comment = Thermal forecast panel: data source
+tags = android-app
+en = EDL Soaring · vertical speed (private use)
+de = EDL Soaring · Vertikalbewegung (private Nutzung)
+
+[thermal_loading]
+comment = Thermal forecast panel: the forecast list is being loaded
+tags = android-app
+en = Loading thermal forecast…
+de = Thermikvorhersage wird geladen…
+
+[thermal_failed]
+comment = Thermal forecast panel: the forecast could not be loaded and nothing is stored offline
+tags = android-app
+en = Thermal forecast not available
+de = Thermikvorhersage nicht verfügbar
+
+[thermal_hour_loading]
+comment = Thermal forecast panel: the map of this hour is being downloaded, %s is the clock time
+tags = android-app
+en = %s · loading…
+de = %s · wird geladen…
+
+[thermal_hour_missing]
+comment = Thermal forecast panel: there is no map for this hour, %s is the clock time
+tags = android-app
+en = %s · not available
+de = %s · nicht verfügbar
+
+[thermal_value_at_center]
+comment = Thermal forecast panel: forecast value at the centre of the map, %s is the value
+tags = android-app
+en = Map centre: %s
+de = Kartenmitte: %s
+
+[thermal_no_value]
+comment = Thermal forecast panel: no forecast value at the centre of the map
+tags = android-app
+en = no data
+de = keine Daten
+
+[thermal_downloading]
+comment = Thermal forecast panel: offline download of the day, %1$d of %2$d files
+tags = android-app
+en = Loading day: %1$d of %2$d
+de = Tag wird geladen: %1$d von %2$d
+
+[thermal_downloaded]
+comment = Thermal forecast panel: the day is stored for offline use
+tags = android-app
+en = Day stored for offline use
+de = Tag offline gespeichert
+
+[thermal_downloaded_partly]
+comment = Thermal forecast panel: the day is stored, but %d files were not available
+tags = android-app
+en = Day stored, %d files not available
+de = Tag gespeichert, %d Dateien nicht verfügbar
+
+[thermal_legend_edl]
+comment = Thermal forecast panel: how to read the EDL colours
+tags = android-app
+en = Colours show rising and sinking air at the chosen pressure level. The value at the map centre is shown below the hour slider.
+de = Die Farben zeigen steigende und sinkende Luft auf der gewählten Druckfläche. Den Wert in der Kartenmitte zeigt die Zeile unter dem Stundenregler.
+
+[thermal_legend_velocity_note]
+comment = Thermal forecast panel: note under the climb rate legend
+tags = android-app
+en = Climb of the thermal itself, your glider's sink rate is not subtracted.
+de = Steigen der Thermik selbst, ohne das Eigensinken des Schirms.
+
+[thermal_today]
+comment = Thermal forecast panel: day chip for today
+tags = android-app
+en = Today
+de = Heute
+
+[thermal_tomorrow]
+comment = Thermal forecast panel: day chip for tomorrow
+tags = android-app
+en = Tomorrow
+de = Morgen
+
 [prefs_group_map]
 comment = Settings group: map display
 tags = android-app

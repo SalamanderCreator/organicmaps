@@ -33,6 +33,7 @@ import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.maplayer.isolines.IsolinesManager;
 import app.organicmaps.sdk.maplayer.radar.RainRadar;
 import app.organicmaps.sdk.maplayer.subway.SubwayManager;
+import app.organicmaps.sdk.maplayer.thermal.ThermalForecast;
 import app.organicmaps.sdk.maplayer.traffic.TrafficManager;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.util.Config;
@@ -350,7 +351,8 @@ public class MapButtonsController extends Fragment
                                 || SubwayManager.isEnabled() || Framework.nativeIsOutdoorsLayerEnabled()
                                 || Framework.nativeIsHikingLayerEnabled() || Framework.nativeIsCyclingLayerEnabled()
                                 || Framework.nativeIsBackgroundTilesEnabled()
-                                || RainRadar.isEnabled(mToggleMapLayerButton.getContext()) || FlightLayer.isEnabled();
+                                || RainRadar.isEnabled(mToggleMapLayerButton.getContext()) || FlightLayer.isEnabled()
+                                || ThermalForecast.isEnabled(mToggleMapLayerButton.getContext());
     mToggleMapLayerButton.setHasActiveLayers(buttonSelected);
   }
 

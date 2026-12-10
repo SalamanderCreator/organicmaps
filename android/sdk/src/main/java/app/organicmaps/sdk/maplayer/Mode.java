@@ -9,6 +9,7 @@ import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.maplayer.isolines.IsolinesManager;
 import app.organicmaps.sdk.maplayer.radar.RainRadar;
 import app.organicmaps.sdk.maplayer.subway.SubwayManager;
+import app.organicmaps.sdk.maplayer.thermal.ThermalForecast;
 import app.organicmaps.sdk.maplayer.traffic.TrafficManager;
 
 public enum Mode
@@ -210,6 +211,21 @@ public enum Mode
     public void setEnabled(@NonNull Context context, boolean isEnabled)
     {
       RainRadar.setEnabled(context, isEnabled);
+    }
+  },
+
+  // Maps&Fly: thermal forecast maps (soaringmeteo.org, EDL), see ThermalForecast.
+  THERMAL {
+    @Override
+    public boolean isEnabled(@NonNull Context context)
+    {
+      return ThermalForecast.isEnabled(context);
+    }
+
+    @Override
+    public void setEnabled(@NonNull Context context, boolean isEnabled)
+    {
+      ThermalForecast.setEnabled(context, isEnabled);
     }
   };
 

@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import app.organicmaps.sdk.Framework;
+import app.organicmaps.sdk.maplayer.thermal.ThermalForecast;
 import app.organicmaps.sdk.util.concurrency.ThreadPool;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.sdk.util.log.Logger;
@@ -147,6 +148,8 @@ public final class RainRadar
     prefs(context).edit().putBoolean(PREF_ENABLED, enabled).apply();
     if (enabled)
     {
+      // Maps&Fly: the thermal forecast uses the same overlay.
+      ThermalForecast.onOverlayTaken(context);
       reload(context);
     }
     else

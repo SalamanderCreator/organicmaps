@@ -69,6 +69,8 @@ public final class HttpClient
     private static OkHttpClient create()
     {
       OkHttpClient.Builder builder = new OkHttpClient.Builder();
+      // Maps&Fly: tiles made on the phone (thermal forecast) answer their own requests.
+      builder.addInterceptor(app.organicmaps.sdk.maplayer.thermal.LocalTiles.INTERCEPTOR);
       // Apply custom root certificates for Android 7 and below.
       if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.N)
       {

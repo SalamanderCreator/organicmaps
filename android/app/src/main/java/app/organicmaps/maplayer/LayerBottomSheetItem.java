@@ -106,6 +106,10 @@ public class LayerBottomSheetItem
       drawableResId = R.drawable.ic_layers_rain_radar;
       buttonTextResource = R.string.button_layer_rain_radar;
       break;
+    case THERMAL:
+      drawableResId = R.drawable.ic_layers_thermal;
+      buttonTextResource = R.string.button_layer_thermal;
+      break;
     }
     return new LayerBottomSheetItem(drawableResId, buttonTextResource, mode, layerItemClickListener);
   }
