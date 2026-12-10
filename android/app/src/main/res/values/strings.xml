@@ -1244,6 +1244,10 @@
     <string name="track_recording_stop_and_save">Stop and Save</string>
     <!-- Track recording home screen widget button: opens the app to save or delete the recorded track. -->
     <string name="track_recording_finish">Finish</string>
+    <!-- Settings: voice instructions, silent audio played before each announcement so a Bluetooth car radio can switch over -->
+    <string name="pref_tts_bluetooth_lead_title">Lead-in for Bluetooth</string>
+    <!-- Settings summary. %1$@ is the chosen duration, e.g. 1.5 s or Off -->
+    <string name="pref_tts_bluetooth_lead_summary">%1$s of silence before each announcement over Bluetooth, so the car radio can switch over and the start is not cut off</string>
     <!-- Settings: debug switch that logs every GPS fix of a track recording to a file -->
     <string name="track_debug_title">Debug: log raw track data</string>
     <!-- Settings: summary of the track recording debug switch -->
