@@ -54,6 +54,7 @@ public:
     ROUTE_ALT,    // ETA balloon attached to a route variant (active or alternative).
     WATERSPORT,   // Maps&Fly: a place of the Wassersport overlay, see WatersportLayer.
     SPEED_LIMIT,  // Maps&Fly: a speed limit sign along the car route.
+    CAMPER,       // Maps&Fly: camper sites from far out, see CamperLayer.
     USER_MARK_TYPES_COUNT,
     USER_MARK_TYPES_COUNT_MAX = 1000,
   };

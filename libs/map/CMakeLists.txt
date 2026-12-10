@@ -90,6 +90,8 @@ set(SRC
   viewport_search_params.hpp
   viewport_search_callback.cpp
   viewport_search_callback.hpp
+  camper_layer.cpp
+  camper_layer.hpp
   watersport_layer.cpp
   watersport_layer.hpp
 )

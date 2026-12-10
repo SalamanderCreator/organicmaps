@@ -370,6 +370,7 @@ void Framework::OnViewportChanged(ScreenBase const & screen)
   m_distanceOverlay.SetViewport(m_currentModelView);
   m_flightLayer.SetViewport(m_currentModelView);
   m_watersportLayer.SetViewport(m_currentModelView);
+  m_camperLayer.SetViewport(m_currentModelView);
 
   if (m_viewportChangedFn != nullptr)
     m_viewportChangedFn(screen);
@@ -448,6 +449,7 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
   m_routingManager.SetBookmarkManager(m_bmManager.get());
   m_searchMarks.SetBookmarkManager(m_bmManager.get());
   m_watersportLayer.SetBookmarkManager(m_bmManager.get());
+  m_camperLayer.SetBookmarkManager(m_bmManager.get());
 
   m_routingManager.SetTransitManager(&m_transitManager);
 
@@ -2497,6 +2499,8 @@ void Framework::MarkMapStyle(MapStyle mapStyle)
   // light<->dark stays zero-IO); drape worker threads observe the switch only via UpdateMapStyle.
   classificator::EnsureStyleLoaded(mapStyle);
   GetStyleReader().SetCurrentStyle(mapStyle);
+  // Maps&Fly: the camper style brings the camper sites from far out.
+  m_camperLayer.SetEnabled(mapStyle == MapStyleCamperLight || mapStyle == MapStyleCamperDark);
 }
 
 void Framework::SetMapStyle(MapStyle mapStyle)
@@ -2778,6 +2782,22 @@ void Framework::OnTapEvent(place_page::BuildInfo const & buildInfo)
       }
       return;
     }
+  }
+
+  if (buildInfo.m_userMarkId != kml::kInvalidMarkId &&
+      UserMark::GetMarkType(buildInfo.m_userMarkId) == UserMark::Type::CAMPER)
+  {
+    // Closer, the sites of a symbol come apart; from CamperLayer::kMapZoom on the map shows a site with its place
+    // page.
+    auto const * mark = static_cast<CamperMark const *>(GetBookmarkManager().GetUserMark(buildInfo.m_userMarkId));
+    DeactivateMapSelection();
+    if (mark)
+    {
+      int const zoom = static_cast<int>(df::GetZoomLevel(m_currentModelView.GetScale()));
+      SetViewportCenter(mark->GetPivot(),
+                        mark->GetCount() > 1 ? std::min(zoom + 2, CamperLayer::kMapZoom) : CamperLayer::kMapZoom + 1);
+    }
+    return;
   }
 
   if (buildInfo.m_userMarkId != kml::kInvalidMarkId &&

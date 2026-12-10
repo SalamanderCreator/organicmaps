@@ -3,6 +3,7 @@
 #include "map/api_mark_point.hpp"
 #include "map/bookmark.hpp"
 #include "map/bookmark_manager.hpp"
+#include "map/camper_layer.hpp"
 #include "map/distance_overlay.hpp"
 #include "map/features_fetcher.hpp"
 #include "map/flight_layer.hpp"
@@ -192,6 +193,7 @@ protected:
   DistanceOverlay m_distanceOverlay{m_drapeApi};
   FlightLayer m_flightLayer{m_drapeApi};
   std::function<void(std::string const & siteId)> m_flightSiteTapFn;
+  CamperLayer m_camperLayer;
   WatersportLayer m_watersportLayer{m_drapeApi};
   bool m_watersportWanted = false;
   bool m_watersportHidden = false;
