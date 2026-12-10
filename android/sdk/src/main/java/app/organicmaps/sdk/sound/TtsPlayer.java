@@ -12,6 +12,7 @@ import android.text.TextUtils;
 import android.util.Pair;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import app.organicmaps.sdk.R;
 import app.organicmaps.sdk.util.Config;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.sdk.util.log.Logger;
@@ -45,6 +46,10 @@ public enum TtsPlayer
   private static final float SPEECH_RATE = 1.0f;
   private static final int TTS_SPEAK_DELAY_MILLIS = 50;
   private static final String TTS_SILENT_UTTERANCE_ID = "SILENT_DELAY";
+  // 500 ms of real (zero) audio: unlike playSilentUtterance() it opens the output stream, so a
+  // Bluetooth car radio already switches over while it plays and does not cut the speech start.
+  private static final String SILENCE_EARCON = "[maps_fly_silence]";
+  private static final int SILENCE_EARCON_MS = 500;
 
   @Nullable
   private static List<Pair<String, String>> sSupportedLanguages = null;
@@ -232,6 +237,7 @@ public enum TtsPlayer
       mTts.setSpeechRate(SPEECH_RATE);
       mTts.setAudioAttributes(AudioFocusManager.AUDIO_ATTRIBUTES);
       mTts.setOnUtteranceProgressListener(mUtteranceProgressListener);
+      mTts.addEarcon(SILENCE_EARCON, context.getPackageName(), R.raw.tts_silence);
       mAudioFocusManager = new AudioFocusManager(context, this::stop);
       mParams.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, Config.TTS.getVolume());
       mInitializing = false;
@@ -344,25 +350,43 @@ public enum TtsPlayer
     mTtsQueueSize.set(0);
 
     final boolean isMusicActive = mAudioFocusManager.isMusicActive();
+    final int leadPieces = isMusicActive ? 0 : getBluetoothLeadPieces();
     boolean result = true;
     if (isMusicActive)
       result = mTts.playSilentUtterance(TTS_SPEAK_DELAY_MILLIS, TextToSpeech.QUEUE_FLUSH, TTS_SILENT_UTTERANCE_ID)
             == TextToSpeech.SUCCESS;
-    if (result)
-      mTtsQueueSize.incrementAndGet();
-    else
+    for (int i = 0; result && i < leadPieces; i++)
     {
-      Logger.d(TAG, "Failed to play silent utterance for music active delay");
+      result = mTts.playEarcon(SILENCE_EARCON, i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, mParams,
+                               TTS_SILENT_UTTERANCE_ID)
+            == TextToSpeech.SUCCESS;
+      if (result)
+        mTtsQueueSize.incrementAndGet();
+    }
+    if (isMusicActive && result)
+      mTtsQueueSize.incrementAndGet();
+    if (!result)
+    {
+      Logger.d(TAG, "Failed to play silent lead-in");
       return false;
     }
+    final boolean queued = isMusicActive || leadPieces > 0;
 
-    result = mTts.speak(text, isMusicActive ? TextToSpeech.QUEUE_ADD : TextToSpeech.QUEUE_FLUSH, mParams, text)
+    result = mTts.speak(text, queued ? TextToSpeech.QUEUE_ADD : TextToSpeech.QUEUE_FLUSH, mParams, text)
           == TextToSpeech.SUCCESS;
     if (result)
       mTtsQueueSize.incrementAndGet();
     else
       Logger.d(TAG, "Failed to speak text: " + text);
     return result;
+  }
+
+  private int getBluetoothLeadPieces()
+  {
+    final int leadMs = Config.TTS.getBluetoothLeadMs();
+    if (leadMs <= 0 || !mAudioFocusManager.isBluetoothOutputConnected())
+      return 0;
+    return (leadMs + SILENCE_EARCON_MS - 1) / SILENCE_EARCON_MS;
   }
 
   private boolean addToQueue(@NonNull String text)

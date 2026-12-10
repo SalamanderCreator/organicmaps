@@ -484,6 +484,7 @@ public final class Config
       String LANGUAGE = "TtsLanguage";
       String VOLUME = "TtsVolume";
       String STREETS = "TtsStreetNames";
+      String BLUETOOTH_LEAD_MS = "TtsBluetoothLeadMs";
     }
 
     public interface Defaults
@@ -495,6 +496,9 @@ public final class Config
       float VOLUME = VOLUME_MAX;
 
       boolean STREETS = false; // TTS may mangle some languages, do not announce streets by default
+
+      // Car radios need 1-2 s to switch to a freshly opened Bluetooth stream (Maps&Fly).
+      int BLUETOOTH_LEAD_MS = 1500;
     }
 
     public static boolean isEnabled()
@@ -536,6 +540,16 @@ public final class Config
     public static void setAnnounceStreets(boolean enabled)
     {
       setBool(Keys.STREETS, enabled);
+    }
+
+    public static int getBluetoothLeadMs()
+    {
+      return getInt(Keys.BLUETOOTH_LEAD_MS, Defaults.BLUETOOTH_LEAD_MS);
+    }
+
+    public static void setBluetoothLeadMs(int ms)
+    {
+      setInt(Keys.BLUETOOTH_LEAD_MS, ms);
     }
   }
 
