@@ -23,6 +23,13 @@
       app:isPreferenceVisible="false"
       tools:isPreferenceVisible="true"
       android:title="@string/volume" />
+  <ListPreference
+      android:key="@string/pref_tts_bluetooth_lead"
+      android:persistent="false"
+      app:isPreferenceVisible="false"
+      tools:isPreferenceVisible="true"
+      app:singleLineTitle="false"
+      android:title="@string/pref_tts_bluetooth_lead_title" />
   <Preference
       android:key="@string/pref_tts_test_voice"
       app:isPreferenceVisible="false"

@@ -46946,6 +46946,18 @@ vi = Kết thúc
 zh-Hans = 结束
 zh-Hant = 結束
 
+[pref_tts_bluetooth_lead_title]
+comment = Settings: voice instructions, silent audio played before each announcement so a Bluetooth car radio can switch over
+tags = android-app
+en = Lead-in for Bluetooth
+de = Vorlauf bei Bluetooth
+
+[pref_tts_bluetooth_lead_summary]
+comment = Settings summary. %1$@ is the chosen duration, e.g. 1.5 s or Off
+tags = android-app
+en = %1$@ of silence before each announcement over Bluetooth, so the car radio can switch over and the start is not cut off
+de = %1$@ Stille vor jeder Ansage über Bluetooth, damit das Autoradio umschalten kann und der Anfang nicht abgeschnitten wird
+
 [track_debug_title]
 comment = Settings: debug switch that logs every GPS fix of a track recording to a file
 tags = android-app
