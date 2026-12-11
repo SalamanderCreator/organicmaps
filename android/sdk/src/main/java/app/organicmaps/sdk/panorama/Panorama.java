@@ -78,10 +78,10 @@ public final class Panorama
   /**
    * Seconds of terrain reading: call it off the UI thread.
    *
-   * @param eyeAltitude meters above sea level if hasEyeAltitude, else the terrain height + 2 m
+   * @param eyeHeight meters of the eye above the terrain
    * @return null without downloaded terrain at the viewpoint
    */
   @WorkerThread
   @Nullable
-  public static native Panorama nativeCompute(double lat, double lon, boolean hasEyeAltitude, double eyeAltitude);
+  public static native Panorama nativeCompute(double lat, double lon, double eyeHeight);
 }

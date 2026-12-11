@@ -15,6 +15,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
+import app.organicmaps.MwmApplication;
 import app.organicmaps.R;
 import app.organicmaps.base.BaseMwmFragment;
 import app.organicmaps.sdk.panorama.Panorama;
@@ -29,12 +30,15 @@ public class PanoramaFragment extends BaseMwmFragment implements SensorEventList
   static final String EXTRA_LAT = "lat";
   static final String EXTRA_LON = "lon";
   static final String EXTRA_OWN_POSITION = "own_position";
+  /** The eye above the terrain by default, in meters (Marisa 2026-12-11). */
+  public static final float DEFAULT_EYE_HEIGHT = 1.8f;
 
   // The last panorama survives a screen rotation: it takes seconds to compute.
   @Nullable
   private static Panorama sLast;
   private static double sLastLat = Double.NaN;
   private static double sLastLon = Double.NaN;
+  private static float sLastEyeHeight = Float.NaN;
 
   private double mLat;
   private double mLon;
@@ -88,22 +92,35 @@ public class PanoramaFragment extends BaseMwmFragment implements SensorEventList
     mCompassButton.setActivated(mFollowCompass);
     mDeclination = new GeomagneticField((float) mLat, (float) mLon, 0, System.currentTimeMillis()).getDeclination();
 
-    if (sLast != null && sLastLat == mLat && sLastLon == mLon)
+    if (sLast != null && sLastLat == mLat && sLastLon == mLon && sLastEyeHeight == getEyeHeight(requireContext()))
       onComputed(sLast);
     else
       compute();
+  }
+
+  public static float getEyeHeight(@NonNull Context context)
+  {
+    return MwmApplication.prefs(context).getFloat(context.getString(R.string.pref_panorama_eye_height),
+                                                  DEFAULT_EYE_HEIGHT);
+  }
+
+  public static void setEyeHeight(@NonNull Context context, float meters)
+  {
+    MwmApplication.prefs(context).edit().putFloat(context.getString(R.string.pref_panorama_eye_height), meters).apply();
   }
 
   private void compute()
   {
     final double lat = mLat;
     final double lon = mLon;
+    final float eyeHeight = getEyeHeight(requireContext());
     new Thread(() -> {
-      final Panorama data = Panorama.nativeCompute(lat, lon, false, 0);
+      final Panorama data = Panorama.nativeCompute(lat, lon, eyeHeight);
       UiThread.run(() -> {
         sLast = data;
         sLastLat = lat;
         sLastLon = lon;
+        sLastEyeHeight = eyeHeight;
         if (isAdded() && getView() != null)
           onComputed(data);
       });

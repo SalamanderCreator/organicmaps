@@ -20,15 +20,11 @@ JArray ToArray(JNIEnv * env, std::vector<T> const & values, JArray (JNIEnv::*new
 extern "C"
 {
 JNIEXPORT jobject Java_app_organicmaps_sdk_panorama_Panorama_nativeCompute(JNIEnv * env, jclass, jdouble lat,
-                                                                           jdouble lon, jboolean hasEyeAltitude,
-                                                                           jdouble eyeAltitude)
+                                                                           jdouble lon, jdouble eyeHeight)
 {
   auto const & framework = *frm();
-  std::optional<double> eye;
-  if (hasEyeAltitude)
-    eye = eyeAltitude;
   auto const result =
-      panorama::Build(framework.GetDataSource(), framework.GetTerrainProvider(), ms::LatLon(lat, lon), eye);
+      panorama::Build(framework.GetDataSource(), framework.GetTerrainProvider(), ms::LatLon(lat, lon), eyeHeight);
   if (!result)
     return nullptr;
 

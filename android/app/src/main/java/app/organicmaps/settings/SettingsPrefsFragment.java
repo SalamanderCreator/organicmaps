@@ -5,9 +5,11 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.InputType;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -20,6 +22,7 @@ import app.organicmaps.editor.ProfileActivity;
 import app.organicmaps.help.HelpActivity;
 import app.organicmaps.location.OffTrackService;
 import app.organicmaps.location.TrackRecordingDebugLog;
+import app.organicmaps.panorama.PanoramaFragment;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.Router;
 import app.organicmaps.sdk.downloader.MapManager;
@@ -73,6 +76,7 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
     initTrackDebugPrefsCallbacks();
     initOffTrackThresholdPrefsCallbacks();
     initPreferTerrainElevationPrefsCallbacks();
+    initPanoramaEyeHeightPrefsCallbacks();
     initShowDownloadedRegionsPrefsCallbacks();
     initPlayServicesPrefsCallbacks();
     initSearchPrivacyPrefsCallbacks();
@@ -639,6 +643,44 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
   private void updateOffTrackThresholdSummary(@NonNull ListPreference pref, @NonNull String meters)
   {
     pref.setSummary(getString(R.string.off_track_threshold_description, meters + " m"));
+  }
+
+  // Maps&Fly: the eye above the terrain in the mountain panorama, in meters.
+  private void initPanoramaEyeHeightPrefsCallbacks()
+  {
+    final EditTextPreference pref = getPreference(getString(R.string.pref_panorama_eye_height));
+    final String value = formatEyeHeight(PanoramaFragment.getEyeHeight(requireContext()));
+    pref.setText(value);
+    pref.setSummary(value + " m");
+    pref.setOnBindEditTextListener(editText -> {
+      editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+      editText.setSelection(editText.getText().length());
+    });
+    pref.setOnPreferenceChangeListener((preference, newValue) -> {
+      final float meters;
+      try
+      {
+        meters = Float.parseFloat(((String) newValue).trim().replace(',', '.'));
+      }
+      catch (NumberFormatException e)
+      {
+        return false;
+      }
+      if (meters < 0 || meters > 1000)
+        return false;
+      PanoramaFragment.setEyeHeight(requireContext(), meters);
+      pref.setText(formatEyeHeight(meters));
+      pref.setSummary(formatEyeHeight(meters) + " m");
+      // Stored and shown above, as formatted text.
+      return false;
+    });
+  }
+
+  @NonNull
+  private static String formatEyeHeight(float meters)
+  {
+    return meters == Math.round(meters) ? String.valueOf(Math.round(meters))
+                                        : String.format(Locale.getDefault(), "%.1f", meters);
   }
 
   private void initPreferTerrainElevationPrefsCallbacks()
