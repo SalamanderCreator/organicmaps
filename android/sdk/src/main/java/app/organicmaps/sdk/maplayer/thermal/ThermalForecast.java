@@ -530,6 +530,20 @@ public final class ThermalForecast
     });
   }
 
+  /** The colour scale of the EDL hour shown, read from its tiles; empty until the file is there. */
+  @MainThread
+  public static void requestEdlLegend(@NonNull Consumer<List<Edl.LegendEntry>> callback)
+  {
+    final State state = state();
+    if (!state.mEnabled || !state.isEdl() || state.mIndex < 0)
+      return;
+    final String fileName = Edl.fileName(state.mFrames.get(state.mIndex), Edl.LEVELS_HPA[state.mVariable]);
+    ThreadPool.getWorker().execute(() -> {
+      final List<Edl.LegendEntry> legend = sEdl.legend(fileName);
+      UiThread.run(() -> callback.accept(legend));
+    });
+  }
+
   /** "1.25–1.5 m/s", "≤ 0.25 m/s", "> 2.5 m/s"; rain classes of clouds-rain as mm/h. */
   @NonNull
   public static String classLabel(@NonNull SoaringMeteo.Variable variable, int cls)

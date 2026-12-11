@@ -47360,17 +47360,43 @@ tags = android-app
 en = Day stored, %d files not available
 de = Tag gespeichert, %d Dateien nicht verfügbar
 
-[thermal_legend_edl]
-comment = Thermal forecast panel: how to read the EDL colours
-tags = android-app
-en = Colours show rising and sinking air at the chosen pressure level. The value at the map centre is shown below the hour slider.
-de = Die Farben zeigen steigende und sinkende Luft auf der gewählten Druckfläche. Den Wert in der Kartenmitte zeigt die Zeile unter dem Stundenregler.
 
-[thermal_legend_velocity_note]
-comment = Thermal forecast panel: note under the climb rate legend
+
+[thermal_info_velocity]
+comment = Thermal forecast panel: what the climb map shows
 tags = android-app
-en = Climb of the thermal itself, your glider's sink rate is not subtracted.
-de = Steigen der Thermik selbst, ohne das Eigensinken des Schirms.
+en = How strongly the thermals rise on average, before the sink rate of your glider. From about 1 m/s (orange) they carry a paraglider well, from 2 m/s (turquoise) it is a strong day.
+de = Wie stark die Thermik im Mittel steigt, vor dem Eigensinken deines Schirms. Ab etwa 1 m/s (orange) trägt sie gut, ab 2 m/s (türkis) ist es ein starker Tag.
+
+[thermal_info_depth]
+comment = Thermal forecast panel: what the thermal height map shows
+tags = android-app
+en = How high above the ground the thermals reach (up to cloud base or inversion). The more, the higher you climb and the easier a cross-country flight.
+de = Wie hoch über Grund die Thermik reicht (bis zur Wolkenbasis oder Inversion). Je mehr, desto höher kommst du und desto leichter geht Strecke.
+
+[thermal_info_xc]
+comment = Thermal forecast panel: what the XC potential map shows
+tags = android-app
+en = Overall rating for cross-country flights from climb, thermal height and wind, 0 to 100 percent. Green, turquoise and white mean a good XC day.
+de = Gesamtnote für Streckenflug aus Steigen, Thermikhöhe und Wind, 0 bis 100 Prozent. Grün, türkis und weiß heißt guter Streckentag.
+
+[thermal_info_cumulus]
+comment = Thermal forecast panel: what the cumulus map shows
+tags = android-app
+en = How thick the cumulus clouds grow. White: nice cumulus marking the thermals. Yellow and red: towering clouds, risk of showers and thunderstorms.
+de = Wie dick die Quellwolken werden. Weiß: schöne Cumuli, die die Thermik markieren. Gelb und rot: hoch aufquellende Wolken, Schauer- und Gewittergefahr.
+
+[thermal_info_clouds]
+comment = Thermal forecast panel: what the clouds and rain map shows
+tags = android-app
+en = Grey: total cloud cover, dark means little sun and weak thermals. Colours: rain in mm/h.
+de = Grau: Bewölkung, dunkel heißt wenig Sonne und schwache Thermik. Farben: Regen in mm/h.
+
+[thermal_info_edl]
+comment = Thermal forecast panel: what the EDL map shows
+tags = android-app
+en = Rising (plus) and sinking (minus) air at the chosen height, from thermals, wave and wind over ridges. Shows where the air at that height goes up or down.
+de = Steigende (plus) und sinkende (minus) Luft in der gewählten Höhe, durch Thermik, Welle und Hangaufwind. Zeigt, wo die Luft in dieser Höhe hoch- oder runtergeht.
 
 [thermal_today]
 comment = Thermal forecast panel: day chip for today

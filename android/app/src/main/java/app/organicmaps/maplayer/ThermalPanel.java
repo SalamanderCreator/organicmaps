@@ -27,6 +27,7 @@ import com.google.android.material.slider.Slider;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 /** Maps&Fly F1/F2: the thermal forecast panel on the map (source, day, map, hour, legend). */
 public class ThermalPanel
@@ -34,6 +35,9 @@ public class ThermalPanel
   private static final int[] SM_NAMES = {R.string.thermal_var_velocity, R.string.thermal_var_depth,
                                          R.string.thermal_var_xc, R.string.thermal_var_cumulus,
                                          R.string.thermal_var_clouds};
+  private static final int[] SM_INFOS = {R.string.thermal_info_velocity, R.string.thermal_info_depth,
+                                         R.string.thermal_info_xc, R.string.thermal_info_cumulus,
+                                         R.string.thermal_info_clouds};
   private static final long PLAY_STEP_MS = 1000;
   private static final long PLAY_END_PAUSE_MS = 2000;
   private static final long PLAY_POLL_MS = 100;
@@ -65,6 +69,8 @@ public class ThermalPanel
   private final View mLegend;
   @NonNull
   private final LinearLayout mLegendScale;
+  @NonNull
+  private final TextView mDescription;
   @NonNull
   private ThermalForecast.State mState;
   // Set while chips are rebuilt, so their listeners do not select anything.
@@ -137,6 +143,7 @@ public class ThermalPanel
     mDownload = panel.findViewById(R.id.thermal_download);
     mLegend = panel.findViewById(R.id.thermal_legend);
     mLegendScale = panel.findViewById(R.id.thermal_legend_scale);
+    mDescription = panel.findViewById(R.id.thermal_description);
     mState = ThermalForecast.getState().getValue();
 
     mPlay.setOnClickListener(v -> setPlaying(!mPlaying));
@@ -309,35 +316,84 @@ public class ThermalPanel
 
   private void showLegend(@NonNull ThermalForecast.State state)
   {
-    final String key = state.mSource + state.mVariable;
+    // EDL: per file, the colours are read from its tiles once it is loaded.
+    final String key = state.isEdl() && state.mIndex >= 0 && !state.mLoading
+                         ? state.mSource + state.mVariable + "/" + state.mFrames.get(state.mIndex)
+                         : state.mSource + state.mVariable;
     if (key.equals(mBuiltLegend))
       return;
     mBuiltLegend = key;
     mLegendScale.removeAllViews();
     if (state.isEdl())
     {
-      mLegendScale.addView(createText(mContext.getString(R.string.thermal_legend_edl), true));
+      mDescription.setText(R.string.thermal_info_edl);
+      if (state.mIndex < 0 || state.mLoading || state.mFailed)
+        return;
+      ThermalForecast.requestEdlLegend(entries -> {
+        if (!key.equals(mBuiltLegend))
+          return;
+        mLegendScale.removeAllViews();
+        for (Edl.LegendEntry entry : entries)
+        {
+          final String label = entry.mValue == Math.rint(entry.mValue)
+                                 ? String.format(Locale.getDefault(), "%+d", (int) entry.mValue)
+                                 : String.format(Locale.getDefault(), "%+.1f", entry.mValue);
+          addCell(entry.mColor, label);
+        }
+        if (!entries.isEmpty())
+          addUnit("m/s");
+      });
       return;
     }
     final SoaringMeteo.Variable variable = ThermalForecast.SM_VARIABLES.get(state.mVariable);
-    final float density = mContext.getResources().getDisplayMetrics().density;
+    mDescription.setText(SM_INFOS[state.mVariable]);
+    final boolean rainSplit = variable == SoaringMeteo.CLOUDS_RAIN;
     for (int i = 0; i < variable.mColors.length; ++i)
     {
-      final LinearLayout row = new LinearLayout(mContext);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setGravity(Gravity.CENTER_VERTICAL);
-      final View swatch = new View(mContext);
-      // Transparent classes as a light grey frame.
-      final int color = variable.mColors[i];
-      swatch.setBackgroundColor((color >>> 24) == 0 ? 0x22808080 : color | 0xff000000);
-      final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (24 * density), (int) (12 * density));
-      lp.setMarginEnd((int) (8 * density));
-      row.addView(swatch, lp);
-      row.addView(createText(ThermalForecast.classLabel(variable, i), false));
-      mLegendScale.addView(row);
+      // Each cell names the upper limit of its class, the first one "≤", the last one ">".
+      final double limit = variable.mLimits[i];
+      String label = formatLimit(rainSplit && limit > 100 ? limit - 100 : limit);
+      if (i == variable.mColors.length - 1)
+        label =
+            ">" + formatLimit(variable.mLimits[i - 1] > 100 ? variable.mLimits[i - 1] - 100 : variable.mLimits[i - 1]);
+      addCell(variable.mColors[i], label);
     }
-    if (variable == SoaringMeteo.THERMAL_VELOCITY)
-      mLegendScale.addView(createText(mContext.getString(R.string.thermal_legend_velocity_note), false));
+    addUnit(rainSplit ? "% · mm/h" : variable.mUnit);
+  }
+
+  // One colour of the scale with its value below, all cells share the width.
+  private void addCell(int color, @NonNull String label)
+  {
+    final float density = mContext.getResources().getDisplayMetrics().density;
+    final LinearLayout cell = new LinearLayout(mContext);
+    cell.setOrientation(LinearLayout.VERTICAL);
+    final View swatch = new View(mContext);
+    // Transparent classes as a light grey box, so they still show as a class.
+    swatch.setBackgroundColor((color >>> 24) == 0 ? 0x22808080 : color | 0xff000000);
+    cell.addView(swatch, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (12 * density)));
+    final TextView text = createText(label, false);
+    text.setGravity(Gravity.CENTER_HORIZONTAL);
+    text.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10);
+    text.setMaxLines(1);
+    cell.addView(text);
+    mLegendScale.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+  }
+
+  private void addUnit(@NonNull String unit)
+  {
+    final TextView text = createText(unit, true);
+    text.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10);
+    text.setPadding((int) (4 * mContext.getResources().getDisplayMetrics().density), 0, 0, 0);
+    mLegendScale.addView(
+        text, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+  }
+
+  @NonNull
+  private static String formatLimit(double value)
+  {
+    if (value == Math.rint(value))
+      return String.valueOf((long) value);
+    return String.format(Locale.getDefault(), "%.2f", value).replaceAll("0+$", "");
   }
 
   @NonNull

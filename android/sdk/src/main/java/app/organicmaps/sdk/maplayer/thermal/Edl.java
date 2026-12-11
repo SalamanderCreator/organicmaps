@@ -203,6 +203,78 @@ public final class Edl implements LocalTiles.Source
     return decodeAscendancy(color);
   }
 
+  /** One colour of the EDL scale, from the tiles of a downloaded file. */
+  public static final class LegendEntry
+  {
+    public final double mValue;
+    public final int mColor;
+
+    LegendEntry(double value, int color)
+    {
+      mValue = value;
+      mColor = color;
+    }
+  }
+
+  // Legend classes in m/s, the tiles' colours are sorted into them.
+  private static final double LEGEND_STEP = 0.5;
+
+  /**
+   * The colours the file really uses, one per 0.5 m/s class from sink to climb: EDL publishes no scale,
+   * so it is read from the tiles of the lowest zoom.
+   */
+  @NonNull
+  synchronized List<LegendEntry> legend(@NonNull String fileName)
+  {
+    final List<LegendEntry> result = new java.util.ArrayList<>();
+    final Info info = getInfo(fileName);
+    final SQLiteDatabase db = open(fileName);
+    if (info == null || db == null)
+      return result;
+    // Per class: colour -> count.
+    final java.util.TreeMap<Integer, Map<Integer, Integer>> classes = new java.util.TreeMap<>();
+    try (Cursor c = db.rawQuery("SELECT tile_data FROM tiles WHERE zoom_level=? LIMIT 16",
+                                new String[] {String.valueOf(info.mMinZoom)}))
+    {
+      while (c.moveToNext())
+      {
+        final byte[] png = c.getBlob(0);
+        final Bitmap bitmap = BitmapFactory.decodeByteArray(png, 0, png.length);
+        if (bitmap == null)
+          continue;
+        final int w = bitmap.getWidth();
+        final int h = bitmap.getHeight();
+        final int[] pixels = new int[w * h];
+        bitmap.getPixels(pixels, 0, w, 0, 0, w, h);
+        bitmap.recycle();
+        for (int i = 0; i < pixels.length; i += 3)
+        {
+          final double value = decodeAscendancy(pixels[i]);
+          if (Double.isNaN(value))
+            continue;
+          final int cls = (int) Math.round(value / LEGEND_STEP);
+          final Map<Integer, Integer> colors = classes.computeIfAbsent(cls, k -> new HashMap<>());
+          colors.merge(pixels[i], 1, Integer::sum);
+        }
+      }
+    }
+    for (Map.Entry<Integer, Map<Integer, Integer>> entry : classes.entrySet())
+    {
+      int best = 0;
+      int bestCount = -1;
+      for (Map.Entry<Integer, Integer> color : entry.getValue().entrySet())
+      {
+        if (color.getValue() > bestCount)
+        {
+          bestCount = color.getValue();
+          best = color.getKey();
+        }
+      }
+      result.add(new LegendEntry(entry.getKey() * LEGEND_STEP, best));
+    }
+    return result;
+  }
+
   /** XCSoar EDL::DecodeAscendancyPixel: the colours of the EDL palette as m/s, NaN when transparent. */
   static double decodeAscendancy(int argb)
   {
