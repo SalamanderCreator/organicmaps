@@ -1382,10 +1382,18 @@
     <string name="thermal_downloaded">Day stored for offline use</string>
     <!-- Thermal forecast panel: the day is stored, but %d files were not available -->
     <string name="thermal_downloaded_partly">Day stored, %d files not available</string>
-    <!-- Thermal forecast panel: how to read the EDL colours -->
-    <string name="thermal_legend_edl">Colours show rising and sinking air at the chosen pressure level. The value at the map centre is shown below the hour slider.</string>
-    <!-- Thermal forecast panel: note under the climb rate legend -->
-    <string name="thermal_legend_velocity_note">Climb of the thermal itself, your glider\'s sink rate is not subtracted.</string>
+    <!-- Thermal forecast panel: what the climb map shows -->
+    <string name="thermal_info_velocity">How strongly the thermals rise on average, before the sink rate of your glider. From about 1 m/s (orange) they carry a paraglider well, from 2 m/s (turquoise) it is a strong day.</string>
+    <!-- Thermal forecast panel: what the thermal height map shows -->
+    <string name="thermal_info_depth">How high above the ground the thermals reach (up to cloud base or inversion). The more, the higher you climb and the easier a cross-country flight.</string>
+    <!-- Thermal forecast panel: what the XC potential map shows -->
+    <string name="thermal_info_xc">Overall rating for cross-country flights from climb, thermal height and wind, 0 to 100 percent. Green, turquoise and white mean a good XC day.</string>
+    <!-- Thermal forecast panel: what the cumulus map shows -->
+    <string name="thermal_info_cumulus">How thick the cumulus clouds grow. White: nice cumulus marking the thermals. Yellow and red: towering clouds, risk of showers and thunderstorms.</string>
+    <!-- Thermal forecast panel: what the clouds and rain map shows -->
+    <string name="thermal_info_clouds">Grey: total cloud cover, dark means little sun and weak thermals. Colours: rain in mm/h.</string>
+    <!-- Thermal forecast panel: what the EDL map shows -->
+    <string name="thermal_info_edl">Rising (plus) and sinking (minus) air at the chosen height, from thermals, wave and wind over ridges. Shows where the air at that height goes up or down.</string>
     <!-- Thermal forecast panel: day chip for today -->
     <string name="thermal_today">Today</string>
     <!-- Thermal forecast panel: day chip for tomorrow -->

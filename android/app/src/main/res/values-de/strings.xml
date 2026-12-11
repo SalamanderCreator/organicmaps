@@ -1386,10 +1386,18 @@
     <string name="thermal_downloaded">Tag offline gespeichert</string>
     <!-- Thermal forecast panel: the day is stored, but %d files were not available -->
     <string name="thermal_downloaded_partly">Tag gespeichert, %d Dateien nicht verfügbar</string>
-    <!-- Thermal forecast panel: how to read the EDL colours -->
-    <string name="thermal_legend_edl">Die Farben zeigen steigende und sinkende Luft auf der gewählten Druckfläche. Den Wert in der Kartenmitte zeigt die Zeile unter dem Stundenregler.</string>
-    <!-- Thermal forecast panel: note under the climb rate legend -->
-    <string name="thermal_legend_velocity_note">Steigen der Thermik selbst, ohne das Eigensinken des Schirms.</string>
+    <!-- Thermal forecast panel: what the climb map shows -->
+    <string name="thermal_info_velocity">Wie stark die Thermik im Mittel steigt, vor dem Eigensinken deines Schirms. Ab etwa 1 m/s (orange) trägt sie gut, ab 2 m/s (türkis) ist es ein starker Tag.</string>
+    <!-- Thermal forecast panel: what the thermal height map shows -->
+    <string name="thermal_info_depth">Wie hoch über Grund die Thermik reicht (bis zur Wolkenbasis oder Inversion). Je mehr, desto höher kommst du und desto leichter geht Strecke.</string>
+    <!-- Thermal forecast panel: what the XC potential map shows -->
+    <string name="thermal_info_xc">Gesamtnote für Streckenflug aus Steigen, Thermikhöhe und Wind, 0 bis 100 Prozent. Grün, türkis und weiß heißt guter Streckentag.</string>
+    <!-- Thermal forecast panel: what the cumulus map shows -->
+    <string name="thermal_info_cumulus">Wie dick die Quellwolken werden. Weiß: schöne Cumuli, die die Thermik markieren. Gelb und rot: hoch aufquellende Wolken, Schauer- und Gewittergefahr.</string>
+    <!-- Thermal forecast panel: what the clouds and rain map shows -->
+    <string name="thermal_info_clouds">Grau: Bewölkung, dunkel heißt wenig Sonne und schwache Thermik. Farben: Regen in mm/h.</string>
+    <!-- Thermal forecast panel: what the EDL map shows -->
+    <string name="thermal_info_edl">Steigende (plus) und sinkende (minus) Luft in der gewählten Höhe, durch Thermik, Welle und Hangaufwind. Zeigt, wo die Luft in dieser Höhe hoch- oder runtergeht.</string>
     <!-- Thermal forecast panel: day chip for today -->
     <string name="thermal_today">Heute</string>
     <!-- Thermal forecast panel: day chip for tomorrow -->
