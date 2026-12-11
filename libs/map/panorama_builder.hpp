@@ -25,7 +25,7 @@ struct Result
 };
 
 // Reads a few hundred km² of terrain and the peaks of the maps: seconds, not for the UI thread.
-// Empty without terrain at the viewpoint. |eyeAltitude| replaces the terrain height + 2 m, e.g. a summit's.
+// Empty without terrain at the viewpoint. The eye is |eyeHeight| meters above the terrain.
 std::optional<Result> Build(DataSource const & dataSource, terrain::TerrainProvider const & terrain,
-                            ms::LatLon const & center, std::optional<double> eyeAltitude);
+                            ms::LatLon const & center, double eyeHeight);
 }  // namespace panorama

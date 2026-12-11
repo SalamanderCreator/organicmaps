@@ -1398,6 +1398,8 @@
     <string name="panorama_peak_info">%1$s · %2$d m · %3$s · %4$d°</string>
     <!-- Maps&Fly: button that makes the mountain panorama turn with the compass of the phone -->
     <string name="panorama_compass">Mit dem Kompass drehen</string>
+    <!-- Maps&Fly settings: how many meters above the terrain the eye is in the mountain panorama -->
+    <string name="panorama_eye_height_title">Augenhöhe über dem Gelände im Panorama</string>
     <!-- Dialog option: follow the track at once from its closest point, with a straight line to it instead of a route on the roads -->
     <string name="track_follow_direct">Direkt folgen (Luftlinie zum nächstgelegenen Trackpunkt)</string>
     <!-- Navigation panel: ascent (first %s) and descent (second %s) left from the current position to the destination, e.g. 230 m -->

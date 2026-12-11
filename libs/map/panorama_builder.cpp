@@ -28,7 +28,6 @@ struct LevelDef
 LevelDef constexpr kLevels[] = {{8000, 30, 17}, {35000, 100, 14}, {150000, 400, 12}};
 // The peaks of the maps: named peaks show up from zoom 10 in the outdoors style.
 int constexpr kPeaksScale = 12;
-double constexpr kEyeHeight = 2;
 
 std::vector<terrain::panorama::PeakInput> CollectPeaks(DataSource const & dataSource, ms::LatLon const & center,
                                                        double radius)
@@ -60,7 +59,7 @@ std::vector<terrain::panorama::PeakInput> CollectPeaks(DataSource const & dataSo
 }  // namespace
 
 std::optional<Result> Build(DataSource const & dataSource, terrain::TerrainProvider const & terrain,
-                            ms::LatLon const & center, std::optional<double> eyeAltitude)
+                            ms::LatLon const & center, double eyeHeight)
 {
   base::Timer timer;
   terrain::panorama::HeightField field(center);
@@ -76,7 +75,7 @@ std::optional<Result> Build(DataSource const & dataSource, terrain::TerrainProvi
   double const terrainTime = timer.ElapsedSeconds();
 
   Result result;
-  result.m_eyeAltitude = eyeAltitude ? *eyeAltitude : *ground + kEyeHeight;
+  result.m_eyeAltitude = *ground + eyeHeight;
   terrain::panorama::Settings const settings;
   result.m_horizon = terrain::panorama::ComputeHorizon(field, result.m_eyeAltitude, settings);
   double const horizonTime = timer.ElapsedSeconds();

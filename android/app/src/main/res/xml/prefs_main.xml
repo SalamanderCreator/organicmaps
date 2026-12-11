@@ -101,6 +101,13 @@
       android:summary="@string/prefer_terrain_elevation_description"
       android:persistent="false"
       android:order="1"/>
+    <!-- Maps&Fly: the eye above the terrain in the mountain panorama. -->
+    <EditTextPreference
+      android:key="@string/pref_panorama_eye_height"
+      android:title="@string/panorama_eye_height_title"
+      app:singleLineTitle="false"
+      android:persistent="false"
+      android:order="1"/>
     <!-- Maps&Fly: debug mode for the track filter. -->
     <SwitchPreferenceCompat
       android:key="@string/pref_track_debug"

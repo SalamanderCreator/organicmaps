@@ -47402,6 +47402,12 @@ tags = android-app
 en = Turn with the compass
 de = Mit dem Kompass drehen
 
+[panorama_eye_height_title]
+comment = Maps&Fly settings: how many meters above the terrain the eye is in the mountain panorama
+tags = android-app
+en = Eye height above the terrain in the panorama
+de = Augenhöhe über dem Gelände im Panorama
+
 [track_follow_direct]
 comment = Dialog option: follow the track at once from its closest point, with a straight line to it instead of a route on the roads
 tags = android-app
