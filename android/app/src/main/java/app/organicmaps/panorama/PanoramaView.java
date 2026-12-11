@@ -18,6 +18,7 @@ import app.organicmaps.sdk.panorama.Panorama;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Maps&Fly: draws a {@link Panorama} like the udeuschle.de panoramas: the terrain colored by its distance, the
@@ -355,7 +356,8 @@ public class PanoramaView extends View
       float base = py - gap;
       canvas.drawLine(px, py - markerSize, px, base, mLine);
 
-      String label = data.peakNames[peak] + "  " + Math.round(data.peakAltitudes[peak]);
+      String label = data.peakNames[peak] + "  " + Math.round(data.peakAltitudes[peak]) + " m · "
+                   + formatDistance(data.peakDistances[peak]);
       canvas.save();
       canvas.rotate(-90, px, base);
       float textY = base + mText.getTextSize() / 3;
@@ -425,6 +427,14 @@ public class PanoramaView extends View
     invalidate();
     if (mListener != null)
       mListener.onPeakSelected(found);
+  }
+
+  /** The straight-line distance, e.g. "4.2 km" or "37 km". */
+  @NonNull
+  static String formatDistance(float meters)
+  {
+    float km = meters / 1000f;
+    return String.format(Locale.getDefault(), km < 10 ? "%.1f km" : "%.0f km", km);
   }
 
   private static int colorOf(float distance)

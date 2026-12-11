@@ -20,7 +20,6 @@ import app.organicmaps.base.BaseMwmFragment;
 import app.organicmaps.sdk.panorama.Panorama;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
-import java.util.Locale;
 
 /**
  * Maps&Fly: the mountain panorama of a place (package G1). It turns with the compass, or by swiping.
@@ -231,8 +230,7 @@ public class PanoramaFragment extends BaseMwmFragment implements SensorEventList
       showSummary();
       return;
     }
-    float distanceKm = mData.peakDistances[peak] / 1000f;
-    String distance = String.format(Locale.getDefault(), distanceKm < 10 ? "%.1f km" : "%.0f km", distanceKm);
+    String distance = PanoramaView.formatDistance(mData.peakDistances[peak]);
     int azimuth = Math.round(mData.peakAzimuths[peak]) % 360;
     mInfo.setVisibility(View.VISIBLE);
     mInfo.setText(getString(R.string.panorama_peak_info, mData.peakNames[peak], Math.round(mData.peakAltitudes[peak]),
