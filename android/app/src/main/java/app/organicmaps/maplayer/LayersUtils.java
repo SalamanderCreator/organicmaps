@@ -23,6 +23,7 @@ public class LayersUtils
     overlays.add(Mode.WATERSPORT);
     overlays.add(Mode.DISTANCE);
     overlays.add(Mode.RAIN_RADAR);
+    overlays.add(Mode.THERMAL);
     // Maps&Fly hides the subway layer; traffic is not offered upstream either.
     // The Satellite toggle is a quick on/off for an already-configured source; configuration lives in
     // Settings, so only offer the button once a server URL is set.

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly F1/F2: thermal forecast panel on the map, filled by ThermalPanel. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:layout_marginHorizontal="@dimen/margin_base"
+  android:layout_marginBottom="@dimen/margin_half"
+  app:cardBackgroundColor="?attr/cardBackground"
+  app:cardCornerRadius="@dimen/margin_half"
+  app:cardElevation="4dp">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/margin_half_plus"
+    android:paddingTop="@dimen/margin_half">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal">
+      <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView
+          android:id="@+id/thermal_time"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:textAppearance="@style/MwmTextAppearance.Body2"
+          android:textColor="?android:attr/textColorPrimary"
+          android:textStyle="bold"
+          tools:text="Fr 11.12. 13:00" />
+        <TextView
+          android:id="@+id/thermal_credit"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:textAppearance="@style/MwmTextAppearance.Body4"
+          android:textColor="?android:attr/textColorSecondary"
+          tools:text="soaringmeteo.org (WRF 2 km)" />
+      </LinearLayout>
+      <ImageButton
+        android:id="@+id/thermal_legend_button"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="@dimen/margin_quarter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/layer_opacity"
+        android:src="@drawable/ic_info_outline"
+        app:tint="?iconTint" />
+      <ImageButton
+        android:id="@+id/thermal_download"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="@dimen/margin_quarter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/thermal_download_day"
+        android:src="@drawable/ic_download"
+        app:tint="?iconTint" />
+      <ImageButton
+        android:id="@+id/thermal_play"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="@dimen/margin_quarter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/rain_radar_play"
+        android:src="@drawable/ic_play"
+        app:tint="?iconTint" />
+      <ImageButton
+        android:id="@+id/thermal_close"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="@dimen/margin_quarter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/close"
+        android:src="@drawable/ic_close"
+        app:tint="?iconTint" />
+    </LinearLayout>
+    <!-- Source, day and map each in a row of their own. -->
+    <com.google.android.material.chip.ChipGroup
+      android:id="@+id/thermal_sources"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      app:selectionRequired="true"
+      app:singleLine="true"
+      app:singleSelection="true" />
+    <HorizontalScrollView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:scrollbars="none">
+      <com.google.android.material.chip.ChipGroup
+        android:id="@+id/thermal_days"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleLine="true"
+        app:singleSelection="true" />
+    </HorizontalScrollView>
+    <HorizontalScrollView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:scrollbars="none">
+      <com.google.android.material.chip.ChipGroup
+        android:id="@+id/thermal_variables"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleLine="true"
+        app:singleSelection="true" />
+    </HorizontalScrollView>
+    <!-- What the map shows and its colour scale, always visible. -->
+    <TextView
+      android:id="@+id/thermal_description"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:textAppearance="@style/MwmTextAppearance.Body4"
+      android:textColor="?android:attr/textColorSecondary"
+      tools:text="Wie stark die Thermik steigt." />
+    <LinearLayout
+      android:id="@+id/thermal_legend_scale"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:paddingTop="@dimen/margin_quarter" />
+    <com.google.android.material.slider.Slider
+      android:id="@+id/thermal_slider"
+      style="@style/MwmWidget.Slider"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:stepSize="1"
+      android:valueFrom="0"
+      android:valueTo="1"
+      app:labelBehavior="gone" />
+    <!-- Value at the map centre (the cross), download state. -->
+    <TextView
+      android:id="@+id/thermal_status"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:paddingBottom="@dimen/margin_half"
+      android:textAppearance="@style/MwmTextAppearance.Body4"
+      android:textColor="?android:attr/textColorSecondary"
+      tools:text="Kartenmitte: 1,5–1,75 m/s" />
+    <!-- Behind the i button: opacity. -->
+    <LinearLayout
+      android:id="@+id/thermal_legend"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingBottom="@dimen/margin_half"
+      android:visibility="gone"
+      tools:visibility="visible">
+      <TextView
+        android:id="@+id/thermal_opacity_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/MwmTextAppearance.Body4"
+        android:textColor="?android:attr/textColorPrimary"
+        tools:text="Deckkraft 60 %" />
+      <com.google.android.material.slider.Slider
+        android:id="@+id/thermal_opacity"
+        style="@style/MwmWidget.Slider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stepSize="5"
+        android:valueFrom="10"
+        android:valueTo="100"
+        app:labelBehavior="gone" />
+    </LinearLayout>
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

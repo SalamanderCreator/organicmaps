@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="54dp"
+    android:height="54dp"
+    android:viewportWidth="54"
+    android:viewportHeight="54">
+  <group>
+    <clip-path
+        android:pathData="M10,0L44,0A10,10 0,0 1,54 10L54,44A10,10 0,0 1,44 54L10,54A10,10 0,0 1,0 44L0,10A10,10 0,0 1,10 0z"/>
+    <path
+        android:pathData="M0,0h54v54h-54z"
+        android:fillColor="#242020"/>
+    <!-- Maps&Fly: thermal forecast, a cumulus cloud fed by rising air. -->
+    <path
+        android:pathData="M17,22a5,5 0,0 1,1.5 -9.8a8,8 0,0 1,15 -1a5.5,5.5 0,0 1,2.5 10.8z"
+        android:strokeColor="#496149"
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"/>
+    <path
+        android:pathData="M27,44v-16M22.5,32.5l4.5,-4.5l4.5,4.5M18,44c-2,-4 2,-6 0,-10M36,44c2,-4 -2,-6 0,-10"
+        android:strokeColor="#496149"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"/>
+  </group>
+</vector>

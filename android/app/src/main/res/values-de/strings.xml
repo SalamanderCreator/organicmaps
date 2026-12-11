@@ -1348,6 +1348,60 @@
     <string name="rain_radar_error_network">keine Verbindung</string>
     <!-- Rain radar panel: the server answered with something that is not an image -->
     <string name="rain_radar_error_image">kein Bild vom Server</string>
+    <!-- Map layers menu: toggle button for the thermal forecast maps -->
+    <string name="button_layer_thermal">Thermik</string>
+    <!-- Thermal forecast panel: button that downloads the whole selected day for offline use -->
+    <string name="thermal_download_day">Tag für offline laden</string>
+    <!-- Thermal forecast panel: map of the thermal climb rate -->
+    <string name="thermal_var_velocity">Steigen</string>
+    <!-- Thermal forecast panel: map of the usable thermal height above ground (soaring layer depth) -->
+    <string name="thermal_var_depth">Thermikhöhe</string>
+    <!-- Thermal forecast panel: map of the cross-country flying potential -->
+    <string name="thermal_var_xc">XC-Potenzial</string>
+    <!-- Thermal forecast panel: map of the depth of cumulus clouds -->
+    <string name="thermal_var_cumulus">Cumulus</string>
+    <!-- Thermal forecast panel: map of the cloud cover and rain -->
+    <string name="thermal_var_clouds">Wolken/Regen</string>
+    <!-- Thermal forecast panel: pressure level of EDL, %1$d is hPa, %2$d the approximate height in metres -->
+    <string name="thermal_edl_level">%1$d hPa (~%2$d m)</string>
+    <!-- Thermal forecast panel: data source and model -->
+    <string name="thermal_credit_soaringmeteo">soaringmeteo.org · WRF 2 km Alpen (private Nutzung)</string>
+    <!-- Thermal forecast panel: data source -->
+    <string name="thermal_credit_edl">EDL Soaring · Vertikalbewegung (private Nutzung)</string>
+    <!-- Thermal forecast panel: the forecast list is being loaded -->
+    <string name="thermal_loading">Thermikvorhersage wird geladen…</string>
+    <!-- Thermal forecast panel: the forecast could not be loaded and nothing is stored offline -->
+    <string name="thermal_failed">Thermikvorhersage nicht verfügbar</string>
+    <!-- Thermal forecast panel: the map of this hour is being downloaded, %s is the clock time -->
+    <string name="thermal_hour_loading">%s · wird geladen…</string>
+    <!-- Thermal forecast panel: there is no map for this hour, %s is the clock time -->
+    <string name="thermal_hour_missing">%s · nicht verfügbar</string>
+    <!-- Thermal forecast panel: forecast value at the centre of the map, %s is the value -->
+    <string name="thermal_value_at_center">Kartenmitte: %s</string>
+    <!-- Thermal forecast panel: no forecast value at the centre of the map -->
+    <string name="thermal_no_value">keine Daten</string>
+    <!-- Thermal forecast panel: offline download of the day, %1$d of %2$d files -->
+    <string name="thermal_downloading">Tag wird geladen: %1$d von %2$d</string>
+    <!-- Thermal forecast panel: the day is stored for offline use -->
+    <string name="thermal_downloaded">Tag offline gespeichert</string>
+    <!-- Thermal forecast panel: the day is stored, but %d files were not available -->
+    <string name="thermal_downloaded_partly">Tag gespeichert, %d Dateien nicht verfügbar</string>
+    <!-- Thermal forecast panel: what the climb map shows -->
+    <string name="thermal_info_velocity">Wie stark die Thermik im Mittel steigt, vor dem Eigensinken deines Schirms. Ab etwa 1 m/s (orange) trägt sie gut, ab 2 m/s (türkis) ist es ein starker Tag.</string>
+    <!-- Thermal forecast panel: what the thermal height map shows -->
+    <string name="thermal_info_depth">Wie hoch über Grund die Thermik reicht (bis zur Wolkenbasis oder Inversion). Je mehr, desto höher kommst du und desto leichter geht Strecke.</string>
+    <!-- Thermal forecast panel: what the XC potential map shows -->
+    <string name="thermal_info_xc">Gesamtnote für Streckenflug aus Steigen, Thermikhöhe und Wind, 0 bis 100 Prozent. Grün, türkis und weiß heißt guter Streckentag.</string>
+    <!-- Thermal forecast panel: what the cumulus map shows -->
+    <string name="thermal_info_cumulus">Wie dick die Quellwolken werden. Weiß: schöne Cumuli, die die Thermik markieren. Gelb und rot: hoch aufquellende Wolken, Schauer- und Gewittergefahr.</string>
+    <!-- Thermal forecast panel: what the clouds and rain map shows -->
+    <string name="thermal_info_clouds">Grau: Bewölkung, dunkel heißt wenig Sonne und schwache Thermik. Farben: Regen in mm/h.</string>
+    <!-- Thermal forecast panel: what the EDL map shows -->
+    <string name="thermal_info_edl">Steigende (plus) und sinkende (minus) Luft in der gewählten Höhe, durch Thermik, Welle und Hangaufwind. Zeigt, wo die Luft in dieser Höhe hoch- oder runtergeht.</string>
+    <!-- Thermal forecast panel: day chip for today -->
+    <string name="thermal_today">Heute</string>
+    <!-- Thermal forecast panel: day chip for tomorrow -->
+    <string name="thermal_tomorrow">Morgen</string>
     <!-- Settings group: map display -->
     <string name="prefs_group_map">Karte und Anzeige</string>
     <!-- Settings group: track recording, off-track alarm and elevations -->

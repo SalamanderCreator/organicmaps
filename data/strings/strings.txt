@@ -47246,6 +47246,170 @@ tags = android-app
 en = no image from the server
 de = kein Bild vom Server
 
+[button_layer_thermal]
+comment = Map layers menu: toggle button for the thermal forecast maps
+tags = android-app
+en = Thermals
+de = Thermik
+
+[thermal_download_day]
+comment = Thermal forecast panel: button that downloads the whole selected day for offline use
+tags = android-app
+en = Load day for offline use
+de = Tag für offline laden
+
+[thermal_var_velocity]
+comment = Thermal forecast panel: map of the thermal climb rate
+tags = android-app
+en = Climb
+de = Steigen
+
+[thermal_var_depth]
+comment = Thermal forecast panel: map of the usable thermal height above ground (soaring layer depth)
+tags = android-app
+en = Thermal height
+de = Thermikhöhe
+
+[thermal_var_xc]
+comment = Thermal forecast panel: map of the cross-country flying potential
+tags = android-app
+en = XC potential
+de = XC-Potenzial
+
+[thermal_var_cumulus]
+comment = Thermal forecast panel: map of the depth of cumulus clouds
+tags = android-app
+en = Cumulus
+de = Cumulus
+
+[thermal_var_clouds]
+comment = Thermal forecast panel: map of the cloud cover and rain
+tags = android-app
+en = Clouds/rain
+de = Wolken/Regen
+
+[thermal_edl_level]
+comment = Thermal forecast panel: pressure level of EDL, %1$d is hPa, %2$d the approximate height in metres
+tags = android-app
+en = %1$d hPa (~%2$d m)
+de = %1$d hPa (~%2$d m)
+
+[thermal_credit_soaringmeteo]
+comment = Thermal forecast panel: data source and model
+tags = android-app
+en = soaringmeteo.org · WRF 2 km Alps (private use)
+de = soaringmeteo.org · WRF 2 km Alpen (private Nutzung)
+
+[thermal_credit_edl]
+comment = Thermal forecast panel: data source
+tags = android-app
+en = EDL Soaring · vertical speed (private use)
+de = EDL Soaring · Vertikalbewegung (private Nutzung)
+
+[thermal_loading]
+comment = Thermal forecast panel: the forecast list is being loaded
+tags = android-app
+en = Loading thermal forecast…
+de = Thermikvorhersage wird geladen…
+
+[thermal_failed]
+comment = Thermal forecast panel: the forecast could not be loaded and nothing is stored offline
+tags = android-app
+en = Thermal forecast not available
+de = Thermikvorhersage nicht verfügbar
+
+[thermal_hour_loading]
+comment = Thermal forecast panel: the map of this hour is being downloaded, %s is the clock time
+tags = android-app
+en = %s · loading…
+de = %s · wird geladen…
+
+[thermal_hour_missing]
+comment = Thermal forecast panel: there is no map for this hour, %s is the clock time
+tags = android-app
+en = %s · not available
+de = %s · nicht verfügbar
+
+[thermal_value_at_center]
+comment = Thermal forecast panel: forecast value at the centre of the map, %s is the value
+tags = android-app
+en = Map centre: %s
+de = Kartenmitte: %s
+
+[thermal_no_value]
+comment = Thermal forecast panel: no forecast value at the centre of the map
+tags = android-app
+en = no data
+de = keine Daten
+
+[thermal_downloading]
+comment = Thermal forecast panel: offline download of the day, %1$d of %2$d files
+tags = android-app
+en = Loading day: %1$d of %2$d
+de = Tag wird geladen: %1$d von %2$d
+
+[thermal_downloaded]
+comment = Thermal forecast panel: the day is stored for offline use
+tags = android-app
+en = Day stored for offline use
+de = Tag offline gespeichert
+
+[thermal_downloaded_partly]
+comment = Thermal forecast panel: the day is stored, but %d files were not available
+tags = android-app
+en = Day stored, %d files not available
+de = Tag gespeichert, %d Dateien nicht verfügbar
+
+
+
+[thermal_info_velocity]
+comment = Thermal forecast panel: what the climb map shows
+tags = android-app
+en = How strongly the thermals rise on average, before the sink rate of your glider. From about 1 m/s (orange) they carry a paraglider well, from 2 m/s (turquoise) it is a strong day.
+de = Wie stark die Thermik im Mittel steigt, vor dem Eigensinken deines Schirms. Ab etwa 1 m/s (orange) trägt sie gut, ab 2 m/s (türkis) ist es ein starker Tag.
+
+[thermal_info_depth]
+comment = Thermal forecast panel: what the thermal height map shows
+tags = android-app
+en = How high above the ground the thermals reach (up to cloud base or inversion). The more, the higher you climb and the easier a cross-country flight.
+de = Wie hoch über Grund die Thermik reicht (bis zur Wolkenbasis oder Inversion). Je mehr, desto höher kommst du und desto leichter geht Strecke.
+
+[thermal_info_xc]
+comment = Thermal forecast panel: what the XC potential map shows
+tags = android-app
+en = Overall rating for cross-country flights from climb, thermal height and wind, 0 to 100 percent. Green, turquoise and white mean a good XC day.
+de = Gesamtnote für Streckenflug aus Steigen, Thermikhöhe und Wind, 0 bis 100 Prozent. Grün, türkis und weiß heißt guter Streckentag.
+
+[thermal_info_cumulus]
+comment = Thermal forecast panel: what the cumulus map shows
+tags = android-app
+en = How thick the cumulus clouds grow. White: nice cumulus marking the thermals. Yellow and red: towering clouds, risk of showers and thunderstorms.
+de = Wie dick die Quellwolken werden. Weiß: schöne Cumuli, die die Thermik markieren. Gelb und rot: hoch aufquellende Wolken, Schauer- und Gewittergefahr.
+
+[thermal_info_clouds]
+comment = Thermal forecast panel: what the clouds and rain map shows
+tags = android-app
+en = Grey: total cloud cover, dark means little sun and weak thermals. Colours: rain in mm/h.
+de = Grau: Bewölkung, dunkel heißt wenig Sonne und schwache Thermik. Farben: Regen in mm/h.
+
+[thermal_info_edl]
+comment = Thermal forecast panel: what the EDL map shows
+tags = android-app
+en = Rising (plus) and sinking (minus) air at the chosen height, from thermals, wave and wind over ridges. Shows where the air at that height goes up or down.
+de = Steigende (plus) und sinkende (minus) Luft in der gewählten Höhe, durch Thermik, Welle und Hangaufwind. Zeigt, wo die Luft in dieser Höhe hoch- oder runtergeht.
+
+[thermal_today]
+comment = Thermal forecast panel: day chip for today
+tags = android-app
+en = Today
+de = Heute
+
+[thermal_tomorrow]
+comment = Thermal forecast panel: day chip for tomorrow
+tags = android-app
+en = Tomorrow
+de = Morgen
+
 [prefs_group_map]
 comment = Settings group: map display
 tags = android-app

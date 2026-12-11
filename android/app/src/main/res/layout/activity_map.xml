@@ -67,8 +67,8 @@
       tools:text="Trackabweichung: 60 m"
       tools:visibility="visible" />
 
-    <!-- Maps&Fly: the layer settings (long press in the layers menu) and the rain radar time
-         slider. Moved above the bottom buttons in MwmActivity.updateBottomWidgetsOffset. -->
+    <!-- Maps&Fly: the layer settings (long press in the layers menu), the rain radar time
+         slider and the thermal forecast panel. Moved above the bottom buttons in MwmActivity.updateBottomWidgetsOffset. -->
     <LinearLayout
       android:id="@+id/map_bottom_panels"
       android:layout_width="match_parent"
@@ -184,6 +184,10 @@
             tools:visibility="visible" />
         </LinearLayout>
       </com.google.android.material.card.MaterialCardView>
+      <include
+        android:id="@+id/thermal_panel"
+        layout="@layout/thermal_panel"
+        android:visibility="gone" />
     </LinearLayout>
   </RelativeLayout>
   <androidx.fragment.app.FragmentContainerView

@@ -1344,6 +1344,60 @@
     <string name="rain_radar_error_network">no connection</string>
     <!-- Rain radar panel: the server answered with something that is not an image -->
     <string name="rain_radar_error_image">no image from the server</string>
+    <!-- Map layers menu: toggle button for the thermal forecast maps -->
+    <string name="button_layer_thermal">Thermals</string>
+    <!-- Thermal forecast panel: button that downloads the whole selected day for offline use -->
+    <string name="thermal_download_day">Load day for offline use</string>
+    <!-- Thermal forecast panel: map of the thermal climb rate -->
+    <string name="thermal_var_velocity">Climb</string>
+    <!-- Thermal forecast panel: map of the usable thermal height above ground (soaring layer depth) -->
+    <string name="thermal_var_depth">Thermal height</string>
+    <!-- Thermal forecast panel: map of the cross-country flying potential -->
+    <string name="thermal_var_xc">XC potential</string>
+    <!-- Thermal forecast panel: map of the depth of cumulus clouds -->
+    <string name="thermal_var_cumulus">Cumulus</string>
+    <!-- Thermal forecast panel: map of the cloud cover and rain -->
+    <string name="thermal_var_clouds">Clouds/rain</string>
+    <!-- Thermal forecast panel: pressure level of EDL, %1$d is hPa, %2$d the approximate height in metres -->
+    <string name="thermal_edl_level">%1$d hPa (~%2$d m)</string>
+    <!-- Thermal forecast panel: data source and model -->
+    <string name="thermal_credit_soaringmeteo">soaringmeteo.org · WRF 2 km Alps (private use)</string>
+    <!-- Thermal forecast panel: data source -->
+    <string name="thermal_credit_edl">EDL Soaring · vertical speed (private use)</string>
+    <!-- Thermal forecast panel: the forecast list is being loaded -->
+    <string name="thermal_loading">Loading thermal forecast…</string>
+    <!-- Thermal forecast panel: the forecast could not be loaded and nothing is stored offline -->
+    <string name="thermal_failed">Thermal forecast not available</string>
+    <!-- Thermal forecast panel: the map of this hour is being downloaded, %s is the clock time -->
+    <string name="thermal_hour_loading">%s · loading…</string>
+    <!-- Thermal forecast panel: there is no map for this hour, %s is the clock time -->
+    <string name="thermal_hour_missing">%s · not available</string>
+    <!-- Thermal forecast panel: forecast value at the centre of the map, %s is the value -->
+    <string name="thermal_value_at_center">Map centre: %s</string>
+    <!-- Thermal forecast panel: no forecast value at the centre of the map -->
+    <string name="thermal_no_value">no data</string>
+    <!-- Thermal forecast panel: offline download of the day, %1$d of %2$d files -->
+    <string name="thermal_downloading">Loading day: %1$d of %2$d</string>
+    <!-- Thermal forecast panel: the day is stored for offline use -->
+    <string name="thermal_downloaded">Day stored for offline use</string>
+    <!-- Thermal forecast panel: the day is stored, but %d files were not available -->
+    <string name="thermal_downloaded_partly">Day stored, %d files not available</string>
+    <!-- Thermal forecast panel: what the climb map shows -->
+    <string name="thermal_info_velocity">How strongly the thermals rise on average, before the sink rate of your glider. From about 1 m/s (orange) they carry a paraglider well, from 2 m/s (turquoise) it is a strong day.</string>
+    <!-- Thermal forecast panel: what the thermal height map shows -->
+    <string name="thermal_info_depth">How high above the ground the thermals reach (up to cloud base or inversion). The more, the higher you climb and the easier a cross-country flight.</string>
+    <!-- Thermal forecast panel: what the XC potential map shows -->
+    <string name="thermal_info_xc">Overall rating for cross-country flights from climb, thermal height and wind, 0 to 100 percent. Green, turquoise and white mean a good XC day.</string>
+    <!-- Thermal forecast panel: what the cumulus map shows -->
+    <string name="thermal_info_cumulus">How thick the cumulus clouds grow. White: nice cumulus marking the thermals. Yellow and red: towering clouds, risk of showers and thunderstorms.</string>
+    <!-- Thermal forecast panel: what the clouds and rain map shows -->
+    <string name="thermal_info_clouds">Grey: total cloud cover, dark means little sun and weak thermals. Colours: rain in mm/h.</string>
+    <!-- Thermal forecast panel: what the EDL map shows -->
+    <string name="thermal_info_edl">Rising (plus) and sinking (minus) air at the chosen height, from thermals, wave and wind over ridges. Shows where the air at that height goes up or down.</string>
+    <!-- Thermal forecast panel: day chip for today -->
+    <string name="thermal_today">Today</string>
+    <!-- Thermal forecast panel: day chip for tomorrow -->
+    <string name="thermal_tomorrow">Tomorrow</string>
     <!-- Settings group: map display -->
     <string name="prefs_group_map">Map and display</string>
     <!-- Settings group: track recording, off-track alarm and elevations -->

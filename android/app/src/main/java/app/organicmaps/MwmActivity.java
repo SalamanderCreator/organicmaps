@@ -78,6 +78,7 @@ import app.organicmaps.maplayer.FlightSiteSheet;
 import app.organicmaps.maplayer.FlightRater;
 import app.organicmaps.maplayer.FlightWeatherSheet;
 import app.organicmaps.maplayer.RainRadarPanel;
+import app.organicmaps.maplayer.ThermalPanel;
 import app.organicmaps.maplayer.ToggleMapLayerFragment;
 import app.organicmaps.maplayer.WatersportSheet;
 import app.organicmaps.routing.NavigationController;
@@ -115,6 +116,7 @@ import app.organicmaps.sdk.maplayer.isolines.IsolinesState;
 import app.organicmaps.sdk.maplayer.WatersportLayer;
 import app.organicmaps.sdk.maplayer.flight.FlightLayer;
 import app.organicmaps.sdk.maplayer.radar.RainRadar;
+import app.organicmaps.sdk.maplayer.thermal.ThermalForecast;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingOptions;
 import app.organicmaps.sdk.routing.TrackFollowing;
@@ -593,6 +595,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
         buttons.updateLayerButton();
     };
     mRainRadarPanel = new RainRadarPanel(findViewById(R.id.rain_radar_panel), this, updateLayerButton);
+    new ThermalPanel(findViewById(R.id.thermal_panel), this, updateLayerButton);
     mLayerSettingsPanel = new LayerSettingsPanel(findViewById(R.id.layer_settings_panel), updateLayerButton);
     // We don't need to manually handle removing the observers it follows the activity lifecycle
     mMapButtonsViewModel.getBottomButtonsHeight().observe(this, this::onMapBottomButtonsHeightChange);
@@ -1071,6 +1074,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     super.onResume();
     // Maps&Fly: the radar frames age; also turns a radar left on at the last start back on.
     RainRadar.refreshIfStale(this);
+    ThermalForecast.refreshIfStale(this);
     ThemeSwitcher.INSTANCE.synchronizeApplicationTheme();
     ThemeSwitcher.INSTANCE.synchronizeMapStyle(this, mMapController.isRenderingActive());
     makeNavigationBarTransparentInLightMode();
