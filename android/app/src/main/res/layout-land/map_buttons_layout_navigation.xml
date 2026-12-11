@@ -55,7 +55,7 @@
       android:visibility="gone"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintStart_toEndOf="@+id/track_recording_status"
-      app:srcCompat="@drawable/ic_layers_camper"
+      app:srcCompat="@drawable/ic_camper_button"
       tools:visibility="visible" />
     <include
       layout="@layout/map_buttons_zoom"

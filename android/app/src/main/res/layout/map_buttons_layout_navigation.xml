@@ -44,7 +44,7 @@
       android:visibility="gone"
       app:layout_constraintBottom_toTopOf="@+id/btn_search"
       app:layout_constraintStart_toStartOf="parent"
-      app:srcCompat="@drawable/ic_layers_camper"
+      app:srcCompat="@drawable/ic_camper_button"
       tools:visibility="visible" />
     <include
       layout="@layout/map_buttons_bookmarks"
