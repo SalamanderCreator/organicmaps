@@ -84,6 +84,16 @@ class MapButtonsViewModel : ViewModel() {
         }
     }
 
+    // Maps&Fly: height of the collapsed navigation menu, which the navigation buttons stay above.
+    private val _navMenuHeight = MutableLiveData(0)
+    val navMenuHeight: LiveData<Int> = _navMenuHeight
+
+    fun setNavMenuHeight(height: Int) {
+        if (_navMenuHeight.value != height) {
+            _navMenuHeight.value = height
+        }
+    }
+
     fun setTopHeaderHeight(height: Int) {
         // Layout listeners call this on every pass; skip redundant updates so the search sheet's
         // expanded offset is recomputed only when the height actually changes.

@@ -1363,7 +1363,11 @@ public class MwmActivity extends BaseMwmFragmentActivity
     final View navBottomSheetLineFrame = findViewById(R.id.line_frame);
     final View navBottomSheetNavBar = findViewById(R.id.nav_bottom_sheet_nav_bar);
     if (navBottomSheetLineFrame != null)
+    {
       offsetY = Math.max(offsetY, navBottomSheetLineFrame.getHeight() + navBottomSheetNavBar.getHeight());
+      // The map buttons frame already keeps clear of the system navigation bar.
+      mMapButtonsViewModel.setNavMenuHeight(navBottomSheetLineFrame.getHeight());
+    }
     findViewById(R.id.map_bottom_panels).setTranslationY(-offsetY);
     if (mDisplayManager.isDeviceDisplayUsed())
     {

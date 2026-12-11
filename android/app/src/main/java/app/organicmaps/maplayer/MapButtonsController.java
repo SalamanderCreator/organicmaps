@@ -96,6 +96,7 @@ public class MapButtonsController extends Fragment
   };
   private final Observer<Integer> mTopButtonMarginObserver = this::updateTopButtonsMargin;
   private final Observer<Integer> mTopBannerOffsetObserver = this::moveTopButtonsBelowBanner;
+  private final Observer<Integer> mNavMenuHeightObserver = this::moveAboveNavMenu;
 
   @Nullable
   @Override
@@ -152,6 +153,12 @@ public class MapButtonsController extends Fragment
     }
     mMapButtonsViewModel.setTopButtonsMarginTop(-1);
     mTrackRecordingStatusButton = mFrame.findViewById(R.id.track_recording_status);
+    // Maps&Fly: no track recording button while driving, it would only take room from the car widgets.
+    if (mTrackRecordingStatusButton != null && RoutingController.get().isVehicleNavigation())
+    {
+      UiUtils.hide(mTrackRecordingStatusButton);
+      mTrackRecordingStatusButton = null;
+    }
     if (mTrackRecordingStatusButton != null)
       mTrackRecordingStatusButton.setOnClickListener(
           view -> mMapButtonClickListener.onMapButtonClick(MapButtons.trackRecordingStatus));
@@ -251,10 +258,33 @@ public class MapButtonsController extends Fragment
     return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
   }
 
+  private boolean isNavigationLayout()
+  {
+    return mMapButtonsViewModel.getLayoutMode().getValue() == LayoutMode.navigation;
+  }
+
+  // Maps&Fly: the navigation buttons sit just above the collapsed navigation menu, whose height varies.
+  private void moveAboveNavMenu(int navMenuHeight)
+  {
+    if (!isNavigationLayout() || navMenuHeight <= 0)
+      return;
+    for (final View frame : new View[] {mInnerLeftButtonsFrame, mInnerRightButtonsFrame})
+    {
+      if (frame == null || !"above_nav_menu".equals(frame.getTag()))
+        continue;
+      final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) frame.getLayoutParams();
+      if (params.bottomMargin == navMenuHeight)
+        continue;
+      params.bottomMargin = navMenuHeight;
+      frame.setLayoutParams(params);
+    }
+  }
+
   // Maps&Fly: the off-track banner covers the top of the map.
   private void moveTopButtonsBelowBanner(int offset)
   {
-    if (mTrackRecordingStatusButton != null)
+    // In navigation the track recording button is a bottom button.
+    if (mTrackRecordingStatusButton != null && !isNavigationLayout())
       mTrackRecordingStatusButton.setTranslationY(offset);
     final View topButtons = mFrame.findViewById(R.id.map_buttons_top);
     if (topButtons != null)
@@ -263,7 +293,7 @@ public class MapButtonsController extends Fragment
 
   private void updateTopButtonsMargin(int margin)
   {
-    if (margin == -1 || mTrackRecordingStatusButton == null)
+    if (margin == -1 || mTrackRecordingStatusButton == null || isNavigationLayout())
       return;
     ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) mTrackRecordingStatusButton.getLayoutParams();
     params.topMargin = margin;
@@ -497,6 +527,7 @@ public class MapButtonsController extends Fragment
     mMapButtonsViewModel.getTrackRecorderState().observe(viewLifecycleOwner, mTrackRecorderObserver);
     mMapButtonsViewModel.getTopButtonsMarginTop().observe(viewLifecycleOwner, mTopButtonMarginObserver);
     mMapButtonsViewModel.getTopBannerOffset().observe(viewLifecycleOwner, mTopBannerOffsetObserver);
+    mMapButtonsViewModel.getNavMenuHeight().observe(viewLifecycleOwner, mNavMenuHeightObserver);
     Framework.nativeSetMapAzimuthListener(mCompass);
   }
 
