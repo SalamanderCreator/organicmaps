@@ -57,7 +57,6 @@ public class MapButtonsController extends Fragment
 {
   Map<MapButtons, View> mButtonsMap;
   private View mFrame;
-  private View mInnerLeftButtonsFrame;
   private View mInnerRightButtonsFrame;
   @Nullable
   private LayersButton mToggleMapLayerButton;
@@ -114,7 +113,6 @@ public class MapButtonsController extends Fragment
     else
       mFrame = inflater.inflate(R.layout.map_buttons_layout_regular, container, false);
 
-    mInnerLeftButtonsFrame = mFrame.findViewById(R.id.map_buttons_inner_left);
     mInnerRightButtonsFrame = mFrame.findViewById(R.id.map_buttons_inner_right);
     final View zoomFrame = mFrame.findViewById(R.id.zoom_buttons_container);
     mFrame.findViewById(R.id.nav_zoom_in)
@@ -268,16 +266,14 @@ public class MapButtonsController extends Fragment
   {
     if (!isNavigationLayout() || navMenuHeight <= 0)
       return;
-    for (final View frame : new View[] {mInnerLeftButtonsFrame, mInnerRightButtonsFrame})
-    {
-      if (frame == null || !"above_nav_menu".equals(frame.getTag()))
-        continue;
-      final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) frame.getLayoutParams();
-      if (params.bottomMargin == navMenuHeight)
-        continue;
-      params.bottomMargin = navMenuHeight;
-      frame.setLayoutParams(params);
-    }
+    final View frame = mInnerRightButtonsFrame;
+    if (frame == null || !"above_nav_menu".equals(frame.getTag()))
+      return;
+    final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) frame.getLayoutParams();
+    if (params.bottomMargin == navMenuHeight)
+      return;
+    params.bottomMargin = navMenuHeight;
+    frame.setLayoutParams(params);
   }
 
   // Maps&Fly: the off-track banner covers the top of the map.
@@ -438,9 +434,6 @@ public class MapButtonsController extends Fragment
     if (mInnerRightButtonsFrame != null
         && (isBehindSearchSheet(mInnerRightButtonsFrame) || isMoving(mInnerRightButtonsFrame)))
       applyMove(mInnerRightButtonsFrame, translationY);
-    if (mInnerLeftButtonsFrame != null
-        && (isBehindSearchSheet(mInnerLeftButtonsFrame) || isMoving(mInnerLeftButtonsFrame)))
-      applyMove(mInnerLeftButtonsFrame, translationY);
   }
 
   private void applyMove(View frame, float translationY)
@@ -453,8 +446,6 @@ public class MapButtonsController extends Fragment
 
   public void updateButtonsVisibility()
   {
-    if (mInnerLeftButtonsFrame != null)
-      updateButtonsVisibility(mInnerLeftButtonsFrame.getTranslationY(), mInnerLeftButtonsFrame);
     if (mInnerRightButtonsFrame != null)
       updateButtonsVisibility(mInnerRightButtonsFrame.getTranslationY(), mInnerRightButtonsFrame);
   }
