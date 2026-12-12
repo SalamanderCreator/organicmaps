@@ -495,10 +495,12 @@ public class RoutingController
       return;
 
     mPendingOptionsRebuild = false;
-    // A rebuild would exit navigation, so nothing is applied while navigating: the optimization switch then
-    // affects only the stops added afterwards, and changed road types only the next route.
+    // Maps&Fly: while navigating, the route goes on from the current position with the new settings (a full
+    // rebuild would exit navigation). The optimization switch affects only the stops added afterwards.
     if (isPlanning())
       rebuildLastRoute();
+    else if (isNavigating())
+      RoutePreview.nativeRebuildFollowedRoute();
   }
 
   /**

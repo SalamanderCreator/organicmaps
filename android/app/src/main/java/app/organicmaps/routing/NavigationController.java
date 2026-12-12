@@ -1,7 +1,5 @@
 package app.organicmaps.routing;
 
-import static app.organicmaps.sdk.util.Utils.dimen;
-
 import android.location.Location;
 import android.text.TextUtils;
 import android.view.View;
@@ -78,8 +76,10 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
 
     // Top frame
     mTopFrame = mFrame.findViewById(R.id.nav_top_frame);
-    mTopFrame.addOnLayoutChangeListener(
-        (v, l, t, r, b, ol, ot, or, ob) -> mMapButtonsViewModel.setTopHeaderHeight(computeNavContentHeight()));
+    mTopFrame.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+      mMapButtonsViewModel.setTopHeaderHeight(computeNavContentHeight());
+      updateTopButtonsMargin();
+    });
     View turnFrame = mTopFrame.findViewById(R.id.nav_next_turn_frame);
     mNextTurnImage = turnFrame.findViewById(R.id.turn);
     mNextTurnDistance = turnFrame.findViewById(R.id.distance);
@@ -222,10 +222,18 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     else if (!TextUtils.isEmpty(info.nextStreet))
       mNextStreet.setText(RoadShieldUtils.createStreetTextWithShields(info.nextStreet, info.nextStreetRoadShields,
                                                                       mNextStreet.getTextSize()));
-    int margin = dimen(mFrame.getContext(), R.dimen.nav_frame_padding);
-    if (hasStreet)
-      margin += mStreetFrame.getHeight();
-    mMapButtonsViewModel.setTopButtonsMarginTop(margin);
+    updateTopButtonsMargin();
+  }
+
+  // Maps&Fly: the top map buttons start below the speed limit sign, or below the street line without one.
+  private void updateTopButtonsMargin()
+  {
+    if (!UiUtils.isVisible(mFrame))
+      return;
+    final View lowest = UiUtils.isVisible(mSpeedView) ? mSpeedView : mStreetFrame;
+    final int[] location = new int[2];
+    lowest.getLocationInWindow(location);
+    mMapButtonsViewModel.setTopButtonsMarginTop(location[1] + lowest.getHeight());
   }
 
   public void show(boolean show)

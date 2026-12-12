@@ -132,6 +132,7 @@ import app.organicmaps.sdk.widget.placepage.PlacePageData;
 import app.organicmaps.search.SearchFragmentController;
 import app.organicmaps.search.SearchPageViewModel;
 import app.organicmaps.search.SearchRequest;
+import app.organicmaps.settings.DrivingOptionsActivity;
 import app.organicmaps.settings.SettingsActivity;
 import app.organicmaps.util.SharingUtils;
 import app.organicmaps.util.ThemeSwitcher;
@@ -715,8 +716,10 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
     initNavigationButtons();
 
+    // Maps&Fly: the settings icon in the navigation menu opens the route settings, as before the start.
     mNavigationController = new NavigationController(
-        this, v -> onSettingsOptionSelected(), v -> openVoiceInstructionsSettings(), this::updateBottomWidgetsOffset);
+        this,
+        v -> DrivingOptionsActivity.start(this), v -> openVoiceInstructionsSettings(), this::updateBottomWidgetsOffset);
     // TrafficManager.INSTANCE.attach(mNavigationController);
     initOnmapDownloader();
     initPositionChooser();
@@ -1363,7 +1366,11 @@ public class MwmActivity extends BaseMwmFragmentActivity
     final View navBottomSheetLineFrame = findViewById(R.id.line_frame);
     final View navBottomSheetNavBar = findViewById(R.id.nav_bottom_sheet_nav_bar);
     if (navBottomSheetLineFrame != null)
+    {
       offsetY = Math.max(offsetY, navBottomSheetLineFrame.getHeight() + navBottomSheetNavBar.getHeight());
+      // The map buttons frame already keeps clear of the system navigation bar.
+      mMapButtonsViewModel.setNavMenuHeight(navBottomSheetLineFrame.getHeight());
+    }
     findViewById(R.id.map_bottom_panels).setTranslationY(-offsetY);
     if (mDisplayManager.isDeviceDisplayUsed())
     {

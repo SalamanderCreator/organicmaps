@@ -2,11 +2,8 @@ package app.organicmaps.maplayer;
 
 import android.animation.Animator;
 import android.animation.AnimatorInflater;
-import android.content.Context;
 import android.text.TextUtils;
-import android.util.DisplayMetrics;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.ImageView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IdRes;
@@ -111,20 +108,11 @@ public class SearchWheel implements View.OnClickListener
     if (mSearchLayout == null)
       return false;
 
-    DisplayMetrics displayMetrics = new DisplayMetrics();
-    WindowManager windowmanager = (WindowManager) mFrame.getContext().getSystemService(Context.WINDOW_SERVICE);
-    windowmanager.getDefaultDisplay().getMetrics(displayMetrics);
-    // Get available screen height in DP
-    int height = Math.round(displayMetrics.heightPixels / displayMetrics.density);
-    // If height is less than 400dp, the search wheel in a straight line
-    // In this case, move the pivot for the animation
-    if (height < 400)
-    {
-      UiUtils.waitLayout(mSearchLayout, () -> {
-        mSearchLayout.setPivotX(0);
-        mSearchLayout.setPivotY(mSearchLayout.getMeasuredHeight() / 2f);
-      });
-    }
+    // Maps&Fly: the options stand in a line that opens to the left of the search button.
+    UiUtils.waitLayout(mSearchLayout, () -> {
+      mSearchLayout.setPivotX(mSearchLayout.getMeasuredWidth());
+      mSearchLayout.setPivotY(mSearchLayout.getMeasuredHeight() / 2f);
+    });
     for (SearchOption searchOption : SearchOption.values())
       mFrame.findViewById(searchOption.mResId).setOnClickListener(this);
     return true;
