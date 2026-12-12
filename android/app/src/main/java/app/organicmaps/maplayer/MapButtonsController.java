@@ -291,13 +291,20 @@ public class MapButtonsController extends Fragment
       topButtons.setTranslationY(offset);
   }
 
-  private void updateTopButtonsMargin(int margin)
+  // Maps&Fly: in navigation the top buttons go below the navigation widgets ending at this window position.
+  private void updateTopButtonsMargin(int widgetsBottomInWindow)
   {
-    if (margin == -1 || mTrackRecordingStatusButton == null || isNavigationLayout())
+    final View topButtons = mFrame.findViewById(R.id.map_buttons_top);
+    if (widgetsBottomInWindow == -1 || topButtons == null || !isNavigationLayout())
       return;
-    ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) mTrackRecordingStatusButton.getLayoutParams();
+    final int[] location = new int[2];
+    mFrame.getLocationInWindow(location);
+    final int margin = Math.max(0, widgetsBottomInWindow - location[1] - mFrame.getPaddingTop());
+    final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) topButtons.getLayoutParams();
+    if (params.topMargin == margin)
+      return;
     params.topMargin = margin;
-    mTrackRecordingStatusButton.setLayoutParams(params);
+    topButtons.setLayoutParams(params);
   }
 
   @OptIn(markerClass = ExperimentalBadgeUtils.class)

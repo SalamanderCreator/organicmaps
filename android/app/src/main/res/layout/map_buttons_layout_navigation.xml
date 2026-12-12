@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Maps&Fly: in navigation all buttons sit in the lower corners, above the menu, so the top stays free
-     for the street line, the turn hints, the lanes and the speed limit sign. -->
+<!-- Maps&Fly: the same places as without a route (layout/map_buttons_layout_regular.xml): menu, zoom and north arrow
+     top right, but below the speed limit sign (top margin set at runtime); camper (car) or track recording (walking,
+     cycling) in place of the layers button, search and my position bottom right, just above the navigation menu. -->
 <androidx.constraintlayout.widget.ConstraintLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -16,25 +17,52 @@
     android:layout_height="match_parent"
     android:visibility="gone"
     tools:visibility="visible" />
+  <LinearLayout
+    android:id="@+id/map_buttons_top"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/action_bar_extended_height"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="end"
+    android:orientation="vertical"
+    android:padding="@dimen/nav_frame_padding"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+    <include
+      layout="@layout/map_buttons_menu"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="@dimen/margin_half" />
+    <include
+      layout="@layout/map_buttons_zoom"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="@dimen/margin_half" />
+    <include
+      layout="@layout/map_buttons_compass"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content" />
+  </LinearLayout>
   <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/map_buttons_inner_left"
-    android:tag="above_nav_menu"
+    android:id="@+id/map_buttons_inner_right"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/nav_menu_height"
     android:clipChildren="false"
     android:clipToPadding="false"
     android:padding="@dimen/nav_frame_padding"
+    android:tag="above_nav_menu"
     app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintStart_toStartOf="parent">
-    <!-- Only one of the camper (car) and the track recording (walking, cycling) buttons is shown. -->
+    app:layout_constraintEnd_toEndOf="parent">
+    <!-- Only one of the track recording and the camper buttons is shown. -->
     <include
       layout="@layout/map_status_track_recording"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_marginBottom="@dimen/margin_half"
       app:layout_constraintBottom_toTopOf="@+id/btn_camper"
-      app:layout_constraintStart_toStartOf="parent" />
+      app:layout_constraintEnd_toEndOf="parent" />
     <app.organicmaps.maplayer.LayersButton
       android:id="@+id/btn_camper"
       style="@style/MwmWidget.MapButton"
@@ -43,50 +71,18 @@
       android:tint="?accentColorSelector"
       android:visibility="gone"
       app:layout_constraintBottom_toTopOf="@+id/btn_search"
-      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
       app:srcCompat="@drawable/ic_camper_button"
       tools:visibility="visible" />
-    <include
-      layout="@layout/map_buttons_bookmarks"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginStart="@dimen/margin_half"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintStart_toEndOf="@+id/btn_search" />
     <include
       layout="@layout/map_buttons_search_frame"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       app:layout_constraintBottom_toBottomOf="@+id/btn_search"
-      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="@+id/btn_search"
       app:layout_constraintTop_toTopOf="@+id/btn_search" />
     <include
       layout="@layout/map_buttons_search"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintStart_toStartOf="parent" />
-  </androidx.constraintlayout.widget.ConstraintLayout>
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/map_buttons_inner_right"
-    android:tag="above_nav_menu"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/nav_menu_height"
-    android:clipChildren="false"
-    android:clipToPadding="false"
-    android:padding="@dimen/nav_frame_padding"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent">
-    <include
-      layout="@layout/map_buttons_zoom"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginBottom="@dimen/margin_half"
-      app:layout_constraintBottom_toTopOf="@+id/compass_button"
-      app:layout_constraintEnd_toEndOf="parent" />
-    <include
-      layout="@layout/map_buttons_compass"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_marginBottom="@dimen/margin_half"
