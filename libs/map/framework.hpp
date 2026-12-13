@@ -38,6 +38,8 @@
 #include "editor/new_feature_categories.hpp"
 #include "editor/osm_editor.hpp"
 
+#include "flight/flight_computer.hpp"
+
 #include "indexer/data_source.hpp"
 #include "indexer/data_source_helpers.hpp"
 #include "indexer/map_object.hpp"
@@ -64,6 +66,7 @@
 
 #include "base/macros.hpp"
 #include "base/strings_bundle.hpp"
+#include "base/thread_pool_delayed.hpp"
 
 #include "std/target_os.hpp"
 
@@ -969,7 +972,16 @@ public:
   // Only for testing purposes.
   void ResetDonations();
 
+  // Maps&Fly flight computer (XCSoar), fed with every position. Thread-safe.
+  flight::FlightState GetFlightState() const { return m_flightComputer.GetState(); }
+  // Forgets the current flight, e.g. before an IGC replay.
+  void ResetFlight();
+
 private:
+  // The XCSoar calculations run on their own thread; the thread is declared last so it stops first.
+  flight::FlightComputer m_flightComputer;
+  base::DelayedThreadPool m_flightThread{1 /* threadsCount */, base::DelayedThreadPool::Exit::SkipPending};
+
   static uint32_t GetTimeoutForReason(ProductsPopupCloseReason reason);
   static std::string_view ToString(ProductsPopupCloseReason reason);
 };
