@@ -113,6 +113,7 @@ target_link_libraries(${PROJECT_NAME}
     search
     storage
     descriptions
+    flight
     transit
     kml
     ge0
