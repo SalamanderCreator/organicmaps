@@ -188,6 +188,10 @@
         android:id="@+id/thermal_panel"
         layout="@layout/thermal_panel"
         android:visibility="gone" />
+      <include
+        android:id="@+id/flight_debug_panel"
+        layout="@layout/flight_debug_panel"
+        android:visibility="gone" />
     </LinearLayout>
   </RelativeLayout>
   <androidx.fragment.app.FragmentContainerView

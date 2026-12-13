@@ -64,6 +64,7 @@ import app.organicmaps.downloader.OnmapDownloader;
 import app.organicmaps.editor.EditorActivity;
 import app.organicmaps.editor.FeatureCategoryActivity;
 import app.organicmaps.editor.OsmLoginActivity;
+import app.organicmaps.flight.FlightDebugPanel;
 import app.organicmaps.help.HelpActivity;
 import app.organicmaps.intent.Factory;
 import app.organicmaps.intent.IntentProcessor;
@@ -199,6 +200,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private MapButtonsViewModel mMapButtonsViewModel;
   @Nullable
   private RainRadarPanel mRainRadarPanel;
+  private FlightDebugPanel mFlightDebugPanel;
   @Nullable
   private LayerSettingsPanel mLayerSettingsPanel;
   private MapButtonsController.LayoutMode mPreviousMapLayoutMode;
@@ -454,6 +456,12 @@ public class MwmActivity extends BaseMwmFragmentActivity
                                             false /* isMapAndTable */, hasLocation, lat, lon);
   }
 
+  /** Maps&Fly E2: the developer view of the flight computer, opened by searching "?flug". */
+  public void showFlightDebugPanel()
+  {
+    mFlightDebugPanel.show();
+  }
+
   public void showEditor()
   {
     // TODO(yunikkk) think about refactoring. It probably should be called in editor.
@@ -596,6 +604,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     };
     mRainRadarPanel = new RainRadarPanel(findViewById(R.id.rain_radar_panel), this, updateLayerButton);
     new ThermalPanel(findViewById(R.id.thermal_panel), this, updateLayerButton);
+    mFlightDebugPanel = new FlightDebugPanel(findViewById(R.id.flight_debug_panel), this);
     mLayerSettingsPanel = new LayerSettingsPanel(findViewById(R.id.layer_settings_panel), updateLayerButton);
     // We don't need to manually handle removing the observers it follows the activity lifecycle
     mMapButtonsViewModel.getBottomButtonsHeight().observe(this, this::onMapBottomButtonsHeightChange);

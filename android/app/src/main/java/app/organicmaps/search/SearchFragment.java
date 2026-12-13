@@ -29,6 +29,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 import app.organicmaps.MwmApplication;
+import app.organicmaps.MwmActivity;
 import app.organicmaps.R;
 import app.organicmaps.downloader.CountrySuggestFragment;
 import app.organicmaps.maplayer.MapButtonsViewModel;
@@ -658,7 +659,8 @@ public class SearchFragment extends Fragment implements SearchListener, Categori
     {
       mHiddenCommands.addAll(Arrays.asList(
           new BadStorageCommand("?emulateBadStorage", requireContext()), new JavaCrashCommand("?emulateJavaCrash"),
-          new NativeCrashCommand("?emulateNativeCrash"), new PushTokenCommand("?pushToken")));
+          new NativeCrashCommand("?emulateNativeCrash"), new PushTokenCommand("?pushToken"),
+          new FlightDebugCommand("?flug")));
     }
 
     return mHiddenCommands;
@@ -1032,6 +1034,22 @@ public class SearchFragment extends Fragment implements SearchListener, Categori
     @Override
     void executeInternal()
     {}
+  }
+
+  // Maps&Fly E2: opens the developer view of the flight computer.
+  private class FlightDebugCommand extends HiddenCommand.BaseHiddenCommand
+  {
+    FlightDebugCommand(@NonNull String command)
+    {
+      super(command);
+    }
+
+    @Override
+    void executeInternal()
+    {
+      if (requireActivity() instanceof MwmActivity activity)
+        activity.showFlightDebugPanel();
+    }
   }
 
   private class ToolbarController extends SearchToolbarController
