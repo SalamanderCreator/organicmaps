@@ -34,6 +34,8 @@
 
 #include "descriptions/loader.hpp"
 
+#include "flight/xcsoar_core.hpp"
+
 #include "indexer/categories_holder.hpp"
 #include "indexer/classificator.hpp"
 #include "indexer/classificator_loader.hpp"
@@ -171,17 +173,23 @@ bool ParseSetGpsTrackMinAccuracyCommand(std::string const & query)
   return true;
 }
 
-void EmitDebugCommandResult(search::SearchParams const & params, std::string const & message)
+void EmitDebugCommandResult(search::SearchParams const & params, std::vector<std::string> const & lines)
 {
   if (!params.m_onResults)
     return;
 
   search::Results results;
-  results.AddResultNoChecks(search::Result(message, std::string(params.m_query)));
+  for (auto const & line : lines)
+    results.AddResultNoChecks(search::Result(line, std::string(params.m_query)));
   params.m_onResults(results);
 
   results.SetEndMarker(false /* isCancelled */);
   params.m_onResults(results);
+}
+
+void EmitDebugCommandResult(search::SearchParams const & params, std::string const & message)
+{
+  EmitDebugCommandResult(params, std::vector<std::string>{message});
 }
 
 void UpdateTrackSelectionColor(dp::Color & color)
@@ -4370,6 +4378,12 @@ bool Framework::ParseSearchQueryCommand(search::SearchParams const & params)
     return true;
   if (ParseAllTypesDebugCommand(params))
     return true;
+  // Maps&Fly: proof that the XCSoar flight core is built into the app (package E1).
+  if (params.m_query == "?xcsoar")
+  {
+    EmitDebugCommandResult(params, flight::GetSelfTestLines());
+    return true;
+  }
   return false;
 }
 

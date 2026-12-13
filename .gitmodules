@@ -89,3 +89,11 @@
 	path = 3party/boost_headers
 	url = https://github.com/organicmaps/boost_headers.git
 	branch = master
+[submodule "3party/xcsoar/XCSoar"]
+	path = 3party/xcsoar/XCSoar
+	url = https://github.com/XCSoar/XCSoar.git
+	shallow = true
+[submodule "3party/xcsoar/fmt"]
+	path = 3party/xcsoar/fmt
+	url = https://github.com/fmtlib/fmt.git
+	shallow = true
