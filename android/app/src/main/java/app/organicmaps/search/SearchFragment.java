@@ -1091,7 +1091,11 @@ public class SearchFragment extends Fragment implements SearchListener, Categori
       {
         mSearchAdapter.clear();
         stopSearch();
-        requireActivity().onBackPressed();
+        // Maps&Fly: a back press only went back to the start of the search, which then searched again.
+        if (mSearchFragmentListener != null)
+          mSearchFragmentListener.closeSearch();
+        else
+          requireActivity().onBackPressed();
         return;
       }
 
