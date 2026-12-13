@@ -90,6 +90,10 @@ target_compile_definitions(${PROJECT_NAME}
     BOOST_NO_STD_LOCALE
     BOOST_LEXICAL_CAST_ASSUME_C_LOCALE
     BOOST_NO_CXX98_FUNCTION_BASE
+    # XCSoar's global classes Reader and FileReader clash with Organic Maps' (coding/reader.hpp,
+    # coding/file_reader.hpp): same mangled names, so the linker would mix up their vtables.
+    Reader=XCSoarReader
+    FileReader=XCSoarFileReader
     # Public: XCSoar headers differ by it (e.g. gettext from libintl or XCSoar's own).
     $<$<NOT:$<BOOL:${WIN32}>>:HAVE_POSIX>
 )
