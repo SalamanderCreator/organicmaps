@@ -299,9 +299,11 @@ std::vector<std::string> FormatFlightState(FlightState const & state)
   lines.push_back(state.m_hasWind
                       ? fmt::format("Wind {:.0f} km/h aus {:.0f}°", state.m_windSpeed * 3.6, state.m_windDirection)
                       : std::string("Wind: noch keiner (kommt beim Kreisen)"));
-  lines.push_back(fmt::format("Kreisen: {}, Drehrate {:.0f}°/s, {} Kreise, {:.0f} s gekreist",
-                              state.m_circling ? "ja" : "nein", std::abs(state.m_turnRate), state.m_circles,
-                              state.m_circlingTime));
+  // The momentary rate swings with wind and replay speed; the average over the circles is the steady figure.
+  double const averageTurnRate = state.m_circlingTime > 0 ? state.m_circles * 360.0 / state.m_circlingTime : 0.0;
+  lines.push_back(fmt::format("Kreisen: {}, {} Kreise in {:.0f} s (Ø {:.0f}°/s, jetzt {:.0f}°/s)",
+                              state.m_circling ? "ja" : "nein", state.m_circles, state.m_circlingTime,
+                              averageTurnRate, std::abs(state.m_turnRate)));
 
   std::string status = state.m_flying ? "fliegt" : (state.m_onGround ? "am Boden" : "unklar");
   if (state.m_flying)
