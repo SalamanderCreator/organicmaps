@@ -104,6 +104,8 @@ UNIT_TEST(FlightComputer_TakeoffAndLanding)
   flight.Thermal(300, 9.0, 2.0, 3.0 /* m/s from the west */);
   state = computer.GetState();
   TEST(state.m_flying, ());
+  TEST(state.m_circling, (FormatFlightState(state)));
+  TEST_GREATER(state.m_circles, 5, (FormatFlightState(state)));
   TEST_ALMOST_EQUAL_ABS(state.m_averageClimb, 2.0, 0.4, (FormatFlightState(state)));
   TEST(state.m_hasWind, (FormatFlightState(state)));
   TEST_ALMOST_EQUAL_ABS(state.m_windSpeed, 3.0, 1.0, (FormatFlightState(state)));

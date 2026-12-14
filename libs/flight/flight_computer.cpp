@@ -18,6 +18,7 @@
 
 #include <chrono>
 #include <cmath>
+#include <optional>
 
 #include <fmt/format.h>
 
@@ -71,6 +72,9 @@ struct FlightComputer::Impl
     m_lastTimestamp = 0.0;
     m_dayStart = 0.0;
     m_fixCount = 0;
+    m_lastCircleTrack.reset();
+    m_circleTurn = 0.0;
+    m_circles = 0;
   }
 
   void Process(FlightFix const & fix)
@@ -142,8 +146,27 @@ struct FlightComputer::Impl
 
     m_glideComputer.ReadBlackboard(m_basic);
     m_glideComputer.ProcessGPS();
+    CountCircles();
     if (++m_fixCount % kIdleEveryFixes == 0)
       m_glideComputer.ProcessIdle();
+  }
+
+  // Full turns flown while XCSoar is in circling mode, shown to tell "no circling" from "no wind".
+  void CountCircles()
+  {
+    CirclingInfo const & circling = m_glideComputer.Calculated();
+    MoreData const & basic = m_glideComputer.Basic();
+    if (!circling.circling || !basic.track_available)
+    {
+      m_lastCircleTrack.reset();
+      return;
+    }
+    if (m_lastCircleTrack)
+    {
+      m_circleTurn += std::abs((basic.track - *m_lastCircleTrack).AsDelta().Degrees());
+      m_circles = static_cast<unsigned>(m_circleTurn / 360.0);
+    }
+    m_lastCircleTrack = basic.track;
   }
 
   FlightState MakeState() const
@@ -177,6 +200,11 @@ struct FlightComputer::Impl
     state.m_windSpeed = calculated.wind.norm;
     state.m_windDirection = calculated.wind.bearing.Degrees();
 
+    state.m_circling = calculated.circling;
+    state.m_turnRate = calculated.turn_rate_smoothed.Degrees();
+    state.m_circlingTime = calculated.time_circling.count();
+    state.m_circles = m_circles;
+
     FlyingState const & flight = calculated.flight;
     state.m_flying = flight.flying;
     state.m_onGround = flight.on_ground;
@@ -198,6 +226,9 @@ struct FlightComputer::Impl
   ProtectedTaskManager m_protectedTaskManager{m_taskManager, m_taskBehaviour};
   GlideComputer m_glideComputer{m_settings, m_waypoints, m_airspaces, m_protectedTaskManager, m_taskEvents};
   BasicComputer m_basicComputer;
+  std::optional<Angle> m_lastCircleTrack;
+  double m_circleTurn = 0.0;
+  unsigned m_circles = 0;
 
   MoreData m_basic;
   MoreData m_last;
@@ -266,6 +297,9 @@ std::vector<std::string> FormatFlightState(FlightState const & state)
   lines.push_back(state.m_hasWind
                       ? fmt::format("Wind {:.0f} km/h aus {:.0f}°", state.m_windSpeed * 3.6, state.m_windDirection)
                       : std::string("Wind: noch keiner (kommt beim Kreisen)"));
+  lines.push_back(fmt::format("Kreisen: {}, Drehrate {:.0f}°/s, {} Kreise, {:.0f} s gekreist",
+                              state.m_circling ? "ja" : "nein", std::abs(state.m_turnRate), state.m_circles,
+                              state.m_circlingTime));
 
   std::string status = state.m_flying ? "fliegt" : (state.m_onGround ? "am Boden" : "unklar");
   if (state.m_flying)

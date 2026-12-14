@@ -47,6 +47,11 @@ struct FlightState
   double m_windSpeed = 0.0;      // m/s
   double m_windDirection = 0.0;  // degrees the wind blows from
 
+  bool m_circling = false;      // XCSoar circling mode, needed for the wind
+  double m_turnRate = 0.0;      // smoothed turn rate, degrees per second
+  double m_circlingTime = 0.0;  // seconds spent circling in this flight
+  unsigned m_circles = 0;       // full circles flown in this flight
+
   bool m_flying = false;
   bool m_onGround = false;
   double m_flightTime = 0.0;    // seconds since takeoff, or the last flight's duration after landing
