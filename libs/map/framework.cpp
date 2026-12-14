@@ -265,6 +265,23 @@ void Framework::OnLocationUpdate(GpsInfo const & info)
 #endif
 
   m_routingManager.OnLocationUpdate(rInfo);
+
+  flight::FlightFix fix;
+  fix.m_timestamp = rInfo.m_timestamp;
+  fix.m_lat = rInfo.m_latitude;
+  fix.m_lon = rInfo.m_longitude;
+  // Android passes the MSL altitude (MslAltitudeConverter); it is never snapped to terrain here.
+  if (rInfo.HasAltitude())
+    fix.m_altitudeMsl = rInfo.m_altitude;
+  fix.m_horizontalAccuracy = rInfo.m_horizontalAccuracy;
+  fix.m_speed = rInfo.m_speed;
+  fix.m_bearing = rInfo.m_bearing;
+  m_flightThread.Push([this, fix] { m_flightComputer.OnFix(fix); });
+}
+
+void Framework::ResetFlight()
+{
+  m_flightThread.Push([this] { m_flightComputer.Reset(); });
 }
 
 void Framework::OnCompassUpdate(CompassInfo const & info)

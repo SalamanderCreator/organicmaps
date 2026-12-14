@@ -22,6 +22,7 @@ set(SRC
   app/organicmaps/sdk/vulkan/android_vulkan_context_factory.hpp
 
   # JNI sources
+  app/organicmaps/sdk/flight/FlightComputer.cpp
   app/organicmaps/sdk/maplayer/FlightLayer.cpp
   app/organicmaps/sdk/maplayer/WatersportLayer.cpp
   app/organicmaps/sdk/maplayer/PoiNotes.cpp

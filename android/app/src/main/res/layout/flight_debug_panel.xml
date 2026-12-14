@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps&Fly E2: developer view of the flight computer (search "?flug"), filled by FlightDebugPanel. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:layout_marginHorizontal="@dimen/margin_base"
+  android:layout_marginBottom="@dimen/margin_half"
+  app:cardBackgroundColor="?attr/cardBackground"
+  app:cardCornerRadius="@dimen/margin_half"
+  app:cardElevation="4dp">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/margin_half_plus"
+    android:paddingVertical="@dimen/margin_half">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal">
+      <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/flight_debug_title"
+        android:textAppearance="@style/MwmTextAppearance.Body2"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textStyle="bold" />
+      <ImageButton
+        android:id="@+id/flight_debug_close"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/close"
+        android:src="@drawable/ic_close"
+        app:tint="?attr/iconTint" />
+    </LinearLayout>
+    <TextView
+      android:id="@+id/flight_debug_values"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:fontFamily="monospace"
+      android:textColor="?android:attr/textColorPrimary"
+      android:textSize="13sp"
+      tools:text="Fix 480 um 10:08:00 UTC, Genauigkeit 4 m\nHöhe 2244 m MSL\nStatus: fliegt seit 7 min" />
+    <TextView
+      android:id="@+id/flight_debug_replay"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/margin_quarter"
+      android:textAppearance="@style/MwmTextAppearance.Body3"
+      android:textColor="?android:attr/textColorSecondary"
+      android:visibility="gone"
+      tools:text="Abspielen: 120 von 4960 Punkten"
+      tools:visibility="visible" />
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal">
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/flight_debug_open"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/flight_debug_open_igc" />
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/flight_debug_speed"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="16×" />
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/flight_debug_stop"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/flight_debug_stop_replay" />
+    </LinearLayout>
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

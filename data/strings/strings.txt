@@ -46562,6 +46562,48 @@ tags = android-app
 en = The DHV takeoffs were removed.
 de = Die DHV-Startplätze wurden entfernt.
 
+[flight_debug_title]
+comment = Maps&Fly flight computer developer view (search ?flug): title
+tags = android-app
+en = Flight computer (developer)
+de = Flugrechner (Entwickler)
+
+[flight_debug_open_igc]
+comment = Maps&Fly flight computer developer view: button to pick an IGC flight log and play it as the position
+tags = android-app
+en = Play IGC
+de = IGC abspielen
+
+[flight_debug_stop_replay]
+comment = Maps&Fly flight computer developer view: button to stop the IGC replay and use the real GPS again
+tags = android-app
+en = Real GPS
+de = Echtes GPS
+
+[flight_debug_speed]
+comment = Maps&Fly flight computer developer view: replay speed button, e.g. 16× faster than recorded
+tags = android-app
+en = %d×
+de = %d×
+
+[flight_debug_replay_progress]
+comment = Maps&Fly flight computer developer view: replay progress
+tags = android-app
+en = Replay: %1$d of %2$d fixes
+de = Abspielen: %1$d von %2$d Punkten
+
+[flight_debug_replay_done]
+comment = Maps&Fly flight computer developer view: the replay reached the end of the file
+tags = android-app
+en = Replay finished (%d fixes)
+de = Abspielen fertig (%d Punkte)
+
+[flight_debug_igc_invalid]
+comment = Maps&Fly flight computer developer view: the picked file has no usable IGC fixes
+tags = android-app
+en = No valid fixes in this file.
+de = Keine gültigen Punkte in der Datei.
+
 [flight_import_done]
 comment = Maps&Fly DHV import: number of imported takeoffs
 tags = android-app

@@ -1,6 +1,8 @@
 project(flight_tests)
 
 set(SRC
+  flight_computer_tests.cpp
+  igc_reader_tests.cpp
   xcsoar_core_tests.cpp
 )
 

@@ -22,7 +22,7 @@ file(GLOB_RECURSE XCSOAR_CORE_SOURCES CONFIGURE_DEPENDS
 )
 list(FILTER XCSOAR_CORE_SOURCES EXCLUDE REGEX
   # Drawing helpers and settings glue that need XCSoar's UI, profile or data directory.
-  "/Math/Screen\\.cpp$|/Geo/Geoid\\.cpp$|/Polar/Polar(File)?Glue\\.cpp$|/Units/UnitsGlue\\.cpp$|/IGC/IgcMetaCache\\.cpp$")
+  "/Math/Screen\\.cpp$|/Polar/Polar(File)?Glue\\.cpp$|/Units/UnitsGlue\\.cpp$|/IGC/IgcMetaCache\\.cpp$")
 
 add_library(${PROJECT_NAME} STATIC
   ${XCSOAR_CORE_SOURCES}
@@ -62,6 +62,7 @@ add_library(${PROJECT_NAME} STATIC
   ${XCSOAR_SRC}/lib/fmt/SystemError.cxx
   ${XCSOAR_SRC}/system/FileUtil.cpp
   ${XCSOAR_SRC}/system/Path.cpp
+  generated/egm96s.cpp
   glue/Language.cpp
   glue/LogFile.cpp
 )

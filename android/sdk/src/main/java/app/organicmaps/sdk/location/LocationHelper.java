@@ -541,6 +541,56 @@ public class LocationHelper
     replaceProvider(false);
   }
 
+  /**
+   * Maps&Fly E2: plays IGC fixes (see FlightComputer.nativeReadIgc()) as the live position, speed times
+   * faster than recorded. Replaces a running replay; not during a navigation simulation.
+   */
+  @SuppressLint("MissingPermission")
+  public void startIgcReplay(@NonNull double[] fixes, int speed)
+  {
+    Logger.i(TAG);
+    if (mSimulating && !(mLocationProvider instanceof IgcReplayProvider))
+      throw new IllegalStateException("A navigation simulation is running");
+    clearFusedAcquisition();
+    if (mActive)
+      mLocationProvider.stop();
+    mLocationForFiltering = null;
+    mSimulating = true;
+    mLocationProvider = new IgcReplayProvider(createProviderListener(), fixes, speed);
+    mActive = true;
+    mLocationProvider.start(mInterval);
+  }
+
+  /** Back to the real position after startIgcReplay(). */
+  public void stopIgcReplay()
+  {
+    Logger.i(TAG);
+    if (!isIgcReplaying())
+      return;
+    mSimulating = false;
+    replaceProvider(false);
+  }
+
+  public boolean isIgcReplaying()
+  {
+    return mLocationProvider instanceof IgcReplayProvider;
+  }
+
+  public void setIgcReplaySpeed(int speed)
+  {
+    if (mLocationProvider instanceof IgcReplayProvider replay)
+      replay.setSpeed(speed);
+  }
+
+  /** {played fixes, all fixes} of the running replay, or null without one. */
+  @Nullable
+  public int[] getIgcReplayProgress()
+  {
+    if (mLocationProvider instanceof IgcReplayProvider replay)
+      return new int[] {replay.getPlayedCount(), replay.getFixCount()};
+    return null;
+  }
+
   @UiThread
   private void onLocationPermissionDenied()
   {

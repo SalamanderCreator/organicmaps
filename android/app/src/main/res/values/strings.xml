@@ -1190,6 +1190,20 @@
     <string name="flight_import_remove">Remove import</string>
     <!-- Maps&Fly DHV import: the imported takeoffs were deleted -->
     <string name="flight_import_removed">The DHV takeoffs were removed.</string>
+    <!-- Maps&Fly flight computer developer view (search ?flug): title -->
+    <string name="flight_debug_title">Flight computer (developer)</string>
+    <!-- Maps&Fly flight computer developer view: button to pick an IGC flight log and play it as the position -->
+    <string name="flight_debug_open_igc">Play IGC</string>
+    <!-- Maps&Fly flight computer developer view: button to stop the IGC replay and use the real GPS again -->
+    <string name="flight_debug_stop_replay">Real GPS</string>
+    <!-- Maps&Fly flight computer developer view: replay speed button, e.g. 16× faster than recorded -->
+    <string name="flight_debug_speed">%d×</string>
+    <!-- Maps&Fly flight computer developer view: replay progress -->
+    <string name="flight_debug_replay_progress">Replay: %1$d of %2$d fixes</string>
+    <!-- Maps&Fly flight computer developer view: the replay reached the end of the file -->
+    <string name="flight_debug_replay_done">Replay finished (%d fixes)</string>
+    <!-- Maps&Fly flight computer developer view: the picked file has no usable IGC fixes -->
+    <string name="flight_debug_igc_invalid">No valid fixes in this file.</string>
     <!-- Maps&Fly DHV import: number of imported takeoffs -->
     <string name="flight_import_done">%d DHV takeoffs imported.</string>
     <!-- Maps&Fly DHV import: the file could not be read -->

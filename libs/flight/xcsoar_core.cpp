@@ -1,5 +1,7 @@
 #include "flight/xcsoar_core.hpp"
 
+#include "flight/xcsoar_internal.hpp"
+
 #include "Airspace/AirspaceParser.hpp"
 #include "Engine/Airspace/AbstractAirspace.hpp"
 #include "Engine/Airspace/Airspaces.hpp"
@@ -18,8 +20,6 @@
 
 namespace flight
 {
-namespace
-{
 std::optional<GlidePolar> MakeGlidePolar(std::string_view polarName)
 {
   for (PolarStore::Item const & item : PolarStore::GetAll())
@@ -27,7 +27,7 @@ std::optional<GlidePolar> MakeGlidePolar(std::string_view polarName)
     if (polarName != item.name)
       continue;
 
-    // As XCSoar's PlaneGlue::Synchronize(), with the pilot filling the polar's reference mass.
+    // The pilot fills the polar's reference mass.
     PolarCoefficients const coefficients = item.ToPolarShape().CalculateCoefficients();
     if (!coefficients.IsValid())
       return {};
@@ -48,7 +48,6 @@ std::optional<GlidePolar> MakeGlidePolar(std::string_view polarName)
   }
   return {};
 }
-}  // namespace
 
 std::optional<double> GetSinkRate(std::string_view polarName, double speedKmh)
 {
