@@ -84,16 +84,18 @@ struct FlightComputer::Impl
       Reset();
     m_lastTimestamp = fix.m_timestamp;
 
-    // XCSoar's clock drives the expiry of values; the fix time keeps that right for replays at any speed.
-    m_basic.clock = TimeStamp{FloatDuration{fix.m_timestamp}};
-    m_basic.alive.Update(m_basic.clock);
-
     // As XCSoar's Android sensor glue (Device/SmartDeviceSensors.cpp): time of day plus date.
     BrokenDateTime const dateTime(ToTimePoint(fix.m_timestamp));
     if (m_dayStart == 0.0 || fix.m_timestamp - m_dayStart >= 24 * 3600)
       m_dayStart = fix.m_timestamp - (dateTime.hour * 3600 + dateTime.minute * 60 + dateTime.second);
     // Seconds keep counting past midnight within one flight, as XCSoar expects of a continuous log.
     m_basic.time = TimeStamp{FloatDuration{fix.m_timestamp - m_dayStart}};
+
+    // XCSoar's clock drives the expiry of values; the fix time keeps that right for replays at any speed.
+    // It must stay small and positive: Validity keeps it as uint32 in 1/64 s (about 2 years), and ARM
+    // saturates the conversion of epoch seconds, so every value looked unchanged (no circling wind).
+    m_basic.clock = TimeStamp{FloatDuration{fix.m_timestamp - m_dayStart + 1.0}};
+    m_basic.alive.Update(m_basic.clock);
     m_basic.time_available.Update(m_basic.clock);
     m_basic.date_time_utc = dateTime;
 
